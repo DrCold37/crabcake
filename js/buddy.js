@@ -77,7 +77,7 @@ const Buddy = (() => {
     a.href = '/avatar.html?from=' + encodeURIComponent(location.pathname);
     a.append(pic, guest ? 'Make your own avatar to play as!' : 'You’re playing! Change your look');
     spot.after(a);
-    CrabcakeAvatar.mount(pic, { pet: false, view: 'head', action: 'idle', label: '' }).play('wave', 2.4);
+    CrabcakeAvatar.mount(pic, { pet: false, view: 'round', action: 'idle', label: '' }).play('wave', 2.4);
     return a;
   }
 

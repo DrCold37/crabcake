@@ -507,7 +507,7 @@ function drawCode(fresh) {
 let facePic = null;
 function kidFace(box) {
   if (typeof CrabcakeAvatar === 'undefined' || !CrabcakeAvatar.still) { box.textContent = 'You'; return; }
-  facePic = facePic || CrabcakeAvatar.still({ view: 'head', height: 96 }).then(c => c.toDataURL());
+  facePic = facePic || CrabcakeAvatar.still({ view: 'round', height: 108 }).then(c => c.toDataURL());
   facePic.then(src => { box.innerHTML = '<img src="' + src + '" alt="">'; });
 }
 function fillList(box, list, lane, fresh) {

@@ -341,7 +341,7 @@ const CrabcakeAvatar = (function () {
     return p;
   }
 
-  const VIEWS = { body: [54, 24, 668, 976], pet: [54, 24, 846, 976], head: [133, 66, 510, 510], face: [238, 318, 300, 226], top: [168, 512, 440, 330], bottom: [218, 680, 340, 306], stage: [0, 0, 768, 1024], hand: [330, 420, 500, 500], back: [44, 380, 688, 620] };
+  const VIEWS = { body: [54, 24, 668, 976], pet: [54, 24, 846, 976], head: [133, 66, 510, 510], round: [188, 208, 400, 400], face: [238, 318, 300, 226], top: [168, 512, 440, 330], bottom: [218, 680, 340, 306], stage: [0, 0, 768, 1024], hand: [330, 420, 500, 500], back: [44, 380, 688, 620] };
 
   function paint(cv, fig, view, pose, t, action, flip) {
     const x = cv.getContext('2d'), v = VIEWS[view], k = Math.min(cv.width / v[2], cv.height / v[3]);
@@ -448,9 +448,9 @@ const CrabcakeAvatar = (function () {
   }
   function badgeColour(v, spare) { return v && v !== 'none' && v !== 'auto' ? v : spare; }
   async function badge(state) {
-    const s = normalise(state), id = ART_VERSION + JSON.stringify(s);
+    const s = normalise(state), id = 'round' + ART_VERSION + JSON.stringify(s);
     try { const old = JSON.parse(localStorage.getItem(BADGE_KEY)); if (old && old.id === id) return old; } catch (e) { /* draw it again */ }
-    const head = await still({ state: s, view: 'head', height: 128 }), out = { id: id, head: head.toDataURL('image/webp', .9), pet: '' };
+    const head = await still({ state: s, view: 'round', height: 128 }), out = { id: id, head: head.toDataURL('image/webp', .9), pet: '' };
     const pet = s.petId !== 'none' ? await image('pet-' + s.petId) : null;
     if (pet) { const c = canvas(96, 96); c.getContext('2d').drawImage(pet, 4, 6, 88, 88); out.pet = c.toDataURL('image/webp', .9); }
     try { localStorage.setItem(BADGE_KEY, JSON.stringify(out)); } catch (e) { /* storage full: draw each time */ }

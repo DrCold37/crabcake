@@ -1,5 +1,5 @@
-// Crabcake Kids Service Worker v4
-const CACHE_NAME = 'crabcake-v4';
+// Crabcake Kids Service Worker v5
+const CACHE_NAME = 'crabcake-v5';
 
 const PRECACHE_URLS = [
   '/manifest.json',
@@ -34,6 +34,8 @@ self.addEventListener('activate', event => {
 // Other assets: cache-first (fast loads)
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Safari asks for sound in pieces and won't play a whole file from the cache instead
+  if (event.request.headers.has('range')) return;
 
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;

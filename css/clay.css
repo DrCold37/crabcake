@@ -81,6 +81,9 @@
 .cc-nav{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 3px 12px rgba(64,38,79,.18)}
 .cc-nav .cc-wrap{display:flex;align-items:center;gap:8px 22px;padding:8px 0}
 .cc-logo{display:flex;align-items:center;gap:8px;margin-right:auto;font:400 28px/1 var(--clay-display);text-decoration:none}
+/* the abc inside crabcake: learning is in the name */
+.cc-logo b{font-weight:400}
+.cc-logo b:nth-of-type(1){color:#e8473d}.cc-logo b:nth-of-type(2){color:#e59400}.cc-logo b:nth-of-type(3){color:#23a05c}
 .cc-logo img{width:52px;height:52px;object-fit:contain}
 .cc-menu{display:flex;gap:0 20px;margin:0;padding:0;list-style:none;font-weight:600}
 .cc-menu a{display:block;padding:12px 0;text-decoration:none}
@@ -118,6 +121,7 @@
 
 /* page footer */
 .cc-foot{--ground:var(--clay-plum);color:#fff;padding-bottom:36px}
+.cc-foot .cc-logo b:nth-of-type(1){color:#ff8b80}.cc-foot .cc-logo b:nth-of-type(2){color:#ffd84d}.cc-foot .cc-logo b:nth-of-type(3){color:#7fe0ae}
 .cc-foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .cc-foot-row a:not(.cc-logo){padding:12px 0;font-weight:600;text-underline-offset:4px}
 
