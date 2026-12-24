@@ -20,7 +20,7 @@ Jim's rule: children bring their avatar with them into every game. The avatar **
 
 ```html
 <script src="/crabcake-avatar.js?v=12"></script>
-<script src="/js/crab.js?v=3"></script>
+<script src="/js/crab.js?v=4"></script>
 <script src="/js/buddy.js?v=1"></script>
 ```
 
