@@ -124,11 +124,17 @@ const GAMES = {
     D.stops.forEach(s => out.push(s.name + '!', s.kind + '!', s.hello, ...s.tasks, s.count, s.q, ...s.options.map(o => o + (s.pictures ? '!' : '.')),
       'You got the ' + s.name.replace(/^The /, '') + ' sticker!', ...[s.story, s.done, s.why, s.extra].map(fact => ({ fact }))));
     return out;
+  }],
+  bonjour: ['bonjour-crabcake.html', () => {   // Margot's French is not in here: see docs/bonjour.md
+    const out = Object.values(D.talk).filter(t => typeof t === 'string');
+    D.stops.forEach(s => out.push(s.intro, ...s.build.map(b => b[1]), ...s.talk.map(t => t.en), { fact: s.fact }));
+    out.push({ fact: D.cafe.fact });
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/, space: /games\/space-crab\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/, space: /games\/space-crab\.js/, bonjour: /games\/bonjour-crabcake\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};

@@ -165,6 +165,15 @@
       "bands": ["band_2", "band_3"],
       "data_file": null,
       "extra_files": ["sprout-garden/game.js", "sprout-garden/plants.js", "sprout-garden/art.js"]
+    },
+    {
+      "game_id": "bonjour-crabcake",
+      "display_name": { "en": "Bonjour, Crabcake!", "fr": "Bonjour, Crabcake !" },
+      "file": "bonjour-crabcake.html",
+      "subjects": ["literacy"],
+      "bands": ["band_3"],
+      "data_file": "bonjour.json",
+      "extra_files": ["bonjour-crabcake.js"]
     }
   ]
 }
