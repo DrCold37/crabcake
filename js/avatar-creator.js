@@ -27,16 +27,17 @@
       { title: 'Freckles', key: 'freckles', view: 'face', list: [[false, 'No freckles'], [true, 'Freckles']] },
       { title: 'Eyelashes', key: 'lashes', view: 'face', list: [[false, 'Short'], [true, 'Long']] }] },
     { name: 'Clothes', groups: [
-      { title: 'Tops', key: 'topStyle', view: 'top', list: items('tops'), off: { costume: 'none' }, badge: 'outfit' },
-      { title: 'Top colour', key: 'top', dots: cloth, off: { costume: 'none' }, badge: 'outfit' },
-      { title: 'Bottoms', key: 'bottomStyle', view: 'bottom', list: items('bottoms'), off: { costume: 'none' }, badge: 'outfit' },
-      { title: 'Bottoms colour', key: 'bottom', dots: cloth, off: { costume: 'none' }, badge: 'outfit' },
-      { title: 'Shoe colour', key: 'shoeColour', dots: cloth.map(function (c) { return [legacyShoe[c[0]] || c[0], c[1], c[2]]; }), off: { costume: 'none' }, badge: 'outfit' }] },
+      { title: 'Tops', key: 'topStyle', view: 'top', list: items('tops'), off: true, badge: 'outfit' },
+      { title: 'Top colour', key: 'top', dots: cloth, off: true, badge: 'outfit' },
+      { title: 'Bottoms', key: 'bottomStyle', view: 'bottom', list: items('bottoms'), off: true, badge: 'outfit' },
+      { title: 'Bottoms colour', key: 'bottom', dots: cloth, off: true, badge: 'outfit' },
+      { title: 'Shoes', key: 'shoeStyle', view: 'bottom', list: items('shoes'), off: true, badge: 'outfit' },
+      { title: 'Shoe colour', key: 'shoeColour', dots: cloth.map(function (c) { return [legacyShoe[c[0]] || c[0], c[1], c[2]]; }), off: true, badge: 'outfit' }] },
     { name: 'Hats', groups: [{ title: 'Hats', key: 'hat', view: 'head', list: items('hats', none('No hat')), badge: 'outfit' }] },
     { name: 'Extras', groups: [
       { title: 'Glasses and masks', key: 'glasses', view: 'head', list: items('glasses', none('None')) },
-      { title: 'On your back', key: 'back', view: 'body', list: items('backs', none('Nothing')) },
-      { title: 'In your hand', key: 'held', view: 'body', list: items('held', none('Nothing')) }] },
+      { title: 'On your back', key: 'back', view: 'back', list: items('backs', none('Nothing')) },
+      { title: 'In your hand', key: 'held', view: 'hand', list: items('held', none('Nothing')) }] },
     { name: 'Pets', groups: [
       { title: 'Pets', key: 'petId', pets: true, list: items('pets', none('No pet')), badge: 'pet' },
       { title: 'My picture colour', key: 'avatarBg', dots: bubbles },
@@ -85,20 +86,32 @@
     kid.setState(state).then(function () { if (move) kid.play(move, 1.8); });
     refresh();
   }
+  // Costumes come with their own hat or mask, which leaves again with the costume.
+  function wear(from, costume) {
+    const next = Object.assign({}, from, { costume: costume }), was = C.costumes[from.costume] || {}, now = C.costumes[costume] || {};
+    ['hat', 'glasses'].forEach(function (k) {
+      if (was[k] && from[k] === was[k]) next[k] = 'none';
+      if (now[k]) next[k] = now[k];
+    });
+    return next;
+  }
+  function change(from, group, value) {
+    const next = group.key === 'costume' ? wear(from, value) : group.off ? wear(from, 'none') : Object.assign({}, from);
+    next[group.key] = value; return next;
+  }
   function choose(group, value) {
     if (state[group.key] === value && !(group.off && state.costume !== 'none')) return;
-    const next = Object.assign({}, state, group.off || {}); next[group.key] = value;
-    apply(next, group.badge, { costume: 'cheer', petId: 'wave', back: 'jump' }[group.key]);
+    apply(change(state, group, value), group.badge, { costume: 'cheer', petId: 'wave', back: 'jump' }[group.key]);
   }
   function surprise() {
     const any = function (list) { return list[Math.floor(Math.random() * list.length)]; }, ids = function (l) { return Object.keys(C[l]); };
     const maybe = function (list, odds) { return Math.random() < odds ? any(ids(list)) : 'none'; };
     const next = Object.assign({}, state, { // skin stays: it is who they are
       hairStyle: any(ids('hair')), hairColour: any(Object.keys(A.colours.hair)), costume: maybe('costumes', .45), hat: maybe('hats', .5),
-      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: any(ids('bottoms')), bottom: any(cloth)[0], shoeColour: any(cloth)[0],
+      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: any(ids('bottoms')), bottom: any(cloth)[0], shoeStyle: any(ids('shoes')), shoeColour: any(cloth)[0],
       eyes: any(['round', 'round', 'sparkle', 'happy']), mouth: any(['smile', 'grin', 'laugh', 'cheeky']), glasses: maybe('glasses', .25), back: maybe('backs', .3), held: maybe('held', .3), petId: maybe('pets', .9)
     });
-    apply(next, 'outfit', 'cheer');
+    apply(wear(next, next.costume), 'outfit', 'cheer');
   }
 
   // ── The choices ──
@@ -137,9 +150,9 @@
       const pic = s.button.querySelector('.av-pic'); if (!pic) continue;
       const g = s.group;
       if (g.pets) { if (!pic.firstChild && s.value !== 'none') { const im = new Image(); im.alt = ''; im.src = A.petImage(s.value); pic.appendChild(im); } continue; }
-      const look = Object.assign({}, state, g.off || {}, g.with || {}); look[g.key] = s.value;
+      const look = Object.assign(change(state, g, s.value), g.with || {});
       const key = JSON.stringify(look); if (s.key === key) continue;
-      const c = await A.still({ state: look, view: g.view, height: g.view === 'body' ? 260 : 220 });
+      const c = await A.still({ state: look, view: g.view, height: 240 });
       if (mine !== drawing) return;
       c.setAttribute('aria-hidden', 'true'); pic.replaceChildren(c); s.key = key;
     }
