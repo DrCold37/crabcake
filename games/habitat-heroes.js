@@ -644,6 +644,7 @@ function finish() {
 
   const plays = store.get('crabcake_plays_v1', {});
   plays.habitatheroes = (plays.habitatheroes || 0) + 1;
+  plays._total = (plays._total || 0) + 1;
   store.set('crabcake_plays_v1', plays);
 
   const fresh = [];
@@ -655,7 +656,7 @@ function finish() {
   if (D.habitats.every(x => GRADES.some(g => (p.stars[g.id] || {})[x.id]))) award('hh_all', fresh);
   ['band_2', 'band_3'].forEach(b => { if (GRADES.filter(g => g.band === b).every(g => full(g.id))) award('hh_' + b, fresh); });
   if (new Date().getHours() < 8) award('cg_earlybird', fresh);
-  if (Object.values(plays).reduce((a, b) => a + b, 0) >= 10) award('cg_dedicated', fresh);
+  if (plays._total >= 10) award('cg_dedicated', fresh);
   if (Object.keys(store.get('crabcake_badges_v1', {})).length >= 10) award('cg_collector', fresh);
 
   // everyone who belongs here comes to the party
@@ -696,7 +697,7 @@ function firstGrade() {
 }
 
 showSound();
-fetch('/data/habitat-heroes.json?v=4')
+fetch('/data/habitat-heroes.json?v=5')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     D = data;

@@ -301,7 +301,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=13"></script>
-<script src="/js/crab.js?v=5"></script>
+<script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script defer src="/js/vendor/phaser-3.80.1.min.js"></script>
 <script>
@@ -534,6 +534,10 @@ function checkMastery(){
     if(tid&&_award(tid)){_toast(tid);G.newBadges.push(tid)}
     if(!G.bandMastered)checkBandMastery();
     G.answerHistory=[];
+    var topDone=(_loadProgress()[G.band]||{}).mastered_grades||[];
+    if(topDone.indexOf(G.currentGrade)===-1)topDone.push(G.currentGrade);
+    _saveProgress(G.band,G.currentGrade,topDone);
+    renderGradeSelector();
     return;
   }
   /* Promote to next grade */
@@ -542,7 +546,7 @@ function checkMastery(){
     /* band 1 has no text pools — allow promotion anyway */
   }
   var prevGrade=G.currentGrade;
-  G.currentGrade=nextGrade;
+  G.currentGrade=chosenGrade=nextGrade;
   G.answerHistory=[];
   var progress=_loadProgress();
   var bp=progress[G.band]||{mastered_grades:[]};
@@ -643,9 +647,11 @@ function renderGradeSelector(){
   });
   html+='</div></div>';el.innerHTML=html;
 }
+var chosenGrade=null; /* the grade the child tapped on the start screen */
 window.selectStartGrade=function(g){
   if(G.playGrades.indexOf(g)===-1)return;
-  G.currentGrade=g;
+  if(g!==G.currentGrade)G.answerHistory=[];
+  G.currentGrade=chosenGrade=g;
   renderGradeSelector();updateMasteryVisual();
 };
 
@@ -714,15 +720,16 @@ function startGame(){
       G.playGrades=(PLAY_CHAIN[G.band]||[]).slice();
       var prog=_loadProgress(),bp=prog[G.band];
       var mast=(bp&&bp.mastered_grades)||[];
-      if(urlGrade&&G.playGrades.indexOf(urlGrade)>=0){G.currentGrade=urlGrade}
+      var want=chosenGrade||urlGrade;
+      if(want&&G.playGrades.indexOf(want)>=0){G.currentGrade=want}
       else{
         G.currentGrade=null;
         for(var i=0;i<G.playGrades.length;i++){if(mast.indexOf(G.playGrades[i])===-1){G.currentGrade=G.playGrades[i];break}}
         if(!G.currentGrade)G.currentGrade=G.playGrades[G.playGrades.length-1]||'jk';
-        G.bandMastered=!!(bp&&bp.band_mastered);
-        if(bp&&Array.isArray(bp.answer_history))G.answerHistory=bp.answer_history;
-        if(bp&&Array.isArray(bp.band_answer_history))G.bandAnswerHistory=bp.band_answer_history;
       }
+      G.bandMastered=!!(bp&&bp.band_mastered);
+      G.answerHistory=bp&&bp.current_grade===G.currentGrade&&Array.isArray(bp.answer_history)?bp.answer_history:[];
+      if(bp&&Array.isArray(bp.band_answer_history))G.bandAnswerHistory=bp.band_answer_history;
       /* Load FC questions from JSON */
       var fcData=d.find_and_click;
       var gradeKey=G.currentGrade||'jk';
@@ -1293,7 +1300,7 @@ function handleFCTap(tapped){
         $('cbHint').classList.add('show');
         wrongMsg='Hmm, not that one! '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
       }else if(G.fcTries===2){
-        wrongMsg='Hmm, not that one! One more try!';
+        wrongMsg='Hmm, not that one! Try again!';
       }
       /* Update tries dots */
       var dots='';
@@ -1314,6 +1321,7 @@ function handleFCTap(tapped){
         wrongMsg='Hmm, not that one! '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
       }else if(G.fcConsecWrong>=2){
         loseLife();
+        G.fcAnswered=true;
         if(G.lives>0)showFCAnswer(q.target);
         return;
       }

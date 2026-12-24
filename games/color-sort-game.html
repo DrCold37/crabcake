@@ -174,7 +174,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=13"></script>
-<script src="/js/crab.js?v=5"></script>
+<script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
@@ -357,6 +357,9 @@ function shuffle(arr) {
   return arr;
 }
 
+const LEVEL_KEY = 'crabcake_ts_level_v1'; // the level to go on with next time
+let startTubes = [];   // the puzzle as it was dealt, for Start over
+let doneTimer  = null;
 function buildLevel() {
   const [numColors, extraEmpty] = getLevelConfig();
   const colorKeys = ALL_COLORS.slice(0, numColors);
@@ -368,6 +371,15 @@ function buildLevel() {
     tubes.push(pool.slice(i * TUBE_CAPACITY, (i + 1) * TUBE_CAPACITY));
   }
   for (let i = 0; i < extraEmpty; i++) tubes.push([]);
+  startTubes = tubes.map(t => [...t]);
+  try { localStorage.setItem(LEVEL_KEY, currentLevel); } catch {}
+  beginLevel();
+}
+
+function beginLevel() {
+  clearTimeout(doneTimer);
+  tubes            = startTubes.map(t => [...t]);
+  _levelStartTime  = Date.now();
   moves            = 0;
   history          = [];
   animatedComplete = new Set();
@@ -376,7 +388,7 @@ function buildLevel() {
 }
 
 function newGame()      { Buddy.at(); buildLevel(); updateHeader(); render(); Crab.say(`Level ${currentLevel + 1}!`); }
-function restartLevel() { Buddy.at(); buildLevel(); updateHeader(); render(); }
+function restartLevel() { Buddy.at(); beginLevel(); updateHeader(); render(); }
 
 function restartFromOverlay() {
   document.getElementById('level-overlay').classList.remove('show');
@@ -591,7 +603,7 @@ function checkLevelComplete() {
   if (tubes.filter(t => isTubeComplete(t)).length === numColors) {
     spawnFireworks(10);
     playSound('levelcomplete');
-    setTimeout(showLevelComplete, 1200);
+    doneTimer = setTimeout(showLevelComplete, 1200);
   }
 }
 
@@ -616,6 +628,7 @@ function showLevelComplete() {
   Crab.visit('cheer', [`Level ${currentLevel + 1} done!`, ['You got one star!', 'You got two stars!', 'Three stars! Wow!'][earned - 1]]);
 
   // Award badges
+  if (currentLevel + 1 < LEVELS.length) { try { localStorage.setItem(LEVEL_KEY, currentLevel + 1); } catch {} }
   awardTubeSortBadges(currentLevel, earned);
 }
 
@@ -802,6 +815,7 @@ animateSmoke();
 resizeCanvases();
 window.addEventListener('resize', () => { resizeCanvases(); render(); });
 animateParticles();
+try { currentLevel = Math.max(0, Math.min(LEVELS.length + 4, parseInt(localStorage.getItem(LEVEL_KEY), 10) || 0)); } catch {}
 newGame();
 Crab.say([Crab.GAMES.tubes.hello, `Level ${currentLevel + 1}!`]);
 
@@ -842,7 +856,7 @@ const BADGE_DEF={
   cg_earlybird:{game:'crabcake',em:'🌅',name:'Early Bird',desc:'Play any game before 8am'},
   cg_returning:{game:'crabcake',em:'🔁',name:'Coming Back',desc:'Play on 3 different days'},
   cg_collector:{game:'crabcake',em:'🏅',name:'Badge Collector',desc:'Earn 10 badges total'},
-  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play all 4 Crabcake games at least once'},
+  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once'},
   cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game'},
   cg_dedicated:{game:'crabcake',em:'🎮',name:'Dedicated',desc:'Play 10 games total across all games'},
   cg_bughunter:{game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake'},
@@ -873,14 +887,10 @@ function _nxt(){
 }
 function _crossCheck(ne){
   const p=_lp();
-  const games=['mathdive','junglewords','witchbrew','tubesort'];
-  if(!_lb().cg_fan&&games.every(g=>(p[g]||0)>=1)){if(_award('cg_fan'))ne.push('cg_fan');}
-  const d=_lb();
-  const gm={mathdive:false,junglewords:false,witchbrew:false,tubesort:false};
-  Object.keys(BADGE_DEF).forEach(id=>{const b=BADGE_DEF[id];if(b.game!=='crabcake'&&d[id])gm[b.game]=true;});
-  if(!d.cg_allround&&Object.values(gm).every(Boolean)){if(_award('cg_allround'))ne.push('cg_allround');}
+  const played=Object.keys(p).filter(g=>g!=='_total'&&p[g]>0);
+  if(!_lb().cg_fan&&played.length>=5){if(_award('cg_fan'))ne.push('cg_fan');}
   const d2=_lb();
-  if(!d2.cg_dedicated&&(p._total||0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
+  if(!d2.cg_dedicated&&played.reduce((n,g)=>n+p[g],0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
   if(!d2.cg_earlybird&&new Date().getHours()<8){if(_award('cg_earlybird'))ne.push('cg_earlybird');}
   const DAYS_KEY='crabcake_days_v1';
   try{const today=new Date().toDateString();let days=JSON.parse(localStorage.getItem(DAYS_KEY)||'[]');if(!days.includes(today)){days.push(today);localStorage.setItem(DAYS_KEY,JSON.stringify(days));}if(!d2.cg_returning&&days.length>=3){if(_award('cg_returning'))ne.push('cg_returning');}}catch{}

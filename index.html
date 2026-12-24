@@ -51,6 +51,7 @@
     .hero .cc-wrap{position:relative}
     .hero-badge{display:inline-block;margin:0 0 16px;padding:8px 18px;border-radius:99px;background:var(--clay-yellow);box-shadow:var(--clay-press);font-weight:700;font-size:15px}
     .hero h1{font:400 clamp(44px,7.6vw,84px)/1.02 var(--clay-display);margin:0 0 20px;text-wrap:balance}
+    @media (max-width:440px){.hero h1{font-size:10.4vw}}
     .hero-sub{width:fit-content;max-width:36em;margin:0 auto 24px;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.86);font-size:clamp(18px,2vw,21px);font-weight:600;line-height:1.45;text-wrap:balance}
     .hero-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
     .hero-cast{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(12px,2vw,20px)}
@@ -191,11 +192,6 @@
       "description": "Fun educational games for kids ages 4–10. Math, reading, science, puzzles and more — safe, free and always fun.",
       "publisher": {
         "@id": "https://crabcake.kids/#org"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://crabcake.kids/?s={search_term_string}",
-        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -226,38 +222,86 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Treasure Code",
+          "url": "https://crabcake.kids/games/treasure-code.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bandstand Bop",
+          "url": "https://crabcake.kids/games/bandstand-bop.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sand Dollar Shop",
+          "url": "https://crabcake.kids/games/sand-dollar-shop.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Canada Quest",
+          "url": "https://crabcake.kids/games/canada-quest.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Shape Train",
+          "url": "https://crabcake.kids/games/shape-train.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Habitat Heroes",
+          "url": "https://crabcake.kids/games/habitat-heroes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Town Mysteries",
+          "url": "https://crabcake.kids/games/town-mysteries.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Town Rescue",
+          "url": "https://crabcake.kids/games/town-rescue.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Community Helpers",
+          "url": "https://crabcake.kids/games/community-helpers.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
           "name": "Math Dive",
           "url": "https://crabcake.kids/games/maths-dive.html"
         },
         {
           "@type": "ListItem",
-          "position": 2,
-          "name": "Kitchen Lab",
-          "url": "https://crabcake.kids/games/kitchen-lab.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Tube Sort",
-          "url": "https://crabcake.kids/games/color-sort-game.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Witch's Brew Workshop",
-          "url": "https://crabcake.kids/games/potion-game.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
+          "position": 11,
           "name": "Jungle Words",
           "url": "https://crabcake.kids/games/jungle-words.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
-          "name": "Community Helpers",
-          "url": "https://crabcake.kids/games/community-helpers.html"
+          "position": 12,
+          "name": "Witch's Brew Workshop",
+          "url": "https://crabcake.kids/games/potion-game.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Tube Sort",
+          "url": "https://crabcake.kids/games/color-sort-game.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Kitchen Lab",
+          "url": "https://crabcake.kids/games/kitchen-lab.html"
         }
       ]
     }
@@ -603,7 +647,7 @@
       md_fire:{game:'mathdive',em:'🔥',name:'On Fire',desc:'Reach a 5× streak in Math Dive',hint:'Get 5 correct in a row'},
       md_speed:{game:'mathdive',em:'⚡',name:'Speed Demon',desc:'Score 15+ correct answers in one game',hint:'Score 15+ in Math Dive'},
       md_legend:{game:'mathdive',em:'🏆',name:'Legendary Diver',desc:'Score 20+ correct answers in one game',hint:'Score 20+ in Math Dive'},
-      md_times:{game:'mathdive',em:'🧮',name:'Times Master',desc:'Complete a game on the Ages 9–10 level',hint:'Finish a 9–10 age game'},
+      md_times:{game:'mathdive',em:'🧮',name:'Times Master',desc:'Finish a game on Ages 8–10',hint:'Play on Ages 8–10'},
       jw_first:{game:'junglewords',em:'🦁',name:'First Words',desc:'Complete your first Jungle Words game',hint:'Play Jungle Words'},
       jw_builder:{game:'junglewords',em:'📝',name:'Jungle Words',desc:'Build words and sentences in the jungle',hint:'Get 5+ sentences right'},
       jw_wizard:{game:'junglewords',em:'🌟',name:'Word Wizard',desc:'Finish a game without losing a life',hint:'Keep all 3 lives'},
@@ -621,7 +665,7 @@
       kl_first:     {game:'kitchenlab',em:'🧪',name:'First Experiment',desc:'Complete your first Kitchen Lab game',hint:'Play any Kitchen Lab game'},
       kl_sharp:     {game:'kitchenlab',em:'⭐',name:'Sharp Scientist',desc:'Score 6+ correct in one Kitchen Lab game',hint:'Score 6+ in Kitchen Lab'},
       kl_perfect:   {game:'kitchenlab',em:'🏆',name:'Perfect Lab',desc:'Score 10/10 in Kitchen Lab',hint:'Perfect score in Kitchen Lab'},
-      kl_chem:      {game:'kitchenlab',em:'⚗️',name:'Chemist',desc:'Complete the Ages 9–10 level',hint:'Finish a 9–10 age game'},
+      kl_chem:      {game:'kitchenlab',em:'⚗️',name:'Chemist',desc:'Finish a game on Ages 8–10',hint:'Play on Ages 8–10'},
       kl_noerror:   {game:'kitchenlab',em:'💎',name:'No Mistakes',desc:'Finish a Kitchen Lab game without losing a life',hint:'Keep all 3 lives'},
       kl_curious:   {game:'kitchenlab',em:'🔬',name:'Curious Mind',desc:'Play Kitchen Lab 3 times',hint:'Play Kitchen Lab 3 times'},
       kl_juniorchef:{game:'kitchenlab',em:'🧑‍🍳',name:'Junior Chef',desc:'Play Kitchen Lab 5 times',hint:'Play Kitchen Lab 5 times'},
@@ -632,7 +676,7 @@
       av_fashion:   {game:'avatar',em:'👗',name:'Fashion Designer',desc:"Change your avatar's outfit colour",hint:'Pick a new outfit colour'},
       av_makeover:  {game:'avatar',em:'✨',name:'Makeover!',desc:'Customise your avatar 3 times',hint:'Make 3 changes to your avatar'},
       cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once',hint:"Try 5 different games"},
-      cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game',hint:"Badge in all 4 games"},
+      cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game',hint:"Earn a badge in every game"},
       cg_dedicated:{game:'crabcake',em:'🎮',name:'Dedicated',desc:'Play 10 games total across all games',hint:"Play 10 total games"},
       cg_bughunter:{old:true,game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake',hint:"Report a bug via email"},
       cg_bigideas:{old:true,game:'crabcake',em:'💡',name:'Big Ideas',desc:'Suggested a new game idea for Crabcake',hint:"Suggest a game via email"},
@@ -776,7 +820,7 @@
         html+=`<div class="badges-game-group"><h3 class="badges-game-label">${GAME_LABELS[game]||game}</h3><div class="badges-grid">`;
         ids.forEach(id=>{
           const b=BADGE_DEF[id],got=!!earned[id];
-          const date=got&&earned[id].date?`<span class="badge-item-date">${earned[id].date}</span>`:'';
+          const date=got&&earned[id].date?`<span class="badge-item-date">${String(earned[id].date).replace(/[<>&]/g,'')}</span>`:'';
           html+=`<button type="button" class="badge-item cc-pop ${got?'earned':'locked'}" data-badge="${id}">
             <span class="cc-coin"${got?` style="--piece:var(--clay-${coins[g%6]})"`:''} aria-hidden="true">${got?b.em:'🔒'}</span>
             <span>${b.name}</span>${date}
@@ -853,6 +897,17 @@
 
       // 🔁 Coming Back — visited on 3+ different days
       if (stats.visitDates.length >= 3) tryAward('cg_returning');
+
+      // Badges for playing many games. Counted here too, because not every game checks them.
+      try {
+        const plays = JSON.parse(localStorage.getItem('crabcake_plays_v1')||'{}');
+        const played = Object.keys(plays).filter(g => g !== '_total' && plays[g] > 0);
+        if (played.length >= 5) tryAward('cg_fan');
+        if (played.reduce((n, g) => n + plays[g], 0) >= 10) tryAward('cg_dedicated');
+        const earned = JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');
+        const won = new Set(Object.keys(earned).map(id => BADGE_DEF[id] && BADGE_DEF[id].game));
+        if (Object.keys(GAME_LABELS).every(g => g === 'avatar' || g === 'crabcake' || won.has(g))) tryAward('cg_allround');
+      } catch {}
 
       // 🏅 Badge Collector — 10+ badges earned
       try {
@@ -1026,6 +1081,8 @@
       'crabcake_stats_v1',
       'crabcake_jw_streak_v1',
       'crabcake_wb_legends_v1',
+      'crabcake_kl_levels_v1',
+      'crabcake_ts_level_v1',
       'ck_helpers_found',
       ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain','mysteries'].map(g => `ck_${g}_progress`),
       'crabcake_hh_progress_v1',
@@ -1045,7 +1102,8 @@
         document.getElementById('exportStatus').textContent = 'No badges found yet. Play some games first!';
         return;
       }
-      const code = btoa(JSON.stringify(data));
+      // Dates can hold letters that btoa can't take
+      const code = btoa(JSON.stringify(data).replace(/[^\x00-\x7f]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')));
       const box = document.getElementById('exportCodeBox');
       box.textContent = code;
       // Copy to clipboard
@@ -1073,7 +1131,7 @@
               const incoming = JSON.parse(data[k]);
               const merged = Object.assign({}, incoming, existing); // existing PWA badges take priority
               localStorage.setItem(k, JSON.stringify(merged));
-            } else if (/progress|legends|found/.test(k) && localStorage.getItem(k)) {
+            } else if (/progress|legends|found|level/.test(k) && localStorage.getItem(k)) {
               return; // levels already reached on this device stay
             } else {
               localStorage.setItem(k, data[k]);

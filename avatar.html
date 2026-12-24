@@ -69,6 +69,13 @@
       .av-options{padding:12px 16px 0;min-width:0}
       .av-tiles{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
     }
+    /* a phone on its side: the kid beside the choices, never on top of them */
+    @media (max-width:950px) and (max-height:500px) and (min-aspect-ratio:4/3){
+      .av{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+      .av-stage{height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:0;border-radius:0 0 var(--clay-radius) 0}
+      .av-kid{padding-right:90px}
+      .av-moves .cc-btn{min-height:46px;padding:4px 12px;font-size:15px}
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -81,7 +88,7 @@
       "url": "https://crabcake.kids",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://crabcake.kids/icon-192.png",
+        "url": "https://crabcake.kids/icons/icon-192.png",
         "width": 192,
         "height": 192
       },

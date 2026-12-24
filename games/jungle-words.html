@@ -253,7 +253,7 @@
   </div>
 
 <script src="/crabcake-avatar.js?v=13"></script>
-<script src="/js/crab.js?v=5"></script>
+<script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ── SENTENCE DATA ──
@@ -374,7 +374,8 @@ function _saveHistories() {
   if (!resolvedBandG) return;
   try {
     const p = _loadProgress();
-    if (!p[resolvedBandG]) return;
+    if (!p[resolvedBandG]) p[resolvedBandG] = { mastered_grades: [] };
+    p[resolvedBandG].current_grade = currentGrade;
     p[resolvedBandG].answer_history = answerHistory;
     p[resolvedBandG].band_answer_history = bandAnswerHistory;
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
@@ -393,6 +394,7 @@ function _normSetJW(s) {
     .filter(q => Array.isArray(q.tiles) && Array.isArray(q.answer) && !q.mechanic)
     .map(q => ({
       words: q.answer,
+      also: q.also || [], // other right answers, such as "I like pasta and I like pizza."
       hint: q.prompt,
       image: q.image || null,
       isLetterMode: q.answer.every(w => w.length === 1),
@@ -440,6 +442,10 @@ function checkMastery() {
     if (_tgbId && _award(_tgbId)) _toast(_tgbId);
     if (!bandMastered) checkBandMastery();
     answerHistory = [];
+    const topDone = (_loadProgress()[resolvedBandG] || {}).mastered_grades || [];
+    if (!topDone.includes(currentGrade)) topDone.push(currentGrade);
+    _saveProgress(resolvedBandG, currentGrade, topDone);
+    renderGradeSelector();
     return;
   }
 
@@ -701,12 +707,12 @@ const GRADE_META = {
     const noteText = source === 'saved' ? '↩ continuing from last visit' : '';
 
     document.getElementById('bandDisplay').innerHTML =
-      `<div class="band-pill ${meta.cls}">${pillText}</div>` +
+      `<button type="button" class="band-pill ${meta.cls}" onclick="showBandPicker()">${pillText} <u>Change</u></button>` +
       (noteText ? `<div class="band-source-note">${noteText}</div>` : '');
 
     // ── FETCH AND BUILD GRADE-TIERED POOLS ─────────────────────────────────
     try {
-      const resp = await fetch('/data/jungle-words-questions.json?v=3');
+      const resp = await fetch('/data/jungle-words-questions.json?v=4');
       if (!resp.ok) throw new Error('fetch failed');
       const text = await resp.text();
       const clean = text.replace(/\/\/[^\n]*/g, '');
@@ -751,15 +757,13 @@ const GRADE_META = {
       } else {
         // Start at the first non-mastered grade in the chain
         currentGrade = playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
-        bandMastered = !!(bandProgress && bandProgress.band_mastered);
-
-        // Restore mastery progress histories from localStorage
-        if (bandProgress && Array.isArray(bandProgress.answer_history)) {
-          answerHistory = bandProgress.answer_history;
-        }
-        if (bandProgress && Array.isArray(bandProgress.band_answer_history)) {
-          bandAnswerHistory = bandProgress.band_answer_history;
-        }
+      }
+      bandMastered = !!(bandProgress && bandProgress.band_mastered);
+      if (bandProgress && bandProgress.current_grade === currentGrade && Array.isArray(bandProgress.answer_history)) {
+        answerHistory = bandProgress.answer_history;
+      }
+      if (bandProgress && Array.isArray(bandProgress.band_answer_history)) {
+        bandAnswerHistory = bandProgress.band_answer_history;
       }
 
       // 4. Build initial active pool
@@ -773,15 +777,22 @@ const GRADE_META = {
       console.warn('[JW] JSON fetch failed, using hardcoded sentences', e);
     }
   } else {
-    document.getElementById('bandDisplay').innerHTML =
-      `<div class="band-picker-label">Who's playing?</div>
-       <div class="band-picker-btns">
-         <button onclick="pickBand('band_1')"><span class="bp-em">🌱</span><span class="bp-age">Ages 4–6</span><span class="bp-lbl">JK / SK</span></button>
-         <button onclick="pickBand('band_2')"><span class="bp-em">🌿</span><span class="bp-age">Ages 6–8</span><span class="bp-lbl">Grade 1 &amp; 2</span></button>
-         <button onclick="pickBand('band_3')"><span class="bp-em">🌳</span><span class="bp-age">Ages 8–10</span><span class="bp-lbl">Grade 3 &amp; 4</span></button>
-       </div>`;
+    showBandPicker();
   }
 })();
+/* Which age? Shown on a first visit, and when a brother or sister wants to change it */
+function showBandPicker() {
+  selectedAge = null;
+  document.getElementById('startBtn').classList.remove('ready');
+  document.getElementById('gradeSelector').innerHTML = '';
+  document.getElementById('bandDisplay').innerHTML =
+    `<div class="band-picker-label">Who's playing?</div>
+     <div class="band-picker-btns">
+       <button onclick="pickBand('band_1')"><span class="bp-em">🌱</span><span class="bp-age">Ages 4–6</span><span class="bp-lbl">JK / SK</span></button>
+       <button onclick="pickBand('band_2')"><span class="bp-em">🌿</span><span class="bp-age">Ages 6–8</span><span class="bp-lbl">Grade 1 &amp; 2</span></button>
+       <button onclick="pickBand('band_3')"><span class="bp-em">🌳</span><span class="bp-age">Ages 8–10</span><span class="bp-lbl">Grade 3 &amp; 4</span></button>
+     </div>`;
+}
 function pickBand(b){try{localStorage.setItem('ck_band',b)}catch(e){}location.href=location.pathname+'?band='+b}
 
 
@@ -824,6 +835,7 @@ function renderGradeSelector() {
 
 function selectStartGrade(grade) {
   if (!playGrades.includes(grade)) return;
+  if (grade !== currentGrade) answerHistory = [];
   currentGrade = grade;
   buildActivePool();
   // Re-render to update current highlight
@@ -997,6 +1009,9 @@ function readTask() {
 // ── WORD TAP ──
 function onWordTap(tile, word) {
   if (!gameRunning) return;
+  // Some sentences can be built in more than one right order
+  const other = (sentenceQueue[sentenceIndex].also || []).find(s => s[nextWordIndex] === word && builtSoFar.every((w, i) => w === s[i]));
+  if (currentSentence[nextWordIndex] !== word && other) currentSentence = other;
   const expected = currentSentence[nextWordIndex];
 
   if (word === expected) {
@@ -1030,7 +1045,7 @@ function onWordTap(tile, word) {
     setSpeech(ouch, 1500);
     Crab.wrong(ouch);
 
-    if (lives <= 0) { setTimeout(() => endGame(), 600); }
+    if (lives <= 0) { gameRunning = false; setTimeout(() => endGame(), 600); }
   }
 }
 
@@ -1227,7 +1242,7 @@ function endGame() {
   document.getElementById('endRating').textContent  = rating;
   document.getElementById('endTitle').textContent    = title;
   document.getElementById('endScoreNum').textContent = score;
-  document.getElementById('endScoreSub').textContent = `out of ${Math.min(sentenceIndex, SENTENCES_PER_GAME)} rounds`;
+  document.getElementById('endScoreSub').textContent = `out of ${SENTENCES_PER_GAME} rounds`;
   document.getElementById('endMessage').textContent  = message;
   Crab.visit('cheer', [title, message]);
 
@@ -1287,7 +1302,7 @@ const BADGE_DEF={
   md_fire:{game:'mathdive',em:'🔥',name:'On Fire',desc:'Reach a 5× streak in Math Dive'},
   md_speed:{game:'mathdive',em:'⚡',name:'Speed Demon',desc:'Score 15+ correct answers in one game'},
   md_legend:{game:'mathdive',em:'🏆',name:'Legendary Diver',desc:'Score 20+ correct answers in one game'},
-  md_times:{game:'mathdive',em:'🧮',name:'Times Master',desc:'Complete a game on the Ages 9–10 level'},
+  md_times:{game:'mathdive',em:'🧮',name:'Times Master',desc:'Complete a game on the Ages 8–10 level'},
   jw_first:{game:'junglewords',em:'🦁',name:'First Words',desc:'Complete your first Jungle Words game'},
   jw_builder:{game:'junglewords',em:'📝',name:'Jungle Words',desc:'Build 5+ correct sentences in one game'},
   jw_wizard:{game:'junglewords',em:'🌟',name:'Word Wizard',desc:'Finish a game without losing a life'},
@@ -1315,7 +1330,7 @@ const BADGE_DEF={
   ts_perfect:{game:'tubesort',em:'💎',name:'Perfectionist',desc:'Complete a level earning 3 stars'},
   ts_speed:{game:'tubesort',em:'⚡',name:'Speed Sorter',desc:'Complete Level 5 or beyond'},
   ts_master:{game:'tubesort',em:'👑',name:'Tube Master',desc:'Reach Level 10 in Tube Sort'},
-  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play all 4 Crabcake games at least once'},
+  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once'},
   cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game'},
   cg_dedicated:{game:'crabcake',em:'🎮',name:'Dedicated',desc:'Play 10 games total across all games'},
   cg_bughunter:{game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake'},
@@ -1357,14 +1372,10 @@ function _nxt(){
 }
 function _crossCheck(ne){
   const p=_lp();
-  const games=['mathdive','junglewords','witchbrew','tubesort'];
-  if(!_lb().cg_fan&&games.every(g=>(p[g]||0)>=1)){if(_award('cg_fan'))ne.push('cg_fan');}
-  const d=_lb();
-  const gm={mathdive:false,junglewords:false,witchbrew:false,tubesort:false};
-  Object.keys(BADGE_DEF).forEach(id=>{const b=BADGE_DEF[id];if(b.game!=='crabcake'&&d[id])gm[b.game]=true;});
-  if(!d.cg_allround&&Object.values(gm).every(Boolean)){if(_award('cg_allround'))ne.push('cg_allround');}
+  const played=Object.keys(p).filter(g=>g!=='_total'&&p[g]>0);
+  if(!_lb().cg_fan&&played.length>=5){if(_award('cg_fan'))ne.push('cg_fan');}
   const d2=_lb();
-  if(!d2.cg_dedicated&&(p._total||0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
+  if(!d2.cg_dedicated&&played.reduce((n,g)=>n+p[g],0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
   if(!d2.cg_earlybird&&new Date().getHours()<8){if(_award('cg_earlybird'))ne.push('cg_earlybird');}
   const DAYS_KEY='crabcake_days_v1';
   try{const today=new Date().toDateString();let days=JSON.parse(localStorage.getItem(DAYS_KEY)||'[]');if(!days.includes(today)){days.push(today);localStorage.setItem(DAYS_KEY,JSON.stringify(days));}if(!d2.cg_returning&&days.length>=3){if(_award('cg_returning'))ne.push('cg_returning');}}catch{}
@@ -1391,11 +1402,11 @@ function awardJungleWordsBadges(sc, lv) {
   const plays = _incPlays('junglewords');
   if (_award('jw_first')) ne.push('jw_first');
   if (sc >= 5 && _award('jw_builder')) ne.push('jw_builder');
-  if (lives > 0 && _award('jw_wizard')) ne.push('jw_wizard');
+  if (lives === 3 && _award('jw_wizard')) ne.push('jw_wizard');
   if (sc >= 8 && _award('jw_elite')) ne.push('jw_elite');
   // Speed Reader: completed in under 90 seconds
   const elapsed = (Date.now() - _gameStartTime) / 1000;
-  if (sc > 0 && elapsed < 90 && _award('jw_speed')) ne.push('jw_speed');
+  if (lives > 0 && elapsed < 90 && _award('jw_speed')) ne.push('jw_speed');
   // Bookworm: 5 total plays
   if (plays['junglewords'] >= 5 && _award('jw_repeat')) ne.push('jw_repeat');
   // Jungle Champion: 3 consecutive wins (win = finished with lives > 0)

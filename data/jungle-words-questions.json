@@ -2211,6 +2211,9 @@
             "like",
             "pasta",
             "."
+          ],
+          "also": [
+            ["I", "like", "pasta", "and", "I", "like", "pizza", "."]
           ]
         },
         {
@@ -2267,6 +2270,9 @@
             "play",
             "outside",
             "."
+          ],
+          "also": [
+            ["We", "can", "play", "outside", "or", "we", "can", "play", "inside", "."]
           ]
         },
         {
@@ -2510,6 +2516,9 @@
             "cheered",
             "."
           ],
+          "also": [
+            ["When", "everyone", "cheered", ",", "the", "bell", "rang", "."]
+          ],
           "prompt": "Build a complex sentence using WHEN."
         },
         {
@@ -2536,6 +2545,9 @@
             "went",
             "outside",
             "."
+          ],
+          "also": [
+            ["After", "she", "went", "outside", ",", "she", "finished", "lunch", "."]
           ],
           "prompt": "Build a complex sentence using AFTER."
         },
@@ -2767,6 +2779,11 @@
             "the",
             "door",
             "."
+          ],
+          "also": [
+            ["Before", "the", "storm", "hit", ",", "she", "locked", "the", "door", "and", "closed", "the", "windows", "."],
+            ["Before", "the", "storm", "hit", ",", "she", "closed", "the", "door", "and", "locked", "the", "windows", "."],
+            ["Before", "the", "storm", "hit", ",", "she", "locked", "the", "windows", "and", "closed", "the", "door", "."]
           ],
           "prompt": "Build a compound-complex sentence."
         },
@@ -3236,6 +3253,9 @@
             "a",
             "picture",
             "."
+          ],
+          "also": [
+            ["I", "drew", "a", "picture", "and", "read", "a", "book", "."]
           ]
         },
         {
@@ -3262,6 +3282,9 @@
             "not",
             "win",
             "."
+          ],
+          "also": [
+            ["He", "did", "not", "win", "but", "he", "tried", "hard", "."]
           ]
         },
         {
@@ -3290,6 +3313,9 @@
             "have",
             "juice",
             "."
+          ],
+          "also": [
+            ["You", "can", "have", "juice", "or", "you", "can", "have", "milk", "."]
           ]
         },
         {
@@ -3342,6 +3368,9 @@
             "tasted",
             "bad",
             "."
+          ],
+          "also": [
+            ["The", "cake", "tasted", "bad", "but", "it", "looked", "good", "."]
           ]
         },
         {
@@ -3394,6 +3423,9 @@
             "ran",
             "away",
             "."
+          ],
+          "also": [
+            ["The", "cat", "ran", "away", "and", "the", "dog", "barked", "."]
           ]
         },
         {
@@ -3448,6 +3480,9 @@
             "go",
             "hiking",
             "."
+          ],
+          "also": [
+            ["We", "could", "go", "hiking", "or", "we", "could", "go", "swimming", "."]
           ]
         },
         {
@@ -3530,6 +3565,9 @@
             "was",
             "strong",
             "."
+          ],
+          "also": [
+            ["The", "wind", "was", "strong", "but", "the", "sun", "was", "out", "."]
           ]
         },
         {
@@ -3610,6 +3648,9 @@
             "back",
             "up",
             "."
+          ],
+          "also": [
+            ["She", "got", "back", "up", "but", "she", "fell", "down", "."]
           ]
         }
       ]
@@ -3648,6 +3689,9 @@
             "all",
             "day",
             "."
+          ],
+          "also": [
+            ["She", "was", "tired", "all", "day", "because", "she", "ran", "."]
           ]
         },
         {
@@ -3728,6 +3772,9 @@
             "very",
             "brave",
             "."
+          ],
+          "also": [
+            ["Although", "he", "was", "very", "brave", ",", "he", "was", "small", "."]
           ]
         },
         {
@@ -3782,6 +3829,11 @@
             "the",
             "drums",
             "."
+          ],
+          "also": [
+            ["While", "he", "painted", ",", "she", "played", "the", "drums", "."],
+            ["While", "she", "played", "the", "drums", ",", "he", "painted", "."],
+            ["While", "he", "played", "the", "drums", ",", "she", "painted", "."]
           ]
         },
         {
@@ -3884,6 +3936,9 @@
             "everyone",
             "listened",
             "."
+          ],
+          "also": [
+            ["When", "everyone", "listened", ",", "the", "teacher", "spoke", "."]
           ]
         },
         {
@@ -3942,6 +3997,9 @@
             "her",
             "best",
             "."
+          ],
+          "also": [
+            ["Although", "she", "did", "her", "best", ",", "the", "test", "was", "hard", "."]
           ]
         },
         {
@@ -3970,6 +4028,9 @@
             "started",
             "singing",
             "."
+          ],
+          "also": [
+            ["Before", "the", "birds", "started", "singing", ",", "the", "sun", "rose", "."]
           ]
         },
         {
@@ -3998,6 +4059,9 @@
             "the",
             "table",
             "."
+          ],
+          "also": [
+            ["While", "we", "set", "the", "table", ",", "Dad", "cooked", "dinner", "."]
           ]
         },
         {
@@ -4112,6 +4176,9 @@
             "silent",
             "forest",
             "."
+          ],
+          "also": [
+            ["We", "walked", "through", "the", "silent", "and", "dark", "forest", "."]
           ]
         },
         {
@@ -4166,6 +4233,9 @@
             "her",
             "team",
             "."
+          ],
+          "also": [
+            ["The", "girl", "who", "celebrated", "with", "her", "team", "won", "the", "race", "."]
           ]
         },
         {
@@ -4196,6 +4266,9 @@
             "fell",
             "apart",
             "."
+          ],
+          "also": [
+            ["The", "book", ",", "which", "fell", "apart", ",", "was", "very", "old", "."]
           ]
         },
         {
@@ -4228,6 +4301,9 @@
             "and",
             "left",
             "."
+          ],
+          "also": [
+            ["After", "we", "packed", "our", "bags", ",", "we", "ate", "breakfast", "and", "left", "."]
           ]
         },
         {
@@ -4352,6 +4428,10 @@
             "rainbow",
             "appeared",
             "."
+          ],
+          "also": [
+            ["When", "the", "storm", "passed", ",", "a", "rainbow", "appeared", "and", "the", "sky", "cleared", "."],
+            ["When", "the", "sky", "cleared", ",", "the", "storm", "passed", "and", "a", "rainbow", "appeared", "."]
           ]
         },
         {
@@ -4404,6 +4484,9 @@
             "a",
             "prize",
             "."
+          ],
+          "also": [
+            ["The", "scientist", "who", "won", "a", "prize", "made", "the", "discovery", "."]
           ]
         },
         {
@@ -4438,6 +4521,11 @@
             "crowd",
             "cheered",
             "."
+          ],
+          "also": [
+            ["Before", "the", "match", "began", ",", "the", "crowd", "cheered", "and", "the", "players", "stretched", "."],
+            ["Before", "the", "match", "began", ",", "the", "players", "cheered", "and", "the", "crowd", "stretched", "."],
+            ["Before", "the", "match", "began", ",", "the", "crowd", "stretched", "and", "the", "players", "cheered", "."]
           ]
         },
         {

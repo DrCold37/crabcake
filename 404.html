@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- PWA -->
+  <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#78c3ea">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Crabcake">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png"/>
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png"/>
+  <title>Page not found – Crabcake</title>
+
+  <meta name="robots" content="noindex"/>
+  <link rel="stylesheet" href="/css/clay.css?v=5">
+  <style>.lost img{display:block;width:min(240px,56vw);height:auto;margin:14px auto 24px}</style>
+</head>
+<body class="cc">
+
+  <header class="cc-nav">
+    <nav class="cc-wrap" aria-label="Main">
+      <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
+      <ul class="cc-menu" id="nav-menu">
+        <li><a href="/#games">Games</a></li>
+        <li><a href="/avatar.html">My Avatar</a></li>
+        <li><a href="/#my-badges">Badges</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a data-mail href="#">Contact Us</a></li>
+      </ul>
+      <div id="nav-avatar-hud" data-hud-size="48" data-hud-link="/avatar.html"></div>
+      <button type="button" class="cc-menu-btn" id="hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+  <section class="cc-hero lost">
+    <div class="cc-wrap">
+      <h1 class="cc-sign">Oops! Nothing here</h1>
+      <p>Captain Crabcake looked everywhere, but this page is not on the map.</p>
+      <img src="/assets/clay/crab.webp" alt="Captain Crabcake, a red clay crab">
+      <a href="/" class="cc-btn cc-pop">Back to the games</a>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="cc-band cc-edge cc-foot">
+    <div class="cc-wrap cc-foot-row">
+      <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
+      <a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a data-mail href="#">Contact Us</a>
+      <span>© 2026 Crabcake. Safe and fun learning for kids ages 4–10.</span>
+    </div>
+  </footer>
+
+  <script src="/js/clay-nav.js?v=1" defer></script>
+  <script>
+    // Build email links at runtime so Cloudflare can't obfuscate them
+    document.querySelectorAll('[data-mail]').forEach(function(a) {
+      var to = (a.dataset.mail || 'hello') + '\u0040' + 'crabcake.kids';
+      a.href = 'mailto:' + to;
+      if (a.dataset.mail) a.textContent = to;
+    });
+  </script>
+  <script src="/crabcake-avatar.js?v=13" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      CrabcakeAvatar.injectHUD(document.getElementById('nav-avatar-hud'), {size: 48, showPet: true});
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

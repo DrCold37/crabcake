@@ -339,7 +339,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=13"></script>
-<script src="/js/crab.js?v=5"></script>
+<script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 let _soundOn=true;
@@ -547,8 +547,9 @@ function updateHud(){
 // ═══════════════════════════════════════════════
 // ADD INGREDIENT
 // ═══════════════════════════════════════════════
+let brewing=false; // from Brew it! until the result card, nothing can be changed
 function addIng(id){
-  if(!gameActive) return;
+  if(!gameActive||brewing) return;
   // If already selected — deselect/remove it
   if(sel.includes(id)){
     sel=sel.filter(x=>x!==id);
@@ -770,14 +771,14 @@ function brew(){
     return s.length===sortedCheck.length&&s.every((v,i)=>v===sortedCheck[i])&&brewedInGame.has(r.id);
   });
   if(alreadyBrewed){
+    brewing=false;
     // Shake cauldron and show a message
     shakeCauldron();
     const btn=document.getElementById('brew-btn');
-    const orig=btn.textContent;
     btn.textContent='Already brewed!';
     Crab.say(['Already brewed!','Try a different mix!']);
     btn.disabled=true;
-    setTimeout(()=>{btn.textContent=orig;btn.disabled=sel.length<3;},1800);
+    setTimeout(()=>{btn.textContent='Brew it!';btn.disabled=brewing||sel.length<3;},1800);
     return;
   }
 
@@ -878,6 +879,7 @@ function brew(){
 // SHOW RESULT
 // ═══════════════════════════════════════════════
 function showResult(recipe,snap){
+  brewing=false;
   const isNew=recipe&&!discovered.has(recipe.id);
   document.getElementById('new-badge').style.display='none';
   document.getElementById('res-pts').style.display='none';
@@ -1233,7 +1235,7 @@ const BADGE_DEF={
   ts_perfect:{game:'tubesort',em:'💎',name:'Perfectionist',desc:'Complete a level earning 3 stars'},
   ts_speed:{game:'tubesort',em:'⚡',name:'Speed Sorter',desc:'Complete Level 5 or beyond'},
   ts_master:{game:'tubesort',em:'👑',name:'Tube Master',desc:'Reach Level 10 in Tube Sort'},
-  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play all 4 Crabcake games at least once'},
+  cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once'},
   cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game'},
   cg_dedicated:{game:'crabcake',em:'🎮',name:'Dedicated',desc:'Play 10 games total across all games'},
   cg_bughunter:{game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake'},
@@ -1269,14 +1271,10 @@ function _nxt(){
 }
 function _crossCheck(ne){
   const p=_lp();
-  const games=['mathdive','junglewords','witchbrew','tubesort'];
-  if(!_lb().cg_fan&&games.every(g=>(p[g]||0)>=1)){if(_award('cg_fan'))ne.push('cg_fan');}
-  const d=_lb();
-  const gm={mathdive:false,junglewords:false,witchbrew:false,tubesort:false};
-  Object.keys(BADGE_DEF).forEach(id=>{const b=BADGE_DEF[id];if(b.game!=='crabcake'&&d[id])gm[b.game]=true;});
-  if(!d.cg_allround&&Object.values(gm).every(Boolean)){if(_award('cg_allround'))ne.push('cg_allround');}
+  const played=Object.keys(p).filter(g=>g!=='_total'&&p[g]>0);
+  if(!_lb().cg_fan&&played.length>=5){if(_award('cg_fan'))ne.push('cg_fan');}
   const d2=_lb();
-  if(!d2.cg_dedicated&&(p._total||0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
+  if(!d2.cg_dedicated&&played.reduce((n,g)=>n+p[g],0)>=10){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
   if(!d2.cg_earlybird&&new Date().getHours()<8){if(_award('cg_earlybird'))ne.push('cg_earlybird');}
   const DAYS_KEY='crabcake_days_v1';
   try{const today=new Date().toDateString();let days=JSON.parse(localStorage.getItem(DAYS_KEY)||'[]');if(!days.includes(today)){days.push(today);localStorage.setItem(DAYS_KEY,JSON.stringify(days));}if(!d2.cg_returning&&days.length>=3){if(_award('cg_returning'))ne.push('cg_returning');}}catch{}
@@ -1335,7 +1333,8 @@ function init(){
 
   // Brew button
   document.getElementById('brew-btn').addEventListener('click',()=>{
-    if(sel.length<3) return;
+    if(sel.length<3||brewing) return;
+    brewing=true;
     document.getElementById('brew-btn').disabled=true;
     playSound('brew');
     brewSwirlEffect(()=>{
@@ -1376,6 +1375,7 @@ function init(){
 
   // New Game button — confirm then reset
   document.getElementById('new-game-btn').addEventListener('click',()=>{
+    if(brewing) return;
     document.getElementById('confirm-ovl').classList.add('show');
   });
   document.getElementById('confirm-yes-btn').addEventListener('click',resetGame);

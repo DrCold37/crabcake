@@ -158,8 +158,8 @@
   .tr-acts{margin-top:4px;flex-wrap:nowrap}.tr-acts .cc-btn{min-height:44px;font-size:16px;padding:4px 16px}
   .tr-crab{width:92px!important;right:-14px;bottom:-12px}
   .tr-start .ck-me{position:absolute;top:8px;right:14px;margin:0}
-  .tr-start{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;padding-top:8px}
-  .tr-start .game-title{grid-column:1/-1;margin:0;font-size:44px}.tr-start-crab{margin:0;width:190px}
+  .tr-start{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:safe center;padding-top:80px}
+  .tr-start .game-title{grid-column:1/-1;margin:0;font-size:38px}.tr-start-crab{margin:0;width:190px}
 }
 @media (prefers-reduced-motion:reduce){
   .tr *,.tr *::before{animation:none!important;transition:none!important}

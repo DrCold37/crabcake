@@ -63,10 +63,11 @@ function award(id, fresh) {
 function played(ids) {
   const fresh = [], plays = store.get('crabcake_plays_v1', {});
   plays.canadaquest = (plays.canadaquest || 0) + 1;
+  plays._total = (plays._total || 0) + 1;
   store.set('crabcake_plays_v1', plays);
   ids.forEach(id => award(id, fresh));
   if (new Date().getHours() < 8) award('cg_earlybird', fresh);
-  if (Object.values(plays).reduce((a, b) => a + b, 0) >= 10) award('cg_dedicated', fresh);
+  if (plays._total >= 10) award('cg_dedicated', fresh);
   if (Object.keys(store.get('crabcake_badges_v1', {})).length >= 10) award('cg_collector', fresh);
   if (fresh.length) setTimeout(() => toast(fresh), 1600);
 }

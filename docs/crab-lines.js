@@ -22,7 +22,7 @@ const GAMES = {
     const d = await (await fetch('/data/jungle-words-questions.json')).json(), out = ['Spell the word!', 'Build the sentence!'];
     d.question_sets.filter(_canHandleJW).forEach(s => _normSetJW(s).forEach(q => {
       if (q.isLetterMode) out.push(q.words.join(''), ...q.words.map(w => w.toUpperCase()));
-      else out.push(q.hint, q.words.join(' ').replace(/ ([.,!?])/g, '$1'), ...q.words);
+      else out.push(q.hint, ...[q.words, ...q.also].map(s => s.join(' ').replace(/ ([.,!?])/g, '$1')), ...q.words);
     }));
     Object.values(GRADE_META).forEach(g => out.push(g.label + ' unlocked!'));
     Object.values(BAND_META).forEach(b => out.push(b.label + ' Mastered!'));
@@ -50,7 +50,7 @@ const GAMES = {
   }],
   town: ['community-helpers.html', async () => {
     const out = ["Let's help our town! Tap the helper or building when I ask!", "Let's help our town! Find the right helper or building!", 'Hmm, not that one!', "Here's a hint!", 'Try again!',
-      "Nice try! Let's play again to learn more!", 'that building'];
+      'Amazing work! You really know your community helpers!', "Good job! You're learning about your community!", "Nice try! Let's play again to learn more!", 'that building'];
     const d = await (await fetch('/data/community-builder-questions.json')).json();
     (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (x.question && x.target) out.push(x.question, x.hint); Object.values(x).forEach(walk); } })({ ...d, mystery_mode: 0, crisis_mode: 0 });
     Object.values(CI).forEach(c => out.push(`Let me help you with this one! It's the ${c.l}!`));

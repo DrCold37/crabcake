@@ -556,7 +556,7 @@ function drawAnswers() {
   });
 }
 async function guess(a, b) {
-  if (S.solved) return;
+  if (S.solved || S.crossed.includes(a.text)) return; // a second tap on the same wrong answer costs nothing
   if (!a.right) {
     S.misses++; S.crossed.push(a.text); saveCase();
     sound.play('wrong'); Buddy.wrong();

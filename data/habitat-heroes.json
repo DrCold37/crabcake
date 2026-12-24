@@ -92,7 +92,7 @@
         ],
         "grade_4": [
           {"type": "diet", "bins": "terms", "items": ["beaver", "heron", "duck", "tadpole", "frog", "turtle"]},
-          {"type": "chain", "chains": [["sun", "algae", "minnow", "perch", "heron"], ["sun", "algae", "snail", "turtle"]], "extra": ["cattail", "dragonfly"]},
+          {"type": "chain", "chains": [["sun", "algae", "minnow", "perch", "heron"], ["sun", "algae", "snail", "turtle"]], "extra": ["dragonfly", "dragonfly"]},
           {"type": "web", "cols": [["algae"], ["snail", "tadpole", "minnow"], ["turtle", "perch"], ["heron"]],
            "edges": [["algae", "snail"], ["algae", "tadpole"], ["algae", "minnow"], ["snail", "turtle"], ["tadpole", "turtle"], ["minnow", "perch"], ["minnow", "heron"], ["perch", "heron"]],
            "items": [["eats", "algae"], ["gone", "minnow"], ["fewer", "perch"]]}
