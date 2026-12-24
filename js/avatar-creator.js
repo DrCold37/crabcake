@@ -15,9 +15,9 @@
 
   // key: which saved choice it changes. view: how the little picture is framed. badge: what the change counts as.
   const TABS = [
-    { name: 'Costumes', groups: [{ title: 'Costumes', key: 'costume', view: 'body', list: items('costumes', none('My clothes')), badge: 'outfit' }] },
+    { name: 'Costumes', groups: [{ title: 'Costumes', key: 'costume', view: 'body', list: items('costumes', none('My clothes')), with: { back: 'none', held: 'none' }, badge: 'outfit' }] },
     { name: 'Hair', groups: [
-      { title: 'Hair', key: 'hairStyle', view: 'head', list: items('hair', none('No hair')), with: { hat: 'none' } },
+      { title: 'Hair', key: 'hairStyle', view: 'head', list: items('hair', none('No hair')), with: { hat: 'none', back: 'none', held: 'none' } },
       { title: 'Hair colour', key: 'hairColour', dots: Object.keys(A.colours.hair).map(function (id) { return [id, id === 'darkbrown' ? 'Dark brown' : names.title(id), id === 'rainbow' ? 'linear-gradient(120deg,#ff8fa3,#ffe066,#86dba0,#74c0f5,#b794f6)' : A.colours.hair[id]]; }) }] },
     { name: 'Face', groups: [
       { title: 'Skin', key: 'skin', dots: A.colours.skin.map(function (c, i) { return [i, names.skin[i], c]; }) },
@@ -25,6 +25,7 @@
       { title: 'Eye colour', key: 'eyeColour', dots: Object.keys(A.colours.eyes).map(function (id) { return [id, names.title(id), A.colours.eyes[id]]; }) },
       { title: 'Mouth', key: 'mouth', view: 'face', list: [['smile', 'Smile'], ['grin', 'Grin'], ['laugh', 'Laugh'], ['cheeky', 'Cheeky'], ['smirk', 'Smirk'], ['gap', 'Gap teeth'], ['braces', 'Braces']] },
       { title: 'Freckles', key: 'freckles', view: 'face', list: [[false, 'No freckles'], [true, 'Freckles']] },
+      { title: 'Hearing aids', key: 'aids', view: 'head', list: [[false, 'None'], [true, 'Hearing aids']], with: { hat: 'none' } },
       { title: 'Eyelashes', key: 'lashes', view: 'face', list: [[false, 'Short'], [true, 'Long']] }] },
     { name: 'Clothes', groups: [
       { title: 'Tops', key: 'topStyle', view: 'top', list: items('tops'), off: true, badge: 'outfit' },
@@ -33,7 +34,7 @@
       { title: 'Bottoms colour', key: 'bottom', dots: cloth, off: true, badge: 'outfit' },
       { title: 'Shoes', key: 'shoeStyle', view: 'bottom', list: items('shoes'), off: true, badge: 'outfit' },
       { title: 'Shoe colour', key: 'shoeColour', dots: cloth.map(function (c) { return [legacyShoe[c[0]] || c[0], c[1], c[2]]; }), off: true, badge: 'outfit' }] },
-    { name: 'Hats', groups: [{ title: 'Hats', key: 'hat', view: 'head', list: items('hats', none('No hat')), badge: 'outfit' }] },
+    { name: 'Hats', groups: [{ title: 'Hats', key: 'hat', view: 'head', list: items('hats', none('No hat')), with: { back: 'none', held: 'none' }, badge: 'outfit' }] },
     { name: 'Extras', groups: [
       { title: 'Glasses and masks', key: 'glasses', view: 'head', list: items('glasses', none('None')) },
       { title: 'On your back', key: 'back', view: 'back', list: items('backs', none('Nothing')) },
