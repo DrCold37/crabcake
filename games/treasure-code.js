@@ -691,6 +691,7 @@ function setRunning(on) {
   G.panel.classList.toggle('is-running', on);
   G.go.textContent = on ? 'Stop' : 'Go!';
   G.go.classList.toggle('is-second', on);
+  G.go.classList.remove('is-ready');
   G.hint.disabled = on || !!G.path;
   G.clear.disabled = on;
 }
@@ -865,6 +866,8 @@ function win(given) {
     chest.firstChild.src = ART + 'chest-open.webp';
   }
   if (!calm.matches) sparkle();
+  G.codeBox.querySelectorAll('.is-now').forEach(n => n.classList.remove('is-now'));
+  if (G.map.chest) G.me.classList.add('is-won');
   act('dance');
   sfx('win');
 
@@ -895,7 +898,7 @@ function win(given) {
     G.panel.querySelector('.tc-foot').remove();
     box.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     btns.firstChild.focus({ preventScroll: true });
-    Crab.visit('cheer', lines);
+    Crab.visit('cheer', lines[0]).then(ok => { if (ok && lines[1] && me === screenId) Crab.say(lines[1]); });
     if (fresh.length) setTimeout(() => toast(fresh), 1200);
   }, calm.matches ? 300 : 900);
 }
@@ -912,6 +915,7 @@ function sparkle() {
 /* ---------- start ---------- */
 backBtn.addEventListener('click', () => { sfx('pop'); back(); });
 showSound();
+if (typeof CrabcakeAvatar !== 'undefined') CrabcakeAvatar.refreshHUD();
 fetch('/data/treasure-code.json?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   D = d;
   showMap();
