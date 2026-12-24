@@ -159,7 +159,7 @@ function showMap() {
   const home = el('div', 'hh-home');
   const wrap = el('div', 'cc-wrap');
   wrap.innerHTML =
-    '<div class="hh-hero"><img src="' + Crab.art('silly') + '" alt="Crabcake the crab, waving">' +
+    '<div class="hh-hero"><img src="' + Crab.art('silly') + '" alt="Captain Crabcake, waving">' +
     '<div><h1>Habitat Heroes</h1><p>Four wild places have gone quiet. Bring the animals home and build food chains!</p></div><div class="hh-kid" aria-hidden="true"></div></div>';
 
   const pick = el('fieldset', 'hh-grades');
