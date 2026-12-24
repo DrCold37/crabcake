@@ -5,12 +5,17 @@
                                        seat: where the page shows him already: his <img>, a function
                                        that finds it, or a function returning true when the page
                                        animates him itself (it can listen for 'crabtalk')
+              { lines, voice, v }      for a game with its own things to say: lines { hello, silly: [] },
+                                       and voice, the name of its own folder in /assets/crab-voice/ and
+                                       /assets/sidekick-voice/, each with a lines.json and the clips.
+                                       Raise v when a lines.json changes
    Crab.say(text | [texts], opts)      read it aloud. Resolves true at the end, false if cut off
    { fact: text }                      a text in say(): the sidekick pops up and reads this one
    Crab.quick(text | [texts])          a short cheer that the next say() waits for
    Crab.right() .wrong() .win() .hello()   what just happened; he decides how to react
    Crab.visit(move, text)              pop up: 'cheer', 'silly' or 'talk'
    Crab.hush()                         stop talking
+   'crabreact' on document             detail 'right', 'wrong', 'win' or 'hello', also when the sound is off
 
    Lines are looked up by their text in /assets/crab-voice/lines.json. A line without a
    recording stays silent: he never borrows the device's voice. The sidekick's lines and
@@ -20,7 +25,7 @@ const Crab = (() => {
   'use strict';
   const VOICE = '/assets/crab-voice/', ART = '/assets/clay/crab/';
   const FACTS = '/assets/sidekick-voice/', PAL_ART = '/assets/clay/sidekick/';
-  const LINES_URL = VOICE + 'lines.json?v=1', FACTS_URL = FACTS + 'lines.json?v=1';
+  const LINES_URL = VOICE + 'lines.json?v=2', FACTS_URL = FACTS + 'lines.json?v=1';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Things he says in every game */
@@ -33,7 +38,7 @@ const Crab = (() => {
     over: ['Over to you, Finley!', 'What do you think, Finley?', 'Finley knows all about this one!']
   };
   /* What Finley says before a fact, and when the captain hands over */
-  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!'], aye: 'Aye aye, Captain!' };
+  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!', 'I read about this one, Captain!', 'This is my favourite part, Captain!'], aye: 'Aye aye, Captain!' };
   /* And what he says in each game: hello when it starts, silly when he drops by */
   const GAMES = {
     math: { hello: 'Snorkel on! Let’s dive for numbers!', silly: ['Glub glub! Numbers are fun!', 'I can count to ten. I have ten legs!', 'Did a fish just wink at me?'] },
@@ -49,7 +54,7 @@ const Crab = (() => {
   };
 
   let game = 'math', muted = () => false, seat = () => null;
-  let clips = null, facts = null, loading = null;
+  let clips = null, facts = null, loading = null, own = '';
   const missing = new Set();
 
   /* ---------- words ---------- */
@@ -58,8 +63,8 @@ const Crab = (() => {
   /* The recordings for a text, as [{ pal, src }]: the whole text if it was recorded in one go,
      otherwise its sentences */
   function find(text) {
-    const pal = !!text.fact, k = key(pal ? text.fact : text), book = pal ? facts : clips, dir = pal ? FACTS : VOICE;
-    const file = t => ({ pal, src: dir + book[t] + '.mp3' });
+    const pal = !!text.fact, k = key(pal ? text.fact : text), book = pal ? facts : clips;
+    const file = t => ({ pal, src: book[t] });
     if (!/[\p{L}\d]/u.test(k)) return []; // nothing to say in a full stop
     if (book[k]) return [file(k)];
     const parts = k.match(/.+?[.!?…]+["')]*(?=\s|$)|.+$/g).map(s => s.trim()).filter(Boolean), out = [];
@@ -70,11 +75,21 @@ const Crab = (() => {
     }
     return out;
   }
-  const book = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  /* A list of recordings as { text: address }. A game's own list goes on top of the shared one. */
+  const book = async (shared, extra) => {
+    const all = {};
+    for (const url of [shared, extra].filter(Boolean)) {
+      const r = await fetch(url);
+      if (!r.ok) { if (url === extra) continue; throw new Error(r.status); }
+      const dir = url.slice(0, url.lastIndexOf('/') + 1);
+      Object.entries(await r.json()).forEach(([k, id]) => { all[k] = dir + id + '.mp3'; });
+    }
+    return all;
+  };
   function load() {
     return loading = loading || Promise.all([
-      book(LINES_URL).then(d => { clips = d; }).catch(() => { clips = {}; loading = null; }),
-      book(FACTS_URL).then(d => { facts = d; }).catch(() => { facts = {}; loading = null; })
+      book(LINES_URL, own && VOICE + own).then(d => { clips = d; }).catch(() => { clips = {}; loading = null; }),
+      book(FACTS_URL, own && FACTS + own).then(d => { facts = d; }).catch(() => { facts = {}; loading = null; })
     ]);
   }
 
@@ -349,18 +364,25 @@ const Crab = (() => {
   let rights = 0, wrongs = 0, lastTouch = Date.now(), nextDrop = 0, nudges = 0;
 
   /* Every right answer gets a cheer; every third one brings him up dancing */
+  const tellPage = what => document.dispatchEvent(new CustomEvent('crabreact', { detail: what }));
   function right() {
+    tellPage('right');
     nudges = 0;
     const t = pick('right');
     return ++rights % 3 === 1 ? visit('cheer', t, { quick: true }) : quick(t);
   }
   function wrong(text) {
+    tellPage('wrong');
     nudges = 0;
     return quick(text || pick('wrong'), ++wrongs % 2 ? { words: null } : {});
   }
-  const win = text => visit('cheer', text || pick('win'));
+  function win(text) {
+    tellPage('win');
+    return visit('cheer', text || pick('win'));
+  }
   /* He gives his name in the first game of a visit. In the detective game it is part of the hello. */
   function hello() {
+    tellPage('hello');
     let met = game === 'mystery';
     try { met = met || !!sessionStorage.crab_met; sessionStorage.crab_met = 1; } catch (e) { /* private mode */ }
     const hi = GAMES[game].hello;
@@ -384,6 +406,8 @@ const Crab = (() => {
 
   function setup(o) {
     game = o.game;
+    if (o.lines) GAMES[game] = o.lines;
+    if (o.voice) own = o.voice + '/lines.json?v=' + (o.v || 1);
     if (o.muted) muted = o.muted;
     if (o.playing) playing = o.playing;
     if (o.seat) seat = typeof o.seat === 'string' ? () => document.querySelector(o.seat) : o.seat;
