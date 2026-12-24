@@ -73,12 +73,25 @@
     .band-btn small{font:600 15px/1.2 var(--clay-body)}
     @media (max-width:560px){.bands{gap:10px}.band-btn{flex:1 1 90px;padding:10px 4px;font-size:17px;white-space:nowrap}.band-btn small{font-size:14px}}
     .band-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:28px;margin:0 0 20px;font-weight:600}
+    .band-note:empty{display:none}
     .band-note .cc-btn{min-height:48px;padding:8px 20px;font-size:18px}
     .game-card{position:relative;transition:translate .18s ease-out,scale .18s ease-out}
     .game-thumb{position:relative;overflow:hidden;border-radius:28px}
     .game-thumb img.cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:scale .5s ease-out}
     @media (hover:hover) and (prefers-reduced-motion:no-preference){.game-card:hover img.cover{scale:1.07}}
     .new{position:absolute;top:12px;left:12px;padding:7px 14px;border-radius:99px;background:var(--clay-coral);box-shadow:var(--clay-press);font:400 16px/1 var(--clay-display)}
+    .ca-mark{position:absolute;top:10px;right:10px;width:40px;height:40px;border:3px solid #fff;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgb(62 35 70/.3)}
+    .ca-key{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-weight:600}
+    .ca-key .ca-mark{position:static;flex:none}
+    .ca-list{margin-top:clamp(28px,4vw,40px);padding:6px 24px}
+    .ca-list summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;cursor:pointer;list-style:none;font:400 21px/1.2 var(--clay-display)}
+    .ca-list summary::-webkit-details-marker{display:none}
+    .ca-list summary::after{content:"+";font-size:30px}
+    .ca-list[open] summary::after{content:"\2013"}
+    .ca-list dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 36px;margin:10px 0 18px}
+    .ca-list dt{font:400 19px/1.2 var(--clay-display)}
+    .ca-list dd{margin:4px 0 0;font-size:16px}
+    .ca-list p{margin:0 0 16px;font-size:16px}
     .game-info{padding:16px 10px 10px}
     .game-info h3{font:400 26px/1.1 var(--clay-display);margin:0 0 8px}
     .game-info h3 a{text-decoration:none}
@@ -100,6 +113,7 @@
       #games .tags{justify-content:center;margin-top:8px}
       #games .grade-links{gap:8px;margin-top:10px}
       #games .grade-links .cc-btn{min-height:48px;padding:6px 0;font-size:13.5px;white-space:nowrap}
+      #games .game-thumb .ca-mark{top:7px;right:7px;width:32px;height:32px;border-width:2px}
       #games .new{top:8px;left:8px;padding:5px 10px;font-size:13px}
     }
     .feedback{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
@@ -111,7 +125,7 @@
     .split>*{flex:1 1 320px;min-width:0}
     .split>img{max-width:600px;height:auto}
 
-    @media (max-width:560px){.seasons{grid-template-columns:1fr 1fr;gap:14px}.seasons .cc-card{padding:8px;border-radius:30px}.seasons img{border-radius:23px!important}}
+    @media (max-width:560px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.seasons .cc-card{padding:8px;border-radius:30px}.seasons img{border-radius:23px!important}}
     .season h3{font:400 24px/1.12 var(--clay-display);margin:0 0 6px}
     .season div{padding:14px 10px 10px;overflow-wrap:break-word}
     .season p{margin:0 0 12px;font-size:16px;line-height:1.45}
@@ -286,7 +300,7 @@
         <a href="avatar.html" class="cc-btn is-second cc-pop">Set Avatar &amp; Pet</a>
       </div>
       <div class="hero-cast">
-        <button type="button" class="hero-crab" id="hero-crab" aria-label="Say hi to Captain Crabcake"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab.webp"><img src="/assets/clay/crab-wave.webp" width="501" height="369" alt="Captain Crabcake waving hello"></picture></button>
+        <button type="button" class="hero-crab" id="hero-crab" aria-label="Say hi to Captain Crabcake"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab-captain.webp"><img src="/assets/clay/crab-captain-wave.webp" width="501" height="369" alt="Captain Crabcake in his captain's hat, waving hello"></picture></button>
         <img class="hero-kids" src="/assets/clay/kids.webp" alt="Three clay kids and a puppy">
       </div>
     </div>
@@ -297,7 +311,7 @@
     <div class="cc-wrap">
     <div class="curriculum">
       <strong><img src="/images/ca-logo.webp" width="28" height="28" alt="">Ontario Curriculum Aligned</strong>
-      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, and Science &amp; Technology from Kindergarten to Grade 4. More curriculums coming soon, including other Canadian provinces, the UK, and Common Core (US).</span>
+      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, Science &amp; Technology and Social Studies from Kindergarten to Grade 4. More curriculums coming soon, including other Canadian provinces, the UK, and Common Core (US).</span>
     </div>
     <h2 class="cc-title">What do you want to learn?</h2>
     <p class="cc-lead">Pick a category. Every game teaches something amazing.</p>
@@ -322,69 +336,70 @@
       <button type="button" class="cc-btn is-plain cc-pop band-btn" data-band="band_2" aria-pressed="false" onclick="selectBand('band_2')">Ages 6–8<small>Grade 1 and 2</small></button>
       <button type="button" class="cc-btn is-plain cc-pop band-btn" data-band="band_3" aria-pressed="false" onclick="selectBand('band_3')">Ages 8–10<small>Grade 3 and 4</small></button>
     </div>
+    <p class="ca-key"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt=""><span>Parents: this mark means the game matches the Ontario curriculum. <a href="#curriculum-list">See what each game teaches</a></span></p>
     <p class="band-note" id="bandNote" role="status"></p>
 
     <div class="cc-grid" style="--min:250px">
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
           <h3><a href="/games/shape-train.html">Shape Train</a></h3>
           <p>Finish patterns, sort shapes, build pictures and match mirror halves with Captain Crabcake!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Math</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Math</span></div>
           <div class="grade-links" id="links-shape-train"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-habitat-heroes" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/habitat-heroes.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-habitat-heroes.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-habitat-heroes.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
           <h3><a href="/games/habitat-heroes.html">Habitat Heroes</a></h3>
           <p>Bring ponds, forests, oceans and the Arctic back to life. Find homes for animals and build food chains!</p>
-          <div class="tags"><span class="cc-tag">Ages 6–10</span><span class="cc-tag">Science</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 6–10</span><span class="cc-tag">Science</span></div>
           <div class="grade-links" id="links-habitat-heroes"></div>
         </div>
       </article>
-      <article class="game-card cc-card cc-pop" id="card-town-mysteries" data-bands='["band_3"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/town-mysteries.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-mysteries.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+      <article class="game-card cc-card cc-pop" id="card-town-mysteries" data-bands='["band_3"]' data-subject="literacy" data-category="Language" data-file="/games/town-mysteries.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-mysteries.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
           <h3><a href="/games/town-mysteries.html">Town Mysteries</a></h3>
           <p>Something strange is going on in town. Talk to the helpers, hunt for clues with your magnifying glass, and prove what really happened!</p>
-          <div class="tags"><span class="cc-tag">Ages 8–10</span><span class="cc-tag">Social Studies</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 8–10</span><span class="cc-tag">Language</span></div>
           <div class="grade-links" id="links-town-mysteries"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-town-rescue" data-bands='["band_1","band_2"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/town-rescue.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-rescue.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-rescue.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
           <h3><a href="/games/town-rescue.html">Town Rescue</a></h3>
           <p>Uh oh, an emergency! Find the right helper in town and send them to the rescue.</p>
-          <div class="tags"><span class="cc-tag">Ages 5–8</span><span class="cc-tag">Social Studies</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 5–8</span><span class="cc-tag">Social Studies</span></div>
           <div class="grade-links" id="links-town-rescue"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-community-helpers" data-bands='["band_1"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/community-helpers.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-community-helpers.webp" width="800" height="600" alt="" loading="lazy"></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-community-helpers.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/community-helpers.html">Community Helpers</a></h3>
           <p>Find the right helpers and buildings to help your town! Tap the helper or building when Captain Crabcake asks!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–6</span><span class="cc-tag">Social Studies</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–6</span><span class="cc-tag">Social Studies</span></div>
           <div class="grade-links" id="links-community-helpers"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-maths-dive" data-bands='["band_1","band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/maths-dive.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-math-dive.webp" width="800" height="600" alt="" loading="lazy"></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-math-dive.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/maths-dive.html">Math Dive</a></h3>
           <p>Dive into the ocean and catch the correct answers before time runs out!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Math</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Math</span></div>
           <div class="grade-links" id="links-maths-dive"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-jungle-words" data-bands='["band_1","band_2","band_3"]' data-subject="literacy" data-category="Language" data-file="/games/jungle-words.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-jungle-words.webp" width="800" height="600" alt="" loading="lazy"></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-jungle-words.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/jungle-words.html">Jungle Words</a></h3>
           <p>Tap the words in the right order to build sentences in this wild jungle adventure!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Language</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Language</span></div>
           <div class="grade-links" id="links-jungle-words"></div>
         </div>
       </article>
@@ -407,15 +422,30 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-kitchen-lab" data-bands='["band_1","band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/kitchen-lab.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-kitchen-lab.webp" width="800" height="600" alt="" loading="lazy"></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-kitchen-lab.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/kitchen-lab.html">Kitchen Lab</a></h3>
           <p>Mix, react and discover! Explore states of matter, mixing reactions and chemical changes in your very own lab!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Science</span><span class="cc-tag">Ontario curriculum</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Science</span></div>
           <div class="grade-links" id="links-kitchen-lab"></div>
         </div>
       </article>
     </div><!-- /games -->
+
+    <details class="ca-list cc-card" id="curriculum-list">
+      <summary>What each game teaches</summary>
+      <dl>
+        <div><dt>Shape Train</dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
+        <div><dt>Math Dive</dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
+        <div><dt>Jungle Words</dt><dd>Kindergarten to Grade 4 Language: letter sounds, reading and spelling words, building sentences and punctuation.</dd></div>
+        <div><dt>Town Mysteries</dt><dd>Grade 3 and 4 Language: reading for clues, working out what is not said, and backing up an answer with evidence.</dd></div>
+        <div><dt>Kitchen Lab</dt><dd>Kindergarten to Grade 4 Science: predicting and observing, solids and liquids, states of water, forces, soil, food webs, light and sound.</dd></div>
+        <div><dt>Habitat Heroes</dt><dd>Grade 1 to 4 Science: what living things need, animals, plants, habitats and food chains.</dd></div>
+        <div><dt>Community Helpers</dt><dd>Kindergarten: people in the community and what they do, and what places and buildings are for.</dd></div>
+        <div><dt>Town Rescue</dt><dd>Kindergarten: people in the community and what they do. Grade 1 Social Studies: how local services meet people's needs.</dd></div>
+      </dl>
+      <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark.</p>
+    </details>
 
     <div class="feedback">
       <p>Found a bug, or have an idea for a new game?</p>
@@ -940,6 +970,7 @@
     }
   }
 
+  document.querySelector('.ca-key a').addEventListener('click', () => { document.getElementById('curriculum-list').open = true; });
   try { if (BANDS[localStorage.getItem('ck_band')]) activeBand = localStorage.getItem('ck_band'); } catch {}
   updateGames();
 </script>
