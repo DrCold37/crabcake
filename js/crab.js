@@ -50,7 +50,7 @@ const Crab = (() => {
   /* The files for a text: the whole text if it was recorded in one go, otherwise its sentences */
   function find(text) {
     const k = key(text);
-    if (!k) return [];
+    if (!/[\p{L}\d]/u.test(k)) return []; // nothing to say in a full stop
     if (clips[k]) return [clips[k]];
     const parts = k.match(/.+?[.!?…]+["')]*(?=\s|$)|.+$/g).map(s => s.trim()).filter(Boolean), out = [];
     for (let i = 0; i < parts.length;) {
