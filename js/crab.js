@@ -217,6 +217,7 @@ const Crab = (() => {
 .crab-pal[data-at=ml] p{left:38%;rotate:-14deg}.crab-pal[data-at=mr] p{right:38%;rotate:14deg}
 .crab-pal.has-words p{opacity:1;scale:1}
 .crab-pal.is-small{width:clamp(84px,14vmin,140px);z-index:9001}
+@media (max-width:600px),(max-height:480px){.crab-pal{width:88px}.crab-pal.is-small{width:74px}.crab-pal p{max-width:min(190px,50vw);padding:7px 11px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.crab-pal,.crab-pal p{transition:none}}`;
     document.head.append(css);
     [pal, pic] = actor('crab-pal', 'bl', art('still'));
@@ -237,50 +238,86 @@ const Crab = (() => {
     return [box, img];
   }
 
-  /* Pick the place where he covers the least: buttons matter most, then words */
+  /* What a box would cover, measured at a grid of points: controls weigh most, then words, then pictures */
+  const CONTROLS = 'button,a,input,select,[onclick],[role=button],[draggable=true],[data-crab-clear]';
+  function covers(x, y, w, h, cols, rows) {
+    let cost = 0, controls = 0;
+    for (let i = 1; i <= cols; i++) for (let j = 1; j <= rows; j++) {
+      const px = x + w * i / (cols + 1), py = y + h * j / (rows + 1);
+      if (px < 0 || px >= innerWidth || py < 0 || py >= innerHeight) continue;
+      const n = document.elementFromPoint(px, py);
+      if (!n) continue;
+      if (n.closest(CONTROLS)) { cost += 3; controls++; }
+      else if ([...n.childNodes].some(c => c.nodeType === 3 && c.data.trim())) cost += 1;
+      else if (n.tagName === 'IMG') cost += .3;
+    }
+    return { cost, controls };
+  }
+  /* His words must not hide a control, or more than a little of the page's own words */
+  const inTheWay = c => c.controls > 0 || c.cost > 10;
+  /* Where the bubble is when he stands at x, y with size s (see .crab-pal p) */
+  function bubbleBox(at, x, y, s) {
+    const w = bubble.offsetWidth, h = bubble.offsetHeight, side = at[0] === 'm';
+    const left = at[1] === 'l' ? x + (side ? s * .38 : 14) : x + s - w - (side ? s * .38 : 14);
+    return [left, y + s * .24 - h, w, h];
+  }
+
+  /* Pick the place where he covers the least, with room for his words if there is any */
   const SPOTS = ['bl', 'br', 'ml', 'mr'];
-  function settle(pal, other) {
+  function settle(pal, other, words) {
     const o = other.classList.contains('is-in') && other.getBoundingClientRect();
-    const s = pal.offsetWidth, W = innerWidth, H = innerHeight, ys = [.55, .4, .25, .7];
+    const s = pal.offsetWidth, W = innerWidth, H = innerHeight, ys = [.55, .48, .4, .32, .25, .18, .62, .7, .78];
     let best = null;
     const tries = [['bl', 0, H - s], ['br', W - s, H - s]];
     ys.forEach(y => tries.push(['ml', -s * .15, H * y], ['mr', W - s * .85, H * y]));
     tries.forEach(([at, x, y], order) => {
       if (y + s > H + 2) return;
-      let cost = order * .4 + (at === pal.dataset.at ? -.5 : 0);
-      for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) {
-        const px = x + s * i / 6, py = y + s * j / 6;
-        if (px < 0 || px >= W) continue;
-        if (o && px > o.left && px < o.right && py > o.top && py < o.bottom) cost += 6;
-        const n = document.elementFromPoint(px, py);
-        if (!n) continue;
-        if (n.closest('button,a,input,select,[onclick],[role=button],[draggable=true],[data-crab-clear]')) cost += 3;
-        else if ([...n.childNodes].some(c => c.nodeType === 3 && c.data.trim())) cost += 1;
-        else if (n.tagName === 'IMG') cost += .3;
+      let cost = covers(x, y, s, s, 5, 5).cost + order * .2 + (at === pal.dataset.at ? -.5 : 0);
+      if (o && x < o.right && x + s > o.left && y < o.bottom && y + s > o.top) cost += 40;
+      let room = false;
+      if (words) {
+        const box = bubbleBox(at, x, y, s), c = covers(...box, 11, 5);
+        room = box[1] > 0 && !inTheWay(c);
+        cost += room ? c.cost / 3 : 8;
       }
-      if (!best || cost < best.cost) best = { cost, at, y };
+      if (!best || cost < best.cost) best = { cost, at, y, room };
     });
-    if (!best) return;
+    if (!best) return false;
     pal.dataset.at = best.at;
     pal.style.setProperty('--y', best.y + 'px');
     pal.style.transition = 'none'; void pal.offsetWidth; pal.style.transition = '';
+    return best.room;
   }
+  let notBefore = 0, entering = null;
   function come(move, words) {
     build();
     clearTimeout(gone);
-    if (!pal.classList.contains('is-in')) {
-      settle(pal, mate);
-    }
+    // the page is still being drawn: look for a free place when it is there
+    clearTimeout(entering);
+    const wait = notBefore - Date.now();
+    if (wait > 0) { entering = setTimeout(() => come(move, words), wait); return; }
+    if (words) bubble.textContent = words;
+    let room = !!words && pal.classList.contains('has-words');
+    if (!pal.classList.contains('is-in')) room = settle(pal, mate, !!words);
+    else if (words && !room) room = !inTheWay(covers(...wordsAt(), 11, 5));
     // there is only one Crabcake, so his place on the page is empty while he is here
     emptySeat();
     clearInterval(guard);
-    guard = setInterval(emptySeat, 150); // the page may draw a new seat meanwhile
+    // the page may draw a new seat meanwhile, or put something under his words
+    guard = setInterval(() => {
+      emptySeat();
+      if (pal.classList.contains('has-words') && inTheWay(covers(...wordsAt(), 11, 5))) pal.classList.remove('has-words');
+    }, 150);
     const src = art(move);
     if (!pic.src.endsWith(src)) pic.src = src;
-    if (words) bubble.textContent = words;
-    pal.classList.toggle('has-words', !!words);
+    pal.classList.toggle('has-words', !!words && room);
     pal.classList.add('is-in');
   }
+  const wordsAt = () => {
+    const at = pal.dataset.at, s = pal.offsetWidth, side = at[0] === 'm';
+    const x = at[1] === 'l' ? (side ? -s * .15 : 0) : innerWidth - s * (side ? .85 : 1);
+    return bubbleBox(at, x, side ? parseFloat(pal.style.getPropertyValue('--y')) : innerHeight - s, s);
+  };
   function emptySeat() {
     const s = seat();
     if (!s || s === true || s === away) return;
@@ -290,6 +327,7 @@ const Crab = (() => {
   }
   function leave() {
     clearTimeout(gone);
+    clearTimeout(entering);
     clearInterval(guard);
     if (pal) pal.classList.remove('is-in', 'has-words');
     if (away) { away.style.visibility = ''; away = null; }
@@ -386,6 +424,7 @@ const Crab = (() => {
     let met = game === 'mystery';
     try { met = met || !!sessionStorage.crab_met; sessionStorage.crab_met = 1; } catch (e) { /* private mode */ }
     const hi = GAMES[game].hello;
+    notBefore = Date.now() + 500; // most games draw their first screen right after this
     return visit('cheer', met ? hi : [pick('ahoy'), hi], { quick: true });
   }
 

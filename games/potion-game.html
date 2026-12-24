@@ -196,6 +196,7 @@
       .hud .hud-label,.hud .hud-btn-label{font-size:12px}
       #wb-avatar-hud{flex:none}
     }
+    @media (max-width:374px){.cslot{width:56px;height:56px}}
     @media (max-width:359px){.cw{width:104px}.cslot{width:48px;height:48px;font-size:24px}.cslot-em img{width:34px;height:34px}.brew-btn{font-size:19px}}
     @media (prefers-reduced-motion:reduce){.brew-btn:not(:disabled),.res-em,.new-find,#witch.stirring{animation:none}.cf-piece{display:none}}
   </style>
@@ -237,7 +238,7 @@
     </div>
 
     <!-- Cauldron (centre) -->
-    <div class="cauldron-area">
+    <div class="cauldron-area" data-crab-clear>
       <div class="cw" id="cw">
         <div class="brew-glow" id="brew-glow"></div>
         <img class="cauldron-img" src="/assets/clay/witch/cauldron.webp" alt="">
@@ -334,7 +335,7 @@
   </div>
 </div>
 
-<script src="/js/crab.js?v=3"></script>
+<script src="/js/crab.js?v=4"></script>
 <script>
 let _soundOn=true;
 Crab.setup({game:'witch',muted:()=>!_soundOn});
