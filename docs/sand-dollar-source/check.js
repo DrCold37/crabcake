@@ -25,7 +25,7 @@ function check(j, grade) {
   }
   if (j.type === 'find') { hear(T.TEXT.is(j.value)); j.options.forEach(v => hear(T.TEXT.is(v))); hear(T.amount(j.value)); }
   if (j.type === 'more') { assert.strictEqual(j.value, Math.max(...j.options)); hear(T.amount(j.value)); }
-  if (j.type === 'count') { assert.strictEqual(j.coins.reduce((a, b) => a + b, 0), j.value); five(j.value); hear(T.amount(j.value)); assert(j.coins.length <= 8); }
+  if (j.type === 'count') { assert.strictEqual(j.coins.reduce((a, b) => a + b, 0), j.value); five(j.value); hear(T.amount(j.value)); assert(j.coins.length >= 2 && j.coins.length <= 8); }
   if (j.type === 'pay') { assert(reach(j.price, j.wallet), 'cannot pay ' + JSON.stringify(j)); assert(j.wallet.length <= 11, 'big wallet ' + j.wallet.length); }
   if (j.type === 'ways') { // at least two ways
     let ways = [1]; j.till.forEach(k => { for (let c = k; c <= j.price; c++) ways[c] = (ways[c] || 0) + (ways[c - k] || 0); });

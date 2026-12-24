@@ -133,8 +133,9 @@ const itemFor = c => c < 300 ? small() : big();
 const COINS = [5, 10, 25], LOON = [100, 200], BILLS = [500, 1000, 2000];
 const find = kinds => () => { const o = shuffle(kinds).slice(0, 4); const v = pick(o); return { type: 'find', value: v, options: o, say: [TEXT.find(v)] }; };
 const more = pairs => () => { const o = shuffle(pick(pairs)); return { type: 'more', value: Math.max(...o), options: o, say: [TEXT.more] }; };
-const count = (amounts, kinds, most) => () => {
+const count = (amounts, kinds, most) => function again() {
   const c = pick(amounts), coins = handful(c, kinds, most), same = new Set(coins).size === 1;
+  if (coins.length < 2) return again();
   return { type: 'count', coins, value: c, options: near(c, c < 300 ? [5, 10, 25] : c <= 1000 ? [100, 200] : [100, 500, 1000]), say: [TEXT.count],
     hint: same ? TEXT.sameCoins : coins.some(k => k >= 500) ? TEXT.billHint : TEXT.countHint };
 };
@@ -194,7 +195,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const PLAN = {
   grade_1: [
     ['Meet the coins', set('open', H), find([5, 10, 25, 100, 200]), more([[5, 10], [100, 25], [200, 100]]), pay(d(2, 5), LOON, 4), find([5, 10, 25, 100, 200]), read(H)],
-    ['Nickels and dimes', set('open', H), count(range(10, 50, 10), [10], 5), count(range(10, 30, 5), [5], 6), pay(range(10, 30, 5), [5, 10], 4), more([[5, 10], [5, 25], [10, 25]]), set('close', H)],
+    ['Nickels and dimes', set('open', H), count(range(20, 50, 10), [10], 5), count(range(15, 30, 5), [5], 6), pay(range(10, 30, 5), [5, 10], 4), more([[5, 10], [5, 25], [10, 25]]), set('close', H)],
     ['Meet the bills', set('open', HALF), find(BILLS.concat(5000)), more([[500, 1000], [2000, 500], [200, 500], [5000, 2000]]), pay(d(5, 10), [100, 200, 500], 4), count([1000, 1500, 2000, 2500, 3000], BILLS, 4), read(HALF)],
     ['Quarters join in', set('open', H), count([25, 30, 35, 40, 45, 50], COINS, 4), pay([25, 30, 35, 50], COINS, 4), find([5, 10, 25, 100, 200]), pay([35, 40, 45, 50], COINS, 5), read(HALF)],
     ['Busy Friday', set('open', HALF), pay(range(20, 50, 5), COINS, 5), count(d(6, 12), [100, 200, 500], 5), pay(d(8, 20), [100, 200, 500, 1000], 5), count(range(30, 50, 5), COINS, 5), set('close', HALF)]
