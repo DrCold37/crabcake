@@ -9,6 +9,7 @@
    Buddy.right() .wrong() .win() .hello()    react. In games where the crab hears about answers
                                              ('crabreact' events) this happens by itself.
    Buddy.play(move, seconds, next)           any move of the avatar, then back to idle
+   Buddy.rest(move)                          what it does in between: 'idle' (the default) or 'swim'
    Buddy.at(spot), Buddy.at()                stand somewhere else (an end screen), and come back
    Buddy.gear(gear), Buddy.show(yes), Buddy.card(after), Buddy.guest */
 const Buddy = (() => {
@@ -83,8 +84,11 @@ const Buddy = (() => {
     if (!kid) return;
     busyTill = seconds ? Date.now() + seconds * 1000 : Infinity;
     if (move === 'idle') busyTill = 0;
-    kid.play(move, seconds, next);
+    kid.play(move, seconds, next || base);
   }
+  /* What the avatar does between reactions: 'idle', or 'swim' under water */
+  let base = 'idle';
+  function rest(move) { base = move || 'idle'; play(base); busyTill = 0; }
   let chain = 0;
   function right() { rights++; clearTimeout(chain); if (rights % 4 === 0) play('dance', 2.4); else play('cheer', 1.7); }
   /* A short "oops", then a nod: try again */
@@ -105,7 +109,7 @@ const Buddy = (() => {
   document.addEventListener('voicetalk', e => { if (box) box.classList.toggle('is-shy', !!e.detail); });
 
   return {
-    setup, card, play, right, wrong, win, hello, guest,
+    setup, card, play, rest, right, wrong, win, hello, guest,
     // walk over to another spot, such as the end screen; at() without a spot goes back
     at: spot => {
       const to = spot ? find(spot) : home;

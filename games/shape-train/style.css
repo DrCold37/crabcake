@@ -42,6 +42,9 @@ button{font-family:inherit;color:inherit}
 .crab{width:var(--cw,120px);aspect-ratio:296/229;position:relative;flex:none;pointer-events:none}
 .crab img{position:absolute;left:-14%;bottom:-6%;width:128%}
 .say{border:0;cursor:pointer;background:var(--clay-paper);border-radius:28px;padding:12px 20px;font:600 clamp(18px,1vw + 1.5vh,28px)/1.25 var(--clay-body);box-shadow:var(--clay-lift);max-width:min(560px,66vw);min-height:56px;text-wrap:balance}
+.buddy{flex:none;height:clamp(104px,17vh,170px);aspect-ratio:.68}
+@media (orientation:landscape){.play-screen:has(.engine) .buddy{display:none}} /* already in the cab */
+@media (orientation:portrait){.talk .say{max-width:none;flex:0 1 auto;padding:12px 14px}}
 .stage{flex:1;position:relative;min-height:0;z-index:1}
 .tray{flex:none;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;min-height:124px;padding:12px;border-radius:34px;background:rgba(255,253,248,.82);box-shadow:var(--clay-lift);position:relative;z-index:2;width:fit-content;min-width:min(100%,420px);max-width:100%;margin-inline:auto}
 .piece{border:0;background:none;padding:0;cursor:grab;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none;border-radius:24px;-webkit-tap-highlight-color:transparent;flex:none}
@@ -58,7 +61,7 @@ button{font-family:inherit;color:inherit}
 .train img{display:block;pointer-events:none;-webkit-user-drag:none}
 .engine{position:relative;flex:none}
 .engine .driver{position:absolute;left:68%;top:17%;width:21.5%;height:26%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14%}
-.engine .driver canvas{height:122%;width:auto;flex:none}
+.engine .in-cab{position:absolute;left:-32%;top:-28%;width:164%;height:164%}
 .engine>img{position:relative;width:100%}
 .wagon{position:relative;flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin-left:-1px;border-radius:24px;-webkit-tap-highlight-color:transparent}
 button.wagon{cursor:pointer}
@@ -108,7 +111,7 @@ button.wagon{cursor:pointer}
   .play-screen .bar .gap:first-of-type{display:none}
   .pips{padding:8px 10px;gap:6px}.pips i{width:16px;height:16px}
   .talk{margin:0 80px 0 232px;min-height:52px}
-  .talk .crab{display:none}
+  .talk .crab,.talk .buddy{display:none}
   .say{padding:8px 18px;min-height:48px;max-width:100%}
   .tray{min-height:88px;padding:6px 14px}
   .end-card{padding:12px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;max-width:min(760px,100%);border-radius:34px}
@@ -116,7 +119,7 @@ button.wagon{cursor:pointer}
   .end h2{font-size:24px;margin:0}.won{margin:0;gap:4px 14px;font-size:14px}.won .cc-coin{--coin:34px}.won span{gap:6px}
   .end-go{gap:10px;flex-wrap:nowrap}.end-go .cc-btn{min-height:54px;min-width:76px}.end-go .cc-btn.is-main{min-width:120px}
 }
-@media (orientation:portrait) and (min-height:760px){.talk{--cw:min(38vw,230px);margin-top:14px}}
+@media (orientation:portrait) and (min-height:760px){.talk{--cw:min(28vw,200px);margin-top:14px}}
 /* wide screens: board on the left, pieces on the right */
 @media (orientation:landscape){
   .play-screen.side .stage{margin-right:min(38vw,440px)}

@@ -180,11 +180,15 @@ function setUpCrabs() {
 
 /* ---------- screens ---------- */
 const kids = {};
+const DETECTIVE = { hat: 'detectivecap', held: 'magnifier' };
+// The avatar goes along to every screen that asks something
+const buddyHere = () => Buddy.at({ solve: '#solveKid', prove: '#proveKid' }[screen] || '#introKid');
 function setUpKids() {
   if (typeof CrabcakeAvatar === 'undefined') return;
   CrabcakeAvatar.injectHUD($('tm-avatar-hud'));
-  kids.map = CrabcakeAvatar.mount($('mapKid'), { pet: false });
-  kids.end = CrabcakeAvatar.mount($('endKid'), { action: 'cheer' });
+  kids.map = CrabcakeAvatar.mount($('mapKid'), { pet: false, gear: DETECTIVE });
+  kids.end = CrabcakeAvatar.mount($('endKid'), { action: 'cheer', gear: { hat: 'detectivecap' } });
+  Buddy.setup({ at: '#introKid', gear: DETECTIVE, start: '#boardCard' });
 }
 let screen = 'board';
 function show(id, title) {
@@ -195,6 +199,7 @@ function show(id, title) {
   $(id).scrollTop = 0;
   sound.hush();
   closeOver();
+  buddyHere();
 }
 let lastFocus = null;
 function openOver(node, onClose) {
@@ -212,6 +217,7 @@ function closeOver() {
   const o = $('layer').firstChild;
   if (!o) return;
   o.remove();
+  buddyHere();
   document.querySelector('.app').inert = false;
   sound.hush();
   if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
@@ -419,7 +425,7 @@ $('goBook').onclick = () => { sound.play('page'); openBook(); };
 function talk(id) {
   const w = S.c.clues.find(k => k.target === id), p = CAST[id], isNew = w && !S.found.includes(id);
   const line = w ? w.clue : 'Sorry, Detective. I didn’t see anything. Try somebody with a question mark!';
-  const n = el('div', 'talk', `<div class="who"><div class="spr"></div></div><div class="card"><h2>${p.name}</h2><p class="job">${p.place}</p><p class="line"></p><div class="row"><button class="cc-btn" data-main>${isNew ? 'Write it down' : 'Thanks!'}</button><button class="cc-btn is-plain is-round" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 010 6"/></svg></button></div></div>`);
+  const n = el('div', 'talk', `<div class="who"><div class="spr"></div></div><div class="kid"></div><div class="card"><h2>${p.name}</h2><p class="job">${p.place}</p><p class="line"></p><div class="row"><button class="cc-btn" data-main>${isNew ? 'Write it down' : 'Thanks!'}</button><button class="cc-btn is-plain is-round" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 010 6"/></svg></button></div></div>`);
   n.querySelector('.line').textContent = line;
   const spr = new Sprite(n.querySelector('.spr'), 'talk-' + id, TOWN + 'helpers/' + id + '.webp');
   const speak = () => { spr.play(); if (sound.on) sound.say(line, () => spr.stop()); else setTimeout(() => spr.stop(), 2600); };
@@ -427,6 +433,8 @@ function talk(id) {
   ok.onclick = () => { closeOver(); if (isNew) { addClue(id); flyToBook(id); } openMap(); allFound(); };
   again.onclick = speak;
   openOver(n);
+  Buddy.at(n.querySelector('.kid'));
+  Buddy.play('nod', 2.2);
   speak();
 }
 function allFound() {
@@ -551,7 +559,7 @@ async function guess(a, b) {
   if (S.solved) return;
   if (!a.right) {
     S.misses++; S.crossed.push(a.text); saveCase();
-    sound.play('wrong');
+    sound.play('wrong'); Buddy.wrong();
     b.classList.add('cc-shake');
     const last = S.crossed.length === S.c.wrong.length;
     $('solveSay').textContent = `Hmm, that doesn’t fit. ${a.why}${last ? ' Only one answer is left!' : ' Try again!'}`;
@@ -562,7 +570,7 @@ async function guess(a, b) {
     return;
   }
   S.solved = true; saveCase();
-  sound.hush(); sound.play('right');
+  sound.hush(); sound.play('right'); Buddy.right();
   b.classList.add('right', 'cc-squish');
   $('solveSay').textContent = 'Yes! That fits every clue.';
   await Promise.all([Crab.visit('cheer', 'Yes! That fits every clue.'), wait(1300)]);
@@ -609,7 +617,7 @@ function checkProof(need) {
   const bad = picked.filter(id => !S.c.proof.includes(id));
   if (!bad.length) return finish();
   S.proofMisses++; saveCase();
-  sound.play('wrong');
+  sound.play('wrong'); Buddy.wrong();
   const names = bad.map(id => clueInfo(id).name).join(' and ');
   $('proveSay').textContent = `${names}: that’s true, but it doesn’t show how it happened. Swap ${bad.length === 1 ? 'it' : 'them'} for something better.`;
   sound.say(['That’s true, but it doesn’t show how it happened.', 'Swap it for something better.']);
