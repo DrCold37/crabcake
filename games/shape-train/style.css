@@ -57,8 +57,8 @@ button{font-family:inherit;color:inherit}
 .train{position:absolute;left:0;bottom:9px;display:flex;align-items:flex-end;will-change:transform}
 .train img{display:block;pointer-events:none;-webkit-user-drag:none}
 .engine{position:relative;flex:none}
-.engine .driver{position:absolute;left:67%;top:18%;width:23%;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:14%}
-.engine .driver img{width:100%}
+.engine .driver{position:absolute;left:68%;top:17%;width:21.5%;height:26%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14%}
+.engine .driver canvas{height:122%;width:auto;flex:none}
 .engine>img{position:relative;width:100%}
 .wagon{position:relative;flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin-left:-1px;border-radius:24px;-webkit-tap-highlight-color:transparent}
 button.wagon{cursor:pointer}
@@ -90,13 +90,15 @@ button.wagon{cursor:pointer}
 .end{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(64,38,79,.5);padding:14px}
 .end[hidden]{display:none}
 .end-card{background:var(--clay-paper);border-radius:44px;box-shadow:var(--clay-lift);padding:20px clamp(18px,4vw,44px) 26px;text-align:center;max-width:560px;max-height:100%;overflow:auto}
-.end-card .crab{margin:0 auto}
+.party{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-top:min(9vh,70px)}
+.kid{width:126px;height:168px}
+.kid[hidden]{display:none}
 .stars{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0 12px;min-height:92px}
 .end h2{font:400 clamp(24px,4vw,34px)/1.1 var(--clay-display);margin:0 0 14px}
 .won{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}
 .won:empty{display:none}
-.won span{display:flex;align-items:center;gap:8px;background:var(--clay-butter);border-radius:99px;padding:6px 16px 6px 8px;font-weight:600}
-.won em{font-style:normal;font-size:26px}
+.won span{display:flex;align-items:center;gap:10px;font-weight:600}
+.won .cc-coin{--coin:48px;font-style:normal}
 .end-go{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .end-go .cc-btn{min-height:68px;min-width:120px}
 .end-go .cc-btn.is-main{min-width:170px}
@@ -110,7 +112,7 @@ button.wagon{cursor:pointer}
   .say{padding:8px 18px;min-height:48px;max-width:100%}
   .tray{min-height:88px;padding:6px 14px}
   .end-card{padding:10px 30px 14px;display:grid;grid-template-columns:auto auto;gap:0 24px;align-items:center}
-  .end-card .crab{grid-row:1/5}.stars{min-height:60px;margin:0}
+  .party{grid-row:1/5;padding-top:56px}.stars{min-height:60px;margin:0}
 }
 @media (orientation:portrait) and (min-height:760px){.talk{--cw:min(38vw,230px);margin-top:14px}}
 /* wide screens: board on the left, pieces on the right */

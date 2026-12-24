@@ -59,6 +59,16 @@
       "engine": "phaser3",
       "multi_file": true,
       "extra_files": []
+    },
+    {
+      "game_id": "shape-train",
+      "display_name": { "en": "Shape Train", "fr": "Train des formes" },
+      "file": "shape-train.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["shape-train/"]
     }
   ]
 }

@@ -83,22 +83,23 @@
   });
 
   /* ---------- the train ---------- */
-  // The child's own avatar rides in the cab when they have made one; otherwise the cab is empty.
-  // This is the only place to change when avatars get a new way to be shown in games.
-  function driver() {
-    try {
-      if (!localStorage.getItem('crabcake_avatar_v1') || typeof CrabcakeAvatar === 'undefined') return null;
-      const i = new Image();
-      i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CrabcakeAvatar.buildHeadSVG(CrabcakeAvatar.load(), 88));
-      i.alt = '';
-      return i;
-    } catch (e) { return null; }
+  // A child who has made an avatar rides in the cab, and cheers beside the crab at the end.
+  let kidHead;
+  const hasKid = (() => { try { return !!localStorage.getItem('crabcake_avatar_v1') && typeof CrabcakeAvatar !== 'undefined' && !!CrabcakeAvatar.still; } catch (e) { return false; } })();
+  function driver(engineNode) {
+    if (!hasKid) return;
+    kidHead = kidHead || CrabcakeAvatar.still({ view: 'face', height: 160 }).catch(() => null);
+    kidHead.then(head => {
+      if (!head) return;
+      const copy = document.createElement('canvas'); copy.width = head.width; copy.height = head.height;
+      copy.getContext('2d').drawImage(head, 0, 0);
+      const d = el('div', 'driver'); d.append(copy); engineNode.prepend(d);
+    });
   }
-  const ENGINE = 560 / 324;
+  const ENGINE = 560 / 347;
   function engine(parent, width) {
-    const e = el('div', 'engine', parent, { width: width + 'px', height: width / ENGINE + 'px' }), who = driver();
-    if (who) el('div', 'driver', e).append(who);
-    const i = el('img', '', e); i.src = ART + 'engine.webp?v=1'; i.alt = '';
+    const e = el('div', 'engine', parent, { width: width + 'px', height: width / ENGINE + 'px' });
+    const i = el('img', '', e); i.src = ART + 'engine.webp?v=1'; i.alt = ''; driver(e);
     return e;
   }
   function wagon(parent, width, tag = 'div') {
@@ -464,7 +465,9 @@
   }
 
   /* ---------- end of a station ---------- */
+  let endKid;
   async function finish(trip) {
+    [...$('pips').children].forEach(d => d.className = 'on');
     const stars = G.misses <= 1 ? 3 : G.misses <= 5 ? 2 : 1, won = P.finish(P.band, G.id, stars, G.misses);
     $('endTitle').textContent = 'You finished the station!';
     $('stars').innerHTML = ''; $('stars').setAttribute('aria-label', stars + ' of 3 stars');
@@ -473,8 +476,9 @@
       if (i < stars && !calm) d.animate([{ scale: 0, rotate: '-60deg' }, { scale: 1.25, offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 420, delay: 300 + i * 260, fill: 'backwards' });
     }
     $('won').innerHTML = '';
-    won.forEach(b => { const s = el('span', '', $('won')); el('em', '', s).textContent = b.em; s.append(b.name); });
-    $('end').hidden = false; endHost.set('cheer'); $('endNext').focus({ preventScroll: true });
+    won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
+    $('end').hidden = false; endHost.set('cheer');
+    if (hasKid) { $('endKid').hidden = false; endKid = endKid || CrabcakeAvatar.mount($('endKid'), { pet: false }); endKid.play('cheer'); } $('endNext').focus({ preventScroll: true });
     A.sfx('fanfare'); await wait(1500); if (!alive(trip)) return;
     if (!await A.say('finished')) return;
     if (won.length) await A.say('badge'); else if (stars === 3) await A.say('threestars');
