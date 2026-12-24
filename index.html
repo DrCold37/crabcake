@@ -367,15 +367,6 @@
           <div class="grade-links" id="links-kitchen-lab"></div>
         </div>
       </article>
-      <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"></div>
-        <div class="game-info">
-          <h3><a href="/games/shape-train.html">Shape Train</a></h3>
-          <p>Finish patterns, sort shapes, build pictures and match mirror halves with the crab conductor!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Math</span><span class="cc-tag">Ontario curriculum</span></div>
-          <div class="grade-links" id="links-shape-train"></div>
-        </div>
-      </article>
     </div><!-- /games -->
 
     <div class="feedback">
@@ -597,6 +588,13 @@
   tr_g_gr1:{game:'townrescue',em:'📗',name:'Grade 1 Rescuer',desc:'Mastered Grade 1 in Town Rescue',hint:'Master Grade 1'},
   tr_g_gr2:{game:'townrescue',em:'📘',name:'Grade 2 Rescuer',desc:'Mastered Grade 2 in Town Rescue',hint:'Master Grade 2'},
   tr_band_2:{game:'townrescue',em:'🥈',name:'Rescue Hero',desc:'Master every grade in Town Rescue',hint:'Master every grade'},
+  hh_first:{game:'habitatheroes',em:'🦫',name:'First Habitat',desc:'Bring your first habitat back to life',hint:'Bring your first habitat back to life'},
+  hh_perfect:{game:'habitatheroes',em:'💎',name:'Nature Whiz',desc:'Finish a habitat with no wrong answers',hint:'Finish a habitat with no wrong answers'},
+  hh_chain:{game:'habitatheroes',em:'🔗',name:'Chain Champion',desc:'Build 8 food chains',hint:'Build 8 food chains'},
+  hh_web:{game:'habitatheroes',em:'🕸️',name:'Web Wizard',desc:'Solve a Grade 4 food web',hint:'Solve a Grade 4 food web'},
+  hh_all:{game:'habitatheroes',em:'🌎',name:'Habitat Hero',desc:'Bring all four habitats back to life',hint:'Bring all four habitats back to life'},
+  hh_band_2:{game:'habitatheroes',em:'🥈',name:'Ages 6–8 Champion',desc:'Finish every habitat in Grade 1 and Grade 2',hint:'Finish every habitat in Grade 1 and Grade 2'},
+  hh_band_3:{game:'habitatheroes',em:'🥇',name:'Ages 8–10 Champion',desc:'Finish every habitat in Grade 3 and Grade 4',hint:'Finish every habitat in Grade 3 and Grade 4'},
   st_first:{game:'shapetrain',em:'🚂',name:'All Aboard',desc:'Finish your first station on the Shape Train',hint:'Finish any station'},
   st_pattern:{game:'shapetrain',em:'🔁',name:'Pattern Pro',desc:'Get 3 stars at Pattern Train',hint:'3 stars at Pattern Train'},
   st_sort:{game:'shapetrain',em:'📦',name:'Super Sorter',desc:'Get 3 stars at Cargo Sort',hint:'3 stars at Cargo Sort'},
@@ -607,7 +605,7 @@
   st_band_1:{game:'shapetrain',em:'🥉',name:'Ages 4–6 Conductor',desc:'Finish every level for Ages 4–6 on the Shape Train',hint:'All 4–6 levels'},
   st_band_2:{game:'shapetrain',em:'🥈',name:'Ages 6–8 Conductor',desc:'Finish every level for Ages 6–8 on the Shape Train',hint:'All 6–8 levels'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',habitatheroes:'🦫 Habitat Heroes',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -615,7 +613,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -896,6 +894,10 @@
       'crabcake_days_v1',
       'crabcake_stats_v1',
       'crabcake_jw_streak_v1',
+      'crabcake_wb_legends_v1',
+      'ck_helpers_found',
+      ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain'].map(g => `ck_${g}_progress`),
+      'crabcake_hh_progress_v1',
     ];
 
     function exportBadges() {
@@ -936,6 +938,8 @@
               const incoming = JSON.parse(data[k]);
               const merged = Object.assign({}, incoming, existing); // existing PWA badges take priority
               localStorage.setItem(k, JSON.stringify(merged));
+            } else if (/progress|legends|found/.test(k) && localStorage.getItem(k)) {
+              return; // levels already reached on this device stay
             } else {
               localStorage.setItem(k, data[k]);
             }
