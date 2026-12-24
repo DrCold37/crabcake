@@ -52,6 +52,7 @@
 
     #gameCanvas{position:fixed;inset:0;z-index:5;pointer-events:none}
     #gameCanvas.active{pointer-events:auto;cursor:none}
+    .md-hero{flex:none;aspect-ratio:.75}
     @keyframes catchPop{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.5)}}
   </style>
 </head>
@@ -65,7 +66,7 @@
       <span class="hud-btn-icon">🏠</span>
       <span class="hud-btn-label">Home</span>
     </a>
-    <img class="game-hero" src="/assets/clay/math/diver.webp" alt="">
+    <div class="game-hero md-hero" id="heroDiver"></div>
     <h1 class="game-title">Math Dive!</h1>
     <!-- Band info injected by JS -->
     <div id="bandDisplay"></div>
@@ -157,6 +158,7 @@
 
   <!-- END SCREEN -->
   <div class="screen hidden" id="endScreen">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
     <div class="end-rating" id="endRating">⭐⭐⭐</div>
     <div class="end-title" id="endTitle">Amazing Dive!</div>
     <div class="end-score-box">
@@ -189,7 +191,9 @@
     </div>
   </div>
 
-<script src="/js/crab.js?v=3"></script>
+<script src="/crabcake-avatar.js?v=12"></script>
+<script src="/js/crab.js?v=4"></script>
+<script src="/js/buddy.js?v=1"></script>
 <script>
 // ── STATE ──
 let selectedAge = null;
@@ -1203,6 +1207,7 @@ function gameLoop() {
       showFeedback(catchX, catchY, '✓ +1', '#1c7a53');
       flashScreen('#4ECB71');
     }
+    diverDoes('cheer');
     playSound('correct');
     generateQuestion(); // safe: fallingObjects = nextObjects, caught obj not in it
     fallingObjects.forEach(o => { o.isCorrect = (o.value === currentAnswer); });
@@ -1214,6 +1219,7 @@ function gameLoop() {
     recordAnswer(false);
     timeLeft = Math.max(0, timeLeft - 2);
     updateHUD();
+    diverDoes('oops');
     showFeedback(catchX, catchY, '✗ −2 seconds', '#b3261e');
     _wrongCount++;
     if (_wrongCount % 3 === 1) { Crab.quick('Oops! That’s okay.'); Crab.say(currentQuestion); }
@@ -1341,6 +1347,24 @@ function drawObject(obj, wx) {
   ctx.restore();
 }
 
+// ── THE CHILD'S AVATAR DIVES ──
+const DIVE_GEAR = { face: 'snorkel', feet: 'flippers' };
+const DIVER_H = 150;
+let diverSheet = null, diverMove = 'swim', diverMoveStart = 0;
+CrabcakeAvatar.sheet({ height: DIVER_H * 2, actions: ['swim', 'cheer', 'oops'], gear: DIVE_GEAR }).then(s => { diverSheet = s; });
+CrabcakeAvatar.mount(document.getElementById('heroDiver'), { pet: false, action: 'swim', gear: DIVE_GEAR, label: '' });
+Buddy.setup({ at: '#buddyEnd', gear: DIVE_GEAR, start: '#startBtn' });
+function diverDoes(move) { diverMove = move; diverMoveStart = performance.now(); }
+function drawDiverFrame() {
+  const s = diverSheet;
+  let secs = (performance.now() - diverMoveStart) / 1000;
+  if (diverMove !== 'swim' && secs > 1.1) diverMove = 'swim';
+  const a = s.animations[diverMove], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const i = a.start + (still ? 0 : Math.floor(secs * a.fps) % a.frames);
+  const w = s.frameWidth / 2, h = s.frameHeight / 2; // the sheet is drawn at double size
+  ctx.drawImage(s.canvas, i % s.columns * s.frameWidth, Math.floor(i / s.columns) * s.frameHeight, s.frameWidth, s.frameHeight, -w * s.originX, -h * .52, w, h);
+}
+
 function drawDiver() {
   // Bubble trail
   ctx.save();
@@ -1350,12 +1374,12 @@ function drawDiver() {
   drawArt('bubble', diver.x + 34 + Math.sin(frameCount * 0.07) * 12, diver.y - 86, 12);
   ctx.restore();
 
-  // Lean into the swim
+  // Lean into the swim. The diver is the child's own avatar; the clay diver stands in while it is drawn
   const lean = Math.max(-0.35, Math.min(0.35, (diver.targetX - diver.x) * 0.004));
   ctx.save();
   ctx.translate(diver.x, diver.y + Math.sin(frameCount * 0.08) * 3);
   ctx.rotate(lean);
-  drawArt('diver', 0, 0, 112);
+  if (diverSheet) drawDiverFrame(); else drawArt('diver', 0, 0, 112);
   ctx.restore();
 }
 
@@ -1559,6 +1583,7 @@ function endGame() {
   renderGradeSelector();
 
   document.getElementById('endScreen').classList.remove('hidden');
+  Buddy.win();
 
   // Award badges
   awardMathDiveBadges(score, _maxStreak, selectedAge);
@@ -1702,7 +1727,6 @@ function awardMathDiveBadges(sc, stk, age) {
 </script>
   
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=11" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof CrabcakeAvatar !== 'undefined') {

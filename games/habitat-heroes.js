@@ -148,6 +148,10 @@ function showKid(box, move) {
   kid.play(move, 4);
 }
 
+const buddySpot = el('div', 'hh-buddy');
+const BUDDY_X = { pond: 90, forest: 12, ocean: 90, arctic: 9 }; // where each scene has room
+Buddy.setup({ at: buddySpot });
+
 /* ---------- start screen and map ---------- */
 function showMap() {
   runId++;
@@ -190,6 +194,7 @@ function showMap() {
   home.append(wrap);
   app.replaceChildren(home);
   showKid(home.querySelector('.hh-kid'), 'wave');
+  Buddy.card(home.querySelector('.hh-grades'));
   scrollTo(0, 0);
   playLoop('music', 0.22);
 }
@@ -207,11 +212,17 @@ function startHabitat(h) {
   dots.setAttribute('role', 'img');
 
   if (kid) { kid.destroy(); kid = null; }
+  // The child's avatar stands in the scene with the animals, and swims in the ocean
+  const swims = h.id === 'ocean';
+  buddySpot.style.setProperty('--x', BUDDY_X[h.id] + '%');
+  Buddy.gear(swims ? { face: 'snorkel', feet: 'flippers' } : null);
+  Buddy.rest(swims ? 'swim' : 'idle');
   const play = el('div', 'hh-play');
   run.scene = el('section', 'hh-scene');
   run.scene.setAttribute('aria-label', h.name);
   run.scene.style.backgroundImage = 'url(' + ART + 'bg-' + h.id + '.webp)';
   run.task = el('section', 'hh-task');
+  run.scene.append(buddySpot);
   play.append(run.scene, run.task);
   app.replaceChildren(play);
   scrollTo(0, 0);
@@ -289,8 +300,8 @@ function ask(text) {
   speak(text);
   return {
     body,
-    good(msg, fact) { tell(note, 'good', 'Yes!', msg, fact); sfx('right'); },
-    oops(msg, fact) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg, fact); sfx('wrong'); },
+    good(msg, fact) { tell(note, 'good', 'Yes!', msg, fact); sfx('right'); Buddy.right(); },
+    oops(msg, fact) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg, fact); sfx('wrong'); Buddy.wrong(); },
     ask(t) { h.textContent = t; speak(t); },
     clear() { note.className = 'hh-note'; note.textContent = ''; },
     next(label, fn) {
