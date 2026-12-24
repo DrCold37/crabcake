@@ -59,6 +59,15 @@
       "engine": "phaser3",
       "multi_file": true,
       "extra_files": []
+    },
+    {
+      "game_id": "habitat-heroes",
+      "display_name": { "en": "Habitat Heroes", "fr": "Héros des habitats" },
+      "file": "habitat-heroes.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "habitat-heroes.json",
+      "data_type": "question_sets"
     }
   ]
 }
