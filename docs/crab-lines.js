@@ -1,6 +1,6 @@
 /* Every line Crabcake can say, collected from the games themselves.
    Run from the repository root:  python3 -m http.server 8124 &  node docs/crab-lines.js > lines.txt
-   Prints one JSON object: { game: [texts] }. Texts are written exactly as the games pass them to
+   Prints one JSON object: { game: [texts], 'facts-<game>': [fun facts and explanations] }. Texts are written exactly as the games pass them to
    Crab.say(), because that is how the recordings are looked up. See docs/crab-voice.md. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8124/games/';
@@ -35,13 +35,13 @@ const GAMES = {
     const d = await (await fetch('/data/kitchen-lab-questions.json')).json();
     const out = ['Mix the right things to make this!', 'Try adding this one!', 'Next time, try this one!', 'Correct!', 'Oops!', 'Game over!', 'Quiz time!', 'Not quite. The answer is this one!',
       'Perfect Lab! 🎉', 'Great Science!', 'Keep Experimenting!'];
-    Object.values(EXPERIMENTS).flat().forEach(x => out.push(x.target.n + '!', x.fact, ...x.ingredients.map(i => i.n + '!')));
+    Object.values(EXPERIMENTS).flat().forEach(x => out.push(x.target.n + '!', { fact: x.fact }, ...x.ingredients.map(i => i.n + '!')));
     d.question_sets.filter(_canHandleKL).forEach(s => _normSetKL(s).forEach(q => out.push(q.prompt, String(q.answer), ...q.distractors.map(String))));
     Object.values(GRADE_META).forEach(g => out.push(g.label + ' unlocked!'));
     Object.values(BAND_META).forEach(b => out.push(b.label + ' Mastered!'));
     return out;
   }],
-  witch: ['potion-game.html', () => [...ING.map(i => i.name + '!'), ...RCP.flatMap(r => [r.n + '!', r.fx, r.sci]), ...MYSTERIES.map(m => m.fx), ...WITCH_LINES, ...FAIL_LINES,
+  witch: ['potion-game.html', () => [...ING.map(i => i.name + '!'), ...RCP.flatMap(r => [r.n + '!', r.fx, { fact: r.sci }]), ...MYSTERIES.map(m => m.fx), ...WITCH_LINES, ...FAIL_LINES,
     'Already brewed!', 'Try a different mix!', 'New discovery!', 'Mystery Brew!', 'Try a different mix next time!', 'All brewed up! What a lot of potions!']],
   tubes: ['color-sort-game.html', () => {
     const out = ['All sorted!', 'You mastered all 15 levels!', 'Hmm, that tube is full.', 'You got one star!', 'You got two stars!', 'Three stars! Wow!'];
@@ -65,12 +65,12 @@ const GAMES = {
     const out = ['Yes!', 'Not quite.', 'Try another one.', 'Look for the one that comes first.', 'Look! Energy moves along the chain.', 'Who uses sunlight to make food?',
       'Build the food chain! What gives everything energy?', 'Build the food chain! Start with the one that makes its own food.', 'Build the food chain! Start with the smallest one.', 'Tap the animals to learn about them.'];
     GRADES.forEach(g => out.push('You brought every habitat back in ' + g.label + '!'));
-    Object.keys(D.orgs).forEach(id => out.push(org(id).fact));
+    Object.keys(D.orgs).forEach(id => out.push({ fact: org(id).fact }));
     for (const h of D.habitats) {
       out.push(h.intro, h.name + ' is alive again!');
       for (const m of Object.values(h.grades).flat()) {
-        if (m.type === 'home') m.items.forEach(([id, , why]) => out.push('Does ' + the(id) + ' live in ' + h.place + '?', 'Think about what ' + the(id) + ' needs to live.', why));
-        else if (m.type === 'quiz') m.items.forEach(it => out.push(it.q, it.why));
+        if (m.type === 'home') m.items.forEach(([id, , why]) => out.push('Does ' + the(id) + ' live in ' + h.place + '?', 'Think about what ' + the(id) + ' needs to live.', { fact: why }));
+        else if (m.type === 'quiz') m.items.forEach(it => out.push(it.q, { fact: it.why }));
         else if (m.type === 'chain') m.chains.forEach((links, c) => {
           out.push(tellChain(links));
           links.slice(0, -1).forEach(l => { if (l !== 'sun') out.push('Who eats ' + foodName(l) + '?'); });
@@ -96,13 +96,13 @@ const GAMES = {
       'Yes! That fits every clue.', 'You know the answer, but we don’t have enough proof yet. Let’s find more clues!', 'That’s true, but it doesn’t show how it happened.', 'Swap it for something better.'];
     RANKS.forEach(r => out.push(`Welcome back, ${r[1]}!`));
     Object.values(proofNeeded).forEach(n => out.push(`Now prove it! Pick the ${n} clues that show how it happened.`));
-    cases.forEach(c => out.push(c.problem, c.right, c.resolution, c.fact, ...c.wrong.flatMap(w => [w.text, w.why]), ...c.clues.map(k => k.clue), ...c.evidence.flatMap(e => [e.name + '!', e.clue])));
+    cases.forEach(c => out.push(c.problem, c.right, c.resolution, { fact: c.fact }, ...c.wrong.flatMap(w => [w.text, w.why]), ...c.clues.map(k => k.clue), ...c.evidence.flatMap(e => [e.name + '!', e.clue])));
     return out;
   }],
   rescue: ['town-rescue.html', () => {
     const out = ['Good try, rescuer!', 'Perfect rescue!', 'The town is safe!', 'Nice try! Let’s play again to learn more!', 'Amazing work!'];
     Object.values(DATA.helpers).forEach(h => out.push(h.hint, h.job, h.name + ' is on the way!', `Let me help you with this one! It’s the ${h.place}!`));
-    Object.values(DATA.levels).forEach(l => l.crises.forEach(c => out.push(c.text, c.hint, c.done, ...c.steps.map(s => s.prompt))));
+    Object.values(DATA.levels).forEach(l => l.crises.forEach(c => out.push(c.text, c.hint, { fact: c.done }, ...c.steps.map(s => s.prompt))));
     return out;
   }]
 };
@@ -123,7 +123,9 @@ const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\
     const [lines, crab] = [await p.evaluate(CLOSED[game] ? `__inside(${JSON.stringify(`(${read})()`)})` : read), await p.evaluate(g => [Crab.GAMES[g].hello, ...Crab.GAMES[g].silly], game)];
     if (game === 'math') all.crab = await p.evaluate(() => Object.values(Crab.TALK).flat());
     if (game === 'town') lines.push(...MASTERED.map(a => a + ' Mastered!'));
-    all[game] = [...new Set([...crab, ...lines].filter(Boolean))];
+    all[game] = [...new Set([...crab, ...lines].filter(t => t && !t.fact && typeof t === 'string'))];
+    const facts = [...new Set(lines.filter(t => t && t.fact).map(t => t.fact))];
+    if (facts.length) all['facts-' + game] = facts;
   }));
   await b.close();
   console.log(JSON.stringify(all, null, 1));
