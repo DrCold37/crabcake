@@ -49,18 +49,20 @@ return function (o) {
     make('circle', { r: 104, fill: '#e8b880' }, svg);
   }
   const outlines = make('g', { class: 'pz-lines' }, svg);
+  const under = make('g', {}, svg); // the thickness of the slices, below all of them
   const slices = parts.map(([from, to], i) => {
     const shape = wedge(from, to, 99);
     make('path', { d: shape }, make('clipPath', { id: id + '-' + i }, defs));
-    if (!small || gone.size) make('path', { d: shape, fill: small ? 'rgba(64,38,79,.1)' : 'rgba(255,253,247,.35)', stroke: 'rgba(64,38,79,.45)', 'stroke-width': small ? 3 : 2, 'stroke-dasharray': '7 6' }, outlines);
+    if (!small || gone.size) make('path', { d: wedge(from, to, 96), fill: small ? 'rgba(64,38,79,.1)' : 'rgba(255,253,247,.35)', stroke: 'rgba(64,38,79,.45)', 'stroke-width': small ? 3 : 2, 'stroke-dasharray': '7 6' }, outlines);
     const g = make('g', { class: 'pz-slice' }, svg), [dx, dy] = parts.length > 1 ? at((from + to) / 2, 1) : [0, 0];
-    g.style.setProperty('--x', num(dx)); g.style.setProperty('--y', num(dy));
-    if (!small) make('path', { d: shape, fill: '#a9652c', transform: 'translate(0 6)' }, g);
+    g.both = [g];
+    if (!small) { const d = make('g', { class: 'pz-slice' }, under); make('path', { d: shape, fill: '#a9652c', transform: 'translate(0 6)' }, d); g.both.push(d); }
+    g.both.forEach(n => { n.style.setProperty('--x', num(dx)); n.style.setProperty('--y', num(dy)); });
     const face = make('g', { 'clip-path': 'url(#' + id + '-' + i + ')' }, g);
     make('image', { href: ART + 'base-' + (o.base || 'cheese') + '.webp' + V, x: -101, y: -101, width: 202, height: 202 }, face);
     g.tops = make('g', { class: 'pz-tops' }, g);
     if (parts.length > 1) make('path', { d: shape, fill: 'none', stroke: '#fff3cf', 'stroke-width': small ? 5 : 2.6, 'stroke-linejoin': 'round' }, g);
-    if (gone.has(i)) g.classList.add('is-gone');
+    if (gone.has(i)) g.both.forEach(n => n.classList.add('is-gone'));
     if (o.tap) {
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
@@ -79,8 +81,8 @@ return function (o) {
       if (!tops || !tops.length) return;
       list.forEach(([x, y, turn], k) => make('image', { href: ART + 'top-' + tops[k % tops.length] + '.webp' + V, x: num(x - size / 2), y: num(y - size / 2), width: size, height: size, transform: 'rotate(' + turn + ' ' + num(x) + ' ' + num(y) + ')', style: '--i:' + k }, g));
     },
-    pull(i, yes) { slices[i].classList.toggle('is-out', yes); if (o.tap) slices[i].setAttribute('aria-pressed', !!yes); },
-    lose(i, yes) { slices[i].classList.toggle('is-gone', yes); }
+    pull(i, yes) { slices[i].both.forEach(n => n.classList.toggle('is-out', !!yes)); if (o.tap) slices[i].setAttribute('aria-pressed', !!yes); },
+    lose(i, yes) { slices[i].both.forEach(n => n.classList.toggle('is-gone', !!yes)); }
   };
   for (const i in o.tops || {}) api.dress(+i, o.tops[i]);
   return api;

@@ -1,7 +1,7 @@
 """base.py : makes the four pizza bases and the two scenes from the Ludo pictures, and centres the pizza so that slices are exact.
    Run from this folder. ART is where the full-size pictures are kept."""
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 ART, OUT = '/mnt/project-files/pizza-pier/art/', '../../assets/clay/pizza/'
 p = Image.open(ART + 'base2.webp').convert('RGBA')
 box = p.getchannel('A').point(lambda a: 255 if a > 128 else 0).getbbox()
@@ -22,7 +22,10 @@ rim[r > 1.0, 3] = 0
 # cheese is the yellow part inside the sauce
 R, G, B = rim[..., 0], rim[..., 1], rim[..., 2]
 cheese = ((r < .86) & (G > 175) & (R > 200)).astype(np.uint8) * 255
-cheese = np.asarray(Image.fromarray(cheese).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[..., None] / 255
+mask = Image.fromarray(cheese).filter(ImageFilter.MedianFilter(5))
+ImageDraw.floodfill(mask, (360, 360), 128)  # only the part that hangs together with the middle
+mask = mask.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(5))
+cheese = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[..., None] / 255
 light = (rim[..., :3].mean(-1) / rim[..., :3][cheese[..., 0] > .9].mean())[..., None]
 for name, colour in {'cheese': None, 'red': (226, 84, 62), 'green': (150, 196, 92), 'blue': (112, 186, 226)}.items():
     out = rim.copy()
