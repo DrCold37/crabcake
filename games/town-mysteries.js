@@ -77,7 +77,7 @@ function countPlay() {
 /* ---------- sound ---------- */
 const sound = {
   on: localStorage.getItem('ck_mysteries_sound') !== 'off',
-  sfx: {}, voice: new Audio(), music: new Audio(ART + 'audio/music.mp3'), started: false,
+  sfx: {}, music: new Audio(ART + 'audio/music.mp3'), started: false,
   start() {
     if (this.started || !this.on) return;
     this.started = true;
@@ -89,16 +89,8 @@ const sound = {
     const a = this.sfx[name] || (this.sfx[name] = new Audio(`${ART}audio/${name}.mp3`));
     a.currentTime = 0; a.volume = volume; a.play().catch(() => {});
   },
-  say(name, onEnd) {
-    this.hush();
-    if (!this.on) { onEnd && onEnd(); return; }
-    this.voice = new Audio(`${ART}voice/${name}.mp3`);
-    const done = () => { this.music.volume = .22; onEnd && onEnd(); };
-    this.voice.onended = this.voice.onerror = done;
-    this.music.volume = .07;
-    this.voice.play().catch(done);
-  },
-  hush() { this.voice.onended = this.voice.onerror = null; this.voice.pause(); this.music.volume = .22; },
+  say(text, onEnd) { Crab.say(text).then(done => { if (done && onEnd) onEnd(); }); },
+  hush() { Crab.hush(); },
   toggle() {
     this.on = !this.on;
     try { localStorage.setItem('ck_mysteries_sound', this.on ? 'on' : 'off'); } catch (e) {}
@@ -112,15 +104,20 @@ const sound = {
 };
 document.addEventListener('pointerdown', () => sound.start());
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { sound.music.pause(); sound.voice.pause(); }
+  if (document.hidden) sound.music.pause();
   else if (sound.started) sound.music.play().catch(() => {});
 });
+
+Crab.setup({
+  game: 'mystery', muted: () => !sound.on,
+  seat: () => [...document.querySelectorAll('.screen:not([hidden]) [data-crab] img')].find(i => i.src.endsWith('.webp') && i.dataset.seat && !$('layer').firstChild),
+  playing: () => screen !== 'end'
+});
+document.addEventListener('voicetalk', e => { sound.music.volume = e.detail ? .07 : .22; });
 
 /* ---------- sprite sheets: a still picture that swaps to moving frames ---------- */
 const SHEETS = {
   'crab-walk': {"src": "/assets/clay/mysteries/crab-walk.webp", "cols": 4, "rows": 4, "frames": 16, "fps": 20, "w": 200, "h": 170, "still": "/assets/clay/mysteries/crab-walk-still.webp"},
-  'crab-wave': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"},
-  'crab-happy': {"src": "/assets/clay/mysteries/crab-happy.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 12, "w": 300, "h": 379, "still": "/assets/clay/mysteries/crab-happy-still.webp"},
   'talk-police': {"src": "/assets/clay/mysteries/talk-police.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 256, "h": 395},
   'talk-firefighter': {"src": "/assets/clay/mysteries/talk-firefighter.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 289, "h": 388},
   'talk-mechanic': {"src": "/assets/clay/mysteries/talk-mechanic.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 320, "h": 333},
@@ -132,8 +129,7 @@ const SHEETS = {
   'talk-construction': {"src": "/assets/clay/mysteries/talk-construction.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 292, "h": 388},
   'talk-teacher': {"src": "/assets/clay/mysteries/talk-teacher.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 276, "h": 389},
   'talk-vet': {"src": "/assets/clay/mysteries/talk-vet.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 217, "h": 389},
-  'talk-doctor': {"src": "/assets/clay/mysteries/talk-doctor.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 259, "h": 388},
-  'crab-think': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"}
+  'talk-doctor': {"src": "/assets/clay/mysteries/talk-doctor.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 259, "h": 388}
 };
 class Sprite {
   constructor(box, key, still) {
@@ -175,9 +171,10 @@ class Sprite {
 const crabs = {};
 function setUpCrabs() {
   document.querySelectorAll('[data-crab]').forEach(box => {
-    const key = 'crab-' + box.dataset.crab;
-    const s = new Sprite(box, key, ART + 'crab-detective.webp');
-    if (box.dataset.crab === 'walk') crabs.walk = s; else s.play();
+    if (box.dataset.crab === 'walk') { crabs.walk = new Sprite(box, 'crab-walk', ART + 'crab-detective.webp'); return; }
+    const img = el('img'); img.alt = ''; img.dataset.seat = 1;
+    img.src = Crab.art(box.dataset.crab === 'happy' ? 'cheer' : 'still');
+    box.append(img);
   });
 }
 
@@ -252,7 +249,7 @@ const itemArt = id => `${ART}clue-${id}.webp`;
 /* ---------- case board ---------- */
 let grade = 'grade_3';
 function starRow(n) { return `<span class="stars" role="img" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<img class="${i < n ? '' : 'off'}" style="--i:${i}" src="${ART}star.webp" alt="">`).join('')}</span>`; }
-function openBoard() {
+function openBoard(quiet) {
   const saved = store.get(PROGRESS), done = saved.cases || {};
   const total = Object.values(done).reduce((n, c) => n + c.stars, 0);
   const rank = RANKS.find(r => total >= r[0])[1];
@@ -262,7 +259,7 @@ function openBoard() {
   for (const g in GRADES) {
     const b = el('button', 'cc-btn is-plain', GRADES[g] + ' cases');
     b.setAttribute('aria-pressed', g === grade);
-    b.onclick = () => { grade = g; saveProgress(p => { p.grade = g; }); sound.play('tap'); openBoard(); };
+    b.onclick = () => { grade = g; saveProgress(p => { p.grade = g; }); sound.play('tap'); openBoard(true); };
     $('grades').append(b);
   }
   $('cases').innerHTML = '';
@@ -273,6 +270,7 @@ function openBoard() {
     $('cases').append(b);
   });
   show('board');
+  if (!quiet) sound.say(total ? [`Welcome back, ${rank}!`, 'Which case is next?'] : $('boardSay').textContent);
 }
 function saveProgress(change) { const p = store.get(PROGRESS); p.cases = p.cases || {}; change(p); store.set(PROGRESS, p); }
 
@@ -287,7 +285,7 @@ function openCase(c, saved) {
   $('introTitle').textContent = c.title;
   $('introSay').textContent = c.problem;
   show('intro');
-  sound.say(c.id + '-problem');
+  sound.say(c.problem);
   $('takeCase').focus({ preventScroll: true });
 }
 $('takeCase').onclick = () => { sound.play('tap'); saveCase(); openMap(); };
@@ -424,7 +422,7 @@ function talk(id) {
   const n = el('div', 'talk', `<div class="who"><div class="spr"></div></div><div class="card"><h2>${p.name}</h2><p class="job">${p.place}</p><p class="line"></p><div class="row"><button class="cc-btn" data-main>${isNew ? 'Write it down' : 'Thanks!'}</button><button class="cc-btn is-plain is-round" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 010 6"/></svg></button></div></div>`);
   n.querySelector('.line').textContent = line;
   const spr = new Sprite(n.querySelector('.spr'), 'talk-' + id, TOWN + 'helpers/' + id + '.webp');
-  const speak = () => { spr.play(); if (sound.on) sound.say(w ? `${S.c.id}-${id}` : `nothing-${id}`, () => spr.stop()); else setTimeout(() => spr.stop(), 2600); };
+  const speak = () => { spr.play(); if (sound.on) sound.say(line, () => spr.stop()); else setTimeout(() => spr.stop(), 2600); };
   const [ok, again] = n.querySelectorAll('button');
   ok.onclick = () => { closeOver(); if (isNew) { addClue(id); flyToBook(id); } openMap(); allFound(); };
   again.onclick = speak;
@@ -432,7 +430,7 @@ function talk(id) {
   speak();
 }
 function allFound() {
-  if (S.found.length === S.c.clues.length + S.c.evidence.length) $('live').textContent = 'You have every clue. Time to solve it!';
+  if (S.found.length === S.c.clues.length + S.c.evidence.length) { $('live').textContent = 'You have every clue. Time to solve it!'; Crab.visit('cheer', 'You have every clue. Time to solve it!'); }
 }
 
 /* ---------- notebook ---------- */
@@ -511,7 +509,7 @@ function foundItem(e) {
   n.querySelector('p').textContent = e.clue;
   n.querySelector('button').onclick = () => { sound.play('page'); closeOver(); drawSlots(); lens.over = null; moveLens(); hintLater(); allFound(); };
   openOver(n);
-  sound.say(`${S.c.id}-${e.id}`);
+  sound.say([e.name + '!', e.clue]);
 }
 function aimLens(ev) {
   const box = $('scene').getBoundingClientRect(), lift = ev.pointerType === 'touch' ? box.width * .16 : 0;
@@ -534,7 +532,7 @@ addEventListener('resize', () => { if (screen === 'search') moveLens(); });
 function openSolve() {
   show('solve', S.c.title);
   $('solveSay').textContent = 'You’ve got clues, Detective. So what really happened?';
-  sound.say('solve');
+  sound.say([$('solveSay').textContent, ...S.answers.filter(a => !S.crossed.includes(a.text)).map(a => a.text)]);
   drawAnswers();
 }
 function drawAnswers() {
@@ -553,10 +551,11 @@ async function guess(a, b) {
   if (S.solved) return;
   if (!a.right) {
     S.misses++; S.crossed.push(a.text); saveCase();
-    sound.hush(); sound.play('wrong');
+    sound.play('wrong');
     b.classList.add('cc-shake');
     const last = S.crossed.length === S.c.wrong.length;
     $('solveSay').textContent = `Hmm, that doesn’t fit. ${a.why}${last ? ' Only one answer is left!' : ' Try again!'}`;
+    sound.say($('solveSay').textContent);
     await wait(420);
     drawAnswers();
     $('solve').scrollTop = 0;
@@ -566,7 +565,7 @@ async function guess(a, b) {
   sound.hush(); sound.play('right');
   b.classList.add('right', 'cc-squish');
   $('solveSay').textContent = 'Yes! That fits every clue.';
-  await wait(1300);
+  await Promise.all([Crab.visit('cheer', 'Yes! That fits every clue.'), wait(1300)]);
   if (screen === 'solve') openProve();
 }
 
@@ -579,13 +578,13 @@ function openProve() {
   $('proveClues').innerHTML = '';
   if (have < need) {
     $('proveSay').textContent = 'You know the answer, but we don’t have enough proof yet. Let’s find more clues!';
-    sound.say('need-proof');
+    sound.say($('proveSay').textContent);
     $('proveGo').textContent = 'Back to town'; $('proveGo').disabled = false;
     $('proveGo').onclick = () => { sound.play('tap'); openMap(); };
     return;
   }
   $('proveSay').textContent = `Now prove it! Pick the ${need} clues that show how it happened.`;
-  sound.say('prove-' + need);
+  sound.say($('proveSay').textContent);
   S.found.forEach(id => {
     const b = clueCard(id, 'button');
     b.setAttribute('aria-pressed', 'false');
@@ -610,9 +609,10 @@ function checkProof(need) {
   const bad = picked.filter(id => !S.c.proof.includes(id));
   if (!bad.length) return finish();
   S.proofMisses++; saveCase();
-  sound.hush(); sound.play('wrong');
+  sound.play('wrong');
   const names = bad.map(id => clueInfo(id).name).join(' and ');
   $('proveSay').textContent = `${names}: that’s true, but it doesn’t show how it happened. Swap ${bad.length === 1 ? 'it' : 'them'} for something better.`;
+  sound.say(['That’s true, but it doesn’t show how it happened.', 'Swap it for something better.']);
   bad.forEach(id => {
     const n = document.querySelector(`#proveClues [data-id="${id}"]`);
     n.classList.add('dim', 'cc-shake'); n.disabled = true; n.setAttribute('aria-pressed', 'false');
@@ -638,7 +638,7 @@ function finish() {
   $('endFact').textContent = c.fact;
   sound.play('solved', .55);
   confetti();
-  setTimeout(() => { if (screen === 'end') sound.say(c.id + '-resolution'); }, 1900);
+  setTimeout(() => { if (screen === 'end') sound.say([c.resolution, { fact: c.fact }]); }, 1900);
   const done = store.get(PROGRESS).cases, inGrade = cases.filter(k => k.grade === c.grade);
   award('tm_first');
   if (stars === 3) award('tm_proof');

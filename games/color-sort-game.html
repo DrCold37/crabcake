@@ -114,6 +114,7 @@
 <div class="game-area" id="game-area"></div>
 
 <div class="controls">
+  <button class="btn-ghost" id="sound-btn" onclick="toggleSound()" aria-label="Turn sound off">🔊</button>
   <button class="btn-ghost" id="prev-btn" onclick="prevLevel()">Back</button>
   <button class="btn-ghost" onclick="restartLevel()">Start over</button>
   <button class="btn-primary" onclick="skipLevel()">Next level</button>
@@ -155,7 +156,7 @@
 
 <!-- Final win -->
 <div class="overlay" id="win-overlay">
-  <img class="overlay-hero" src="/assets/clay/crab-trophy.webp" alt="">
+  <img class="overlay-hero" src="/assets/clay/crab/tubes-cheer.webp" alt="">
   <div class="overlay-title">All sorted!</div>
   <div class="overlay-sub">You mastered all 15 levels!</div>
   <div class="overlay-btns">
@@ -163,6 +164,7 @@
   </div>
 </div>
 
+<script src="/js/crab.js?v=3"></script>
 <script>
 // ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
 const COLOR_HEX = {
@@ -177,6 +179,7 @@ const COLOR_HEX = {
   c9:  '#a06a45',   // brown
   c10: '#cdea55',   // lime
 };
+const COLOR_NAME = { c1: 'Red', c2: 'Teal', c3: 'Yellow', c4: 'Purple', c5: 'Pink', c6: 'Green', c7: 'Orange', c8: 'Blue', c9: 'Brown', c10: 'Lime green' };
 const ALL_COLORS = Object.keys(COLOR_HEX);
 
 // ─── Levels: [numColors, extraEmpty, label, emoji] ────────────────────────────
@@ -199,6 +202,17 @@ const LEVELS = [
 ];
 
 const TUBE_CAPACITY = 4;
+
+// ─── Sound on and off ─────────────────────────────────────────────────────────
+let _soundOn = true;
+Crab.setup({ game: 'tubes', muted: () => !_soundOn, seat: () => document.querySelector('#win-overlay.show img') });
+function toggleSound() {
+  _soundOn = !_soundOn;
+  if (!_soundOn) Crab.hush();
+  const btn = document.getElementById('sound-btn');
+  btn.textContent = _soundOn ? '🔊' : '🔇';
+  btn.setAttribute('aria-label', _soundOn ? 'Turn sound off' : 'Turn sound on');
+}
 
 let currentLevel  = 0;
 let _consecutivePerfect = 0;
@@ -349,7 +363,7 @@ function buildLevel() {
   selectedTube     = null;
 }
 
-function newGame()      { buildLevel(); updateHeader(); render(); }
+function newGame()      { buildLevel(); updateHeader(); render(); Crab.say(`Level ${currentLevel + 1}!`); }
 function restartLevel() { buildLevel(); updateHeader(); render(); }
 
 function restartFromOverlay() {
@@ -368,6 +382,7 @@ function nextLevel() {
   if (currentLevel >= LEVELS.length) {
     spawnFireworks(12);
     document.getElementById('win-overlay').classList.add('show');
+    Crab.visit('cheer', ['All sorted!', 'You mastered all 15 levels!']);
     return;
   }
   newGame();
@@ -521,12 +536,14 @@ function handleClick(idx) {
       if (el) {
         spawnTubeParticles(el, COLOR_HEX[tubes[i][0]]);
         playSound('complete');
+        Crab.quick(`${COLOR_NAME[tubes[i][0]]}! All sorted!`);
       }
     });
 
     checkLevelComplete();
   } else {
     playSound('invalid');
+    if (Math.random() < .3) Crab.wrong('Hmm, that tube is full.');
     selectedTube = idx;
     render();
     document.querySelector(`.tube-wrapper[data-idx="${idx}"]`).classList.add('shake');
@@ -578,6 +595,7 @@ function showLevelComplete() {
   });
 
   document.getElementById('level-overlay').classList.add('show');
+  Crab.visit('cheer', [`Level ${currentLevel + 1} done!`, ['You got one star!', 'You got two stars!', 'Three stars! Wow!'][earned - 1]]);
 
   // Award badges
   awardTubeSortBadges(currentLevel, earned);
@@ -605,6 +623,7 @@ function getAudio() {
   return audioCtx;
 }
 function playSound(type) {
+  if (!_soundOn) return;
   try {
     const ac = getAudio();
     const osc = ac.createOscillator();
@@ -766,6 +785,7 @@ resizeCanvases();
 window.addEventListener('resize', () => { resizeCanvases(); render(); });
 animateParticles();
 newGame();
+Crab.say([Crab.GAMES.tubes.hello, `Level ${currentLevel + 1}!`]);
 
 // ═══════════════════════════════════════════════
 // BADGE ENGINE

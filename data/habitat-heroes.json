@@ -34,7 +34,7 @@
     "squirrel":   {"name": "red squirrel", "job": "consumer", "diet": "both", "fact": "Red squirrels eat mostly seeds and nuts, and sometimes bird eggs."},
     "deer":       {"name": "deer", "job": "consumer", "diet": "plants", "fact": "Deer eat leaves, twigs, grass and acorns."},
     "fox":        {"name": "red fox", "job": "consumer", "diet": "both", "fact": "Red foxes hunt hares and mice, and eat berries too."},
-    "owl":        {"name": "horned owl", "job": "consumer", "diet": "animals", "fact": "Great horned owls hunt at night. Their soft feathers make no sound."},
+    "owl":        {"name": "horned owl", "job": "consumer", "diet": "animals", "fact": "Great horned owls hunt at night. Their soft feathers make almost no sound."},
     "hawk":       {"name": "hawk", "job": "consumer", "diet": "animals", "fact": "This hawk zips between the trees to catch small birds."},
     "bear":       {"name": "black bear", "job": "consumer", "diet": "both", "fact": "Black bears eat berries, nuts, insects and fish."},
     "wolf":       {"name": "wolf", "job": "consumer", "diet": "animals", "fact": "Wolves live and hunt in family groups called packs."},

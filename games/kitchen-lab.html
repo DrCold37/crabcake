@@ -305,6 +305,7 @@ body{background:#a9e2dc}
   </div>
 </div>
 
+<script src="/js/crab.js?v=3"></script>
 <script>
 // ══════════════════════════════════════════════
 // EXPERIMENT DATA
@@ -348,7 +349,7 @@ const EXPERIMENTS = {
         {id:'wood',e:'🪵',n:'Wood',color:'#8B4513'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'Heating water to 100°C turns it into steam! Molecules move so fast they escape into the air — evaporation!',
+      fact:'Heating water to 100°C makes it boil and turn into steam! Its molecules zoom so fast that they escape into the air.',
       wrongFact:'Not quite! Water + Heat makes steam. The heat makes water molecules move fast enough to escape!' },
 
     { target:{e:'🫓',n:'Dough',color:'#F5E6C8'},
@@ -400,7 +401,7 @@ const EXPERIMENTS = {
         {id:'black',e:'⬛',n:'Black',color:'#333'},
         {id:'orange',e:'🟠',n:'Orange',color:'#FF9040'},
       ],
-      fact:'Blue + Yellow = Green! All the colours you see come from mixing just three primary colours: Red, Blue and Yellow.',
+      fact:'Blue + Yellow = Green! With paint, you can mix lots of colours from just red, blue and yellow.',
       wrongFact:'Not quite! Blue + Yellow makes Green. Those are two of the three primary colours!' },
   ],
 
@@ -415,7 +416,7 @@ const EXPERIMENTS = {
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
         {id:'lemon',e:'🍋',n:'Lemon',color:'#FFE066'},
       ],
-      fact:'Vinegar (acid) + Baking Soda (base) react to produce CO₂ gas — that\'s the fizzing! It\'s a chemical change.',
+      fact:'Vinegar is an acid and baking soda is a base. Together they make a gas called carbon dioxide. That’s the fizzing! It’s a chemical change.',
       wrongFact:'No fizz! You need Vinegar + Baking Soda — an acid meets a base to create CO₂ bubbles!' },
 
     { target:{e:'🟣',n:'Purple',color:'#A66CFF'},
@@ -428,7 +429,7 @@ const EXPERIMENTS = {
         {id:'white',e:'⬜',n:'White',color:'#fff'},
         {id:'black',e:'⬛',n:'Black',color:'#333'},
       ],
-      fact:'Red + Blue = Purple (Violet)! Light and paint mix differently — with paint it\'s called subtractive colour mixing.',
+      fact:'Red + Blue = Purple! Mixing paint is different from mixing light. Red light and green light make yellow!',
       wrongFact:'Keep trying! Red + Blue makes Purple. Mix those primary colours!' },
 
     { target:{e:'🧈',n:'Butter',color:'#FFD93D'},
@@ -441,7 +442,7 @@ const EXPERIMENTS = {
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'Shaking cream breaks apart the fat molecules and clumps them into butter! It\'s a physical change — no new substance created.',
+      fact:'Shaking cream makes tiny drops of fat bump together and stick in clumps. Those clumps are butter! It’s a physical change.',
       wrongFact:'Not quite! Cream + Shake (agitation) makes butter. The mechanical energy breaks fat globules apart!' },
 
     { target:{e:'⚡',n:'Lemon Battery',color:'#FFD93D'},
@@ -454,7 +455,7 @@ const EXPERIMENTS = {
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'Lemon juice (acid) reacts with zinc and copper to move electrons — creating electricity! That\'s an electrochemical cell.',
+      fact:'Lemon juice reacts with the zinc and the copper and pushes tiny electrons along. That makes electricity! You built a battery.',
       wrongFact:'You need Lemon + Zinc Nail + Copper! The acid in lemon juice drives electrons between the two metals.' },
 
     { target:{e:'💎',n:'Crystal',color:'#aef0ff'},
@@ -467,7 +468,7 @@ const EXPERIMENTS = {
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
         {id:'lemon',e:'🍋',n:'Lemon',color:'#FFE066'},
       ],
-      fact:'Hot water dissolves more salt. As it cools, salt comes back out and stacks into crystal shapes — that\'s called crystallisation!',
+      fact:'Hot water can hold more salt. As it cools and dries up, the salt comes back out and stacks into crystals!',
       wrongFact:'Try Salt + Hot Water! When it cools, salt forms beautiful crystal shapes!' },
 
     { target:{e:'🩷',n:'Pink Indicator',color:'#FF9EC4'},
@@ -480,7 +481,7 @@ const EXPERIMENTS = {
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'Red cabbage juice is a natural pH indicator! Add acid (vinegar) and it turns pink. Add base and it turns green!',
+      fact:'Red cabbage juice can tell acids from bases! Add an acid, like vinegar, and it turns pink. Add a base and it turns green!',
       wrongFact:'Try Red Cabbage + Vinegar! Cabbage juice changes colour depending on whether something is an acid or base.' },
   ],
 
@@ -495,7 +496,7 @@ const EXPERIMENTS = {
         {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
       ],
-      fact:'Iron + Oxygen + Water causes oxidation — a slow chemical reaction producing iron oxide (rust). Salt speeds it up!',
+      fact:'Iron, oxygen and water slowly react to make rust. It’s a chemical change, and salt speeds it up!',
       wrongFact:'Rust needs Iron + Oxygen + Water! The iron atoms react with oxygen to form iron oxide.' },
 
     { target:{e:'🍬',n:'Glucose',color:'#FFD93D'},
@@ -508,7 +509,7 @@ const EXPERIMENTS = {
         {id:'nitrogen',e:'🌫️',n:'Nitrogen',color:'#B0E0FF'},
         {id:'soil',e:'🪨',n:'Soil',color:'#8B4513'},
       ],
-      fact:'Plants use Water + CO₂ + Sunlight to make glucose (sugar) and release oxygen. This is photosynthesis — the basis of all life!',
+      fact:'Plants use water, carbon dioxide and sunlight to make their own sugar, and they give off oxygen. It’s called photosynthesis!',
       wrongFact:'Photosynthesis needs Water + CO₂ + Sunlight! Plants use light energy to build sugar molecules.' },
 
     { target:{e:'🟢',n:'Slime',color:'#4ECB71'},
@@ -521,7 +522,7 @@ const EXPERIMENTS = {
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'PVA glue is a polymer (long chains of molecules). Borax cross-links them together — creating a non-Newtonian fluid: slime!',
+      fact:'Glue is made of long, stringy molecules. Borax links them together like a net, and that makes stretchy slime!',
       wrongFact:'Try PVA Glue + Borax! Borax creates cross-links between the glue\'s polymer chains to make slime!' },
 
     { target:{e:'💧',n:'Neutralisation',color:'#6ECBF5'},
@@ -534,7 +535,7 @@ const EXPERIMENTS = {
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
-      fact:'Acid + Base → Salt + Water. The H⁺ from the acid and OH⁻ from the base combine to make water. This is neutralisation!',
+      fact:'An acid and a base cancel each other out. They turn into salt and water! It’s called neutralization.',
       wrongFact:'Try Acid + Base! They neutralise each other — the reaction produces salt and water.' },
 
     { target:{e:'🍾',n:'Fermentation',color:'#A66CFF'},
@@ -547,7 +548,7 @@ const EXPERIMENTS = {
         {id:'flour',e:'🌾',n:'Flour',color:'#F5E6C8'},
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
       ],
-      fact:'Yeast eats sugar and produces CO₂ and ethanol — that\'s fermentation! This is how bread rises and how vinegar is made.',
+      fact:'Yeast is a tiny living thing that eats sugar and makes gas bubbles. That’s how bread gets puffy! It’s called fermentation.',
       wrongFact:'Try Sugar + Yeast! Yeast organisms consume sugar and release carbon dioxide gas as a byproduct.' },
 
     { target:{e:'🔵',n:'Blue Flame',color:'#6ECBF5'},
@@ -560,7 +561,7 @@ const EXPERIMENTS = {
         {id:'nitrogen',e:'🌫️',n:'Nitrogen',color:'#B0E0FF'},
         {id:'hydrogen',e:'⚡',n:'Hydrogen',color:'#FFD93D'},
       ],
-      fact:'Methane + Oxygen = combustion! CH₄ + 2O₂ → CO₂ + 2H₂O + energy. Complete combustion produces a blue flame — very efficient!',
+      fact:'Methane is the gas in many stoves. When it burns with plenty of oxygen, it makes a hot blue flame. Burning is called combustion!',
       wrongFact:'Try Methane + Oxygen! Combustion is a rapid chemical reaction that releases heat and light energy.' },
   ]
 };
@@ -581,6 +582,7 @@ let gameRunning  = false;
 let livesAtExpStart = 3;
 let pipResults   = {}; // expIndex -> lives lost
 let _soundOn     = true;
+Crab.setup({ game: 'kitchen', muted: () => !_soundOn });
 let audioCtx     = null;
 
 const MAX_SLOTS = 3;
@@ -627,6 +629,7 @@ function getAudio(){
 }
 function toggleSound(){
   _soundOn=!_soundOn;
+  if (!_soundOn) Crab.hush();
   const btn=document.getElementById('soundToggleBtn');
   if(btn){btn.querySelector('.hud-btn-icon').textContent=_soundOn?'🔊':'🔇';
           btn.querySelector('.hud-btn-label').textContent=_soundOn?'Sound':'Muted';}
@@ -921,6 +924,7 @@ function showLevelUp(from, to) {
   const text = document.getElementById('levelUpText');
   if (!overlay || !text) return;
   text.textContent = `${label} unlocked!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   if (typeof spawnConfetti === 'function') spawnConfetti();
   try {
@@ -978,6 +982,7 @@ function showBandMastery() {
                   : resolvedBandG === 'band_2' ? 'Ages 6–8'
                   : 'Ages 8–10';
   text.textContent = `${bandLabel} Mastered!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   // Big confetti
   if (typeof spawnConfetti === 'function') {
@@ -1283,6 +1288,7 @@ function startGame(){
   buildProgressPips();
   updateMasteryVisual();
   updateHUD();
+  Crab.hello();
   loadExperiment();
 }
 
@@ -1347,6 +1353,7 @@ function loadExperiment(){
   _hintUsed=false;
   const hb=document.getElementById('hintBtn');
   if(hb){hb.disabled=false;hb.textContent='💡 Hint';}
+  Crab.say(['Mix the right things to make this!', currentExp.target.n + '!']);
 
   updatePips();
 }
@@ -1507,6 +1514,7 @@ function selectIngredient(id,btn){
   selected.push(id);
   btn.classList.add('selected','used');
   playSound('tap');
+  Crab.say(currentExp.ingredients.find(x=>x.id===id).n + '!');
 
   updateSlots();
   fillBeaker();
@@ -1543,6 +1551,7 @@ function _highlightHint(id,ing,prefix){
   document.getElementById('hintToastText').textContent=`${prefix} ${ing.e} ${ing.n}!`;
   t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),4000);
+  Crab.say(['Try adding this one!', ing.n + '!']);
 }
 
 function showHint(){
@@ -1825,11 +1834,13 @@ function showResult(correct,outOfLives){
 
   // Hint box — wrong only
   const hintBox=document.getElementById('hintBox');
+  let hintName='';
   if(!correct){
     const allCorrect=currentExp.correct;
     const hintId=allCorrect[Math.floor(Math.random()*allCorrect.length)];
     const hintIng=currentExp.ingredients.find(x=>x.id===hintId);
     if(hintIng){
+      hintName=hintIng.n;
       document.getElementById('hintBoxText').textContent=
         'Try using '+hintIng.e+' '+hintIng.n+' next time — it\'s one of the ingredients needed to make '+currentExp.target.e+' '+currentExp.target.n+'!';
     }
@@ -1837,6 +1848,10 @@ function showResult(correct,outOfLives){
   } else {
     hintBox.style.display='none';
   }
+
+  // Read the whole card: the result, then the fact or the hint. A quiz question follows below.
+  const lines=correct?['Correct!',currentExp.target.n+'!',{fact:currentExp.fact}]
+    :[outOfLives?'Game over!':'Oops!','Next time, try this one!',hintName+'!'];
 
   const nextBtn=document.querySelector('#resultOverlay .btn-next');
   if(outOfLives){
@@ -1867,6 +1882,7 @@ function showResult(correct,outOfLives){
       `<button class="qz-opt" onclick="answerQuiz(this,${o===q.answer})">${o}</button>`
     ).join('');
     document.getElementById('quizCard').style.display='';
+    lines.push('Quiz time!', q.prompt, ...opts);
   } else {
     nextBtn.textContent=correct?'Next Experiment →':'Next →';
     nextBtn.disabled=false;
@@ -1875,10 +1891,14 @@ function showResult(correct,outOfLives){
   }
 
   overlay.classList.remove('hidden');
+  if(correct)Crab.visit('cheer',lines[0],{quick:true});
+  Crab.say(correct?lines.slice(1):lines);
 }
 
 function answerQuiz(btn, correct) {
   // Lock all options
+  if (correct) Crab.right();
+  else Crab.say(['Not quite. The answer is this one!', document.querySelector('.qz-opt[onclick*="true"]').textContent]);
   document.querySelectorAll('.qz-opt').forEach(o => {
     o.classList.add(o === btn ? (correct ? 'qz-correct' : 'qz-wrong') : 'qz-muted');
   });
@@ -1903,6 +1923,7 @@ function answerQuiz(btn, correct) {
 
 function nextExperiment(){
   document.getElementById('resultOverlay').classList.add('hidden');
+  Crab.hush();
   // Record result for this experiment if not already set
   if(pipResults[expIndex]===undefined){
     pipResults[expIndex]=livesAtExpStart-lives;
@@ -1925,6 +1946,7 @@ function endGame(){
   const pct=score/total;
   const stars=pct===1?'⭐⭐⭐':pct>=.67?'⭐⭐':pct>=.34?'⭐':'';
   document.getElementById('endTitle').textContent=pct===1?'Perfect Lab! 🎉':pct>=.5?'Great Science!':'Keep Experimenting!';
+  Crab.visit('cheer', document.getElementById('endTitle').textContent);
   document.getElementById('endScore').textContent=`${score} / ${total} experiments correct`;
   document.getElementById('endStars').textContent=stars;
 
