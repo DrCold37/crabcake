@@ -59,6 +59,85 @@
       "engine": "phaser3",
       "multi_file": true,
       "extra_files": []
+    },
+    {
+      "game_id": "shape-train",
+      "display_name": { "en": "Shape Train", "fr": "Train des formes" },
+      "file": "shape-train.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["shape-train/"]
+    },
+    {
+      "game_id": "bandstand-bop",
+      "display_name": { "en": "Bandstand Bop", "fr": "Le kiosque en musique" },
+      "file": "bandstand-bop.html",
+      "subjects": ["arts"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["bandstand-bop/"]
+    },
+    {
+      "game_id": "habitat-heroes",
+      "display_name": { "en": "Habitat Heroes", "fr": "Héros des habitats" },
+      "file": "habitat-heroes.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "habitat-heroes.json",
+      "data_type": "question_sets"
+    },
+    {
+      "game_id": "treasure-code",
+      "display_name": { "en": "Treasure Code", "fr": "Le code au trésor" },
+      "file": "treasure-code.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "treasure-code.json",
+      "data_type": "levels",
+      "extra_files": ["treasure-code.js", "treasure-code-engine.js"]
+    },
+    {
+      "game_id": "town-mysteries",
+      "display_name": { "en": "Town Mysteries", "fr": "Mystères en ville" },
+      "file": "town-mysteries.html",
+      "subjects": ["social_studies", "literacy"],
+      "bands": ["band_3"],
+      "data_file": "community-builder-questions.json",
+      "data_type": "question_sets",
+      "extra_files": ["town-mysteries.js", "data/town-mysteries.json"]
+    },
+    {
+      "game_id": "town-rescue",
+      "display_name": { "en": "Town Rescue", "fr": "Au secours de la ville" },
+      "file": "town-rescue.html",
+      "subjects": ["social_studies"],
+      "bands": ["band_1", "band_2"],
+      "data_file": "town-rescue.json",
+      "data_type": "question_sets",
+      "extra_files": ["town-rescue.js"]
+    },
+    {
+      "game_id": "sand-dollar-shop",
+      "display_name": { "en": "Sand Dollar Shop", "fr": "La boutique du dollar des sables" },
+      "file": "sand-dollar-shop.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["sand-dollar-shop/"]
+    },
+    {
+      "game_id": "canada-quest",
+      "display_name": { "en": "Canada Quest", "fr": "À la découverte du Canada" },
+      "file": "canada-quest.html",
+      "subjects": ["social_studies"],
+      "bands": ["band_3"],
+      "data_file": "canada-quest.json",
+      "data_type": "question_sets",
+      "extra_files": ["canada-quest.js", "data/canada-map.json"]
     }
   ]
 }

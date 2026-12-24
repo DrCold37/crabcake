@@ -1,0 +1,814 @@
+{
+  "game_id": "town-rescue",
+  "version": "1.0",
+  "description": "Emergencies for Town Rescue. \"also\" lists other helpers who are a fair answer. Pictures are assets/clay/rescue/<id>-before.webp and -after.webp; voice lines are assets/town-rescue/voice/.",
+  "helpers": {
+    "busdriver": {
+      "name": "Bus Driver Ben",
+      "place": "Bus Stop",
+      "hint": "Look for someone who drives lots of people around town.",
+      "job": "I drive people where they need to go.",
+      "talk": [
+        5,
+        25,
+        0.7321
+      ],
+      "cheer": [
+        5,
+        25,
+        0.8544,
+        102.0,
+        -0.8,
+        -50.0
+      ]
+    },
+    "firefighter": {
+      "name": "Firefighter Frank",
+      "place": "Fire Station",
+      "hint": "Look for someone with a hose, a long ladder and a red truck.",
+      "job": "I put out fires and rescue people from high places.",
+      "talk": [
+        5,
+        25,
+        0.7464
+      ],
+      "cheer": [
+        5,
+        25,
+        0.7765,
+        103.1,
+        -1.6,
+        -50.0
+      ]
+    },
+    "police": {
+      "name": "Officer Oakley",
+      "place": "Police Station",
+      "hint": "Look for someone who keeps everyone safe on the streets.",
+      "job": "I keep people safe and help on the roads.",
+      "talk": [
+        5,
+        25,
+        0.6464
+      ],
+      "cheer": [
+        5,
+        25,
+        0.8104,
+        105.1,
+        -2.7,
+        -50.7
+      ]
+    },
+    "doctor": {
+      "name": "Doctor Dan",
+      "place": "Hospital",
+      "hint": "Look for someone who helps people feel better.",
+      "job": "I help people who are sick or hurt.",
+      "talk": [
+        5,
+        25,
+        0.6679
+      ],
+      "cheer": [
+        5,
+        25,
+        0.6346,
+        101.6,
+        -0.8,
+        -50.0
+      ]
+    },
+    "mailcarrier": {
+      "name": "Mail Carrier Mo",
+      "place": "Post Office",
+      "hint": "Look for someone who carries letters and packages.",
+      "job": "I bring letters and packages to every home.",
+      "talk": [
+        5,
+        25,
+        0.8071
+      ],
+      "cheer": [
+        5,
+        25,
+        0.7719,
+        102.7,
+        -1.2,
+        -50.2
+      ]
+    },
+    "librarian": {
+      "name": "Librarian Lily",
+      "place": "Library",
+      "hint": "Look for a quiet place full of stories.",
+      "job": "I help people find books to borrow.",
+      "talk": [
+        5,
+        25,
+        0.7214
+      ],
+      "cheer": [
+        5,
+        25,
+        0.6655,
+        116.1,
+        -7.8,
+        -49.7
+      ]
+    },
+    "farmer": {
+      "name": "Farmer Felix",
+      "place": "Farmers Market",
+      "hint": "Look for someone who grows our food.",
+      "job": "I grow fruit and vegetables for the town.",
+      "talk": [
+        5,
+        25,
+        0.8393
+      ],
+      "cheer": [
+        5,
+        25,
+        0.9237,
+        102.3,
+        -1.2,
+        -49.6
+      ]
+    },
+    "chef": {
+      "name": "Chef Charlie",
+      "place": "Pizza Shop",
+      "hint": "Look for someone who cooks for other people.",
+      "job": "I cook yummy meals for everyone.",
+      "talk": [
+        5,
+        25,
+        0.6929
+      ],
+      "cheer": [
+        5,
+        25,
+        0.8377,
+        103.5,
+        -1.6,
+        -50.5
+      ]
+    },
+    "teacher": {
+      "name": "Teacher Miss T",
+      "place": "School",
+      "hint": "Look for someone who helps children learn.",
+      "job": "I help children learn new things.",
+      "talk": [
+        5,
+        25,
+        0.7107
+      ],
+      "cheer": [
+        5,
+        25,
+        0.7231,
+        101.6,
+        -0.8,
+        -50.0
+      ]
+    },
+    "vet": {
+      "name": "Vet Vivian",
+      "place": "Vet Clinic",
+      "hint": "Look for a doctor who takes care of animals.",
+      "job": "I help animals that are sick or hurt.",
+      "talk": [
+        5,
+        25,
+        0.5571
+      ],
+      "cheer": [
+        5,
+        25,
+        0.659,
+        102.0,
+        -0.8,
+        -49.4
+      ]
+    },
+    "mechanic": {
+      "name": "Mechanic Max",
+      "place": "Auto Shop",
+      "hint": "Look for someone with a wrench who fixes engines.",
+      "job": "I fix cars, trucks and machines.",
+      "talk": [
+        5,
+        25,
+        0.9607
+      ],
+      "cheer": [
+        5,
+        25,
+        0.792,
+        107.0,
+        -3.5,
+        -50.0
+      ]
+    },
+    "construction": {
+      "name": "Builder Blake",
+      "place": "Construction Site",
+      "hint": "Look for someone in a hard hat who builds and repairs.",
+      "job": "I build things and fix buildings and roads.",
+      "talk": [
+        5,
+        25,
+        0.7536
+      ],
+      "cheer": [
+        5,
+        25,
+        0.7778,
+        102.0,
+        -1.2,
+        -50.0
+      ]
+    }
+  },
+  "levels": {
+    "sk": {
+      "crises_per_session": 10,
+      "crises": [
+        {
+          "id": "fc_sk_01",
+          "text": "Uh oh! A kitten is stuck in a tree! Who should we call to help?",
+          "steps": [
+            {
+              "target": "firefighter"
+            }
+          ],
+          "done": "Safe and sound! Firefighters have tall ladders to reach high places.",
+          "hint": "They rescue people AND animals!"
+        },
+        {
+          "id": "fc_sk_02",
+          "text": "The traffic light stopped working and cars are confused! Who should come help?",
+          "steps": [
+            {
+              "target": "police"
+            }
+          ],
+          "done": "Traffic is moving again! Police officers can direct cars with their hands.",
+          "hint": "They keep the roads safe!"
+        },
+        {
+          "id": "fc_sk_03",
+          "text": "A grandma has a really bad cough and needs medicine! Where should she go?",
+          "steps": [
+            {
+              "target": "doctor"
+            }
+          ],
+          "done": "Grandma feels better! Doctors find out why we feel sick and choose the right medicine.",
+          "hint": "Doctors work here!"
+        },
+        {
+          "id": "fc_sk_04",
+          "text": "The town needs a new playground! Who can build it?",
+          "steps": [
+            {
+              "target": "construction"
+            }
+          ],
+          "done": "What a great playground! Builders follow a plan, so everything is strong and safe.",
+          "hint": "They build things for the town!"
+        },
+        {
+          "id": "fc_sk_05",
+          "text": "It's pizza day! Where is the pizza being made?",
+          "steps": [
+            {
+              "target": "chef"
+            }
+          ],
+          "done": "Yum! Chefs mix, bake and cook food for lots of people.",
+          "hint": "Look for the place that cooks food!"
+        },
+        {
+          "id": "fc_sk_06",
+          "text": "Mom ordered a special birthday present online! Who will bring it to her door?",
+          "steps": [
+            {
+              "target": "mailcarrier"
+            }
+          ],
+          "done": "Special delivery! Mail carriers read the address to find the right house.",
+          "hint": "They deliver letters and packages!"
+        },
+        {
+          "id": "fc_sk_07",
+          "text": "The farmer grew way too many apples! Where should he sell them?",
+          "steps": [
+            {
+              "target": "farmer"
+            }
+          ],
+          "done": "Fresh apples for everyone! At a farmers market you can meet the person who grew your food.",
+          "hint": "Fresh food is sold here!"
+        },
+        {
+          "id": "fc_sk_08",
+          "text": "The class hamster is not eating and looks sad. Where should the teacher take it?",
+          "steps": [
+            {
+              "target": "vet"
+            }
+          ],
+          "done": "The hamster is hungry again! Vets are doctors for animals.",
+          "hint": "Animals get help here!"
+        },
+        {
+          "id": "fc_sk_09",
+          "text": "The school bus is making a weird noise! Who should look at it?",
+          "steps": [
+            {
+              "target": "mechanic"
+            }
+          ],
+          "done": "The bus sounds great! Mechanics listen for strange noises to find out what is wrong.",
+          "hint": "They fix cars and trucks!"
+        },
+        {
+          "id": "fc_sk_10",
+          "text": "It's reading week! The kids want to borrow some new books! Where should they go?",
+          "steps": [
+            {
+              "target": "librarian"
+            }
+          ],
+          "done": "Happy reading! You can borrow library books for free, then bring them back.",
+          "hint": "You can borrow books here for free!"
+        },
+        {
+          "id": "fc_sk_11",
+          "text": "The school bell just rang! Where do the kids go to learn?",
+          "steps": [
+            {
+              "target": "teacher"
+            }
+          ],
+          "done": "Class is starting! Teachers help us learn something new every day.",
+          "hint": "The teacher works here!"
+        },
+        {
+          "id": "fc_sk_12",
+          "text": "It's field trip day! The kids need a ride to the museum! Who drives them?",
+          "steps": [
+            {
+              "target": "busdriver"
+            }
+          ],
+          "done": "All aboard! Bus drivers check that everyone is sitting down before they go.",
+          "hint": "They drive a big vehicle with lots of seats!"
+        }
+      ]
+    },
+    "grade_1": {
+      "crises_per_session": 10,
+      "crises": [
+        {
+          "id": "cr_g1_01",
+          "text": "A kid fell off their bike and scraped their knee! Who can help?",
+          "steps": [
+            {
+              "target": "doctor"
+            }
+          ],
+          "done": "All patched up! Doctors clean a scrape first, so germs stay out."
+        },
+        {
+          "id": "cr_g1_02",
+          "text": "There's a kitten stuck on a roof! Who should we call?",
+          "steps": [
+            {
+              "target": "firefighter"
+            }
+          ],
+          "done": "The kitten is down! Firefighters train every day so they can climb safely."
+        },
+        {
+          "id": "cr_g1_03",
+          "text": "The classroom lights stopped working! Who can fix them?",
+          "steps": [
+            {
+              "target": "construction"
+            }
+          ],
+          "done": "Lights on! Builders and electricians keep the inside of buildings working too."
+        },
+        {
+          "id": "cr_g1_04",
+          "text": "Someone's dog is limping and looks hurt. Where should they go?",
+          "steps": [
+            {
+              "target": "vet"
+            }
+          ],
+          "done": "Good dog! Vets check an animal carefully, because pets can't tell us where it hurts."
+        },
+        {
+          "id": "cr_g1_05",
+          "text": "The family needs groceries for dinner tonight! Where should they go?",
+          "steps": [
+            {
+              "target": "farmer"
+            }
+          ],
+          "done": "Dinner is sorted! Farmers grow the food that ends up on our plates."
+        },
+        {
+          "id": "cr_g1_06",
+          "text": "There's a letter that needs to get to grandma's house! Who delivers it?",
+          "steps": [
+            {
+              "target": "mailcarrier"
+            }
+          ],
+          "done": "Grandma got her letter! A letter needs an address and a stamp to get there."
+        },
+        {
+          "id": "cr_g1_07",
+          "text": "The kids need a ride home from school! Who drives them?",
+          "steps": [
+            {
+              "target": "busdriver"
+            }
+          ],
+          "done": "Home in time for a snack! One bus can carry a lot of children, so there are fewer cars on the road."
+        },
+        {
+          "id": "cr_g1_08",
+          "text": "The family wants to eat out tonight but doesn't want to cook! Where can they go?",
+          "steps": [
+            {
+              "target": "chef"
+            }
+          ],
+          "done": "Delicious! Chefs wash their hands and keep their kitchens very clean."
+        },
+        {
+          "id": "cr_g1_09",
+          "text": "Someone found a wallet on the sidewalk! Who should they give it to?",
+          "steps": [
+            {
+              "target": "police"
+            }
+          ],
+          "done": "What an honest thing to do! Police officers help lost things get back to their owners."
+        },
+        {
+          "id": "cr_g1_10",
+          "text": "The kids want to hear a story but they don't have any books! Where should they go?",
+          "steps": [
+            {
+              "target": "librarian"
+            }
+          ],
+          "done": "Story time! Librarians know just the right book for every reader."
+        },
+        {
+          "id": "cr_g1_11",
+          "text": "The school bell is about to ring! Who is waiting to teach the class?",
+          "steps": [
+            {
+              "target": "teacher"
+            }
+          ],
+          "done": "Good morning, class! Teachers plan lessons before the children arrive."
+        },
+        {
+          "id": "cr_g1_12",
+          "text": "The car won't start and the family needs to get to work! Who can fix it?",
+          "steps": [
+            {
+              "target": "mechanic"
+            }
+          ],
+          "done": "Vroom! Mechanics use special tools to fix engines."
+        },
+        {
+          "id": "cr_g1_13",
+          "text": "There's smoke coming from the bakery! Who should we call right away?",
+          "steps": [
+            {
+              "target": "firefighter"
+            }
+          ],
+          "done": "The fire is out! If you see smoke, get outside first, then call 9-1-1."
+        },
+        {
+          "id": "cr_g1_14",
+          "text": "A new family just moved in and needs to find a doctor! Where should they go?",
+          "steps": [
+            {
+              "target": "doctor"
+            }
+          ],
+          "done": "Welcome to town! Doctors also give checkups when you feel well."
+        },
+        {
+          "id": "cr_g1_15",
+          "text": "The sidewalk is cracked and someone might trip! Who can fix it?",
+          "steps": [
+            {
+              "target": "construction"
+            }
+          ],
+          "done": "Smooth again! Builders put up cones so nobody gets hurt while they work."
+        }
+      ]
+    },
+    "grade_2": {
+      "crises_per_session": 8,
+      "crises": [
+        {
+          "id": "cr_g2_01",
+          "text": "There's been a car accident on Main Street! Nobody is hurt, but the road is blocked.",
+          "steps": [
+            {
+              "prompt": "Who should we call to check on everyone and direct traffic?",
+              "target": "police"
+            },
+            {
+              "prompt": "The car won't start now. Who can help tow it away?",
+              "target": "mechanic"
+            }
+          ],
+          "done": "The road is clear! Two helpers worked as a team."
+        },
+        {
+          "id": "cr_g2_02",
+          "text": "A big storm knocked a tree onto the road! Buses can't get through.",
+          "steps": [
+            {
+              "prompt": "Who can come clear the tree from the road?",
+              "target": "construction",
+              "also": [
+                "firefighter"
+              ]
+            },
+            {
+              "prompt": "The buses are running late now. Who should let the families know?",
+              "target": "busdriver",
+              "also": [
+                "teacher"
+              ]
+            }
+          ],
+          "done": "The buses are rolling! When something goes wrong, telling people early is a big help."
+        },
+        {
+          "id": "cr_g2_03",
+          "text": "The pizza shop's oven broke, and there's a birthday party order due!",
+          "steps": [
+            {
+              "prompt": "Who can come fix the oven?",
+              "target": "mechanic",
+              "also": [
+                "construction"
+              ]
+            },
+            {
+              "prompt": "While it's being fixed, who should call the birthday family to let them know?",
+              "target": "chef"
+            }
+          ],
+          "done": "The party is saved! Good helpers tell people when they are running late."
+        },
+        {
+          "id": "cr_g2_04",
+          "text": "A dog ran away from home and was found near the school!",
+          "steps": [
+            {
+              "prompt": "Where should the dog go to get checked and make sure it's healthy?",
+              "target": "vet"
+            },
+            {
+              "prompt": "Who can help find the dog's owner?",
+              "target": "police"
+            }
+          ],
+          "done": "Home at last! A tag with a phone number helps a lost pet get home."
+        },
+        {
+          "id": "cr_g2_05",
+          "text": "There's a small kitchen fire at the pizza shop!",
+          "steps": [
+            {
+              "prompt": "Who should we call first to put out the fire?",
+              "target": "firefighter"
+            },
+            {
+              "prompt": "The cook got a small burn on their hand. Where should they go?",
+              "target": "doctor"
+            }
+          ],
+          "done": "Everyone is safe! For a small burn, tell a grown-up and run cool water over it."
+        },
+        {
+          "id": "cr_g2_06",
+          "text": "The school roof is leaking after heavy rain!",
+          "steps": [
+            {
+              "prompt": "Who can come fix the leaking roof?",
+              "target": "construction"
+            },
+            {
+              "prompt": "The kids want to read while it's being fixed. Where should they go?",
+              "target": "librarian"
+            }
+          ],
+          "done": "Dry and cosy! Libraries are a place for the whole community to share."
+        },
+        {
+          "id": "cr_g2_07",
+          "text": "The town festival is tomorrow, but the park isn't ready!",
+          "steps": [
+            {
+              "prompt": "Who can build the stage for the festival?",
+              "target": "construction"
+            },
+            {
+              "prompt": "Who should cook the food for the festival?",
+              "target": "chef"
+            }
+          ],
+          "done": "Let's celebrate! It takes many helpers to make a festival."
+        },
+        {
+          "id": "cr_g2_08",
+          "text": "An ambulance is stuck in traffic trying to get to the hospital!",
+          "steps": [
+            {
+              "prompt": "Who should direct traffic to clear the way?",
+              "target": "police"
+            },
+            {
+              "prompt": "Where does the ambulance need to go?",
+              "target": "doctor"
+            }
+          ],
+          "done": "Made it! When drivers hear a siren, they pull over and stop."
+        },
+        {
+          "id": "cr_g2_09",
+          "text": "A big shipment of books arrived, but the library door is jammed!",
+          "steps": [
+            {
+              "prompt": "Who can come fix the jammed door?",
+              "target": "construction",
+              "also": [
+                "mechanic"
+              ]
+            },
+            {
+              "prompt": "Who is excited to put the new books on the shelves?",
+              "target": "librarian"
+            }
+          ],
+          "done": "So many new books! Everyone in town can share them."
+        },
+        {
+          "id": "cr_g2_10",
+          "text": "It's the first day of school, but the bus broke down!",
+          "steps": [
+            {
+              "prompt": "Who can come fix the bus?",
+              "target": "mechanic"
+            },
+            {
+              "prompt": "Who needs to know the bus will be late?",
+              "target": "teacher",
+              "also": [
+                "busdriver"
+              ]
+            }
+          ],
+          "done": "Right on time for story hour! The teacher kept everyone's spot ready."
+        },
+        {
+          "id": "cr_g2_11",
+          "text": "A truck full of vegetables tipped over on the road! The market has nothing to sell.",
+          "steps": [
+            {
+              "prompt": "Who grows vegetables and can bring some more?",
+              "target": "farmer"
+            }
+          ],
+          "done": "The market is full again! Our food travels from the farm to the town."
+        },
+        {
+          "id": "cr_g2_12",
+          "text": "A package got delivered to the wrong house!",
+          "steps": [
+            {
+              "prompt": "Who should sort it out?",
+              "target": "mailcarrier"
+            }
+          ],
+          "done": "Right house this time! Checking the number on the door helps."
+        },
+        {
+          "id": "cr_g2_13",
+          "text": "The school crossing guard is sick today!",
+          "steps": [
+            {
+              "prompt": "Who can help the kids cross the road safely?",
+              "target": "police"
+            }
+          ],
+          "done": "Everyone is across! Stop, look both ways, and listen before you cross."
+        },
+        {
+          "id": "tr_g2_14",
+          "text": "A baby duck fell into a deep drain and can't get out!",
+          "steps": [
+            {
+              "prompt": "Who has the tools to lift the heavy cover and reach the duckling?",
+              "target": "firefighter",
+              "also": [
+                "construction"
+              ]
+            },
+            {
+              "prompt": "The duckling is cold and tired. Who should look after it?",
+              "target": "vet"
+            }
+          ],
+          "done": "Quack! The duckling is back with its mom."
+        },
+        {
+          "id": "tr_g2_15",
+          "text": "The school garden has no vegetables, and the class wants to grow some!",
+          "steps": [
+            {
+              "prompt": "Who knows how to plant seeds and grow food?",
+              "target": "farmer"
+            },
+            {
+              "prompt": "Who will help the children write down what they see each week?",
+              "target": "teacher"
+            }
+          ],
+          "done": "Look at them grow! Plants need sun, water and soil."
+        },
+        {
+          "id": "tr_g2_16",
+          "text": "Heavy snow has covered the road, and the mail can't get through!",
+          "steps": [
+            {
+              "prompt": "Who can clear the road with a big machine?",
+              "target": "construction"
+            },
+            {
+              "prompt": "Now the road is open! Who can bring everyone their letters?",
+              "target": "mailcarrier"
+            }
+          ],
+          "done": "The mail is here! Some helpers make it possible for others to do their jobs."
+        },
+        {
+          "id": "tr_g2_17",
+          "text": "A visitor is lost and wants to learn about our town!",
+          "steps": [
+            {
+              "prompt": "Who can help someone who is lost find their way?",
+              "target": "police",
+              "also": [
+                "busdriver",
+                "librarian"
+              ]
+            },
+            {
+              "prompt": "Where can the visitor find books and maps about the town?",
+              "target": "librarian"
+            }
+          ],
+          "done": "Now the visitor knows the way! A library has maps, books and people who can help."
+        },
+        {
+          "id": "tr_g2_18",
+          "text": "The class is going on a trip to the farm, and everyone will need lunch!",
+          "steps": [
+            {
+              "prompt": "Who can drive the whole class there?",
+              "target": "busdriver"
+            },
+            {
+              "prompt": "Who can make lunch for so many children?",
+              "target": "chef"
+            }
+          ],
+          "done": "Best trip ever! A bus and a picnic took planning and teamwork."
+        }
+      ]
+    }
+  }
+}

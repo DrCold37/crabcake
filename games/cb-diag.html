@@ -31,7 +31,7 @@
 
   <h2>1. CDN / External Scripts</h2>
   <div class="test" id="t-phaser">
-    <div><div class="label">Phaser 3.80.1 (CDN)</div><div class="url">https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js</div></div>
+    <div><div class="label">Phaser 3.80.1</div><div class="url">/js/vendor/phaser-3.80.1.min.js</div></div>
     <span class="status wait" id="s-phaser">waiting</span>
   </div>
 
@@ -249,7 +249,7 @@ async function runTests() {
 
   // 1. Phaser CDN
   total++;
-  const phaserOk = await testScript('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js', 'phaser', 'Phaser');
+  const phaserOk = await testScript('/js/vendor/phaser-3.80.1.min.js', 'phaser', 'Phaser');
   if (!phaserOk) failures++;
 
   // 2. Game JS

@@ -1,0 +1,465 @@
+/* Captain Crabcake the crab: the voice of every game, and the friend who pops up while you play.
+   His small, brainy sidekick Finley the fish swims in to read the fun facts and calls him Captain.
+
+   Crab.setup({ game, muted, playing, seat })   once per page, before anything else.
+                                       seat: where the page shows him already: his <img>, a function
+                                       that finds it, or a function returning true when the page
+                                       animates him itself (it can listen for 'crabtalk')
+              { lines, voice, v }      for a game with its own things to say: lines { hello, silly: [] },
+                                       and voice, the name of its own folder in /assets/crab-voice/ and
+                                       /assets/sidekick-voice/, each with a lines.json and the clips.
+                                       Raise v when a lines.json changes
+   Crab.say(text | [texts], opts)      read it aloud. Resolves true at the end, false if cut off
+   { fact: text }                      a text in say(): the sidekick pops up and reads this one
+   Crab.quick(text | [texts])          a short cheer that the next say() waits for
+   Crab.right() .wrong() .win() .hello()   what just happened; he decides how to react
+   Crab.visit(move, text)              pop up: 'cheer', 'silly' or 'talk'
+   Crab.hush()                         stop talking
+   'crabreact' on document             detail 'right', 'wrong', 'win' or 'hello', also when the sound is off
+
+   Lines are looked up by their text in /assets/crab-voice/lines.json. A line without a
+   recording stays silent: he never borrows the device's voice. The sidekick's lines and
+   recordings are in /assets/sidekick-voice/. New text needs a new
+   recording, see docs/crab-voice.md. */
+const Crab = (() => {
+  'use strict';
+  const VOICE = '/assets/crab-voice/', ART = '/assets/clay/crab/';
+  const FACTS = '/assets/sidekick-voice/', PAL_ART = '/assets/clay/sidekick/';
+  const LINES_URL = VOICE + 'lines.json?v=3', FACTS_URL = FACTS + 'lines.json?v=2';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Things he says in every game */
+  const TALK = {
+    right: ['Great job!', 'You got it!', 'Awesome!', 'That’s right!', 'Way to go!', 'Super!', 'Claw-some!', 'High claw!', 'Woo-hoo!', 'Great thinking!', 'Clever claws!', 'Snip snap, perfect!'],
+    wrong: ['Nice try! Have another go.', 'Oops! That’s okay.', 'So close! Try again.', 'Hmm, not that one.', 'Even crabs make mistakes.', 'Keep going, you can do it!'],
+    win: ['You did it! Happy crab dance!', 'Hooray! You are a superstar!', 'Wow! That was amazing!', 'High claws all around!'],
+    idle: ['Psst! I’m right here if you need me.', 'Take your time. No rush!', 'Hmm, what should we do next?', 'I believe in you!', 'You’ve got this, friend!', 'Tickle tickle! Oh, that’s just my own claw.', 'Captain Crabcake, at your service!', 'Captain’s orders: have fun!', 'I’m the captain. I’m in charge. I think!'],
+    ahoy: ['Ahoy! I’m Captain Crabcake!', 'Ahoy there! Captain Crabcake here!'],
+    over: ['Over to you, Finley!', 'What do you think, Finley?', 'Finley knows all about this one!']
+  };
+  /* What Finley says before a fact, and when the captain hands over */
+  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!', 'I read about this one, Captain!', 'This is my favourite part, Captain!'], aye: 'Aye aye, Captain!' };
+  /* And what he says in each game: hello when it starts, silly when he drops by */
+  const GAMES = {
+    math: { hello: 'Snorkel on! Let’s dive for numbers!', silly: ['Glub glub! Numbers are fun!', 'I can count to ten. I have ten legs!', 'Did a fish just wink at me?'] },
+    tubes: { hello: 'Let’s sort some colours!', silly: ['Red is the best colour. I’m not biased!', 'Ooh, so squishy!', 'One colour in each tube. Easy peasy!'] },
+    jungle: { hello: 'Welcome to the jungle! Let’s build some words!', silly: ['Do you like my jungle hat?', 'Was that a monkey? Or my tummy?', 'Words, words, wonderful words!'] },
+    kitchen: { hello: 'Aprons on! Let’s do some science!', silly: ['Something smells yummy! Is it me?', 'Science is like cooking. But don’t lick it!', 'Stir, stir, stir!'] },
+    witch: { hello: 'Hocus pocus! Let’s brew something strange!', silly: ['Bubble, bubble, wiggle and giggle!', 'Abra-crab-dabra!', 'I hope nobody turns me into a frog.'] },
+    town: { hello: 'Hello, neighbour! Let’s explore the town!', silly: ['What a lovely day in town!', 'Everybody here has a job. Mine is being a crab!', 'Do you like my mayor hat?'] },
+    train: { hello: 'All aboard the Shape Train!', silly: ['Choo choo! I love trains!', 'Tickets, please! Just kidding.', 'What shape am I? Crab shape!'] },
+    habitat: { hello: 'Hello, explorer! Let’s help some animals!', silly: ['Shh! I think I heard something.', 'Every animal needs a home. Mine is right here with you!', 'I look very wild in this hat.'] },
+    mystery: { hello: 'Detective Captain Crabcake here. Let’s crack this case!', silly: ['I smell a clue. Or is that cheese?', 'Hmm, very suspicious!', 'Nothing gets past these claws.'] },
+    rescue: { hello: 'Rescue team, ready! Let’s help the town!', silly: ['Crab to base! All clear!', 'Heroes help each other.', 'I’m listening for the next call.'] }
+  };
+
+  let game = 'math', muted = () => false, seat = () => null;
+  let clips = null, facts = null, loading = null, own = '';
+  const missing = new Set();
+
+  /* ---------- words ---------- */
+  const key = t => String(t).replace(/<[^>]*>/g, ' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u200D\uFE0F]/gu, ' ')
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+  /* The recordings for a text, as [{ pal, src }]: the whole text if it was recorded in one go,
+     otherwise its sentences */
+  function find(text) {
+    const pal = !!text.fact, k = key(pal ? text.fact : text), book = pal ? facts : clips;
+    const file = t => ({ pal, src: book[t] });
+    if (!/[\p{L}\d]/u.test(k)) return []; // nothing to say in a full stop
+    if (book[k]) return [file(k)];
+    const parts = k.match(/.+?[.!?…]+["')]*(?=\s|$)|.+$/g).map(s => s.trim()).filter(Boolean), out = [];
+    for (let i = 0; i < parts.length;) {
+      let n = parts.length;
+      while (n > i && !book[parts.slice(i, n).join(' ')]) n--;
+      if (n === i) { missing.add(parts[i]); i++; } else { out.push(file(parts.slice(i, n).join(' '))); i = n; }
+    }
+    return out;
+  }
+  /* A list of recordings as { text: address }. A game's own list goes on top of the shared one. */
+  const book = async (shared, extra) => {
+    const all = {};
+    for (const url of [shared, extra].filter(Boolean)) {
+      const r = await fetch(url);
+      if (!r.ok) { if (url === extra) continue; throw new Error(r.status); }
+      const dir = url.slice(0, url.lastIndexOf('/') + 1);
+      Object.entries(await r.json()).forEach(([k, id]) => { all[k] = dir + id + '.mp3'; });
+    }
+    return all;
+  };
+  function load() {
+    return loading = loading || Promise.all([
+      book(LINES_URL, own && VOICE + own).then(d => { clips = d; }).catch(() => { clips = {}; loading = null; }),
+      book(FACTS_URL, own && FACTS + own).then(d => { facts = d; }).catch(() => { facts = {}; loading = null; })
+    ]);
+  }
+
+  /* ---------- voice ---------- */
+  /* One player for every clip, because phones only trust a player that a tap has started */
+  const player = new Audio();
+  player.preload = 'auto';
+  let turn = 0, stopClip = null, quickly = null, waiting = null, talking = false;
+
+  function playFile(src) {
+    return new Promise(done => {
+      const end = how => { if (stopClip !== end) return; stopClip = null; player.onended = player.onerror = null; done(how); };
+      stopClip = end;
+      player.onended = () => end('ended');
+      player.onerror = () => end('error');
+      player.src = src;
+      player.play().catch(e => {
+        if (stopClip !== end) return;
+        if (e.name === 'NotAllowedError') end('blocked'); else if (e.name !== 'AbortError') end('error');
+      });
+    });
+  }
+  function hush() {
+    turn++; waiting = null; quickly = null;
+    player.pause();
+    if (stopClip) stopClip('cut');
+    setTalking(false);
+    palTalks(false);
+  }
+  async function speak(texts, opts) {
+    const me = ++turn;
+    waiting = null;
+    player.pause();
+    if (stopClip) stopClip('cut');
+    if (muted()) {
+      setTalking(false);
+      palTalks(false);
+      if (texts.some(t => t.fact)) palLooksIn();
+      return true;
+    }
+    if (!clips || !facts) await load();
+    if (me !== turn) return false;
+    const files = chat(texts).flatMap(find);
+    if (!files.length) { setTalking(false); palTalks(false); return true; }
+    if (opts.start) opts.start();
+    let who = null;
+    for (const { pal, src } of files) {
+      if (pal !== who) { // the other one takes over
+        who = pal;
+        if (pal) {
+          setTalking(false);
+          palThinks();
+          await new Promise(r => setTimeout(r, 550));
+          if (me !== turn) return false;
+          palTalks(true);
+        } else {
+          palTalks(false);
+          setTalking(true, opts);
+        }
+      }
+      const how = await playFile(src);
+      if (me !== turn) return false;
+      if (how === 'blocked') { // no tap yet: say it at the first one
+        setTalking(false);
+        palTalks(false);
+        return new Promise(done => { waiting = () => speak(texts, opts).then(done); });
+      }
+    }
+    setTalking(false);
+    palTalks(false);
+    return true;
+  }
+  /* Now and then the two of them have a word before the fact */
+  let nextChat = 0;
+  function chat(texts) {
+    const at = texts.findIndex(t => t.fact), now = Date.now();
+    if (at < 0 || now < nextChat) return texts;
+    nextChat = now + 60000 + Math.random() * 60000;
+    const words = Math.random() < .5 ? [pick('over'), { fact: FINLEY.aye }] : [{ fact: pick('lead', FINLEY.lead) }];
+    return [...texts.slice(0, at), ...words, ...texts.slice(at)];
+  }
+  const list = t => (Array.isArray(t) ? t : [t]).filter(Boolean);
+  function say(text, opts = {}) {
+    lastTalk = Date.now();
+    if (!quickly) return speak(list(text), opts);
+    // let a short cheer finish first; only the newest line waits
+    const cheer = quickly, me = ++queued;
+    return cheer.then(() => me === queued ? speak(list(text), opts) : false);
+  }
+  let queued = 0, lastTalk = 0;
+  function quick(text, opts = {}) {
+    queued++;
+    const p = speak(list(text), opts).then(ok => { if (quickly === p) quickly = null; return ok; });
+    quickly = p;
+    return p;
+  }
+  function onTap() {
+    lastTouch = Date.now();
+    if (waiting) { const w = waiting; waiting = null; w(); }
+  }
+  ['pointerup', 'keydown'].forEach(t => addEventListener(t, onTap, true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); leave(); palLeaves(); } });
+
+  /* ---------- the crab himself ---------- */
+  let mate = null, matePic = null, mateGone = null, mateTalking = false;
+  let pal = null, pic = null, bubble = null, gone = null, busyMove = null, seated = null, away = null, guard = 0;
+  const art = move => ART + game + '-' + (calm.matches ? 'still' : move) + '.webp';
+
+  function build() {
+    if (pal) return;
+    const css = document.createElement('style');
+    css.textContent = `
+.crab-pal{position:fixed;z-index:9000;width:clamp(104px,19vmin,190px);aspect-ratio:1;pointer-events:none;visibility:hidden;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s}
+.crab-pal[data-at=bl]{left:max(2px,env(safe-area-inset-left));bottom:-1.2vmin;transform:translateY(115%)}
+.crab-pal[data-at=br]{right:max(2px,env(safe-area-inset-right));bottom:-1.2vmin;transform:translateY(115%)}
+.crab-pal[data-at=ml]{left:-3%;top:var(--y,45%);transform:translateX(-115%) rotate(20deg)}
+.crab-pal[data-at=mr]{right:-3%;top:var(--y,45%);transform:translateX(115%) rotate(-20deg)}
+.crab-pal.is-in{visibility:visible;transform:none;transition-delay:0s}
+.crab-pal[data-at=ml].is-in{transform:translateX(-14%) rotate(14deg)}
+.crab-pal[data-at=mr].is-in{transform:translateX(14%) rotate(-14deg)}
+.crab-pal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(74,45,86,.28))}
+.crab-pal p{position:absolute;bottom:76%;margin:0;width:max-content;max-width:min(230px,56vw);padding:10px 14px;border-radius:18px;background:#fff;color:#3d2a4a;font-family:inherit;font-weight:700;font-size:clamp(15px,2.3vmin,19px);line-height:1.25;box-shadow:0 5px 0 rgba(74,45,86,.16),0 8px 18px rgba(74,45,86,.2);opacity:0;scale:.7;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.crab-pal[data-at=bl] p,.crab-pal[data-at=ml] p{left:14px;transform-origin:20% 100%}
+.crab-pal[data-at=br] p,.crab-pal[data-at=mr] p{right:14px;transform-origin:80% 100%}
+.crab-pal[data-at=ml] p{left:38%;rotate:-14deg}.crab-pal[data-at=mr] p{right:38%;rotate:14deg}
+.crab-pal.has-words p{opacity:1;scale:1}
+.crab-pal.is-small{width:clamp(84px,14vmin,140px);z-index:9001}
+@media (max-width:600px),(max-height:480px){.crab-pal{width:88px}.crab-pal.is-small{width:74px}.crab-pal p{max-width:min(190px,50vw);padding:7px 11px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.crab-pal,.crab-pal p{transition:none}}`;
+    document.head.append(css);
+    [pal, pic] = actor('crab-pal', 'bl', art('still'));
+    bubble = document.createElement('p');
+    pal.append(bubble);
+    [mate, matePic] = actor('crab-pal is-small', 'br', palArt('still'));
+  }
+
+  function actor(cls, at, src) {
+    const box = document.createElement('div'), img = document.createElement('img');
+    box.className = cls;
+    box.dataset.at = at;
+    box.setAttribute('aria-hidden', 'true');
+    img.alt = '';
+    img.src = src;
+    box.append(img);
+    document.body.append(box);
+    return [box, img];
+  }
+
+  /* What a box would cover, measured at a grid of points: controls weigh most, then words, then pictures */
+  const CONTROLS = 'button,a,input,select,[onclick],[role=button],[draggable=true],[data-crab-clear]';
+  function covers(x, y, w, h, cols, rows) {
+    let cost = 0, controls = 0;
+    for (let i = 1; i <= cols; i++) for (let j = 1; j <= rows; j++) {
+      const px = x + w * i / (cols + 1), py = y + h * j / (rows + 1);
+      if (px < 0 || px >= innerWidth || py < 0 || py >= innerHeight) continue;
+      const n = document.elementFromPoint(px, py);
+      if (!n) continue;
+      if (n.closest(CONTROLS)) { cost += 3; controls++; }
+      else if ([...n.childNodes].some(c => c.nodeType === 3 && c.data.trim())) cost += 1;
+      else if (n.tagName === 'IMG') cost += .3;
+    }
+    return { cost, controls };
+  }
+  /* His words must not hide a control, or more than a little of the page's own words */
+  const inTheWay = c => c.controls > 0 || c.cost > 10;
+  /* Where the bubble is when he stands at x, y with size s (see .crab-pal p) */
+  function bubbleBox(at, x, y, s) {
+    const w = bubble.offsetWidth, h = bubble.offsetHeight, side = at[0] === 'm';
+    const left = at[1] === 'l' ? x + (side ? s * .38 : 14) : x + s - w - (side ? s * .38 : 14);
+    return [left, y + s * .24 - h, w, h];
+  }
+
+  /* Pick the place where he covers the least, with room for his words if there is any */
+  const SPOTS = ['bl', 'br', 'ml', 'mr'];
+  function settle(pal, other, words) {
+    const o = other.classList.contains('is-in') && other.getBoundingClientRect();
+    const s = pal.offsetWidth, W = innerWidth, H = innerHeight, ys = [.55, .48, .4, .32, .25, .18, .62, .7, .78];
+    let best = null;
+    const tries = [['bl', 0, H - s], ['br', W - s, H - s]];
+    ys.forEach(y => tries.push(['ml', -s * .15, H * y], ['mr', W - s * .85, H * y]));
+    tries.forEach(([at, x, y], order) => {
+      if (y + s > H + 2) return;
+      let cost = covers(x, y, s, s, 5, 5).cost + order * .2 + (at === pal.dataset.at ? -.5 : 0);
+      if (o && x < o.right && x + s > o.left && y < o.bottom && y + s > o.top) cost += 40;
+      let room = false;
+      if (words) {
+        const box = bubbleBox(at, x, y, s), c = covers(...box, 11, 5);
+        room = box[1] > 0 && !inTheWay(c);
+        cost += room ? c.cost / 3 : 8;
+      }
+      if (!best || cost < best.cost) best = { cost, at, y, room };
+    });
+    if (!best) return false;
+    pal.dataset.at = best.at;
+    pal.style.setProperty('--y', best.y + 'px');
+    pal.style.transition = 'none'; void pal.offsetWidth; pal.style.transition = '';
+    return best.room;
+  }
+  let notBefore = 0, entering = null;
+  function come(move, words) {
+    build();
+    clearTimeout(gone);
+    // the page is still being drawn: look for a free place when it is there
+    clearTimeout(entering);
+    const wait = notBefore - Date.now();
+    if (wait > 0) { entering = setTimeout(() => come(move, words), wait); return; }
+    if (words) bubble.textContent = words;
+    let room = !!words && pal.classList.contains('has-words');
+    if (!pal.classList.contains('is-in')) room = settle(pal, mate, !!words);
+    else if (words && !room) room = !inTheWay(covers(...wordsAt(), 11, 5));
+    // there is only one Crabcake, so his place on the page is empty while he is here
+    emptySeat();
+    clearInterval(guard);
+    // the page may draw a new seat meanwhile, or put something under his words
+    guard = setInterval(() => {
+      emptySeat();
+      if (pal.classList.contains('has-words') && inTheWay(covers(...wordsAt(), 11, 5))) pal.classList.remove('has-words');
+    }, 150);
+    const src = art(move);
+    if (!pic.src.endsWith(src)) pic.src = src;
+    pal.classList.toggle('has-words', !!words && room);
+    pal.classList.add('is-in');
+  }
+  const wordsAt = () => {
+    const at = pal.dataset.at, s = pal.offsetWidth, side = at[0] === 'm';
+    const x = at[1] === 'l' ? (side ? -s * .15 : 0) : innerWidth - s * (side ? .85 : 1);
+    return bubbleBox(at, x, side ? parseFloat(pal.style.getPropertyValue('--y')) : innerHeight - s, s);
+  };
+  function emptySeat() {
+    const s = seat();
+    if (!s || s === true || s === away) return;
+    if (away) away.style.visibility = '';
+    s.style.visibility = 'hidden';
+    away = s;
+  }
+  function leave() {
+    clearTimeout(gone);
+    clearTimeout(entering);
+    clearInterval(guard);
+    if (pal) pal.classList.remove('is-in', 'has-words');
+    if (away) { away.style.visibility = ''; away = null; }
+  }
+  const leaveIn = ms => { clearTimeout(gone); gone = setTimeout(leave, ms); };
+
+  /* ---------- the sidekick ---------- */
+  const palArt = move => PAL_ART + (calm.matches ? 'still' : move) + '.webp';
+  function palComes(move) {
+    build();
+    clearTimeout(mateGone);
+    if (!mate.classList.contains('is-in')) settle(mate, pal);
+    if (!matePic.src.endsWith(palArt(move))) matePic.src = palArt(move);
+    mate.classList.add('is-in');
+  }
+  function palLeaves() {
+    clearTimeout(mateGone);
+    if (mate) mate.classList.remove('is-in');
+  }
+  /* 'voicetalk' tells the page that somebody is talking, for example to turn the music down */
+  const voiceOn = () => document.dispatchEvent(new CustomEvent('voicetalk', { detail: talking || mateTalking }));
+  const palThinks = () => { mateTalking = true; voiceOn(); palComes('think'); };
+  const palLooksIn = () => { palComes('think'); mateGone = setTimeout(palLeaves, 3200); }; // when the sound is off
+  function palTalks(on) {
+    if (on) { mateTalking = true; palComes('talk'); return; }
+    if (!mateTalking) return;
+    mateTalking = false;
+    voiceOn();
+    palComes('still');
+    mateGone = setTimeout(palLeaves, 900);
+  }
+
+  /* While he talks: the crab already on the page moves his mouth, or he pops up in a corner */
+  function setTalking(on, opts = {}) {
+    if (on === talking && !on) return;
+    talking = on;
+    if (seated) { if (seated.src.endsWith(art('talk'))) seated.src = art('still'); seated = null; }
+    document.dispatchEvent(new CustomEvent('crabtalk', { detail: on }));
+    voiceOn();
+    if (!on) { if (!busyMove) leaveIn(900); return; }
+    const s = !opts.move && seat();
+    if (s === true) return;
+    if (s && s.isConnected && s.offsetWidth) {
+      if (s.src.endsWith('-still.webp')) { s.src = art('talk'); seated = s; }
+      if (!busyMove) leaveIn(300);
+    } else come(opts.move || 'talk', opts.words);
+  }
+
+  /* Pop up with a move and maybe a line. He still comes when the sound is off. */
+  function visit(move = 'silly', text, opts = {}) {
+    if (document.hidden) return Promise.resolve(false);
+    if (seat() === true) return text ? (opts.quick ? quick : say)(text) : Promise.resolve(true);
+    const me = busyMove = {};
+    const least = new Promise(r => setTimeout(r, calm.matches ? 1800 : 2600));
+    const words = list(text).join(' ');
+    come(move, words);
+    const spoken = text ? (opts.quick ? quick : say)(text, { move, words }) : Promise.resolve(true);
+    return Promise.all([spoken, least]).then(() => {
+      if (busyMove === me) { busyMove = null; if (!talking) leaveIn(200); }
+    });
+  }
+
+  /* ---------- when he comes ---------- */
+  const last = {};
+  function pick(name, from) {
+    const a = from || TALK[name];
+    let n;
+    do n = Math.floor(Math.random() * a.length); while (a.length > 1 && n === last[name]);
+    last[name] = n;
+    return a[n];
+  }
+  let rights = 0, wrongs = 0, lastTouch = Date.now(), nextDrop = 0, nudges = 0;
+
+  /* Every right answer gets a cheer; every third one brings him up dancing */
+  const tellPage = what => document.dispatchEvent(new CustomEvent('crabreact', { detail: what }));
+  function right() {
+    tellPage('right');
+    nudges = 0;
+    const t = pick('right');
+    return ++rights % 3 === 1 ? visit('cheer', t, { quick: true }) : quick(t);
+  }
+  function wrong(text) {
+    tellPage('wrong');
+    nudges = 0;
+    return quick(text || pick('wrong'), ++wrongs % 2 ? { words: null } : {});
+  }
+  function win(text) {
+    tellPage('win');
+    return visit('cheer', text || pick('win'));
+  }
+  /* He gives his name in the first game of a visit. In the detective game it is part of the hello. */
+  function hello() {
+    tellPage('hello');
+    let met = game === 'mystery';
+    try { met = met || !!sessionStorage.crab_met; sessionStorage.crab_met = 1; } catch (e) { /* private mode */ }
+    const hi = GAMES[game].hello;
+    notBefore = Date.now() + 500; // most games draw their first screen right after this
+    return visit('cheer', met ? hi : [pick('ahoy'), hi], { quick: true });
+  }
+
+  /* Now and then: a nudge when nothing happens, or a silly visit between things */
+  let playing = () => true;
+  function tick() {
+    const now = Date.now(), quiet = now - Math.max(lastTouch, lastTalk);
+    if (document.hidden || talking || mateTalking || busyMove || waiting || !playing()) return;
+    if (!nextDrop) nextDrop = now + 40000;
+    if (now > nextDrop && quiet > 3500) {
+      nextDrop = now + 55000 + Math.random() * 35000;
+      visit('silly', pick('silly-' + game, GAMES[game].silly));
+    } else if (quiet > 22000 * (nudges + 1) && nudges < 3) {
+      nudges++;
+      visit(nudges % 2 ? 'talk' : 'silly', pick('idle'));
+    }
+  }
+
+  function setup(o) {
+    game = o.game;
+    if (o.lines) GAMES[game] = o.lines;
+    if (o.voice) own = o.voice + '/lines.json?v=' + (o.v || 1);
+    if (o.muted) muted = o.muted;
+    if (o.playing) playing = o.playing;
+    if (o.seat) seat = typeof o.seat === 'string' ? () => document.querySelector(o.seat) : o.seat;
+    load();
+    const ready = () => {
+      build();
+      setInterval(tick, 1000);
+      // fetch his moves once the game itself has loaded
+      if (!calm.matches) setTimeout(() => [...['talk', 'cheer', 'silly'].map(art), palArt('think'), palArt('talk')].forEach(u => { new Image().src = u; }), 1500);
+    };
+    if (document.body) ready(); else addEventListener('DOMContentLoaded', ready);
+  }
+
+  return { art, setup, say, quick, hush, visit, right, wrong, win, hello, key, missing, TALK, GAMES, FINLEY, SPOTS, get talking() { return talking || mateTalking; } };
+})();
+window.Crab = Crab;

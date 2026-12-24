@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "game_id": "town-mysteries",
+  "last_updated": "2026-12-24",
+  "note": "Adds to mystery_mode in community-builder-questions.json, matched by mystery id. That file holds the story, the witness clues and the answers. This one holds the clues hidden in each scene, which clues count as proof, why each wrong answer is wrong (same order as the wrong answers there) and a closing fact. x and y are the middle of the item in the scene picture and w is its width, all in percent.",
+  "proof_needed": { "grade_3": 2, "grade_4": 3 },
+  "cases": {
+    "my_g3_01": {
+      "place": "Post office",
+      "evidence": [
+        { "id": "nail", "name": "Sharp nail", "clue": "A sharp nail on the road. It could poke a hole in something!", "x": 24, "y": 90, "w": 8 },
+        { "id": "mailbag", "name": "Full mail bag", "clue": "A bag full of letters. Not one is missing.", "x": 82, "y": 66, "w": 10 },
+        { "id": "open", "name": "Open sign", "clue": "The sign says OPEN. The post office is working today.", "x": 56, "y": 62, "w": 8 }
+      ],
+      "proof": ["mailcarrier", "busdriver", "nail"],
+      "why_not": [
+        "Mo loaded the van this morning. You can't do that on vacation!",
+        "The sign at the post office says OPEN.",
+        "We found the mail bag, and it's still full of letters."
+      ],
+      "fact": "Lots of jobs depend on each other. Mail carriers need mechanics to keep their vans on the road."
+    },
+    "my_g3_02": {
+      "place": "School yard",
+      "evidence": [
+        { "id": "cable", "name": "Cut cable", "clue": "A thick wire in the dirt. It's been cut in two!", "x": 40, "y": 84, "w": 11 },
+        { "id": "sunglasses", "name": "Sunglasses", "clue": "Somebody's sunglasses. It's been sunny and dry all day.", "x": 78, "y": 88, "w": 8 },
+        { "id": "bill", "name": "Electric bill", "clue": "The electric bill. A big stamp on it says PAID.", "x": 14, "y": 70, "w": 7 }
+      ],
+      "proof": ["construction", "mechanic", "cable"],
+      "why_not": [
+        "It's sunny and dry. We even found sunglasses!",
+        "We found the electric bill, and it's stamped PAID.",
+        "The library lost its power too, so it can't only be the school's generator."
+      ],
+      "fact": "Power lines and pipes are often buried. In Ontario, the law says people must find out what's underground before they dig."
+    },
+    "my_g3_03": {
+      "place": "Country road",
+      "evidence": [
+        { "id": "barrier", "name": "Road barrier", "clue": "A striped barrier. Nobody can drive past here.", "x": 66, "y": 56, "w": 9 },
+        { "id": "tracks", "name": "Truck tracks", "clue": "Fresh truck tracks coming from the farm. The truck did leave!", "x": 36, "y": 72, "w": 11 },
+        { "id": "crate", "name": "Full crate", "clue": "A crate full of tomatoes and cheese. Nothing has been taken.", "x": 86, "y": 86, "w": 10 }
+      ],
+      "proof": ["busdriver", "construction", "mailcarrier", "barrier"],
+      "why_not": [
+        "Farmer Felix sent the truck out early, and we found its tracks.",
+        "Chef Charlie was waiting for new tomatoes and cheese. They never came.",
+        "We found the crate, and it's still full."
+      ],
+      "fact": "Food travels a long way to reach your plate. Farmers, drivers and road crews all help it get there."
+    },
+    "my_g3_04": {
+      "place": "Town park",
+      "evidence": [
+        { "id": "berries", "name": "Squished berries", "clue": "Wild berries on the ground. Some have been chewed!", "x": 62, "y": 86, "w": 9 },
+        { "id": "pawdog", "name": "Dog paw prints", "clue": "Dog paw prints. They lead right to the berries.", "x": 44, "y": 76, "w": 10 },
+        { "id": "bowl", "name": "Full dog bowl", "clue": "A bowl of dog food. It's still full, so nobody ate from it.", "x": 14, "y": 82, "w": 9 }
+      ],
+      "proof": ["farmer", "police", "librarian", "teacher", "berries", "pawdog"],
+      "why_not": [
+        "We found a full bowl of dog food. The dogs didn't eat it.",
+        "A cold gives you sniffles. These dogs all have upset stomachs.",
+        "The dogs were already sick when they came to see Vet Vivian."
+      ],
+      "fact": "Some foods that are fine for people can make dogs very sick, like grapes, raisins and chocolate."
+    },
+    "my_g4_01": {
+      "place": "Festival park",
+      "evidence": [
+        { "id": "valve", "name": "Gas valve", "clue": "The gas valve is turned off. No gas can reach this block.", "x": 12, "y": 62, "w": 8 },
+        { "id": "keys", "name": "Digger keys", "clue": "The keys to the digger. So it can be moved!", "x": 38, "y": 88, "w": 7 },
+        { "id": "bunting", "name": "Box of decorations", "clue": "Flags, lanterns and balloons. The town is all set to party!", "x": 66, "y": 84, "w": 11 }
+      ],
+      "proof": ["chef", "construction", "busdriver", "mechanic", "teacher", "valve", "keys"],
+      "why_not": [
+        "The decorations are packed and ready. We can fix these problems in time!",
+        "Moving to another town won't fix the leak. Everything we need is here.",
+        "The crew shut off the gas to keep people safe. Blaming them won't fix anything."
+      ],
+      "fact": "This is a chain reaction: one problem causes the next. Fix the first one and the rest get easier."
+    },
+    "my_g4_02": {
+      "place": "Maple Street",
+      "evidence": [
+        { "id": "drain", "name": "Clogged drain", "clue": "The storm drain is packed with leaves. Water can't get out.", "x": 80, "y": 86, "w": 11 },
+        { "id": "depth", "name": "Water marker", "clue": "The marker shows the water is deep. Too deep to walk in!", "x": 62, "y": 56, "w": 7 },
+        { "id": "medicine", "name": "Medicine pouch", "clue": "A student's medicine pouch. Somebody needs this at home tonight.", "x": 33, "y": 66, "w": 7 }
+      ],
+      "proof": ["busdriver", "police", "construction", "firefighter", "drain", "depth"],
+      "why_not": [
+        "The marker shows the water is too deep. Walking in a flood is very dangerous!",
+        "The drain is clogged, so the water will stay. And some kids need medicine tonight.",
+        "Officer Oakley says the water is too deep for regular vehicles. Taxis would get stuck."
+      ],
+      "fact": "Never walk or drive through flood water. Even water just over your ankles can knock you over if it moves fast."
+    },
+    "my_g4_03": {
+      "place": "Inside the library",
+      "evidence": [
+        { "id": "raccoon", "name": "Tiny prints", "clue": "Tiny muddy prints with long fingers. No person has feet like that!", "x": 40, "y": 80, "w": 10 },
+        { "id": "latch", "name": "Door latch", "clue": "The door latch. It never clicked shut!", "x": 25.5, "y": 41, "w": 5 },
+        { "id": "books", "name": "Row of books", "clue": "A neat row of books. Every one is in its place.", "x": 80, "y": 82, "w": 10 }
+      ],
+      "proof": ["construction", "mechanic", "vet", "farmer", "raccoon", "latch"],
+      "why_not": [
+        "Every book is in its place, and the lock isn't broken.",
+        "Firefighter Frank checked. The alarm works, and something set it off.",
+        "Builder Blake's crew left last, not Lily."
+      ],
+      "fact": "Raccoons have five long fingers on each front paw. They can open latches, lids and even some doors!"
+    },
+    "my_g4_04": {
+      "place": "Hospital street",
+      "evidence": [
+        { "id": "crackpipe", "name": "Cracked pipe", "clue": "A rusty pipe with a big crack. Dirt could get in there!", "x": 18, "y": 73, "w": 10 },
+        { "id": "glass", "name": "Cloudy water", "clue": "A glass of cloudy water. I see tiny bits of rust and dirt.", "x": 64, "y": 71, "w": 4.5 },
+        { "id": "newpipe", "name": "New pipes", "clue": "Shiny new pipes. So some of the pipes in town aren't old.", "x": 45, "y": 88, "w": 10 }
+      ],
+      "proof": ["construction", "mailcarrier", "farmer", "crackpipe", "glass"],
+      "why_not": [
+        "Farmer Felix gets water from the same place, and it's fine.",
+        "We looked closely at the water. It's only rust and dirt.",
+        "We found shiny new pipes. They aren't all old!"
+      ],
+      "fact": "Towns test their tap water often to keep it safe. If yours ever looks cloudy, tell a grown-up."
+    }
+  }
+}

@@ -6,460 +6,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- PWA -->
   <!-- Preload critical fonts -->
-  <link rel="preload" href="/fonts/Fredoka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://crabcake.kids/games/color-sort-game.html">
   <!-- Open Graph -->
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://crabcake.kids/games/color-sort-game.html"/>
   <meta property="og:title" content="Colour Sort – Free Puzzle Game for Kids"/>
   <meta property="og:description" content="Sort coloured liquids into matching tubes in this satisfying free puzzle game for kids. Challenges logic and problem-solving skills — fun for ages 4 and up!"/>
-  <meta property="og:image" content="https://crabcake.kids/images/og-image.png"/>
+  <meta property="og:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
   <meta property="og:site_name" content="Crabcake Kids"/>
   <meta property="og:locale" content="en_US"/>
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Colour Sort – Free Puzzle Game for Kids"/>
   <meta name="twitter:description" content="Sort coloured liquids into matching tubes! Free puzzle game for kids ages 4+."/>
-  <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png"/>
+  <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#00C9B1">
+  <meta name="theme-color" content="#8fd0f2">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Crabcake">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>Colour Sort 🧪 – Free Puzzle Game for Kids | Crabcake Kids</title>
+<link rel="stylesheet" href="/css/clay.css?v=5">
+<link rel="stylesheet" href="/css/clay-game.css?v=2">
 <style>
-    @font-face {
-      font-family: 'Space Mono';
-      src: url('/fonts/SpaceMono-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Space Mono';
-      src: url('/fonts/SpaceMono-Bold.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Syne';
-      src: url('/fonts/Syne-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Syne';
-      src: url('/fonts/Syne-Bold.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Syne';
-      src: url('/fonts/Syne-ExtraBold.woff2') format('woff2');
-      font-weight: 800;
-      font-style: normal;
-      font-display: swap;
-    }
+  :root{--scene:url(/assets/clay/tubes/playroom.webp);--scene-phone:url(/assets/clay/tubes/playroom-phone.webp);--sign:#a8456b;--tube-w:58px}
+  body{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,18px);padding:12px 12px 18px;background:#ffd3bd;overflow-y:auto}
+  body>*{position:relative;z-index:1;flex-shrink:0}
+  body>.scene{position:fixed;z-index:0}
+  body>.overlay{position:fixed;z-index:200}
+  #particle-canvas{position:fixed;inset:0;pointer-events:none;z-index:250}
 
-  :root {
-    --bg: #0d0d14;
-    --border: #2a2a3a;
-    --text: #e8e8f0;
-    --muted: #666680;
-    --tube-w: 58px;
-    --tube-h: 200px;
-    --segment-h: 42px;
-  }
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:min(780px,100%)}
+  .game-title{font-size:clamp(30px,7vw,58px);margin:0}
+  #ts-avatar-hud{justify-self:end}
+  header .hud-btn{justify-self:start}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  .top-bar{display:flex;align-items:center;gap:10px}
+  .level-badge{padding:12px 22px;border-radius:26px;background:var(--clay-yellow);box-shadow:var(--clay-press);font:400 23px/1.2 var(--clay-display)}
+  .level-progress{width:min(440px,88vw);height:18px;border-radius:99px;background:rgba(255,253,248,.9);box-shadow:inset 0 3px 5px rgba(64,38,79,.28)}
+  .level-progress-fill{min-width:18px;height:100%;border-radius:99px;background:linear-gradient(#ffb3a2,#f07f69);transition:width .7s cubic-bezier(.3,1.4,.6,1)}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Space Mono', monospace;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    overflow: hidden;
-  }
+  .game-area{display:flex;flex-wrap:wrap;box-sizing:content-box;justify-content:center;margin:auto 0;padding:14px 4px}
+  .tube-wrapper{position:relative;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:translate .2s cubic-bezier(.2,1.4,.5,1)}
+  .tube-cap{position:relative;z-index:1;width:calc(var(--tube-w) + 10px);height:14px;margin:0 -5px -7px;border-radius:99px;background:linear-gradient(#fff,#b9d9ea);box-shadow:0 3px 4px rgba(64,38,79,.25)}
+  .tube-inner{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:var(--tube-w);height:calc(var(--tube-w)*3.62);padding:calc(var(--tube-w)*.06);border-radius:0 0 99px 99px;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,.42) 35%,rgba(203,232,245,.62));box-shadow:inset 0 0 0 3px rgba(130,180,205,.75),0 8px 12px rgba(100,50,60,.22)}
+  .segment{width:calc(var(--tube-w)*.84);height:calc(var(--tube-w)*.84);flex-shrink:0;border-radius:50%;transition:translate .25s cubic-bezier(.2,1.4,.5,1)}
+  .segment.ball{box-shadow:inset 0 calc(var(--tube-w)*-.11) calc(var(--tube-w)*.16) rgba(64,38,79,.3),inset 0 calc(var(--tube-w)*.07) calc(var(--tube-w)*.12) rgba(255,255,255,.6),0 2px 3px rgba(64,38,79,.25)}
+  @media (hover:hover){.tube-wrapper:hover:not(.done){translate:0 -5px}}
+  .tube-wrapper.selected{translate:0 -10px}
+  .tube-wrapper.selected .tube-inner{box-shadow:inset 0 0 0 4px #8a63e0,0 14px 18px rgba(100,50,60,.3)}
+  .tube-wrapper.selected .top-segment{translate:0 -10px}
+  .tube-wrapper.landed .top-segment{animation:drop .32s cubic-bezier(.3,0,.6,1)}
+  @keyframes drop{from{translate:0 -70px}70%{translate:0 4px}to{translate:0 0}}
+  .tube-wrapper.completing{animation:tubeBounce .6s ease-out}
+  @keyframes tubeBounce{30%{transform:translateY(-20px) scale(1.05)}60%{transform:translateY(-4px)}80%{transform:translateY(-9px)}}
+  .tube-wrapper.done{cursor:default}
+  .tube-wrapper.done .tube-inner,.tube-wrapper.completing .tube-inner{box-shadow:inset 0 0 0 4px #46b888,0 8px 12px rgba(100,50,60,.22)}
+  .tube-wrapper.done::after{content:"✓";position:absolute;z-index:2;top:-16px;left:50%;translate:-50% 0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--clay-right);box-shadow:var(--clay-press);font:400 19px/1 var(--clay-display)}
+  .tube-wrapper.shake{animation:cc-shake .4s ease-out}
 
-  #bg-canvas      { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  #particle-canvas{ position: fixed; inset: 0; pointer-events: none; z-index: 50; }
-  body > *:not(canvas) { position: relative; z-index: 1; }
+  .foot{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+  .buddy-spot{flex:none;height:clamp(120px,24vh,210px);aspect-ratio:.68;margin-top:-60px}
+  .foot .controls{padding-bottom:6px}
+  @media (max-width:600px){.foot{gap:4px}.buddy-spot{height:128px;margin:-6px 0 0 -8px}.foot .controls{justify-content:flex-start;padding:0}}
+  @media (max-width:380px){.buddy-spot{height:100px}.foot .controls>*{padding:8px 14px;font-size:16px;min-height:50px}}
+  .controls,.overlay-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border:0;border-radius:99px;background:var(--piece,var(--clay-paper));box-shadow:var(--clay-press);font:400 19px/1.1 var(--clay-display);color:var(--clay-ink);cursor:pointer;touch-action:manipulation;transition:translate .16s,scale .16s}
+  .btn-primary{--piece:var(--clay-coral)}
+  .btn-primary:active,.btn-ghost:active{translate:0 3px;scale:.97}
+  .btn-ghost:disabled{opacity:.5;cursor:default}
 
-  header { text-align: center; }
-  #ts-avatar-hud { min-height: 52px; }
-  @media (max-width: 480px) {
-    #ts-avatar-hud { min-height: 40px; margin-bottom: 2px; }
-    #ts-avatar-hud svg { width: 38px !important; height: auto !important; }
-  }
-
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: -1px;
-    background: linear-gradient(135deg, #a29bfe, #4ecdc4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .subtitle {
-    color: var(--muted);
-    font-size: 0.7rem;
-    letter-spacing: 2.5px;
-    margin-top: 2px;
-  }
-
-  .top-bar { display: flex; align-items: center; gap: 20px; }
-
-  .level-badge {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    padding: 4px 14px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(162,155,254,0.15), rgba(78,205,196,0.15));
-    border: 1px solid rgba(162,155,254,0.35);
-    color: #a29bfe;
-  }
-
-  .stats { display: flex; gap: 20px; align-items: center; }
-  .stat  { text-align: center; }
-
-  .stat-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--text);
-  }
-
-  .stat-label {
-    font-size: 0.6rem;
-    color: var(--muted);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  .stat-sep { width: 1px; height: 28px; background: var(--border); }
-
-  .level-progress {
-    width: min(480px, 88vw);
-    height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: visible;
-    position: relative;
-  }
-
-  .level-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #a29bfe, #4ecdc4);
-    border-radius: 2px;
-    transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-    position: relative;
-  }
-
-  .level-progress-fill::after {
-    content: '';
-    position: absolute;
-    right: -3px; top: -3px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: #4ecdc4;
-    box-shadow: 0 0 8px #4ecdc4;
-  }
-
-  .game-area {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    align-items: flex-end;
-    max-width: min(780px, 98vw);
-    padding: 12px 16px;
-  }
-
-  /* ── Tube ── */
-  .tube-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-
-  .tube-wrapper:hover:not(.done) { transform: translateY(-3px); }
-
-  .tube-container {
-    position: relative;
-    width: var(--tube-w);
-    height: var(--tube-h);
-  }
-
-  .tube-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    border-radius: 0 0 28px 28px;
-    border: 2px solid var(--border);
-    border-top: none;
-    background: rgba(255,255,255,0.03);
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-
-  .tube-cap {
-    width: var(--tube-w);
-    height: 10px;
-    border: 2px solid var(--border);
-    border-bottom: none;
-    border-radius: 5px 5px 0 0;
-    background: rgba(255,255,255,0.05);
-    transition: border-color 0.3s;
-  }
-
-  /* Selected */
-  .tube-wrapper.selected .tube-inner {
-    border-color: #a29bfe;
-    box-shadow: 0 0 0 1px rgba(162,155,254,0.4), 0 0 24px rgba(162,155,254,0.35);
-  }
-  .tube-wrapper.selected .tube-cap { border-color: #a29bfe; }
-
-  /* .completing fires ONCE when a tube first completes */
-  .tube-wrapper.completing .tube-inner {
-    animation: tubeFlash 0.7s ease forwards;
-  }
-  .tube-wrapper.completing {
-    animation: tubeBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-  .tube-wrapper.completing .tube-cap { border-color: #fff; }
-
-  @keyframes tubeFlash {
-    0%   { border-color: var(--border); box-shadow: none; }
-    25%  { border-color: #fff;    box-shadow: 0 0 0 2px #fff,    0 0 50px rgba(255,255,255,0.75); }
-    60%  { border-color: #4ecdc4; box-shadow: 0 0 0 2px #4ecdc4, 0 0 35px rgba(78,205,196,0.65); transform: scaleX(1.06); }
-    100% { border-color: #4ecdc4; box-shadow: 0 0 20px rgba(78,205,196,0.35); transform: scaleX(1); }
-  }
-
-  @keyframes tubeBounce {
-    0%   { transform: translateY(0); }
-    30%  { transform: translateY(-18px); }
-    55%  { transform: translateY(-5px); }
-    75%  { transform: translateY(-10px); }
-    100% { transform: translateY(0); }
-  }
-
-  /* .done = settled completed state, no re-triggering animations */
-  .tube-wrapper.done .tube-inner {
-    border-color: #4ecdc4;
-    box-shadow: 0 0 20px rgba(78,205,196,0.3);
-  }
-  .tube-wrapper.done .tube-cap { border-color: #4ecdc4; }
-  .tube-wrapper.done .segment  { animation: segGlow 2s ease-in-out infinite alternate; }
-
-  @keyframes segGlow {
-    from { filter: brightness(1)    saturate(1); }
-    to   { filter: brightness(1.18) saturate(1.35); }
-  }
-
-  /* Shake on invalid move */
-  .tube-wrapper.shake { animation: shake 0.35s ease; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20%  { transform: translateX(-6px); }
-    40%  { transform: translateX( 6px); }
-    60%  { transform: translateX(-4px); }
-    80%  { transform: translateX( 4px); }
-  }
-
-  /* Segments */
-  .segment {
-    width: 100%;
-    height: var(--segment-h);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
-    position: relative;
-  }
-
-  .segment::after {
-    content: '';
-    position: absolute;
-    top: 2px; left: 6px; right: 6px;
-    height: 35%;
-    background: rgba(255,255,255,0.18);
-    border-radius: 0 0 3px 3px;
-    pointer-events: none;
-  }
-
-  .segment:last-child       { border-radius: 0 0 24px 24px; }
-  .segment:last-child::after{ border-radius: 0 0 16px 16px; }
-
-  .tube-wrapper.selected .top-segment {
-    transform: translateY(-14px);
-    filter: brightness(1.28) saturate(1.2);
-  }
-
-  /* Controls */
-  .controls { display: flex; gap: 10px; align-items: center; }
-
-  button, a.btn-ghost {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-    padding: 9px 18px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-    color: white;
-    border-color: transparent;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,92,231,0.45); }
-
-  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
-
-  /* Overlays */
-  .overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(13,13,20,0.94);
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 16px;
-    backdrop-filter: blur(12px);
-  }
-  .overlay.show { display: flex; }
-
-  .overlay-emoji { font-size: 2.8rem; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-
-  .overlay-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    font-weight: 800;
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.08s both;
-  }
-
-  .grad-level {
-    background: linear-gradient(135deg, #4ecdc4, #a29bfe);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .grad-win {
-    background: linear-gradient(135deg, #ffe66d, #fd79a8, #a29bfe);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-
-  .overlay-sub {
-    color: var(--muted);
-    font-size: 0.78rem;
-    letter-spacing: 2px;
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.18s both;
-  }
-
-  .stars {
-    display: flex; gap: 8px; font-size: 1.5rem;
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.12s both;
-  }
-
-  .star { opacity: 0.15; transform: scale(0.7); }
-  .star.earned { animation: starPop 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards; }
-
-  @keyframes starPop {
-    0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
-    65%  { transform: scale(1.4) rotate(5deg); opacity: 1; }
-    100% { transform: scale(1)  rotate(0deg);  opacity: 1; }
-  }
-
-  .overlay-btns {
-    display: flex; gap: 12px;
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.28s both;
-  }
-
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.7) translateY(16px); }
-    to   { opacity: 1; transform: scale(1)   translateY(0); }
-  }
-/* ── FEEDBACK STRIP ── */
-.feedback-strip{margin-top:16px;padding:12px 16px;background:rgba(162,155,254,.06);border:1px solid rgba(162,155,254,.18);border-radius:14px;text-align:center;}
-.feedback-text{font-size:.72rem;color:rgba(255,255,255,.45);margin-bottom:10px;font-family:'Space Mono',monospace;letter-spacing:.5px;}
-.feedback-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-.feedback-btn{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.5px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);text-decoration:none;transition:all .2s;white-space:nowrap;text-transform:uppercase;}
-.feedback-btn:hover{color:var(--text);border-color:rgba(255,255,255,.3);}
-.feedback-claim{display:none;margin-top:10px;}
-.feedback-claim-btn{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.5px;text-transform:uppercase;padding:8px 18px;border-radius:8px;border:none;background:linear-gradient(135deg,#ffd700,#ff8800);color:#1a0a2e;font-weight:bold;cursor:pointer;transition:all .2s;animation:claimPop .4s cubic-bezier(.34,1.56,.64,1);}
-@keyframes claimPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-.feedback-claim-btn:hover{transform:scale(1.06);box-shadow:0 4px 16px rgba(255,215,0,.4);}
-.feedback-claim-btn:disabled{opacity:.5;cursor:default;transform:none;background:#555;}
-</style>
-<style>
-.badge-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,#0d0d14,#1a1a2e);border:2px solid #ffd700;border-radius:20px;padding:14px 22px;display:flex;align-items:center;gap:14px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 24px rgba(255,215,0,.3);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;opacity:0;pointer-events:none;max-width:340px;}
-.badge-toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
-.badge-toast-em{font-size:2.4rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(255,215,0,.8));animation:badgePop .6s cubic-bezier(.34,1.56,.64,1);}
-@keyframes badgePop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-.badge-toast-text{display:flex;flex-direction:column;gap:2px;}
-.badge-toast-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:#ffd700;font-weight:bold;}
-.badge-toast-name{font-size:1.05rem;color:#fff;font-weight:bold;}
-.badge-toast-desc{font-size:.72rem;color:#a29bfe;}
-.badges-earned-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px;}
-.badge-coin{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;}
-.badge-coin-em{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid #ffd700;background:radial-gradient(circle at 35% 30%,#fff9e6,#ffd700 60%,#b8860b);box-shadow:0 0 16px rgba(255,215,0,.5),inset 0 2px 4px rgba(255,255,255,.4);animation:coinShimmer 2s ease-in-out infinite alternate;}
-@keyframes coinShimmer{from{box-shadow:0 0 10px rgba(255,215,0,.4)}to{box-shadow:0 0 24px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.3)}}
-.badge-coin-name{font-size:.6rem;color:#ffd700;text-align:center;max-width:60px;line-height:1.2;}
-.badge-coin.new-badge .badge-coin-em::after{content:'NEW!';position:absolute;top:-6px;right:-6px;background:#ff4444;color:#fff;font-size:.45rem;font-weight:bold;padding:2px 5px;border-radius:6px;letter-spacing:.5px;}
-.badges-section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:#a29bfe;text-align:center;margin-bottom:8px;}
-.overlay-badges-wrap{margin:10px 0;padding:12px;background:rgba(162,155,254,.07);border:1px solid rgba(162,155,254,.25);border-radius:14px;}
+  .overlay{display:none;inset:0;flex-direction:column;align-items:center;gap:14px;padding:22px 16px;background:rgba(255,226,212,.98);overflow-y:auto;text-align:center}
+  .overlay::before,.overlay::after{content:"";flex:1 0 0}
+  .overlay.show{display:flex}
+  .overlay-emoji{font-size:76px;line-height:1.1;animation:countPop .5s ease-out}
+  .overlay-hero{height:min(32vh,260px);animation:cc-bob 3s ease-in-out infinite}
+  .overlay-title{font:400 clamp(36px,9vw,64px)/1.05 var(--clay-display);animation:countPop .5s ease-out}
+  .overlay-sub{font-weight:600;font-size:18px}
+  .stars{display:flex;gap:8px;font-size:52px;line-height:1.1}
+  .star{opacity:.22;filter:grayscale(1);scale:.8}
+  .star.earned{opacity:1;filter:none;scale:1;animation:countPop .45s ease-out}
+  .overlay-badges-wrap{width:min(560px,100%);padding:16px 18px;border-radius:32px;background:var(--clay-paper);box-shadow:var(--clay-lift)}
+  @media (max-width:480px){.controls{gap:8px}.controls>*{padding:8px 17px;font-size:17px}}
+  @media (prefers-reduced-motion:reduce){.tube-wrapper.landed .top-segment,.tube-wrapper.completing,.overlay-hero{animation:none}}
 </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
+<div class="scene"></div>
 <canvas id="particle-canvas"></canvas>
 
 <header>
-  <div id="ts-avatar-hud" style="display:flex;justify-content:center;margin-bottom:6px;"></div>
-  <h1>TUBE SORT</h1>
-  <p class="subtitle">POUR · SORT · ADVANCE</p>
+  <a class="hud-btn" href="/index.html#games"><span class="hud-btn-icon">🏠</span><span class="hud-btn-label">Home</span></a>
+  <h1 class="game-title">Tube Sort</h1>
+  <div id="ts-avatar-hud"></div>
 </header>
 
 <div class="top-bar">
-  <div class="level-badge" id="level-badge">LEVEL 1</div>
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-value" id="moves-val">0</div>
-      <div class="stat-label">Moves</div>
-    </div>
-    <div class="stat-sep"></div>
-    <div class="stat">
-      <div class="stat-value" id="complete-val">0/0</div>
-      <div class="stat-label">Done</div>
-    </div>
-  </div>
+  <div class="level-badge" id="level-badge">Level 1</div>
+  <div class="hud-item"><span class="hud-label">Moves</span><span class="hud-value" id="moves-val">0</span></div>
+  <div class="hud-item"><span class="hud-label">Done</span><span class="hud-value" id="complete-val">0/0</span></div>
 </div>
 
 <div class="level-progress">
@@ -468,17 +118,23 @@
 
 <div class="game-area" id="game-area"></div>
 
+<div class="foot">
+<div class="buddy-spot" id="buddy"></div>
 <div class="controls">
-  <button class="btn-ghost" onclick="prevLevel()">‹ PREV</button>
-  <button class="btn-ghost" onclick="restartLevel()">↺ RESTART</button>
-  <button class="btn-ghost" onclick="goHome()">🏠 HOME</button>
-  <button class="btn-primary" onclick="skipLevel()">NEXT ›</button>
+  <button class="btn-ghost" id="sound-btn" onclick="toggleSound()" aria-label="Turn sound off">🔊</button>
+  <button class="btn-ghost" id="prev-btn" onclick="prevLevel()">Back</button>
+  <button class="btn-ghost" onclick="restartLevel()">Start over</button>
+  <button class="btn-primary" onclick="skipLevel()">Next level</button>
+</div>
 </div>
 
 <!-- Level complete -->
 <div class="overlay" id="level-overlay">
-  <div class="overlay-emoji" id="level-emoji">🧪</div>
-  <div class="overlay-title grad-level" id="level-title">LEVEL 1 CLEAR!</div>
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
+    <div class="overlay-emoji" id="level-emoji">🧪</div>
+  </div>
+  <div class="overlay-title" id="level-title">Level 1 done!</div>
   <div class="stars">
     <span class="star" id="star1">⭐</span>
     <span class="star" id="star2">⭐</span>
@@ -486,76 +142,89 @@
   </div>
   <div class="overlay-sub" id="level-sub"></div>
   <div class="overlay-btns">
-    <button class="btn-ghost"    onclick="restartFromOverlay()">↺ RETRY</button>
-    <button class="btn-ghost"    onclick="prevLevelFromOverlay()">‹ PREV</button>
-    <button class="btn-ghost" onclick="goHome()">🏠 HOME</button>
-    <button class="btn-primary"  onclick="nextLevel()">NEXT LEVEL ›</button>
+    <button class="btn-primary" onclick="nextLevel()">Next level</button>
+    <button class="btn-ghost" onclick="restartFromOverlay()">Try again</button>
+    <a class="btn-ghost" href="/index.html#games" style="text-decoration:none">Home</a>
   </div>
   <div class="overlay-badges-wrap" id="lvlBadgesWrap" style="display:none">
-    <div class="badges-section-title">🏆 Badges Earned!</div>
+    <div class="badges-section-title">Badges Earned!</div>
     <div class="badges-earned-row" id="lvlBadgesRow"></div>
   </div>
   <div class="feedback-strip">
-    <p class="feedback-text">💌 Found a bug or have a game idea?</p>
+    <p class="feedback-text">Grown-ups: found a bug or have a game idea?</p>
     <div class="feedback-btns">
-      <a class="feedback-btn" href="#" onclick="showClaim('bug')">🐛 Report a Bug</a>
-      <a class="feedback-btn" href="#" onclick="showClaim('idea')">💡 Suggest a Game</a>
+      <a class="feedback-btn" href="#" data-feedback="bug">🐛 Report a Bug</a>
+      <a class="feedback-btn" href="#" data-feedback="idea">💡 Suggest a Game</a>
     </div>
-    <div class="feedback-claim" id="feedback-claim-bug">
-      <button class="feedback-claim-btn" onclick="claimFeedbackBadge('bug')">✅ I sent it! Claim my 🐛 Bug Hunter badge</button>
-    </div>
-    <div class="feedback-claim" id="feedback-claim-idea">
-      <button class="feedback-claim-btn" onclick="claimFeedbackBadge('idea')">✅ I sent it! Claim my 💡 Big Ideas badge</button>
-    </div>
+      <p class="feedback-note">Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
   </div>
 </div>
 
 <!-- Final win -->
 <div class="overlay" id="win-overlay">
-  <div class="overlay-emoji">🏆</div>
-  <div class="overlay-title grad-win">ALL CLEAR!</div>
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyWin"></div>
+    <img class="overlay-hero" src="/assets/clay/crab/tubes-cheer.webp" alt="">
+  </div>
+  <div class="overlay-title">All sorted!</div>
   <div class="overlay-sub">You mastered all 15 levels!</div>
   <div class="overlay-btns">
-    <button class="btn-primary" onclick="resetGame()">PLAY AGAIN</button>
+    <button class="btn-primary" onclick="resetGame()">Play again</button>
   </div>
 </div>
 
+<script src="/crabcake-avatar.js?v=13"></script>
+<script src="/js/crab.js?v=5"></script>
+<script src="/js/buddy.js?v=2"></script>
 <script>
-// ─── Distinct colour palette (10 well-separated hues) ─────────────────────────
+// ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
 const COLOR_HEX = {
-  c1:  '#FF3B3B',   // vivid red
-  c2:  '#00C2A8',   // teal
-  c3:  '#FFD600',   // pure yellow
-  c4:  '#7B5CFF',   // purple
-  c5:  '#FF6AC1',   // hot pink
-  c6:  '#00C44F',   // green
-  c7:  '#FF8C00',   // orange
-  c8:  '#00AAFF',   // sky blue
-  c9:  '#FF4D8F',   // rose (distinct from hot pink)
-  c10: '#B8FF3A',   // lime
+  c1:  '#f0555a',   // red
+  c2:  '#2cbfae',   // teal
+  c3:  '#ffd23c',   // yellow
+  c4:  '#8f6be8',   // purple
+  c5:  '#ffa3cf',   // pink
+  c6:  '#4fae4e',   // green
+  c7:  '#ff9436',   // orange
+  c8:  '#52b2f5',   // sky blue
+  c9:  '#a06a45',   // brown
+  c10: '#cdea55',   // lime
 };
+const COLOR_NAME = { c1: 'Red', c2: 'Teal', c3: 'Yellow', c4: 'Purple', c5: 'Pink', c6: 'Green', c7: 'Orange', c8: 'Blue', c9: 'Brown', c10: 'Lime green' };
 const ALL_COLORS = Object.keys(COLOR_HEX);
 
 // ─── Levels: [numColors, extraEmpty, label, emoji] ────────────────────────────
 const LEVELS = [
-  [3,  2, 'INTRO',   '🌱'],
-  [3,  2, 'EASY',    '🌱'],
-  [4,  2, 'EASY',    '🌱'],
-  [4,  2, 'EASY',    '🌿'],
-  [5,  2, 'MEDIUM',  '🌿'],
-  [5,  2, 'MEDIUM',  '🌿'],
-  [6,  2, 'MEDIUM',  '🔥'],
-  [6,  2, 'HARD',    '🔥'],
-  [7,  2, 'HARD',    '🔥'],
-  [7,  3, 'HARD',    '💀'],
-  [8,  2, 'EXPERT',  '💀'],
-  [8,  3, 'EXPERT',  '💀'],
-  [9,  2, 'MASTER',  '⚡'],
-  [9,  3, 'MASTER',  '⚡'],
-  [10, 2, 'EXTREME', '💎'],
+  [3,  2, 'Warm-up',   '🌱'],
+  [3,  2, 'Easy',    '🌱'],
+  [4,  2, 'Easy',    '🌱'],
+  [4,  2, 'Easy',    '🌿'],
+  [5,  2, 'Medium',  '🌿'],
+  [5,  2, 'Medium',  '🌿'],
+  [6,  2, 'Medium',  '🔥'],
+  [6,  2, 'Hard',    '🔥'],
+  [7,  2, 'Hard',    '🔥'],
+  [7,  3, 'Hard',    '🌟'],
+  [8,  2, 'Expert',  '🌟'],
+  [8,  3, 'Expert',  '🌟'],
+  [9,  2, 'Master',  '⚡'],
+  [9,  3, 'Master',  '⚡'],
+  [10, 2, 'Super hard', '💎'],
 ];
 
 const TUBE_CAPACITY = 4;
+
+// ─── Sound on and off ─────────────────────────────────────────────────────────
+let _soundOn = true;
+Crab.setup({ game: 'tubes', muted: () => !_soundOn, seat: () => document.querySelector('#win-overlay.show img') });
+Buddy.setup({ at: '#buddy' });
+function toggleSound() {
+  _soundOn = !_soundOn;
+  if (!_soundOn) Crab.hush();
+  const btn = document.getElementById('sound-btn');
+  btn.textContent = _soundOn ? '🔊' : '🔇';
+  btn.setAttribute('aria-label', _soundOn ? 'Turn sound off' : 'Turn sound on');
+}
 
 let currentLevel  = 0;
 let _consecutivePerfect = 0;
@@ -572,33 +241,12 @@ let animatedComplete = new Set();
 let settledComplete  = new Set();
 
 // ─── Canvas setup ─────────────────────────────────────────────────────────────
-const bgCanvas = document.getElementById('bg-canvas');
-const bgCtx    = bgCanvas.getContext('2d');
 const pCanvas  = document.getElementById('particle-canvas');
 const pCtx     = pCanvas.getContext('2d');
 
 function resizeCanvases() {
-  bgCanvas.width  = pCanvas.width  = window.innerWidth;
-  bgCanvas.height = pCanvas.height = window.innerHeight;
-}
-
-// ─── Animated background ──────────────────────────────────────────────────────
-let bgT = 0;
-function drawBg() {
-  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-  const t  = bgT * 0.0004;
-  const x1 = bgCanvas.width  * (0.2 + 0.1  * Math.sin(t));
-  const y1 = bgCanvas.height * (0.2 + 0.1  * Math.cos(t * 1.3));
-  const x2 = bgCanvas.width  * (0.8 + 0.08 * Math.cos(t * 0.9));
-  const y2 = bgCanvas.height * (0.8 + 0.08 * Math.sin(t * 1.1));
-  const g1 = bgCtx.createRadialGradient(x1, y1, 0, x1, y1, bgCanvas.width * 0.5);
-  g1.addColorStop(0, 'rgba(162,155,254,0.07)'); g1.addColorStop(1, 'transparent');
-  const g2 = bgCtx.createRadialGradient(x2, y2, 0, x2, y2, bgCanvas.width * 0.5);
-  g2.addColorStop(0, 'rgba(78,205,196,0.07)');  g2.addColorStop(1, 'transparent');
-  bgCtx.fillStyle = g1; bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
-  bgCtx.fillStyle = g2; bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
-  bgT++;
-  requestAnimationFrame(drawBg);
+  pCanvas.width  = window.innerWidth;
+  pCanvas.height = window.innerHeight;
 }
 
 // ─── Particle system ──────────────────────────────────────────────────────────
@@ -698,7 +346,7 @@ function animateParticles() {
 function getLevelConfig() {
   if (currentLevel < LEVELS.length) return LEVELS[currentLevel];
   const extra = currentLevel - LEVELS.length;
-  return [Math.min(10, 8 + Math.floor(extra / 3)), 2, 'ENDLESS', '∞'];
+  return [Math.min(10, 8 + Math.floor(extra / 3)), 2, 'Endless', '∞'];
 }
 
 function shuffle(arr) {
@@ -727,8 +375,8 @@ function buildLevel() {
   selectedTube     = null;
 }
 
-function newGame()      { buildLevel(); updateHeader(); render(); }
-function restartLevel() { buildLevel(); updateHeader(); render(); }
+function newGame()      { Buddy.at(); buildLevel(); updateHeader(); render(); Crab.say(`Level ${currentLevel + 1}!`); }
+function restartLevel() { Buddy.at(); buildLevel(); updateHeader(); render(); }
 
 function restartFromOverlay() {
   document.getElementById('level-overlay').classList.remove('show');
@@ -746,6 +394,9 @@ function nextLevel() {
   if (currentLevel >= LEVELS.length) {
     spawnFireworks(12);
     document.getElementById('win-overlay').classList.add('show');
+    Buddy.at('#buddyWin');
+    Buddy.play('dance', 8);
+    Crab.visit('cheer', ['All sorted!', 'You mastered all 15 levels!']);
     return;
   }
   newGame();
@@ -758,7 +409,8 @@ function resetGame() {
 }
 
 function updateHeader() {
-  document.getElementById('level-badge').textContent = `LEVEL ${currentLevel + 1}`;
+  document.getElementById('level-badge').textContent = `Level ${currentLevel + 1}`;
+  document.getElementById('prev-btn').disabled = currentLevel === 0;
   const prog = Math.min((currentLevel / (LEVELS.length - 1)) * 100, 100);
   document.getElementById('progress-fill').style.width = prog + '%';
 }
@@ -768,37 +420,34 @@ function updateHeader() {
 // .completing is only added if the tube ISN'T yet in animatedComplete;
 // after the animation duration we swap it for .done.
 // On subsequent renders the tube just gets .done — no re-triggered animation.
-function render() {
+function render(landedIn) {
   const area = document.getElementById('game-area');
   area.innerHTML = '';
 
-  // ── Dynamic grid sizing ───────────────────────────────────────────
+  // ── Size the tubes to fill the space without scrolling ──
   const n = tubes.length;
-  // Target 2 rows max: for ≤10 use 5 cols (2×5), for >10 use ceil(n/2)
-  const cols = n <= 10 ? 5 : Math.ceil(n / 2);
-  const gap  = 12;
-  const availW = Math.min(window.innerWidth - 32, 780);
-  // Compute tube width that fills the row; never go below 36px or above 58px
-  const rawW = Math.floor((availW - (cols - 1) * gap) / cols);
-  const tubeW = Math.max(36, Math.min(58, rawW));
-  const tubeH = Math.round(tubeW * (200 / 58));
-  const segH  = Math.round(tubeW * (42  / 58));
-  document.documentElement.style.setProperty('--tube-w',     tubeW + 'px');
-  document.documentElement.style.setProperty('--tube-h',     tubeH + 'px');
-  document.documentElement.style.setProperty('--segment-h',  segH  + 'px');
-  area.style.display             = 'grid';
-  area.style.gridTemplateColumns = `repeat(${cols}, ${tubeW}px)`;
-  area.style.gap                 = gap + 'px';
-  area.style.justifyContent      = 'center';
-  // ─────────────────────────────────────────────────────────────────
+  const wide = window.innerWidth > 700;
+  const cols = wide ? (n <= 9 ? n : Math.ceil(n / 2)) : (n <= 10 ? Math.min(5, Math.ceil(n / 2)) : Math.ceil(n / 2));
+  const rows = Math.ceil(n / cols);
+  const gap  = wide ? 22 : 12;
+  const availW = Math.min(window.innerWidth - 40, 1000);
+  const availH = window.innerHeight - 330;
+  const byWidth  = (availW - (cols - 1) * gap) / cols;
+  const byHeight = (availH - (rows - 1) * 22) / rows / 3.8;
+  const tubeW = Math.floor(Math.max(38, Math.min(90, byWidth, byHeight)));
+  document.documentElement.style.setProperty('--tube-w', tubeW + 'px');
+  area.style.maxWidth = cols * tubeW + (cols - 1) * gap + 8 + 'px';
+  area.style.gap = `22px ${gap}px`;
 
   tubes.forEach((tube, i) => {
-    const wrapper = document.createElement('div');
+    const wrapper = document.createElement('button');
     wrapper.className = 'tube-wrapper';
+    wrapper.setAttribute('aria-label', `Tube ${i + 1}`);
     wrapper.dataset.idx = i;
 
     const complete = isTubeComplete(tube);
 
+    if (landedIn === i) wrapper.classList.add('landed');
     if (selectedTube === i) wrapper.classList.add('selected');
 
     if (complete) {
@@ -824,9 +473,6 @@ function render() {
     const cap = document.createElement('div');
     cap.className = 'tube-cap';
 
-    const container = document.createElement('div');
-    container.className = 'tube-container';
-
     const inner = document.createElement('div');
     inner.className = 'tube-inner';
 
@@ -838,13 +484,15 @@ function render() {
       const seg = document.createElement('div');
       seg.className = 'segment';
       if (idx === firstFilled) seg.classList.add('top-segment');
-      seg.style.background = color ? COLOR_HEX[color] : 'transparent';
+      if (color) {
+        seg.classList.add('ball');
+        seg.style.background = COLOR_HEX[color];
+      }
       inner.appendChild(seg);
     });
 
-    container.appendChild(inner);
     wrapper.appendChild(cap);
-    wrapper.appendChild(container);
+    wrapper.appendChild(inner);
     wrapper.addEventListener('click', () => handleClick(i));
     area.appendChild(wrapper);
   });
@@ -894,7 +542,7 @@ function handleClick(idx) {
     });
 
     selectedTube = null;
-    render();
+    render(idx);
 
     // Fire particles and sound only for newly completed tubes
     justCompleted.forEach(i => {
@@ -902,16 +550,19 @@ function handleClick(idx) {
       if (el) {
         spawnTubeParticles(el, COLOR_HEX[tubes[i][0]]);
         playSound('complete');
+        Buddy.right();
+        Crab.quick(`${COLOR_NAME[tubes[i][0]]}! All sorted!`);
       }
     });
 
     checkLevelComplete();
   } else {
-    const el = document.querySelector(`.tube-wrapper[data-idx="${idx}"]`);
-    if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
     playSound('invalid');
+    Buddy.play('think', 1.6);
+    if (Math.random() < .3) Crab.wrong('Hmm, that tube is full.');
     selectedTube = idx;
     render();
+    document.querySelector(`.tube-wrapper[data-idx="${idx}"]`).classList.add('shake');
   }
 }
 
@@ -950,8 +601,8 @@ function showLevelComplete() {
   const earned = moves <= s3 ? 3 : moves <= s2 ? 2 : 1;
 
   document.getElementById('level-emoji').textContent = emoji || '🧪';
-  document.getElementById('level-title').textContent = `LEVEL ${currentLevel + 1} CLEAR!`;
-  document.getElementById('level-sub').textContent   = `${moves} moves · ${numColors} colours · ${label}`;
+  document.getElementById('level-title').textContent = `Level ${currentLevel + 1} done!`;
+  document.getElementById('level-sub').textContent   = `${moves} ${moves === 1 ? 'move' : 'moves'} · ${numColors} colours · ${label}`;
 
   ['star1','star2','star3'].forEach((id, i) => {
     const el = document.getElementById(id);
@@ -960,6 +611,9 @@ function showLevelComplete() {
   });
 
   document.getElementById('level-overlay').classList.add('show');
+  Buddy.at('#buddyEnd');
+  Buddy.play('dance', 4);
+  Crab.visit('cheer', [`Level ${currentLevel + 1} done!`, ['You got one star!', 'You got two stars!', 'Three stars! Wow!'][earned - 1]]);
 
   // Award badges
   awardTubeSortBadges(currentLevel, earned);
@@ -971,14 +625,7 @@ function prevLevel() {
   newGame();
 }
 
-function prevLevelFromOverlay() {
-  document.getElementById('level-overlay').classList.remove('show');
-  prevLevel();
-}
 
-function goHome() {
-  window.location.href = '/index.html#games';
-}
 
 function updateStats() {
   const [numColors] = getLevelConfig();
@@ -994,6 +641,7 @@ function getAudio() {
   return audioCtx;
 }
 function playSound(type) {
+  if (!_soundOn) return;
   try {
     const ac = getAudio();
     const osc = ac.createOscillator();
@@ -1150,30 +798,12 @@ function animateSmoke() {
 }
 animateSmoke();
 
-// ── Feedback badge claim ──
-function showClaim(type) {
-  setTimeout(() => {
-    const el = document.getElementById('feedback-claim-' + type);
-    if (el) el.style.display = 'block';
-  }, 800);
-}
-function claimFeedbackBadge(type) {
-  const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-  const btn = document.querySelector(`#feedback-claim-${type} .feedback-claim-btn`);
-  if (_award(id)) {
-    _toast(id);
-    if (btn) { btn.textContent = '🏆 Badge earned!'; btn.disabled = true; }
-  } else {
-    if (btn) { btn.textContent = '✅ Already earned!'; btn.disabled = true; }
-  }
-}
-
 // ── INIT ──
 resizeCanvases();
-window.addEventListener('resize', resizeCanvases);
-drawBg();
+window.addEventListener('resize', () => { resizeCanvases(); render(); });
 animateParticles();
 newGame();
+Crab.say([Crab.GAMES.tubes.hello, `Level ${currentLevel + 1}!`]);
 
 // ═══════════════════════════════════════════════
 // BADGE ENGINE
@@ -1292,22 +922,6 @@ function awardTubeSortBadges(level, starsEarned) {
   setTimeout(()=>_renderLvlBadges(ne),400);
 }
 
-function showClaim(type) {
-  setTimeout(() => {
-    const el = document.getElementById('feedback-claim-' + type);
-    if (el) el.style.display = 'block';
-  }, 800);
-}
-function claimFeedbackBadge(type) {
-  const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-  const btn = document.querySelector(`#feedback-claim-${type} .feedback-claim-btn`);
-  if (_award(id)) {
-    _toast(id);
-    if (btn) { btn.textContent = '🏆 Badge earned!'; btn.disabled = true; }
-  } else {
-    if (btn) { btn.textContent = '✅ Already earned!'; btn.disabled = true; }
-  }
-}
 </script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1317,7 +931,7 @@ function claimFeedbackBadge(type) {
       });
     }
   </script>
-  <script src="/crabcake-avatar.js?v=8" defer></script>
+<script src="/js/clay-game.js?v=2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('ts-avatar-hud');

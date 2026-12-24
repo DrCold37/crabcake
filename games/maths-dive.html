@@ -2,874 +2,76 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="description" content="Dive deep and catch falling maths problems before they hit the ocean floor! Maths Dive is a free underwater maths game for kids ages 4–10 covering counting, addition, subtraction, multiplication and division.">
+  <meta name="description" content="Dive deep and catch falling maths problems before they hit the ocean floor! Math Dive is a free underwater maths game for kids ages 4–10 covering counting, addition, subtraction, multiplication and division.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <!-- PWA -->
-  <!-- Preload critical fonts -->
-  <link rel="preload" href="/fonts/Fredoka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://crabcake.kids/games/maths-dive.html">
   <!-- Open Graph -->
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://crabcake.kids/games/maths-dive.html"/>
-  <meta property="og:title" content="Maths Dive – Free Maths Game for Kids Ages 4–10"/>
+  <meta property="og:title" content="Math Dive – Free Maths Game for Kids Ages 4–10"/>
   <meta property="og:description" content="Dive deep and catch falling maths problems before they hit the ocean floor! Free underwater maths game covering counting, addition, subtraction, multiplication and division."/>
-  <meta property="og:image" content="https://crabcake.kids/images/og-image.png"/>
+  <meta property="og:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
   <meta property="og:site_name" content="Crabcake Kids"/>
   <meta property="og:locale" content="en_US"/>
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Maths Dive – Free Maths Game for Kids Ages 4–10"/>
+  <meta name="twitter:title" content="Math Dive – Free Maths Game for Kids Ages 4–10"/>
   <meta name="twitter:description" content="Free underwater maths game for kids ages 4–10. Catch falling problems before they hit the ocean floor!"/>
-  <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png"/>
+  <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#00C9B1">
+  <meta name="theme-color" content="#2aa5c9">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Crabcake">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <title>Maths Dive 🤿 – Free Maths Game for Kids Ages 4–10 | Crabcake Kids</title>
-      <noscript></noscript>
+  <title>Math Dive – Free Maths Game for Kids Ages 4–10 | Crabcake Kids</title>
+  <link rel="stylesheet" href="/css/clay.css?v=5">
+  <link rel="stylesheet" href="/css/clay-game.css?v=2">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root{--scene:url(/assets/clay/math/sea.webp);--scene-phone:url(/assets/clay/math/sea-phone.webp);--sign:#14607f}
+    body{background:#2aa5c9;touch-action:none}
+    #startScreen,#endScreen{touch-action:pan-y}
 
-    :root {
-      --navy:   #0a1628;
-      --deep:   #0d2044;
-      --mid:    #0e3460;
-      --teal:   #00C9B1;
-      --teal2:  #00a896;
-      --sky:    #6ECBF5;
-      --yellow: #FFD93D;
-      --coral:  #FF5C5C;
-      --orange: #FF9040;
-      --green:  #4ECB71;
-      --purple: #A66CFF;
-      --white:  #ffffff;
-    }
+    /* bubbles drifting up behind everything */
+    .amb-bubble{position:fixed;bottom:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.35) 26%,rgba(190,236,250,.45));animation:ambFloat linear infinite}
+    @keyframes ambFloat{0%{transform:translateY(40px);opacity:0}10%,85%{opacity:.8}100%{transform:translate(30px,-110vh);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.amb-bubble{display:none}}
 
-    html, body {
-      width: 100%; height: 100%;
-      overflow: hidden;
-      background: var(--navy);
-      font-family: 'Nunito', sans-serif;
-      touch-action: none;
-    }
+    #timerVal.urgent{color:#c2362b;animation:pulse .5s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.15)}}
 
-    /* ── SCREENS ── */
-    .screen {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.4s, transform 0.4s;
-    }
-    .screen.hidden {
-      opacity: 0;
-      pointer-events: none;
-      touch-action: none;
-      transform: scale(0.97);
-      display: none;
-    }
+    .question-bar{position:fixed;top:86px;left:50%;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 20px);padding:10px 18px;border-radius:34px;background:var(--clay-yellow);box-shadow:var(--clay-press);pointer-events:none}
+    .question-text{font:400 clamp(24px,6.4vw,38px)/1.1 var(--clay-display);text-align:center;text-wrap:balance}
+    .question-bar.q-flash{animation:qFlash .5s ease-out}
+    @keyframes qFlash{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.1)}}
+    @media (max-width:480px){.question-bar{top:76px;display:grid;grid-template-columns:auto auto;justify-content:center;gap:4px 14px;padding:8px 18px 10px;width:max-content}.question-bar .qbar-question{grid-row:2;grid-column:1/3}}
 
-    /* ── OCEAN BACKGROUND ── */
-    .ocean-bg {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(180deg,
-        #0a1628 0%,
-        #0d2a50 30%,
-        #0a3060 60%,
-        #063050 100%
-      );
-      overflow: hidden;
-      z-index: 0;
-    }
-    .ocean-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 800px 500px at 20% 60%, rgba(0,201,177,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 600px 400px at 80% 30%, rgba(110,203,245,0.06) 0%, transparent 70%);
-    }
-
-    /* Floating ambient bubbles */
-    .amb-bubble {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
-      border: 1px solid rgba(255,255,255,0.2);
-      animation: ambFloat linear infinite;
-      pointer-events: none;
-    }
-    @keyframes ambFloat {
-      0%   { transform: translateY(110vh) translateX(0); opacity: 0; }
-      10%  { opacity: 0.6; }
-      90%  { opacity: 0.4; }
-      100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
-    }
-
-    /* Sea floor */
-    .sea-floor {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 80px;
-      background: linear-gradient(180deg, transparent, rgba(0,50,80,0.8));
-      z-index: 0;
-      pointer-events: none;
-    }
-    /* sea-floor emoji removed for mobile fit */
-
-    /* ── START SCREEN ── */
-    #startScreen {
-      z-index: 10;
-      gap: 0;
-      padding: 2rem;
-      overflow: hidden;
-    }
-    .game-title {
-      font-family: 'Boogaloo', cursive;
-      font-size: clamp(2.8rem, 8vw, 5rem);
-      color: var(--yellow);
-      text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-      text-align: center;
-      line-height: 1;
-      margin-bottom: 0.3rem;
-      animation: titleBob 3s ease-in-out infinite;
-    }
-    @keyframes titleBob {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .game-subtitle {
-      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-      font-weight: 800;
-      color: var(--teal);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .diver-display {
-      font-size: 5rem;
-      margin-bottom: 1.5rem;
-      animation: diverBob 2s ease-in-out infinite;
-      filter: drop-shadow(0 8px 16px rgba(0,201,177,0.3));
-    }
-    @keyframes diverBob {
-      0%,100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-12px) rotate(3deg); }
-    }
-
-    .age-select-label {
-      font-size: 1rem;
-      font-weight: 900;
-      color: rgba(255,255,255,0.6);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .age-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 2rem;
-    }
-    .age-btn {
-      padding: 0.9rem 1.6rem;
-      border: 3px solid transparent;
-      border-radius: 16px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255,255,255,0.06);
-      color: white;
-      min-width: 110px;
-    }
-    .age-btn .age-emoji { font-size: 1.6rem; }
-    .age-btn .age-label { font-size: 0.85rem; font-weight: 900; }
-    .age-btn .age-topic { font-size: 0.65rem; font-weight: 700; opacity: 0.7; text-align: center; }
-    .age-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12); }
-    .age-btn.selected { border-color: var(--teal); background: rgba(0,201,177,0.15); }
-    .age-btn[data-age="5"] { border-color: rgba(78,203,113,0.4); }
-    .age-btn[data-age="5"].selected { border-color: var(--green); background: rgba(78,203,113,0.2); }
-    .age-btn[data-age="7"] { border-color: rgba(255,217,61,0.4); }
-    .age-btn[data-age="7"].selected { border-color: var(--yellow); background: rgba(255,217,61,0.15); }
-    .age-btn[data-age="9"] { border-color: rgba(255,92,92,0.4); }
-    .age-btn[data-age="9"].selected { border-color: var(--coral); background: rgba(255,92,92,0.15); }
-
-/* ── LIGHT RAYS ── */
-    .light-rays {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 9;
-    }
-    .ray {
-      position: absolute;
-      top: -20%;
-      width: 60px;
-      height: 160%;
-      background: linear-gradient(180deg, rgba(0,201,177,0.18) 0%, rgba(0,180,255,0.08) 50%, transparent 100%);
-      border-radius: 0 0 50% 50%;
-      transform-origin: top center;
-      animation: rayDrift 8s ease-in-out infinite;
-      filter: blur(6px);
-    }
-    .ray:nth-child(1) { left:  5%; width: 50px; animation-duration: 9s;  animation-delay: 0s;    opacity: .7; }
-    .ray:nth-child(2) { left: 14%; width: 80px; animation-duration: 11s; animation-delay: -2s;   opacity: .5; }
-    .ray:nth-child(3) { left: 26%; width: 45px; animation-duration: 8s;  animation-delay: -4s;   opacity: .8; }
-    .ray:nth-child(4) { left: 40%; width: 70px; animation-duration: 13s; animation-delay: -1s;   opacity: .4; }
-    .ray:nth-child(5) { left: 54%; width: 55px; animation-duration: 10s; animation-delay: -6s;   opacity: .7; }
-    .ray:nth-child(6) { left: 66%; width: 90px; animation-duration: 12s; animation-delay: -3s;   opacity: .45; }
-    .ray:nth-child(7) { left: 78%; width: 50px; animation-duration: 9s;  animation-delay: -5s;   opacity: .65; }
-    .ray:nth-child(8) { left: 89%; width: 65px; animation-duration: 11s; animation-delay: -7s;   opacity: .5; }
-    @keyframes rayDrift {
-      0%,100% { transform: rotate(-6deg) scaleX(1);   opacity: inherit; }
-      33%      { transform: rotate(2deg)  scaleX(1.1); opacity: .85; }
-      66%      { transform: rotate(-3deg) scaleX(0.9); opacity: .5; }
-    }
-    #startScreen > *:not(.light-rays) { position: relative; z-index: 1; }
-
-    .start-btn {
-      padding: 1rem 3rem;
-      background: linear-gradient(135deg, var(--teal), var(--teal2));
-      color: var(--navy);
-      border: none;
-      border-radius: 50px;
-      font-family: 'Boogaloo', cursive;
-      font-size: 1.8rem;
-      cursor: pointer;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.3), 0 8px 24px rgba(0,201,177,0.3);
-      transition: all 0.15s;
-      opacity: 0.4;
-      pointer-events: none;
-    }
-    .start-btn.ready {
-      opacity: 1;
-      pointer-events: all;
-      animation: btnGlow 1.4s ease-in-out infinite;
-    }
-    @keyframes btnGlow {
-      0%, 100% { box-shadow: 0 6px 0 rgba(0,0,0,0.3), 0 8px 24px rgba(0,201,177,0.3); transform: translateY(0); }
-      50% { box-shadow: 0 6px 0 rgba(0,0,0,0.3), 0 12px 36px rgba(0,201,177,0.75), 0 0 24px rgba(0,201,177,0.5); transform: translateY(-3px); }
-    }
-    .start-btn.ready:hover { animation: none; transform: translateY(-4px); box-shadow: 0 10px 0 rgba(0,0,0,0.3), 0 16px 36px rgba(0,201,177,0.6); }
-    .start-btn.ready:active { animation: none; transform: translateY(2px); box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
-
-    /* ── BAND DISPLAY (replaces age buttons) ── */
-    #bandDisplay {
-      margin: 0.6rem 0 1.4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      min-height: 80px;
-      justify-content: center;
-    }
-    .band-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.4rem;
-      border-radius: 50px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      border: 2px solid;
-      animation: pillPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
-    }
-    @keyframes pillPop {
-      from { transform: scale(0.7); opacity: 0; }
-      to   { transform: scale(1);   opacity: 1; }
-    }
-    .band-pill.band1 { color: #FFD93D; border-color: rgba(255,217,61,0.5); background: rgba(255,217,61,0.12); }
-    .band-pill.band2 { color: #00C9B1; border-color: rgba(0,201,177,0.5);  background: rgba(0,201,177,0.12); }
-    .band-pill.band3 { color: #A66CFF; border-color: rgba(166,108,255,0.5); background: rgba(166,108,255,0.12); }
-    .band-source-note {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.35);
-      letter-spacing: 0.5px;
-    }
-    .band-no-info {
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.5);
-      max-width: 260px;
-      line-height: 1.6;
-    }
-    .band-no-info a {
-      color: #00C9B1;
-      text-decoration: none;
-      font-weight: 900;
-    }
-    .band-no-info a:hover { text-decoration: underline; }
-    /* Inline band picker */
-    .band-picker-label{font-size:.9rem;font-weight:800;color:rgba(255,255,255,.5);margin-bottom:.5rem;text-align:center}
-    .band-picker-btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-    .band-picker-btns button{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem .6rem;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);cursor:pointer;flex:1;min-width:80px;max-width:130px;font-family:'Nunito',sans-serif;transition:transform .15s,background .15s,border-color .15s}
-    .band-picker-btns button:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
-    .band-picker-btns button .bp-em{font-size:1.4rem}
-    .band-picker-btns button .bp-age{font-size:.85rem;font-weight:900;color:#fff}
-    .band-picker-btns button .bp-lbl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:.15rem .5rem;border-radius:50px;border:1.5px solid}
-    .band-picker-btns button:nth-child(1){border-color:rgba(255,217,61,.35)}
-    .band-picker-btns button:nth-child(1) .bp-lbl{color:#FFD93D;border-color:rgba(255,217,61,.5)}
-    .band-picker-btns button:nth-child(2){border-color:rgba(0,201,177,.35)}
-    .band-picker-btns button:nth-child(2) .bp-lbl{color:#00C9B1;border-color:rgba(0,201,177,.5)}
-    .band-picker-btns button:nth-child(3){border-color:rgba(166,108,255,.35)}
-    .band-picker-btns button:nth-child(3) .bp-lbl{color:#A66CFF;border-color:rgba(166,108,255,.5)}
-    .start-home-btn {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      z-index: 50;
-    }
-
-    /* ── HUD ── */
-    #hud {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 0.6rem 1.5rem;
-      background: rgba(10,22,40,0.85);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid rgba(0,201,177,0.3);
-    }
-    #hud.hidden { display: none; }
-    .hud-left  { display: flex; align-items: center; gap: 1rem; justify-content: flex-start; }
-    .hud-center { display: flex; align-items: center; justify-content: center; }
-    .hud-right { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-end; }
-
-    @media (max-width: 600px) {
-      #hud {
-        padding: 0.35rem 0.7rem;
-        grid-template-columns: auto auto auto;
-      }
-      .hud-left  { gap: 0.6rem; }
-      .hud-right { gap: 0.3rem; }
-      .hud-label { font-size: 0.42rem; letter-spacing: 1px; }
-      .hud-value { font-size: 1.2rem; }
-      .hud-btn   { padding: 0.25rem 0.45rem; border-radius: 8px; }
-      .hud-btn-icon  { font-size: 1rem; }
-      .hud-btn-label { font-size: 0.38rem; letter-spacing: 1px; }
-      #md-avatar-hud svg { width: 36px !important; height: 36px !important; }
-    }
-
-    .hud-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-    }
-    .hud-label {
-      font-size: 0.55rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-    }
-    .hud-value {
-      font-family: 'Boogaloo', cursive;
-      font-size: 1.8rem;
-      color: var(--yellow);
-      line-height: 1;
-    }
-    #timerVal { color: var(--teal); }
-    #timerVal.urgent { color: var(--coral); animation: pulse 0.5s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-
-    .hud-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      background: rgba(255,255,255,0.07);
-      border: 2px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 0.3rem 0.7rem;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
-      text-decoration: none;
-    }
-    .hud-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
-    .hud-btn:active { transform: translateY(0); }
-    .hud-btn-icon { font-size: 1.2rem; line-height: 1; }
-    .hud-btn-label { font-size: 0.5rem; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); }
-
-    .question-bar {
-      position: fixed;
-      top: 70px; left: 50%; transform: translateX(-50%);
-      z-index: 20;
-      background: rgba(10,22,40,0.9);
-      border: 2px solid rgba(0,201,177,0.4);
-      border-radius: 50px;
-      padding: 0.35rem 0.6rem 0.35rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      backdrop-filter: blur(8px);
-      max-width: calc(100vw - 24px);
-    }
-    .question-bar.hidden { display: none; }
-    @keyframes qFlash {
-      0%   { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(255,217,61,0.5); transform: translateX(-50%) scale(1.06); }
-      60%  { border-color: var(--teal);   box-shadow: 0 0 0 2px rgba(0,201,177,0.3);  transform: translateX(-50%) scale(1.01); }
-      100% { border-color: rgba(0,201,177,0.4); box-shadow: none; transform: translateX(-50%) scale(1); }
-    }
-    .question-bar.q-flash { animation: qFlash 0.5s ease-out forwards; }
-
-    /* Grade pill in question bar */
-    .qbar-grade {
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 0.2rem 0.6rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: color 0.3s, border-color 0.3s, background 0.3s;
-    }
-    .qbar-grade.promoted {
-      color: var(--yellow);
-      border-color: rgba(255,217,61,0.4);
-      background: rgba(255,217,61,0.1);
-    }
-    .qbar-question { flex: 1; min-width: 0; text-align: center; }
-
-    .question-text {
-      font-family: 'Boogaloo', cursive;
-      font-size: clamp(1.2rem, 4vw, 1.8rem);
-      color: white;
-    }
-
-    /* ── MASTERY PROGRESS CIRCLE ── */
-    .mastery-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .mastery-ring {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mastery-fill {
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, rgba(0,201,177,0.9), rgba(0,150,130,0.7));
-      transform: scale(0);
-      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
-      z-index: 1;
-    }
-    .mastery-fill.full {
-      background: radial-gradient(circle at 40% 35%, rgba(255,217,61,1), rgba(255,160,0,0.85));
-      box-shadow: 0 0 12px rgba(255,217,61,0.6);
-    }
-    .mastery-ring-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-      z-index: 2;
-    }
-    .mastery-track {
-      fill: none;
-      stroke: rgba(255,255,255,0.1);
-      stroke-width: 3;
-    }
-    .mastery-arc {
-      fill: none;
-      stroke: var(--teal);
-      stroke-width: 3;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.5s cubic-bezier(0.34,1.56,0.64,1), stroke 0.3s;
-    }
-    .mastery-arc.full {
-      stroke: var(--yellow);
-      filter: drop-shadow(0 0 4px rgba(255,217,61,0.6));
-    }
-    .mastery-label {
-      font-size: 0.42rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      .question-bar { padding: 0.3rem 0.5rem 0.3rem 0.7rem; gap: 0.4rem; top: 58px; }
-      .qbar-grade { font-size: 0.48rem; padding: 0.15rem 0.45rem; }
-      .mastery-ring { width: 32px; height: 32px; }
-      .mastery-label { font-size: 0.38rem; }
-    }
-    .question-label {
-      font-size: 0.65rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-    }
-
-    /* ── GAME CANVAS ── */
-    #gameCanvas { position: fixed; inset: 0; z-index: 5; cursor: none; pointer-events: none; }
-    #gameCanvas.active { pointer-events: all; }
-
-
-
-    /* ── FEEDBACK ANIMATIONS ── */
-    .feedback-pop {
-      position: fixed;
-      font-family: 'Boogaloo', cursive;
-      font-size: 2rem;
-      font-weight: 900;
-      pointer-events: none;
-      z-index: 30;
-      animation: feedbackAnim 0.8s ease-out forwards;
-    }
-    @keyframes catchPop { 0%{opacity:1;transform:scale(0.5)} 100%{opacity:0;transform:scale(2.5)} }
-    @keyframes feedbackAnim {
-      0%   { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-80px) scale(1.4); }
-    }
-
-    /* Confetti */
-    .confetti-piece {
-      position: fixed;
-      width: 10px; height: 10px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 35;
-      animation: confettiFall linear forwards;
-    }
-    @keyframes confettiFall {
-      0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
-      100% { opacity: 0; transform: translateY(200px) rotate(720deg); }
-    }
-
-    /* ── END SCREEN ── */
-    #endScreen {
-      z-index: 15;
-      gap: 0.6rem;
-      padding: 1.2rem 1.5rem 1.5rem;
-      overflow-y: auto;
-    }
-    .end-title {
-      font-family: 'Boogaloo', cursive;
-      font-size: clamp(1.6rem, 5vw, 3rem);
-      color: var(--yellow);
-      text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
-      text-align: center;
-    }
-    .end-score-box {
-      background: rgba(255,255,255,0.06);
-      border: 2px solid rgba(0,201,177,0.3);
-      border-radius: 24px;
-      padding: 1.5rem 3rem;
-      text-align: center;
-    }
-    .end-score-label {
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.4rem;
-    }
-    .end-score-num {
-      font-family: 'Boogaloo', cursive;
-      font-size: 3rem;
-      color: var(--yellow);
-      line-height: 1;
-      text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
-    }
-    .end-score-sub {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.5);
-      margin-top: 0.3rem;
-    }
-    .end-rating {
-      font-size: 2rem;
-      text-align: center;
-    }
-    .end-message {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: rgba(255,255,255,0.8);
-      text-align: center;
-      max-width: 340px;
-    }
-    .end-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .end-btn {
-      padding: 0.8rem 2rem;
-      border: none;
-      border-radius: 50px;
-      font-family: 'Boogaloo', cursive;
-      font-size: 1.4rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.3);
-    }
-    .end-btn:hover { transform: translateY(-2px); }
-    .end-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
-    .btn-play-again { background: var(--teal); color: var(--navy); }
-    .btn-change-age { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.2); }
-    .btn-home {
-      background: rgba(255,255,255,0.1);
-      color: white;
-      border: 2px solid rgba(255,255,255,0.2);
-      text-decoration: none;
-      display: inline-flex; align-items: center;
-    }
-
-    /* ── COUNTDOWN ── */
-    #countdown {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(10,22,40,0.7);
-      backdrop-filter: blur(4px);
-    }
-    #countdown.hidden { display: none; }
-    .countdown-num {
-      font-family: 'Boogaloo', cursive;
-      font-size: 12rem;
-      color: var(--yellow);
-      text-shadow: 0 0 60px rgba(255,217,61,0.5);
-      animation: countPop 0.8s ease-out;
-    }
-    @keyframes countPop {
-      0%   { transform: scale(2); opacity: 0; }
-      40%  { transform: scale(0.9); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Back button */
-    .back-link {
-      position: fixed;
-      top: 1rem; left: 1rem;
-      z-index: 50;
-      color: rgba(255,255,255,0.4);
-      font-size: 0.8rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      display: none;
-    }
-    .back-link:hover { color: var(--teal); }
-  /* ── BADGE SYSTEM ── */
-  .badge-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,#0a1628,#1a2a4a);border:2px solid #ffd700;border-radius:20px;padding:14px 22px;display:flex;align-items:center;gap:14px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 24px rgba(255,215,0,.3);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;opacity:0;pointer-events:none;max-width:340px;}
-  .badge-toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
-  .badge-toast-em{font-size:2.4rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(255,215,0,.8));animation:badgePop .6s cubic-bezier(.34,1.56,.64,1);}
-  @keyframes badgePop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-  .badge-toast-text{display:flex;flex-direction:column;gap:2px;}
-  .badge-toast-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:#ffd700;font-weight:bold;}
-  .badge-toast-name{font-size:1.05rem;color:#fff;font-weight:bold;}
-  .badge-toast-desc{font-size:.72rem;color:#80e8ff;}
-  .badges-earned-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px;}
-  .badge-coin{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;}
-  .badge-coin-em{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid #ffd700;background:radial-gradient(circle at 35% 30%,#fff9e6,#ffd700 60%,#b8860b);box-shadow:0 0 16px rgba(255,215,0,.5),inset 0 2px 4px rgba(255,255,255,.4);animation:coinShimmer 2s ease-in-out infinite alternate;}
-  @keyframes coinShimmer{from{box-shadow:0 0 10px rgba(255,215,0,.4)}to{box-shadow:0 0 24px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.3)}}
-  .badge-coin-name{font-size:.6rem;color:#ffd700;text-align:center;max-width:60px;line-height:1.2;}
-  .badge-coin.new-badge .badge-coin-em::after{content:'NEW!';position:absolute;top:-6px;right:-6px;background:#ff4444;color:#fff;font-size:.45rem;font-weight:bold;padding:2px 5px;border-radius:6px;letter-spacing:.5px;}
-  .badges-section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:#80e8ff;text-align:center;margin-bottom:8px;}
-  .end-badges-wrap{margin:10px 0;padding:12px;background:rgba(0,201,177,.07);border:1px solid rgba(0,201,177,.2);border-radius:14px;}
-  /* ── FEEDBACK STRIP ── */
-  .feedback-strip{margin-top:10px;padding:8px 12px;background:rgba(0,201,177,.06);border:1px solid rgba(0,201,177,.18);border-radius:14px;text-align:center;}
-  .feedback-text{font-size:.78rem;color:rgba(255,255,255,.55);margin-bottom:10px;}
-  .feedback-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-  .feedback-btn{font-size:.7rem;padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);text-decoration:none;transition:all .2s;white-space:nowrap;}
-  .feedback-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff;}
-  .feedback-claim{display:none;margin-top:10px;}
-  .feedback-claim-btn{font-size:.72rem;padding:8px 18px;border-radius:20px;border:none;background:linear-gradient(135deg,#ffd700,#ff8800);color:#1a0a2e;font-weight:bold;cursor:pointer;transition:all .2s;animation:claimPop .4s cubic-bezier(.34,1.56,.64,1);}
-  @keyframes claimPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-  .feedback-claim-btn:hover{transform:scale(1.06);box-shadow:0 4px 16px rgba(255,215,0,.4);}
-  .feedback-claim-btn:disabled{opacity:.5;cursor:default;transform:none;background:#555;}
-
-  /* ── LEVEL-UP TOAST ── */
-  .level-up-overlay {
-    position: fixed; inset: 0; z-index: 60;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(10,22,40,0.6); backdrop-filter: blur(6px);
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-  .level-up-overlay.show { opacity: 1; pointer-events: auto; }
-  .level-up-inner {
-    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-    animation: lvlPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
-  }
-  .level-up-emoji { font-size: 4rem; filter: drop-shadow(0 0 20px rgba(255,215,0,0.7)); }
-  .level-up-title {
-    font-family: 'Boogaloo', cursive; font-size: 2.8rem; color: #FFD93D;
-    text-shadow: 0 0 30px rgba(255,217,61,0.5); letter-spacing: 1px;
-  }
-  .level-up-text {
-    font-size: 1.15rem; font-weight: 800; color: rgba(255,255,255,0.85);
-    letter-spacing: 0.5px;
-  }
-  @keyframes lvlPop {
-    0%   { transform: scale(0.3) translateY(40px); opacity: 0; }
-    60%  { transform: scale(1.08) translateY(-4px); opacity: 1; }
-    100% { transform: scale(1) translateY(0); }
-  }
-
-  /* ── PROMO LINE (end screen) ── */
-  
-  /* ── GRADE SELECTOR ── */
-  .grade-status { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 0.3rem 0; }
-  .grade-next-label { font-size: 0.72rem; font-weight: 800; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; }
-  .grade-next-label.grade-all-done { color: #FFD93D; }
-  .grade-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-  .gpill {
-    font-size: 0.65rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
-    padding: 0.25rem 0.7rem; border-radius: 20px; border: 2px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35);
-    cursor: default; transition: all 0.2s; font-family: 'Nunito', sans-serif;
-  }
-  .gpill-done {
-    border-color: rgba(78,203,113,0.5); background: rgba(78,203,113,0.1);
-    color: #4ECB71; cursor: pointer;
-  }
-  .gpill-done:hover { background: rgba(78,203,113,0.2); transform: translateY(-1px); }
-  .gpill-current {
-    border-color: rgba(255,217,61,0.5); background: rgba(255,217,61,0.12);
-    color: #FFD93D; box-shadow: 0 0 8px rgba(255,217,61,0.2);
-  }
-  .gpill-locked { opacity: 0.4; }
-
-
-  /* ── BAND MASTERY OVERLAY ── */
-  .band-mastery-overlay {
-    position: fixed; inset: 0; z-index: 65;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(10,22,40,0.75); backdrop-filter: blur(8px);
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.4s ease;
-  }
-  .band-mastery-overlay.show { opacity: 1; pointer-events: auto; }
-  .band-mastery-inner {
-    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-    animation: bandPop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
-  }
-  .band-mastery-emoji { font-size: 5rem; filter: drop-shadow(0 0 24px rgba(255,217,61,0.5)); }
-  .band-mastery-title {
-    font-family: 'Boogaloo', cursive; font-size: 3.2rem; color: #FFD93D;
-    text-shadow: 0 0 40px rgba(255,217,61,0.5); letter-spacing: 2px;
-  }
-  .band-mastery-text {
-    font-size: 1.3rem; font-weight: 800; color: rgba(255,255,255,0.9);
-    letter-spacing: 0.5px;
-  }
-  .band-mastery-stars {
-    font-size: 2.5rem; letter-spacing: 8px;
-    animation: starPulse 1.2s ease-in-out infinite alternate;
-  }
-  @keyframes bandPop {
-    0%   { transform: scale(0.2) translateY(60px); opacity: 0; }
-    60%  { transform: scale(1.1) translateY(-8px); opacity: 1; }
-    100% { transform: scale(1) translateY(0); }
-  }
-  @keyframes starPulse {
-    0%   { filter: drop-shadow(0 0 6px rgba(255,217,61,0.3)); }
-    100% { filter: drop-shadow(0 0 20px rgba(255,217,61,0.8)); }
-  }
-
-  /* ── BAND MASTERY CIRCLE COLOURS ── */
-  .mastery-fill.band-mastery {
-    background: radial-gradient(circle at 40% 35%, rgba(255,217,61,0.9), rgba(255,160,0,0.7));
-  }
-  .mastery-fill.band-mastery.full {
-    background: radial-gradient(circle at 40% 35%, rgba(255,217,61,1), rgba(255,160,0,0.9));
-    box-shadow: 0 0 16px rgba(255,217,61,0.7);
-  }
-  .mastery-arc.band-mastery {
-    stroke: #FFD93D;
-  }
-  .mastery-arc.band-mastery.full {
-    stroke: #FFD93D;
-    filter: drop-shadow(0 0 6px rgba(255,217,61,0.8));
-  }
-
-  .end-promo-line {
-    font-size: 0.92rem; font-weight: 800; color: #FFD93D;
-    text-align: center; letter-spacing: 0.3px;
-    margin-top: 0.2rem;
-  }
-  
-  @font-face { font-family: 'Boogaloo'; src: url('/fonts/Fredoka-Regular.woff2') format('woff2'); font-display: swap; }
-  @font-face { font-family: 'Nunito'; font-weight: 700; src: url('/fonts/Nunito-Bold.woff2') format('woff2'); font-display: swap; }
-  @font-face { font-family: 'Nunito'; font-weight: 800 900; src: url('/fonts/Nunito-ExtraBold.woff2') format('woff2'); font-display: swap; }
-</style>
+    #gameCanvas{position:fixed;inset:0;z-index:5;pointer-events:none}
+    #gameCanvas.active{pointer-events:auto;cursor:none}
+    .md-hero{flex:none;aspect-ratio:.75}
+    @keyframes catchPop{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.5)}}
+  </style>
 </head>
 <body>
 
-  <!-- Ocean background (always visible) -->
-  <div class="ocean-bg" id="oceanBg"></div>
-  <div class="sea-floor"></div>
-  <!-- START SCREEN -->
-  <a class="hud-btn start-home-btn" href="/index.html#games" title="Home">
-    <span class="hud-btn-icon">🏠</span>
-    <span class="hud-btn-label">Home</span>
-  </a>
+  <div class="scene" id="oceanBg"></div>
 
+  <!-- START SCREEN -->
   <div class="screen" id="startScreen">
-    <div class="light-rays" aria-hidden="true">
-      <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-      <div class="ray"></div><div class="ray"></div><div class="ray"></div>
-      <div class="ray"></div><div class="ray"></div>
-    </div>
-    <div class="diver-display">🤿</div>
-    <div class="game-title">Math Dive!</div>
+    <a class="hud-btn start-home-btn" href="/index.html#games" title="Home">
+      <span class="hud-btn-icon">🏠</span>
+      <span class="hud-btn-label">Home</span>
+    </a>
+    <div class="game-hero md-hero" id="heroDiver"></div>
+    <h1 class="game-title">Math Dive!</h1>
     <!-- Band info injected by JS -->
     <div id="bandDisplay"></div>
     <div id="gradeSelector"></div>
-
-    <button class="start-btn" id="startBtn" onclick="startCountdown()">🫧 Dive In!</button>
+    <button class="start-btn" id="startBtn" onclick="startCountdown()">Dive In!</button>
   </div>
 
   <!-- COUNTDOWN -->
@@ -956,6 +158,7 @@
 
   <!-- END SCREEN -->
   <div class="screen hidden" id="endScreen">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
     <div class="end-rating" id="endRating">⭐⭐⭐</div>
     <div class="end-title" id="endTitle">Amazing Dive!</div>
     <div class="end-score-box">
@@ -970,24 +173,22 @@
       <div class="badges-earned-row" id="endBadgesRow"></div>
     </div>
     <div class="end-buttons">
-      <button class="end-btn btn-play-again" onclick="playAgain()">🤿 Dive Again!</button>
-      <a href="/index.html#games" class="end-btn btn-home">🦀 Home</a>
+      <button class="end-btn btn-play-again" onclick="playAgain()">Dive Again!</button>
+      <a href="/index.html#games" class="end-btn btn-home">Home</a>
     </div>
     <div class="feedback-strip">
-      <p class="feedback-text">💌 Found a bug or have a game idea?</p>
+      <p class="feedback-text">Grown-ups: found a bug or have a game idea?</p>
       <div class="feedback-btns">
-        <a class="feedback-btn" href="#" onclick="showClaim('bug')">🐛 Report a Bug</a>
-        <a class="feedback-btn" href="#" onclick="showClaim('idea')">💡 Suggest a Game</a>
+        <a class="feedback-btn" href="#" data-feedback="bug">🐛 Report a Bug</a>
+        <a class="feedback-btn" href="#" data-feedback="idea">💡 Suggest a Game</a>
       </div>
-      <div class="feedback-claim" id="feedback-claim-bug">
-        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('bug')">✅ I sent it! Claim my 🐛 Bug Hunter badge</button>
-      </div>
-      <div class="feedback-claim" id="feedback-claim-idea">
-        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('idea')">✅ I sent it! Claim my 💡 Big Ideas badge</button>
-      </div>
+      <p class="feedback-note">Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
     </div>
   </div>
 
+<script src="/crabcake-avatar.js?v=13"></script>
+<script src="/js/crab.js?v=5"></script>
+<script src="/js/buddy.js?v=2"></script>
 <script>
 // ── STATE ──
 let selectedAge = null;
@@ -1007,6 +208,7 @@ let currentQuestion = '';
 let fallingObjects = [];
 let diver = { x: 0, y: 0, width: 60, height: 60, speed: 6, targetX: 0, targetY: 0 };
 let canvas, ctx;
+const view = { w: 0, h: 0 };   // canvas size in CSS pixels
 let animFrame;
 let keys = { left: false, right: false };
 let difficulty = 1;
@@ -1050,12 +252,16 @@ let bandMastered   = false; // track if promotion happened this session
 
 // Object types pool
 const objTypes = ['bubble', 'bubble', 'bubble', 'fish', 'chest', 'jellyfish'];
-const objEmojis = {
-  bubble:    ['🫧', '🔵', '⚪'],
-  fish:      ['🐠', '🐟', '🐡'],
-  chest:     ['💰', '📦', '🎁'],
-  jellyfish: ['🪼', '🫧', '🌊']
+// Clay art. "face" is where the number sits on it and how big, as a share of its size
+const ART = {
+  diver:     { src: 'diver' },
+  bubble:    { src: 'bubble',    face: [0, 0, .5] },
+  fish:      { src: 'fish',      face: [0, .16, .36] },
+  chest:     { src: 'chest',     face: [0, .2, .36] },
+  jellyfish: { src: 'jellyfish', face: [0, -.24, .34] },
+  puffer:    { src: 'puffer',    face: [0, .14, .36] }
 };
+Object.values(ART).forEach(a => { a.img = new Image(); a.img.src = `/assets/clay/math/${a.src}.webp`; });
 
 // ── AGE CONFIG ──
 const ageConfig = {
@@ -1099,6 +305,7 @@ function generateQuestion() {
     currentAnswer   = ans;
     currentQuestion = q;
     document.getElementById('questionText').textContent = q;
+  Crab.say(q);
 
     const qBar = document.getElementById('questionBar');
     if (qBar) {
@@ -1193,6 +400,7 @@ function generateQuestion() {
   currentAnswer = ans;
   currentQuestion = q;
   document.getElementById('questionText').textContent = q;
+  Crab.say(q);
 
   // Flash the question card and play an alert chime
   const qBar = document.getElementById('questionBar');
@@ -1531,6 +739,7 @@ function showLevelUp(from, to) {
   const text = document.getElementById('levelUpText');
   if (!overlay || !text) return;
   text.textContent = `${label} unlocked!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   // Confetti burst
   if (typeof spawnConfetti === 'function') {
@@ -1594,6 +803,7 @@ function showBandMastery() {
                   : resolvedBandG === 'band_2' ? 'Ages 6–8'
                   : 'Ages 8–10';
   text.textContent = `${bandLabel} Mastered!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   // Big confetti
   if (typeof spawnConfetti === 'function') {
@@ -1743,21 +953,11 @@ function selectStartGrade(grade) {
   updateMasteryVisual();
 }
 
-function selectAge(age) {
-  selectedAge = age;
-  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('selected'));
-  const btn = document.querySelector(`.age-btn[data-age="${age}"]`);
-  if (btn) btn.classList.add('selected');
-  document.getElementById('startBtn').classList.add('ready');
-}
-
 // ── COUNTDOWN ──
 function startCountdown() {
   if (!selectedAge) return;
   if (gameRunning) return; // prevent re-triggering while game is active
   document.getElementById('startScreen').classList.add('hidden');
-  document.querySelector('.light-rays').style.display='none';
-  document.querySelector('.start-home-btn').style.display='none';
 
   const el = document.getElementById('countdown');
   const numEl = document.getElementById('countdownNum');
@@ -1765,12 +965,13 @@ function startCountdown() {
 
   let count = 3;
   numEl.textContent = count;
+  Crab.hello();
 
   _countdownTick = setInterval(() => {
     count--;
     if (count <= 0) {
       clearInterval(_countdownTick); _countdownTick = null;
-      numEl.textContent = '🤿';
+      numEl.textContent = 'Go!';
       setTimeout(() => {
         el.classList.add('hidden');
         startGame();
@@ -1817,8 +1018,8 @@ function startGame() {
     buildActivePool();
   }
 
-  diver.x = canvas.width / 2;
-  diver.y = canvas.height - 180;
+  diver.x = view.w / 2;
+  diver.y = view.h - 180;
   diver.targetX = diver.x;
   diver.targetY = diver.y;
 
@@ -1848,10 +1049,17 @@ function startGame() {
 }
 
 function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  // Draw at the screen's real pixel density so the art stays sharp
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  view.w = window.innerWidth;
+  view.h = window.innerHeight;
+  canvas.width = view.w * dpr;
+  canvas.height = view.h * dpr;
+  canvas.style.width = view.w + 'px';
+  canvas.style.height = view.h + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (diver) {
-    diver.y = canvas.height - 180;
+    diver.y = view.h - 180;
     diver.targetY = diver.y;
   }
 }
@@ -1893,18 +1101,15 @@ function spawnObject() {
   const isCorrect = fallingObjects.filter(o => o.isCorrect).length === 0 && Math.random() < 0.6;
   const value = isCorrect ? answer : wrongs[Math.floor(Math.random() * wrongs.length)];
   const type = objTypes[Math.floor(Math.random() * objTypes.length)];
-  const emojis = objEmojis[type];
-  const emoji = emojis[Math.floor(Math.random() * emojis.length)];
 
   fallingObjects.push({
-    x: Math.random() * (canvas.width - 80) + 40,
+    x: Math.random() * (view.w - 80) + 40,
     y: -60,
     value,
     isCorrect,
     type,
-    emoji,
     speed: cfg.speed + Math.random() * 0.4 + (difficulty * 0.08),
-    size: selectedAge === 5 ? 64 : 54,
+    size: objectSize(),
     wobble: Math.random() * Math.PI * 2,
     wobbleSpeed: (Math.random() - 0.5) * 0.04,
     opacity: 1,
@@ -1925,7 +1130,7 @@ function gameLoop() {
   frameCount++;
 
   const now = Date.now();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, view.w, view.h);
 
   // ── PHASE 1: Move objects, detect events — NO side effects ──
   // Record catch/miss as plain flags; never call generateQuestion/spawnX here
@@ -1942,7 +1147,7 @@ function gameLoop() {
     const wx = o.x + Math.sin(o.wobble) * 12;
 
     // Off screen — note but DO NOT call generateQuestion here
-    if (o.y > canvas.height + 60) {
+    if (o.y > view.h + 60) {
       if (o.isCorrect) missedCorrect = true;
       continue;
     }
@@ -1980,21 +1185,24 @@ function gameLoop() {
 
     if (streak % 5 === 0) {
       timeLeft += 10;
+      Crab.right();
       document.getElementById('timerVal').textContent = timeLeft;
-      showFeedback(catchX, catchY - 40, '🔥 +10s bonus!', '#FFD93D');
+      showFeedback(catchX, catchY - 40, '+10 seconds!', '#b34700');
       spawnConfetti(catchX, catchY);
       flashScreen('#FFD93D');
       fallingObjects = []; // clear field on milestone
     } else if (streak % 3 === 0) {
       timeLeft += 5;
+      Crab.right();
       document.getElementById('timerVal').textContent = timeLeft;
-      showFeedback(catchX, catchY - 40, '⭐ +5s bonus!', '#4ECB71');
+      showFeedback(catchX, catchY - 40, '+5 seconds!', '#1c7a53');
       spawnConfetti(catchX, catchY);
       flashScreen('#4ECB71');
     } else {
-      showFeedback(catchX, catchY, '✓ +1', '#4ECB71');
+      showFeedback(catchX, catchY, '✓ +1', '#1c7a53');
       flashScreen('#4ECB71');
     }
+    diverDoes('cheer');
     playSound('correct');
     generateQuestion(); // safe: fallingObjects = nextObjects, caught obj not in it
     fallingObjects.forEach(o => { o.isCorrect = (o.value === currentAnswer); });
@@ -2006,8 +1214,10 @@ function gameLoop() {
     recordAnswer(false);
     timeLeft = Math.max(0, timeLeft - 2);
     updateHUD();
-    showFeedback(catchX, catchY, '✗ -2s', '#FF5C5C');
+    diverDoes('oops');
+    showFeedback(catchX, catchY, '✗ −2 seconds', '#b3261e');
     _wrongCount++;
+    if (_wrongCount % 3 === 1) { Crab.quick('Oops! That’s okay.'); Crab.say(currentQuestion); }
     playSound('wrong');
     flashScreen('#FF5C5C');
     if (timeLeft <= 0) { endGame(); return; }
@@ -2033,8 +1243,8 @@ function gameLoop() {
   if (keys.right) diver.targetX += 8;
   const HUD_H = 70;
   const FLOOR = 70;
-  diver.targetX = Math.max(40, Math.min(canvas.width - 40, diver.targetX));
-  diver.targetY = Math.max(HUD_H + 40, Math.min(canvas.height - FLOOR - 20, diver.targetY));
+  diver.targetX = Math.max(40, Math.min(view.w - 40, diver.targetX));
+  diver.targetY = Math.max(HUD_H + 40, Math.min(view.h - FLOOR - 20, diver.targetY));
   diver.x += (diver.targetX - diver.x) * 0.15;
   diver.y += (diver.targetY - diver.y) * 0.15;
   drawDiver();
@@ -2063,16 +1273,14 @@ function showCatchFlash(x, y, isCorrect) {
 function spawnCorrectObject() {
   const cfg = ageConfig[selectedAge];
   const type = objTypes[Math.floor(Math.random() * objTypes.length)];
-  const emojis = objEmojis[type];
-  const emoji = emojis[Math.floor(Math.random() * emojis.length)];
   fallingObjects.push({
-    x: Math.random() * (canvas.width - 80) + 40,
+    x: Math.random() * (view.w - 80) + 40,
     y: -60,
     value: currentAnswer,
     isCorrect: true,
-    type, emoji,
+    type,
     speed: cfg.speed + (difficulty * 0.1),
-    size: selectedAge === 5 ? 64 : 54,
+    size: objectSize(),
     wobble: Math.random() * Math.PI * 2,
     wobbleSpeed: (Math.random() - 0.5) * 0.04,
     opacity: 1,
@@ -2081,120 +1289,92 @@ function spawnCorrectObject() {
   });
 }
 
+// Big enough to read on a phone, without crowding a small screen
+function objectSize() {
+  const base = selectedAge === 5 ? 112 : 100;
+  return Math.max(82, Math.min(base, view.w * 0.26));
+}
+
+function drawArt(name, x, y, size) {
+  const img = ART[name].img;
+  if (!img.complete || !img.naturalWidth) return;
+  const k = size / Math.max(img.naturalWidth, img.naturalHeight);
+  const w = img.naturalWidth * k, h = img.naturalHeight * k;
+  ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
+}
+
 function drawObject(obj, wx) {
-  ctx.save();
-  ctx.globalAlpha = obj.opacity;
-
-  // Flash green briefly when correctly caught
-  const isFlashing = obj.flashGreen && (Date.now() - obj.flashGreen < 200);
-
   const isJK = currentGrade === 'jk';
-  const isBomb = isJK && !obj.isCorrect;
-  const isCorrectJK = isJK && obj.isCorrect;
+  // JK gets a helping hand: right answers are bubbles, wrong ones are grumpy pufferfish
+  const name = isJK ? (obj.isCorrect ? 'bubble' : 'puffer') : obj.type;
 
-  // ── Proximity detection ──
-  const dx = Math.abs(wx - diver.x);
-  const dy = Math.abs(obj.y - diver.y);
-  const dist = Math.sqrt(dx * dx + dy * dy);
-  const proximityRange = obj.size * 2.2;
-  const isNear = dist < proximityRange;
-  // 1.0 when touching, 0.0 at edge of range
-  const nearness = isNear ? Math.max(0, 1 - dist / proximityRange) : 0;
+  const dist = Math.hypot(wx - diver.x, obj.y - diver.y);
+  const nearness = isJK ? Math.max(0, 1 - dist / (obj.size * 1.6)) : 0;
 
-  // Rapid red flash for nearby bombs
-  const redFlash = isBomb && isNear && (Math.sin(Date.now() / 80) > 0);
-  const redIntensity = isBomb && isNear ? nearness : 0;
+  ctx.save();
+  ctx.translate(wx, obj.y);
+  ctx.rotate(Math.sin(obj.wobble) * 0.08);
 
-  // Steady green glow for nearby correct answer
-  const greenGlow = isCorrectJK && isNear;
-  const greenIntensity = isCorrectJK && isNear ? nearness : 0;
-
-  // ── Circle background ──
-  const gradient = ctx.createRadialGradient(wx, obj.y, 0, wx, obj.y, obj.size / 2);
-  if (isFlashing) {
-    gradient.addColorStop(0, 'rgba(78,203,113,0.5)');
-    gradient.addColorStop(1, 'rgba(78,203,113,0.15)');
-    ctx.shadowColor = '#4ECB71';
-    ctx.shadowBlur = 24;
-  } else if (redFlash) {
-    const a1 = (0.15 + redIntensity * 0.35).toFixed(2);
-    const a2 = (0.02 + redIntensity * 0.12).toFixed(2);
-    gradient.addColorStop(0, `rgba(255,60,60,${a1})`);
-    gradient.addColorStop(1, `rgba(255,60,60,${a2})`);
-    ctx.shadowColor = '#FF3C3C';
-    ctx.shadowBlur = 12 + redIntensity * 14;
-  } else if (greenGlow) {
-    const a1 = (0.12 + greenIntensity * 0.3).toFixed(2);
-    const a2 = (0.02 + greenIntensity * 0.1).toFixed(2);
-    gradient.addColorStop(0, `rgba(78,203,113,${a1})`);
-    gradient.addColorStop(1, `rgba(78,203,113,${a2})`);
-    ctx.shadowColor = '#4ECB71';
-    ctx.shadowBlur = 10 + greenIntensity * 16;
-  } else {
-    gradient.addColorStop(0, 'rgba(255,255,255,0.12)');
-    gradient.addColorStop(1, 'rgba(255,255,255,0.02)');
+  // Close to the diver, JK objects glow (right) or tremble (wrong)
+  if (nearness > 0) {
+    if (obj.isCorrect) {
+      ctx.shadowColor = '#fff6a8';
+      ctx.shadowBlur = 40 * nearness;
+    } else {
+      ctx.translate(Math.sin(Date.now() / 25) * 4 * nearness, 0);
+    }
   }
-  ctx.beginPath();
-  ctx.arc(wx, obj.y, obj.size / 2, 0, Math.PI * 2);
-  ctx.fillStyle = gradient;
-  ctx.fill();
-
-  // ── Border ──
-  if (isFlashing) {
-    ctx.strokeStyle = 'rgba(78,203,113,0.8)';
-  } else if (redFlash) {
-    ctx.strokeStyle = `rgba(255,60,60,${(0.4 + redIntensity * 0.5).toFixed(2)})`;
-  } else if (greenGlow) {
-    ctx.strokeStyle = `rgba(78,203,113,${(0.3 + greenIntensity * 0.5).toFixed(2)})`;
-  } else {
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-  }
-  ctx.lineWidth = (redFlash || greenGlow) ? 3 : 2;
-  ctx.stroke();
-
+  drawArt(name, 0, 0, obj.size);
   ctx.shadowBlur = 0;
 
-  // ── Emoji — JK: bubbles for correct, bomb for wrong ──
-  const displayEmoji = isJK ? (obj.isCorrect ? '🫧' : '💣') : obj.emoji;
-  ctx.font = `${obj.size * 0.5}px serif`;
+  const [fx, fy, fs] = ART[name].face;
+  const text = String(obj.value);
+  const px = obj.size * fs * (text.length > 2 ? 0.78 : 1);
+  ctx.font = `400 ${px}px 'Titan One', sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(displayEmoji, wx, obj.y - obj.size * 0.12);
-
-  // ── Value ──
-  ctx.font = `900 ${obj.size * 0.44}px 'Boogaloo', cursive`;
-  ctx.fillStyle = isFlashing ? '#4ECB71' : 'rgba(255,255,255,0.85)';
-  ctx.shadowColor = 'rgba(0,0,0,0.5)';
-  ctx.shadowBlur = 4;
-  ctx.fillText(obj.value, wx, obj.y + obj.size * 0.22);
-
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = px * 0.26;
+  ctx.strokeStyle = '#fff';
+  ctx.strokeText(text, obj.size * fx, obj.size * fy);
+  ctx.fillStyle = '#40264f';
+  ctx.fillText(text, obj.size * fx, obj.size * fy);
   ctx.restore();
 }
 
+// ── THE CHILD'S AVATAR DIVES ──
+const DIVE_GEAR = { face: 'snorkel', feet: 'flippers' };
+const DIVER_H = 150;
+let diverSheet = null, diverMove = 'swim', diverMoveStart = 0;
+CrabcakeAvatar.sheet({ height: DIVER_H * 2, actions: ['swim', 'cheer', 'oops'], gear: DIVE_GEAR }).then(s => { diverSheet = s; });
+CrabcakeAvatar.mount(document.getElementById('heroDiver'), { pet: false, action: 'swim', gear: DIVE_GEAR, label: '' });
+Buddy.setup({ at: '#buddyEnd', gear: DIVE_GEAR, start: '#startBtn' });
+function diverDoes(move) { diverMove = move; diverMoveStart = performance.now(); }
+function drawDiverFrame() {
+  const s = diverSheet;
+  let secs = (performance.now() - diverMoveStart) / 1000;
+  if (diverMove !== 'swim' && secs > 1.1) diverMove = 'swim';
+  const a = s.animations[diverMove], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const i = a.start + (still ? 0 : Math.floor(secs * a.fps) % a.frames);
+  const w = s.frameWidth / 2, h = s.frameHeight / 2; // the sheet is drawn at double size
+  ctx.drawImage(s.canvas, i % s.columns * s.frameWidth, Math.floor(i / s.columns) * s.frameHeight, s.frameWidth, s.frameHeight, -w * s.originX, -h * .52, w, h);
+}
+
 function drawDiver() {
-  ctx.save();
-  ctx.font = '52px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
   // Bubble trail
-  ctx.globalAlpha = 0.4;
-  ctx.font = '16px serif';
-  ctx.fillText('🫧', diver.x + Math.sin(frameCount * 0.1) * 8, diver.y - 40);
-  ctx.globalAlpha = 0.2;
-  ctx.fillText('🫧', diver.x + Math.sin(frameCount * 0.07) * 12 - 10, diver.y - 60);
+  ctx.save();
+  ctx.globalAlpha = 0.8;
+  drawArt('bubble', diver.x + 26 + Math.sin(frameCount * 0.1) * 8, diver.y - 62, 18);
+  ctx.globalAlpha = 0.5;
+  drawArt('bubble', diver.x + 34 + Math.sin(frameCount * 0.07) * 12, diver.y - 86, 12);
+  ctx.restore();
 
-  ctx.globalAlpha = 1;
-  ctx.font = '52px serif';
-  // Slight swim animation
-  const swimBob = Math.sin(frameCount * 0.08) * 3;
-  ctx.translate(diver.x, diver.y + swimBob);
-
-  // Glow
-  ctx.shadowColor = 'rgba(0,201,177,0.6)';
-  ctx.shadowBlur = 20;
-  ctx.fillText('🤿', 0, 0);
-
+  // Lean into the swim. The diver is the child's own avatar; the clay diver stands in while it is drawn
+  const lean = Math.max(-0.35, Math.min(0.35, (diver.targetX - diver.x) * 0.004));
+  ctx.save();
+  ctx.translate(diver.x, diver.y + Math.sin(frameCount * 0.08) * 3);
+  ctx.rotate(lean);
+  if (diverSheet) drawDiverFrame(); else drawArt('diver', 0, 0, 112);
   ctx.restore();
 }
 
@@ -2215,48 +1395,6 @@ function startTimer() {
   }, 1000);
 }
 
-// ── CATCH HANDLING ──
-function onCatch(obj, x, y) {
-  startTimer();
-  if (obj.isCorrect) {
-    score++;
-    streak++;
-    if (streak > _maxStreak) { _maxStreak = streak; }
-    if (streak >= 5 && _award('md_fire')) { _toast('md_fire'); }
-    updateHUD();
-    const clearField = (streak % 5 === 0);
-    if (clearField) {
-      timeLeft += 10;
-      document.getElementById('timerVal').textContent = timeLeft;
-      showFeedback(x, y - 40, '🔥 +10s bonus!', '#FFD93D');
-      spawnConfetti(x, y);
-      flashScreen('#FFD93D');
-    } else if (streak % 3 === 0) {
-      timeLeft += 5;
-      document.getElementById('timerVal').textContent = timeLeft;
-      showFeedback(x, y - 40, '⭐ +5s bonus!', '#4ECB71');
-      spawnConfetti(x, y);
-      flashScreen('#4ECB71');
-    } else {
-      showFeedback(x, y, '✓ +1', '#4ECB71');
-      flashScreen('#4ECB71');
-    }
-    playSound('correct');
-    generateQuestion();
-    return clearField; // caller clears field safely after filter
-  } else {
-    streak = 0;
-    timeLeft = Math.max(0, timeLeft - 2);
-    updateHUD();
-    showFeedback(x, y, '✗ -2s', '#FF5C5C');
-    _wrongCount++;
-    playSound('wrong');
-    flashScreen('#FF5C5C');
-    if (timeLeft <= 0) endGame();
-    return false;
-  }
-}
-
 function updateHUD() {
   document.getElementById('scoreVal').textContent = score;
   document.getElementById('timerVal').textContent = timerStarted ? timeLeft : '▶';
@@ -2266,13 +1404,13 @@ function showFeedback(x, y, text, color) {
   const el = document.createElement('div');
   el.className = 'feedback-pop';
   el.textContent = text;
-  el.style.cssText = `left:${x}px; top:${y}px; color:${color}; transform:translateX(-50%);`;
+  el.style.cssText = `left:${x}px; top:${y}px; color:${color}; `;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 800);
+  setTimeout(() => el.remove(), 900);
 }
 
 function spawnConfetti(x, y) {
-  const colors = ['#FFD93D','#00C9B1','#FF5C5C','#A66CFF','#4ECB71','#6ECBF5'];
+  const colors = ['#ffe27a','#ff7f73','#9fe3c4','#cdb4f5','#ffa8bd','#9ad8f7'];
   for (let i = 0; i < 20; i++) {
     const el = document.createElement('div');
     el.className = 'confetti-piece';
@@ -2284,8 +1422,7 @@ function spawnConfetti(x, y) {
       background:${colors[Math.floor(Math.random()*colors.length)]};
       width:${Math.random()*10+5}px;
       height:${Math.random()*10+5}px;
-      border-radius:${Math.random() < 0.5 ? '50%' : '2px'};
-      animation-duration:${Math.random()*0.6+0.5}s;
+            animation-duration:${Math.random()*0.6+0.5}s;
     `;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1100);
@@ -2314,9 +1451,11 @@ function getAudio() {
   return audioCtx;
 }
 let _soundOn = true;
+Crab.setup({ game: 'math', muted: () => !_soundOn });
 
 function toggleSound() {
   _soundOn = !_soundOn;
+  if (!_soundOn) Crab.hush();
   const btn = document.getElementById('soundToggleBtn');
   if (btn) {
     btn.querySelector('.hud-btn-icon').textContent = _soundOn ? '🔊' : '🔇';
@@ -2369,7 +1508,7 @@ function endGame() {
 
   // Clear all game objects and canvas
   fallingObjects = [];
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, view.w, view.h);
 
   // Hide game elements
   document.getElementById('hud').classList.add('hidden');
@@ -2393,7 +1532,7 @@ function endGame() {
     message = 'You\'re getting better! Can you beat your score next time?';
   } else if (score < 15) {
     rating = '⭐⭐⭐'; title = 'Amazing Diver!';
-    message = 'Wow, you\'re a maths superstar! The ocean is yours! 🌊';
+    message = 'Wow, you\'re a math superstar! The ocean is yours! 🌊';
   } else {
     rating = '🏆✨'; title = 'LEGENDARY!';
     message = 'Unbelievable score! You\'re the greatest math diver ever! 🤿🦀';
@@ -2405,8 +1544,9 @@ function endGame() {
   document.getElementById('endRating').textContent = rating;
   document.getElementById('endTitle').textContent = title;
   document.getElementById('endScoreNum').textContent = score;
-  document.getElementById('endScoreSub').textContent = `correct ${cfg.label} answers`;
+  document.getElementById('endScoreSub').textContent = 'correct answers';
   document.getElementById('endMessage').textContent = message;
+  Crab.visit('cheer', [title, message]);
 
   // ── Progression summary ──
   const promoLine = document.getElementById('endPromoLine');
@@ -2438,7 +1578,7 @@ function endGame() {
   renderGradeSelector();
 
   document.getElementById('endScreen').classList.remove('hidden');
-  document.querySelector('.sea-floor').style.display = 'none';
+  Buddy.win();
 
   // Award badges
   awardMathDiveBadges(score, _maxStreak, selectedAge);
@@ -2447,63 +1587,11 @@ function endGame() {
 
 function playAgain() {
   document.getElementById('endScreen').classList.add('hidden');
-  document.querySelector('.sea-floor').style.display = '';
   fallingObjects = [];
   gameRunning = false;
   startCountdown();
 }
 
-function hudBack() {
-  gameRunning = false;
-  clearInterval(timerInterval);
-  cancelAnimationFrame(animFrame);
-  canvas.removeEventListener('mousemove', onMouseMove);
-  canvas.removeEventListener('touchmove', onTouchMove);
-  canvas.removeEventListener('click', onCanvasClick);
-  window.removeEventListener('keydown', onKeyDown);
-  window.removeEventListener('keyup', onKeyUp);
-  fallingObjects = [];
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  document.getElementById('hud').classList.add('hidden');
-  document.getElementById('questionBar').classList.add('hidden');
-  document.getElementById('gameCanvas').classList.add('hidden');
-  document.getElementById('gameCanvas').classList.remove('active');
-  fallingObjects = [];
-  changeAge();
-}
-
-function changeAge() {
-  document.getElementById('endScreen').classList.add('hidden');
-  document.querySelector('.sea-floor').style.display = '';
-  document.getElementById('startScreen').classList.remove('hidden');
-  document.querySelector('.light-rays').style.display='';
-  document.querySelector('.start-home-btn').style.display='';
-  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('selected'));
-  document.getElementById('startBtn').classList.remove('ready');
-  selectedAge = null;
-  gameRunning = false;
-  fallingObjects = [];
-  if (_countdownTick) { clearInterval(_countdownTick); _countdownTick = null; }
-  document.getElementById('countdown').classList.add('hidden');
-}
-
-// ── Feedback badge claim ──
-function showClaim(type) {
-  setTimeout(() => {
-    const el = document.getElementById('feedback-claim-' + type);
-    if (el) el.style.display = 'block';
-  }, 800);
-}
-function claimFeedbackBadge(type) {
-  const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-  const btn = document.querySelector(`#feedback-claim-${type} .feedback-claim-btn`);
-  if (_award(id)) {
-    _toast(id);
-    if (btn) { btn.textContent = '🏆 Badge earned!'; btn.disabled = true; }
-  } else {
-    if (btn) { btn.textContent = '✅ Already earned!'; btn.disabled = true; }
-  }
-}
 
 // ── INIT ──
 createAmbBubbles();
@@ -2608,7 +1696,7 @@ function _renderEndBadges(ne){
   if(!all.length&&!ne.length){wrap.style.display='none';return;}
   wrap.style.display='';
   const title=wrap.querySelector('.badges-section-title');
-  if(title)title.textContent=ne.length?`🏆 Badge${ne.length>1?'s':''} Earned This Game!`:'🏆 Your Maths Dive Badges';
+  if(title)title.textContent=ne.length?`🏆 Badge${ne.length>1?'s':''} Earned This Game!`:'🏆 Your Math Dive Badges';
   const show=ne.length?ne:all;
   row.innerHTML=show.map(id=>{const b=BADGE_DEF[id];if(!b)return'';
     return`<div class="badge-coin${ne.includes(id)?' new-badge':''}" title="${b.desc}"><div class="badge-coin-em">${b.em}</div><div class="badge-coin-name">${b.name}</div></div>`;
@@ -2631,25 +1719,9 @@ function awardMathDiveBadges(sc, stk, age) {
   setTimeout(() => _renderEndBadges(ne), 600);
 }
 
-function showClaim(type) {
-  setTimeout(() => {
-    const el = document.getElementById('feedback-claim-' + type);
-    if (el) el.style.display = 'block';
-  }, 800);
-}
-function claimFeedbackBadge(type) {
-  const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-  const btn = document.querySelector(`#feedback-claim-${type} .feedback-claim-btn`);
-  if (_award(id)) {
-    _toast(id);
-    if (btn) { btn.textContent = '🏆 Badge earned!'; btn.disabled = true; }
-  } else {
-    if (btn) { btn.textContent = '✅ Already earned!'; btn.disabled = true; }
-  }
-}
 </script>
   
-  <script src="/crabcake-avatar.js?v=8" defer></script>
+<script src="/js/clay-game.js?v=2"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof CrabcakeAvatar !== 'undefined') {

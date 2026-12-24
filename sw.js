@@ -1,5 +1,5 @@
-// Crabcake Kids Service Worker v4
-const CACHE_NAME = 'crabcake-v4';
+// Crabcake Kids Service Worker v6
+const CACHE_NAME = 'crabcake-v6';
 
 const PRECACHE_URLS = [
   '/manifest.json',
@@ -19,13 +19,15 @@ self.addEventListener('install', event => {
 // ── Activate: clean up old caches ──
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
+    caches.keys().then(async keys => {
+      const old = keys.filter(key => key !== CACHE_NAME);
+      await Promise.all(old.map(key => caches.delete(key)));
+      await self.clients.claim();
+      // Before v6 a page could come from the old cache. Load the open ones again, once, so nobody is left on an old copy.
+      if (!old.length) return;
+      const open = await self.clients.matchAll({ type: 'window' });
+      open.forEach(page => page.navigate(page.url).catch(() => {})); // not awaited: the reload itself waits for this worker
+    })
   );
 });
 
@@ -34,11 +36,14 @@ self.addEventListener('activate', event => {
 // Other assets: cache-first (fast loads)
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Safari asks for sound in pieces and won't play a whole file from the cache instead
+  if (event.request.headers.has('range')) return;
 
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
 
-  const isHTML = url.pathname.endsWith('.html') || url.pathname === '/';
+  // The host serves /about.html as /about, so the address alone doesn't tell what is a page
+  const isHTML = event.request.mode === 'navigate' || url.pathname.endsWith('.html') || !/\.\w+$/.test(url.pathname);
 
   if (isHTML) {
     // Network-first for HTML: always try fresh, fall back to cache

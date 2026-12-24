@@ -337,7 +337,8 @@
             "max": 10
           },
           "games_recommended": [
-            "town-mysteries"
+            "town-mysteries",
+            "canada-quest"
           ],
           "strand_topics": {
             "heritage_identity": "Early Societies, 3000 BCE – 1500 CE",

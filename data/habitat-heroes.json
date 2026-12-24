@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "game_id": "habitat-heroes",
+  "curriculum": "Ontario Science and Technology 2022, Strand B (Life Systems)",
+  "animated": ["beaver", "frog", "turtle", "heron", "fox", "bear", "hare", "squirrel", "owl", "wolf", "orca", "otter", "jellyfish", "seal", "polarbear", "walrus", "arcticfox"],
+  "orgs": {
+    "sun":        {"name": "Sun", "job": "sun", "fact": "The Sun gives plants the energy they need to make food."},
+    "algae":      {"name": "algae", "job": "producer", "plant": true, "fact": "Algae are tiny green living things. They make their own food from sunlight."},
+    "icealgae":   {"name": "ice algae", "art": "algae", "job": "producer", "plant": true, "fact": "Ice algae grow on the bottom of sea ice. They make food from sunlight."},
+    "cattail":    {"name": "cattail", "job": "producer", "plant": true, "fact": "Cattails grow with their roots in the mud. Birds and frogs hide in them."},
+    "clover":     {"name": "clover", "job": "producer", "plant": true, "fact": "Clover makes its own food from sunlight. Lots of animals like to munch it."},
+    "oak":        {"name": "oak tree", "food": {"ask": "parts of the oak tree", "squirrel": "acorns", "caterpillar": "oak leaves"}, "job": "producer", "plant": true, "fact": "One oak tree feeds caterpillars, squirrels, deer and many more."},
+    "berries":    {"name": "blueberries", "job": "producer", "plant": true, "fact": "Animals eat blueberries, then drop the seeds in new places."},
+    "grass":      {"name": "grass", "job": "producer", "plant": true, "fact": "Grass makes its own food from sunlight, right in its leaves."},
+    "kelp":       {"name": "kelp", "job": "producer", "plant": true, "fact": "Kelp makes food from sunlight. It grows into tall underwater forests."},
+    "plankton":   {"name": "plant plankton", "job": "producer", "plant": true, "fact": "Plant plankton are too tiny to see. They make food from sunlight."},
+    "lichen":     {"name": "lichen", "job": "producer", "plant": true, "fact": "Lichen grows on rocks. It is a team made of a fungus and algae."},
+    "mushroom":   {"name": "mushroom", "job": "decomposer", "fact": "Mushrooms break down dead leaves and wood and turn them into rich soil."},
+    "worm":       {"name": "earthworm", "job": "decomposer", "fact": "Earthworms eat dead leaves and help make healthy soil."},
+    "bacteria":   {"name": "bacteria", "job": "decomposer", "fact": "Bacteria are too tiny to see. They break down dead plants and animals."},
+    "snail":      {"name": "pond snail", "job": "consumer", "diet": "plants", "fact": "Pond snails scrape algae off rocks with a rough tongue."},
+    "tadpole":    {"name": "tadpole", "job": "consumer", "diet": "plants", "fact": "Tadpoles nibble algae. One day they grow legs and become frogs."},
+    "minnow":     {"name": "minnow", "job": "consumer", "diet": "plants", "fact": "These little minnows eat mostly algae."},
+    "perch":      {"name": "perch", "job": "consumer", "diet": "animals", "fact": "Perch are striped fish that hunt minnows and insects."},
+    "frog":       {"name": "leopard frog", "job": "consumer", "diet": "animals", "fact": "Frogs catch insects with a long, sticky tongue."},
+    "dragonfly":  {"name": "dragonfly", "job": "consumer", "diet": "animals", "fact": "Dragonflies catch mosquitoes while they fly."},
+    "heron":      {"name": "heron", "job": "consumer", "diet": "animals", "fact": "Herons stand very still, then grab a fish with a long beak."},
+    "duck":       {"name": "mallard duck", "job": "consumer", "diet": "both", "fact": "Mallards eat water plants, seeds, insects and snails."},
+    "turtle":     {"name": "painted turtle", "job": "consumer", "diet": "both", "fact": "Painted turtles eat water plants, snails and tadpoles."},
+    "beaver":     {"name": "beaver", "job": "consumer", "diet": "plants", "fact": "Beavers eat bark, twigs and water plants. They build dams that make ponds."},
+    "caterpillar":{"name": "caterpillar", "job": "consumer", "diet": "plants", "fact": "Caterpillars munch leaves all day so they can grow into moths or butterflies."},
+    "chickadee":  {"name": "chickadee", "job": "consumer", "diet": "both", "fact": "Chickadees eat seeds and berries, and hunt for caterpillars too."},
+    "hare":       {"name": "snowshoe hare", "job": "consumer", "diet": "plants", "fact": "Snowshoe hares turn white in winter. Their big feet work like snowshoes."},
+    "squirrel":   {"name": "red squirrel", "job": "consumer", "diet": "both", "fact": "Red squirrels eat mostly seeds from cones, and sometimes bird eggs."},
+    "deer":       {"name": "deer", "job": "consumer", "diet": "plants", "fact": "Deer eat leaves, twigs, grass and acorns."},
+    "fox":        {"name": "red fox", "job": "consumer", "diet": "both", "fact": "Red foxes hunt hares and mice, and eat berries too."},
+    "owl":        {"name": "horned owl", "job": "consumer", "diet": "animals", "fact": "Great horned owls hunt at night. Their soft feathers make almost no sound."},
+    "hawk":       {"name": "hawk", "job": "consumer", "diet": "animals", "fact": "This hawk zips between the trees to catch small birds."},
+    "bear":       {"name": "black bear", "job": "consumer", "diet": "both", "fact": "Black bears eat berries, nuts, insects and fish."},
+    "wolf":       {"name": "wolf", "job": "consumer", "diet": "animals", "fact": "Wolves live and hunt in family groups called packs."},
+    "krill":      {"name": "krill", "job": "consumer", "diet": "plants", "fact": "Krill are tiny shrimp-like animals. They mostly eat plant plankton and algae."},
+    "urchin":     {"name": "sea urchin", "job": "consumer", "diet": "plants", "fact": "Sea urchins crawl along the sea floor and chew on kelp."},
+    "seastar":    {"name": "sea star", "job": "consumer", "diet": "animals", "fact": "Sea stars pull open mussels with their strong tube feet."},
+    "jellyfish":  {"name": "jellyfish", "job": "consumer", "diet": "animals", "fact": "Jellyfish catch tiny animals with their stinging tentacles."},
+    "herring":    {"name": "herring", "job": "consumer", "diet": "animals", "fact": "Herring swim in huge groups and eat krill."},
+    "salmon":     {"name": "salmon", "job": "consumer", "diet": "animals", "fact": "Salmon hunt in the ocean, then swim back up rivers to lay eggs."},
+    "seal":       {"name": "seal", "job": "consumer", "diet": "animals", "fact": "Seals are great divers. A thick layer of blubber keeps them warm."},
+    "otter":      {"name": "sea otter", "job": "consumer", "diet": "animals", "fact": "Sea otters eat urchins, crabs and clams. They use rocks to crack shells."},
+    "orca":       {"name": "orca", "job": "consumer", "diet": "animals", "fact": "Some orcas eat mostly salmon. Others hunt seals. They live in family pods."},
+    "lemming":    {"name": "lemming", "job": "consumer", "diet": "plants", "fact": "Lemmings eat grass and moss, and dig tunnels under the snow."},
+    "caribou":    {"name": "caribou", "job": "consumer", "diet": "plants", "fact": "Caribou scrape away snow with their hooves to find lichen."},
+    "snowyowl":   {"name": "snowy owl", "job": "consumer", "diet": "animals", "fact": "A snowy owl can eat several lemmings in a day."},
+    "arcticfox":  {"name": "Arctic fox", "job": "consumer", "diet": "both", "fact": "Arctic foxes hunt lemmings. They also eat eggs, berries and leftovers."},
+    "cod":        {"name": "Arctic cod", "job": "consumer", "diet": "animals", "fact": "Arctic cod have special blood that does not freeze."},
+    "walrus":     {"name": "walrus", "job": "consumer", "diet": "animals", "fact": "Walruses find clams on the sea floor with their whiskers."},
+    "polarbear":  {"name": "polar bear", "job": "consumer", "diet": "animals", "fact": "Polar bears wait on the sea ice to hunt seals."}
+  },
+  "bins": {
+    "home":  [{"id": "yes", "label": "Lives here"}, {"id": "no", "label": "Lives somewhere else"}],
+    "diet":  [{"id": "plants", "label": "Plants", "term": "herbivore"}, {"id": "animals", "label": "Animals", "term": "carnivore"}, {"id": "both", "label": "Both", "term": "omnivore"}],
+    "terms": [{"id": "plants", "label": "Herbivore", "sub": "eats plants"}, {"id": "animals", "label": "Carnivore", "sub": "eats animals"}, {"id": "both", "label": "Omnivore", "sub": "eats both"}],
+    "job":   [{"id": "producer", "label": "Producer", "sub": "makes its own food"}, {"id": "consumer", "label": "Consumer", "sub": "eats living things"}, {"id": "decomposer", "label": "Decomposer", "sub": "breaks down dead things"}]
+  },
+  "habitats": [
+    {
+      "id": "pond", "name": "Beaver Pond", "place": "the pond", "intro": "This pond is too quiet! Let's bring it back to life.",
+      "spots": {"cattail": [10, 72, 22], "algae": [34, 97, 13], "tadpole": [44, 80, 12], "minnow": [66, 74, 12], "perch": [45, 62, 18], "snail": [80, 98, 13], "frog": [63, 97, 15], "dragonfly": [62, 28, 16], "heron": [83, 72, 21], "beaver": [17, 97, 23], "duck": [28, 50, 18], "turtle": [48, 99, 16], "bacteria": [94, 97, 9]},
+      "grades": {
+        "grade_1": [
+          {"type": "home", "items": [["frog", "yes", "Frogs need water to lay their eggs."], ["polarbear", "no", "Polar bears need sea ice. This pond is much too warm."], ["duck", "yes", "Ducks find food, water and hiding places at the pond."], ["orca", "no", "Orcas need the big, salty ocean."], ["turtle", "yes", "Turtles swim in the pond and warm up on logs."], ["cattail", "yes", "Cattails need wet, muddy ground."]]},
+          {"type": "quiz", "show": "Needs", "items": [
+            {"org": "beaver", "q": "The beaver family needs a home. What can they use?", "options": ["Sticks and mud", "Sand and shells", "Snow and ice"], "answer": 0, "why": "Beavers build a lodge from sticks and mud."},
+            {"org": "duck", "q": "The duck is thirsty. What does she need?", "options": ["Clean water", "A warm hat", "A shiny rock"], "answer": 0, "why": "All living things need water."},
+            {"org": "cattail", "q": "What helps the cattail grow?", "options": ["Sunlight, air and water", "A sandwich", "The dark"], "answer": 0, "why": "Plants need sunlight, air and water to grow."}]},
+          {"type": "chain", "chains": [["algae", "minnow", "heron"], ["algae", "tadpole", "turtle"]]}
+        ],
+        "grade_2": [
+          {"type": "home", "items": [["beaver", "yes", "Beavers have webbed feet for swimming."], ["caribou", "no", "Caribou live on cold northern land."], ["dragonfly", "yes", "Dragonflies lay their eggs in ponds."], ["seastar", "no", "Sea stars need salty ocean water."], ["heron", "yes", "Herons wade in ponds on long legs."], ["snail", "yes", "Pond snails find algae to eat here."]]},
+          {"type": "quiz", "show": "Bodies", "items": [
+            {"org": "duck", "q": "What helps a duck swim fast?", "options": ["Webbed feet", "A curly tail", "Yellow eyes"], "answer": 0, "why": "Webbed feet push water like paddles."},
+            {"org": "turtle", "q": "A raccoon is coming! What keeps the turtle safe?", "options": ["A hard shell", "Loud barking", "Sharp antlers"], "answer": 0, "why": "The hard shell protects the turtle's soft body."},
+            {"org": "tadpole", "q": "The tadpole is growing up. What will it be?", "options": ["A frog", "A fish", "A turtle"], "answer": 0, "why": "Tadpoles grow legs, lose their tails and become frogs."}]},
+          {"type": "chain", "chains": [["algae", "snail", "turtle"], ["algae", "minnow", "perch"]]}
+        ],
+        "grade_3": [
+          {"type": "diet", "bins": "diet", "items": ["beaver", "heron", "duck", "snail", "perch", "turtle"]},
+          {"type": "chain", "chains": [["sun", "algae", "minnow", "heron"], ["sun", "algae", "tadpole", "turtle"]]},
+          {"type": "quiz", "show": "Helping", "items": [
+            {"org": "cattail", "q": "How do cattails help ducks?", "options": ["They give ducks a place to hide a nest", "They teach ducks to fly", "They keep the sun away all day"], "answer": 0, "why": "Thick cattails hide nests from hungry animals."},
+            {"org": "algae", "q": "Where do pond algae get their energy?", "options": ["From the Sun", "From eating fish", "From the moon"], "answer": 0, "why": "Algae use sunlight to make their own food."},
+            {"org": "beaver", "q": "A beaver builds a dam. What happens to the stream?", "options": ["It turns into a pond", "It turns into a desert", "It turns to ice"], "answer": 0, "why": "The dam holds back water and makes a home for many living things."}]}
+        ],
+        "grade_4": [
+          {"type": "diet", "bins": "terms", "items": ["beaver", "heron", "duck", "tadpole", "frog", "turtle"]},
+          {"type": "chain", "chains": [["sun", "algae", "minnow", "perch", "heron"], ["sun", "algae", "snail", "turtle"]], "extra": ["cattail", "dragonfly"]},
+          {"type": "web", "cols": [["algae"], ["snail", "tadpole", "minnow"], ["turtle", "perch"], ["heron"]],
+           "edges": [["algae", "snail"], ["algae", "tadpole"], ["algae", "minnow"], ["snail", "turtle"], ["tadpole", "turtle"], ["minnow", "perch"], ["minnow", "heron"], ["perch", "heron"]],
+           "items": [["eats", "algae"], ["gone", "minnow"], ["fewer", "perch"]]}
+        ]
+      }
+    },
+    {
+      "id": "forest", "name": "Maple Forest", "place": "the forest", "intro": "Where did everybody go? Let's fill the forest with life.",
+      "spots": {"oak": [13, 64, 32], "clover": [28, 99, 14], "berries": [89, 73, 18], "grass": [72, 85, 12], "caterpillar": [45, 99, 12], "chickadee": [37, 30, 13], "hare": [35, 84, 14], "squirrel": [33, 57, 14], "deer": [70, 66, 20], "fox": [56, 88, 18], "owl": [90, 42, 13], "hawk": [61, 27, 14], "bear": [51, 62, 18], "wolf": [83, 98, 23], "mushroom": [10, 98, 14], "worm": [62, 99, 10]},
+      "grades": {
+        "grade_1": [
+          {"type": "home", "items": [["squirrel", "yes", "Squirrels climb trees and find seeds here."], ["walrus", "no", "Walruses need cold ocean water."], ["bear", "yes", "Black bears find berries and dens in the forest."], ["jellyfish", "no", "Jellyfish can only live in water."], ["oak", "yes", "Trees make the forest!"], ["owl", "yes", "Owls nest in tall forest trees."]]},
+          {"type": "quiz", "show": "Needs", "items": [
+            {"org": "bear", "q": "Winter is coming. What does the bear need?", "options": ["A cozy den", "A swimming pool", "A pair of skates"], "answer": 0, "why": "Bears sleep in a den for most of the winter."},
+            {"org": "chickadee", "q": "The chickadee is laying eggs. Where will they be safe?", "options": ["In a hole in a tree", "In the river", "On a road"], "answer": 0, "why": "Chickadees nest in tree holes."},
+            {"org": "caterpillar", "q": "The caterpillar is hungry. What does it need?", "options": ["Green leaves", "Pebbles", "Snow"], "answer": 0, "why": "Caterpillars eat leaves so they can grow."}]},
+          {"type": "chain", "chains": [["clover", "hare", "fox"], ["oak", "caterpillar", "chickadee"]]}
+        ],
+        "grade_2": [
+          {"type": "home", "items": [["hare", "yes", "Hares hide under low forest branches."], ["seal", "no", "Seals need the sea for swimming and fishing."], ["fox", "yes", "Red foxes dig dens and hunt in the forest."], ["minnow", "no", "Fish need water to breathe."], ["deer", "yes", "Deer find leaves, twigs and hiding places here."], ["chickadee", "yes", "Chickadees nest in tree holes."]]},
+          {"type": "quiz", "show": "Bodies", "items": [
+            {"org": "hare", "q": "What keeps the snowshoe hare from sinking in snow?", "options": ["Big, furry feet", "Long whiskers", "A short tail"], "answer": 0, "why": "Its big feet work just like snowshoes."},
+            {"org": "owl", "q": "How does the owl find mice in the dark?", "options": ["Sharp eyes and ears", "A flashlight", "A loud song"], "answer": 0, "why": "Owls see and hear very well at night."},
+            {"org": "caterpillar", "q": "What will the caterpillar turn into?", "options": ["A moth or butterfly", "A worm", "A bird"], "answer": 0, "why": "It changes inside a cocoon or chrysalis."}]},
+          {"type": "chain", "chains": [["oak", "squirrel", "owl"], ["clover", "hare", "owl"]]}
+        ],
+        "grade_3": [
+          {"type": "diet", "bins": "diet", "items": ["deer", "owl", "bear", "hare", "hawk", "fox"]},
+          {"type": "chain", "chains": [["sun", "clover", "hare", "fox"], ["sun", "oak", "caterpillar", "chickadee"]]},
+          {"type": "quiz", "show": "Helping", "items": [
+            {"org": "berries", "q": "How does the bear help blueberry plants?", "options": ["It spreads their seeds in its poop", "It waters them every day", "It keeps them warm at night"], "answer": 0, "why": "The seeds land in a new place and grow."},
+            {"org": "oak", "q": "The squirrel forgets where it hid some acorns. What can happen?", "options": ["New oak trees grow", "The acorns turn into rocks", "The acorns melt"], "answer": 0, "why": "Squirrels help plant new trees by accident!"},
+            {"org": "mushroom", "q": "What happens to dead leaves on the forest floor?", "options": ["Mushrooms and worms turn them into soil", "They stay there forever", "The Sun eats them"], "answer": 0, "why": "The new soil helps more plants grow."}]}
+        ],
+        "grade_4": [
+          {"type": "job", "bins": "job", "items": ["oak", "mushroom", "deer", "worm", "clover", "wolf"]},
+          {"type": "chain", "chains": [["sun", "oak", "caterpillar", "chickadee", "hawk"], ["sun", "grass", "deer", "wolf"]], "extra": ["mushroom", "worm"]},
+          {"type": "web", "cols": [["clover", "oak"], ["hare", "squirrel", "caterpillar"], ["chickadee"], ["fox", "owl", "hawk"]],
+           "edges": [["clover", "hare"], ["oak", "squirrel"], ["oak", "caterpillar"], ["caterpillar", "chickadee"], ["hare", "fox"], ["hare", "owl"], ["squirrel", "fox"], ["squirrel", "owl"], ["chickadee", "hawk"]],
+           "items": [["eats", "oak"], ["gone", "hare"], ["fewer", "fox"]]}
+        ]
+      }
+    },
+    {
+      "id": "ocean", "name": "Kelp Ocean", "place": "the ocean", "intro": "The water is so empty! Let's invite the sea life back.",
+      "spots": {"kelp": [12, 97, 27], "plankton": [36, 20, 14], "krill": [56, 20, 11], "urchin": [33, 97, 14], "herring": [70, 35, 14], "salmon": [43, 46, 20], "seal": [82, 62, 22], "otter": [20, 42, 18], "orca": [56, 72, 32], "seastar": [54, 98, 14], "jellyfish": [88, 31, 15], "bacteria": [76, 96, 9]},
+      "grades": {
+        "grade_1": [
+          {"type": "home", "items": [["orca", "yes", "Orcas swim and hunt in the ocean."], ["squirrel", "no", "Squirrels need trees and dry land."], ["seastar", "yes", "Sea stars crawl along the sea floor."], ["kelp", "yes", "Kelp grows tall in cool ocean water."], ["deer", "no", "Deer need land with leaves to eat."], ["jellyfish", "yes", "Jellyfish drift in the salty sea."]]},
+          {"type": "quiz", "show": "Needs", "items": [
+            {"org": "orca", "q": "The orca swims to the top of the water. What does it need?", "options": ["Air to breathe", "Ice cream", "A leaf"], "answer": 0, "why": "Orcas are not fish. They come up to breathe air."},
+            {"org": "otter", "q": "The otter wants to nap without floating away. What helps?", "options": ["Wrapping up in kelp", "Holding a balloon", "Climbing a tree"], "answer": 0, "why": "Kelp holds the sleepy otter in place."},
+            {"org": "kelp", "q": "What does kelp need to grow?", "options": ["Sunlight and water", "Dry sand", "Warm socks"], "answer": 0, "why": "Kelp uses sunlight to make its food."}]},
+          {"type": "chain", "chains": [["kelp", "urchin", "otter"], ["plankton", "krill", "herring"]]}
+        ],
+        "grade_2": [
+          {"type": "home", "items": [["seal", "yes", "Seals catch fish in the ocean."], ["fox", "no", "Red foxes live on land."], ["otter", "yes", "Sea otters eat, sleep and play in the sea."], ["dragonfly", "no", "Dragonflies live near ponds."], ["urchin", "yes", "Urchins find kelp to chew here."], ["salmon", "yes", "Salmon grow big in the ocean."]]},
+          {"type": "quiz", "show": "Bodies", "items": [
+            {"org": "seal", "q": "What keeps the seal warm in cold water?", "options": ["Thick blubber", "A wool sweater", "Feathers"], "answer": 0, "why": "Blubber is a thick layer of fat under the skin."},
+            {"org": "salmon", "q": "How does a salmon breathe under water?", "options": ["With gills", "With a straw", "With its tail"], "answer": 0, "why": "Gills take oxygen out of the water."},
+            {"org": "urchin", "q": "How does the urchin keep hungry animals away?", "options": ["Sharp spines", "Fast running", "A loud roar"], "answer": 0, "why": "Those spines are hard to bite!"}]},
+          {"type": "chain", "chains": [["krill", "herring", "seal"], ["herring", "salmon", "orca"]]}
+        ],
+        "grade_3": [
+          {"type": "diet", "bins": "diet", "items": ["urchin", "orca", "krill", "seal", "otter", "salmon"], "only": ["plants", "animals"]},
+          {"type": "chain", "chains": [["sun", "kelp", "urchin", "otter"], ["sun", "plankton", "krill", "herring"]]},
+          {"type": "quiz", "show": "Helping", "items": [
+            {"org": "kelp", "q": "How does a kelp forest help small fish?", "options": ["It gives them a place to hide", "It makes the water hot", "It carries them to land"], "answer": 0, "why": "Small fish hide between the tall blades."},
+            {"org": "plankton", "q": "Plant plankton make something we all breathe. What is it?", "options": ["Oxygen", "Smoke", "Steam"], "answer": 0, "why": "About half of Earth's oxygen is made in the ocean!"},
+            {"org": "otter", "q": "Otters eat urchins. How does that help the kelp?", "options": ["Fewer urchins chew on it", "It gets more salt", "It turns purple"], "answer": 0, "why": "With otters around, the kelp forest can grow tall."}]}
+        ],
+        "grade_4": [
+          {"type": "job", "bins": "job", "items": ["kelp", "seal", "bacteria", "urchin", "plankton", "salmon"]},
+          {"type": "chain", "chains": [["sun", "plankton", "krill", "herring", "salmon"], ["sun", "kelp", "urchin", "otter"]], "extra": ["bacteria", "seastar"]},
+          {"type": "web", "cols": [["plankton", "kelp"], ["krill", "urchin"], ["herring", "otter"], ["salmon", "seal"], ["orca"]],
+           "edges": [["plankton", "krill"], ["kelp", "urchin"], ["krill", "herring"], ["urchin", "otter"], ["herring", "salmon"], ["herring", "seal"], ["salmon", "seal"], ["salmon", "orca"], ["seal", "orca"]],
+           "items": [["eats", "salmon"], ["gone", "herring"], ["fewer", "otter"]]}
+        ]
+      }
+    },
+    {
+      "id": "arctic", "name": "Snowy Arctic", "place": "the Arctic", "intro": "Brrr! It's cold and empty here. Who can we find?",
+      "spots": {"lichen": [14, 98, 13], "grass": [63, 98, 12], "icealgae": [53, 38, 8], "krill": [61, 49, 9], "lemming": [48, 97, 12], "caribou": [16, 74, 23], "snowyowl": [34, 67, 12], "arcticfox": [29, 90, 18], "cod": [42, 52, 14], "seal": [66, 68, 17], "walrus": [86, 62, 21], "polarbear": [83, 94, 28], "wolf": [52, 86, 18], "bacteria": [95, 98, 8]},
+      "grades": {
+        "grade_1": [
+          {"type": "home", "items": [["polarbear", "yes", "Thick fur keeps polar bears warm here."], ["frog", "no", "Frogs would be much too cold."], ["walrus", "yes", "Walruses rest on the sea ice."], ["snowyowl", "yes", "Snowy owls nest on the open Arctic ground."], ["beaver", "no", "Beavers need ponds and lots of trees."], ["arcticfox", "yes", "Arctic foxes have warm, thick fur."]]},
+          {"type": "quiz", "show": "Needs", "items": [
+            {"org": "polarbear", "q": "What helps the polar bear stay warm?", "options": ["Thick fur", "Hot soup", "A campfire"], "answer": 0, "why": "It has thick fur, and a layer of fat too."},
+            {"org": "lemming", "q": "The wind is freezing! Where can the lemming go?", "options": ["In a tunnel under the snow", "Up in a tree", "On top of a hill"], "answer": 0, "why": "It is warmer under the snow, out of the wind."},
+            {"org": "seal", "q": "The seal lives under the ice. What does it still need?", "options": ["A hole to breathe", "A bicycle", "A sandy beach"], "answer": 0, "why": "Seals keep holes open in the ice so they can breathe."}]},
+          {"type": "chain", "chains": [["grass", "lemming", "snowyowl"], ["cod", "seal", "polarbear"]]}
+        ],
+        "grade_2": [
+          {"type": "home", "items": [["caribou", "yes", "Caribou find lichen to eat under the snow."], ["turtle", "no", "Turtles need warm sunshine."], ["lemming", "yes", "Lemmings live in tunnels under the snow."], ["bear", "no", "Black bears live in forests."], ["seal", "yes", "Seals rest and have pups on the ice."], ["cod", "yes", "Arctic cod swim in icy water."]]},
+          {"type": "quiz", "show": "Bodies", "items": [
+            {"org": "arcticfox", "q": "Why does the Arctic fox turn white in winter?", "options": ["To hide in the snow", "To look fancy", "Because it is sick"], "answer": 0, "why": "Matching the snow helps it sneak up on food."},
+            {"org": "caribou", "q": "What helps the caribou dig for food in the snow?", "options": ["Wide hooves", "A long neck", "Tiny ears"], "answer": 0, "why": "Wide hooves scoop snow and stop it from sinking."},
+            {"org": "walrus", "q": "How does a walrus pull itself onto the ice?", "options": ["With its long tusks", "With its whiskers", "With a rope"], "answer": 0, "why": "Tusks work like ice picks."}]},
+          {"type": "chain", "chains": [["grass", "lemming", "arcticfox"], ["lichen", "caribou", "wolf"]]}
+        ],
+        "grade_3": [
+          {"type": "diet", "bins": "diet", "items": ["caribou", "polarbear", "lemming", "arcticfox", "walrus", "snowyowl"]},
+          {"type": "chain", "chains": [["sun", "grass", "lemming", "snowyowl"], ["sun", "lichen", "caribou", "wolf"]]},
+          {"type": "quiz", "show": "Helping", "items": [
+            {"org": "grass", "q": "Why do Arctic plants grow low to the ground?", "options": ["To stay out of the cold wind", "To hide from the Sun", "To be near the sea"], "answer": 0, "why": "It is warmer and less windy down low."},
+            {"org": "caribou", "q": "How do caribou help Arctic plants?", "options": ["Their droppings feed the soil", "They bring them umbrellas", "They sing to them"], "answer": 0, "why": "Droppings add nutrients that plants need."},
+            {"org": "icealgae", "q": "When does most of the Arctic's plant food grow?", "options": ["When the Sun shines for long days", "In the dark of winter", "Only at night"], "answer": 0, "why": "Plants and algae need sunlight to make food."}]}
+        ],
+        "grade_4": [
+          {"type": "job", "bins": "job", "items": ["lichen", "polarbear", "bacteria", "caribou", "icealgae", "cod"]},
+          {"type": "chain", "chains": [["sun", "icealgae", "krill", "cod", "seal", "polarbear"], ["sun", "grass", "lemming", "snowyowl"]], "extra": ["walrus", "bacteria"]},
+          {"type": "web", "cols": [["icealgae", "grass"], ["krill", "lemming"], ["cod", "snowyowl", "arcticfox"], ["seal"], ["polarbear"]],
+           "edges": [["icealgae", "krill"], ["grass", "lemming"], ["krill", "cod"], ["krill", "seal"], ["cod", "seal"], ["lemming", "snowyowl"], ["lemming", "arcticfox"], ["seal", "polarbear"]],
+           "items": [["eats", "krill"], ["gone", "lemming"], ["fewer", "seal"]]}
+        ]
+      }
+    }
+  ]
+}

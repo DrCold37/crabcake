@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treasure Code – Free First Coding Game for Kids Ages 6–10 | Crabcake Kids</title>
+<meta name="description" content="Treasure Code is a free first coding game for kids ages 6–10. Line up code blocks to lead your avatar to the treasure, use repeats and ifs, and fix the bugs. Follows the coding part of the Ontario Grade 1 to 4 math curriculum.">
+<link rel="canonical" href="https://crabcake.kids/games/treasure-code.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/treasure-code.html">
+<meta property="og:title" content="Treasure Code – Free First Coding Game for Kids Ages 6–10">
+<meta property="og:description" content="Line up code blocks to lead your avatar to the treasure, use repeats and ifs, and fix the bugs.">
+<meta property="og:image" content="https://crabcake.kids/images/og-image.png?v=2">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#8fd0f2">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/data/treasure-code.json?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=5">
+<link rel="stylesheet" href="/css/treasure-code.css?v=1">
+</head>
+<body class="cc tc">
+
+<header class="tc-bar">
+  <button class="cc-btn is-plain tc-small" id="backBtn" type="button">Home</button>
+  <b class="tc-where" id="where"></b>
+  <div class="tc-bar-end">
+    <!-- The child's avatar. crabcake-avatar.js fills this in. -->
+    <div id="tc-avatar-hud" data-hud-link="/avatar.html" data-hud-size="48"></div>
+    <button class="cc-btn is-plain tc-small" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+  </div>
+</header>
+
+<main id="app">
+  <noscript><p class="tc-loading">Treasure Code needs JavaScript to play.</p></noscript>
+  <p class="tc-loading" id="loading">Hiding the treasure…</p>
+</main>
+
+<div class="tc-live" id="live" aria-live="polite"></div>
+<div class="tc-toast" id="toast" role="status"></div>
+
+<script src="/crabcake-avatar.js?v=13" defer></script>
+<script src="/js/crab.js?v=5" defer></script>
+<script src="/games/treasure-code-engine.js?v=1" defer></script>
+<script src="/games/treasure-code.js?v=2" defer></script>
+</body>
+</html>
