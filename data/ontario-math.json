@@ -24,7 +24,7 @@
     "system": ["public", "catholic"],
     "note": "Catholic boards use identical Mathematics curriculum. OCSGEs are a values overlay only and do not modify academic expectations. Check this field before serving content if system-specific filtering is required."
   },
-  "games": ["math-dive", "colour-sort"],
+  "games": ["math-dive", "colour-sort", "shape-train"],
   "strands": [
     { "strand_id": "number",    "code": "B", "display_name": { "en": "Number",             "fr": "Nombre" } },
     { "strand_id": "algebra",   "code": "C", "display_name": { "en": "Algebra",            "fr": "Algèbre" } },
@@ -59,7 +59,7 @@
                   "cognitive_level": "understand",
                   "assessment_type": "formative",
                   "mechanic": "tap_select",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": null,
                   "key_vocabulary": ["pattern", "repeat", "same", "different", "next"]
                 },
@@ -70,7 +70,7 @@
                   "cognitive_level": "apply",
                   "assessment_type": "formative",
                   "mechanic": "drag_and_drop",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": "identify_repeating_pattern",
                   "key_vocabulary": ["extend", "next", "missing", "what comes next"]
                 }
@@ -89,7 +89,7 @@
                   "cognitive_level": "understand",
                   "assessment_type": "formative",
                   "mechanic": "drag_and_drop",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": null,
                   "key_vocabulary": ["circle", "square", "triangle", "rectangle", "sort", "group", "attribute"]
                 }
@@ -190,7 +190,7 @@
                   "cognitive_level": "analyse",
                   "assessment_type": "formative",
                   "mechanic": "tap_select",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": "extend_pattern",
                   "key_vocabulary": ["core", "unit", "AB pattern", "ABB pattern", "ABC pattern"]
                 },
@@ -201,7 +201,7 @@
                   "cognitive_level": "apply",
                   "assessment_type": "summative",
                   "mechanic": "drag_and_drop",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": "identify_pattern_core",
                   "key_vocabulary": ["translate", "same pattern", "different objects", "structure"]
                 }
@@ -318,7 +318,7 @@
                   "cognitive_level": "understand",
                   "assessment_type": "formative",
                   "mechanic": "drag_and_drop",
-                  "games": ["colour-sort"],
+                  "games": ["colour-sort", "shape-train"],
                   "prerequisite_alias": "sort_shapes_one_attribute",
                   "key_vocabulary": ["sort", "group", "attribute", "rule", "same", "different"]
                 }
