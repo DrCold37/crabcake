@@ -1,6 +1,7 @@
 /* Plays all 30 Build-It Bay levels the way a child would, about four times faster.
    Serve the site first: python3 -m http.server 8124
-   node docs/build-it-bay-source/play.js mouse    (or touch, or keys: a phone, or a sideways phone with a keyboard) */
+   node docs/build-it-bay-source/play.js mouse    (or touch, or keys: a phone, or a sideways phone with a keyboard)
+   Five tabs play at once and share one saved file, so now and then the final list misses one level. */
 const {chromium}=require('playwright');const mode=process.argv[2];
 const L=require('../../games/build-it-bay-levels.js'),E=require('../../games/build-it-bay-engine.js');
 const V={mouse:{width:1280,height:800},touch:{width:390,height:844},keys:{width:844,height:390}}[mode];
