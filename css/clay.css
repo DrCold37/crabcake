@@ -1,0 +1,89 @@
+/* Clay Town: shared look for every Crabcake page and game.
+   Link it before a page's own styles. Classes start with cc- so they
+   don't collide with a game's own CSS. Guide: docs/clay-town-style.md */
+
+@font-face{font-family:'Titan One';src:url('/fonts/TitanOne-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Fredoka';src:url('/fonts/Fredoka-Variable.woff2') format('woff2');font-weight:400 700;font-display:swap}
+
+:root{
+  /* text */
+  --clay-ink:#40264f;
+  --clay-ink-soft:#5f4570;
+  --clay-paper:#fffdf8;
+  /* grounds: full-width bands */
+  --clay-sky:#8fd0f2;
+  --clay-sand:#f9dfae;
+  --clay-pink:#ffc9d6;
+  --clay-mint:#bfe9d6;
+  --clay-butter:#fff0bf;
+  --clay-plum:#40264f;
+  /* clay pieces: buttons, tiles, props */
+  --clay-coral:#ff7f73;
+  --clay-yellow:#ffe27a;
+  --clay-rose:#ffa8bd;
+  --clay-green:#9fe3c4;
+  --clay-orange:#ffbe8f;
+  --clay-lilac:#cdb4f5;
+  --clay-blue:#9ad8f7;
+  --clay-tag:#e6dbf7;
+  /* answer feedback: always pair with an icon or word, never colour alone */
+  --clay-right:#58c493;
+  --clay-wrong:#ff9a6b;
+  /* type */
+  --clay-display:'Titan One','Fredoka','Arial Rounded MT Bold',system-ui,sans-serif;
+  --clay-body:'Fredoka','Nunito',system-ui,sans-serif;
+  /* shape */
+  --clay-radius:38px;
+  --clay-radius-sm:22px;
+  --clay-press:inset 0 -7px 10px rgba(64,38,79,.2),inset 0 6px 8px rgba(255,255,255,.6),0 8px 14px rgba(64,38,79,.22);
+  --clay-lift:inset 0 -8px 12px rgba(64,38,79,.1),inset 0 5px 8px #fff,0 14px 24px rgba(64,38,79,.2);
+}
+
+/* page base: put class="cc" on <body> */
+.cc{margin:0;background:var(--clay-sand);color:var(--clay-ink);font:500 17px/1.5 var(--clay-body);overflow-x:clip}
+.cc *,.cc *::before,.cc *::after{box-sizing:border-box}
+.cc a{color:inherit}
+.cc img{max-width:100%}
+.cc :focus-visible{outline:4px solid #6a2bd9;outline-offset:3px}
+.cc-wrap{width:min(1160px,100% - 36px);margin-inline:auto}
+.cc-title{font:400 clamp(32px,5vw,52px)/1.08 var(--clay-display);margin:0 0 10px;text-wrap:balance}
+.cc-heading{font:400 25px/1.12 var(--clay-display);margin:0 0 8px}
+.cc-lead{font-size:18px;margin:0 0 28px;max-width:56ch}
+/* white lettering for use over sky art only */
+.cc-sign{color:#fff;text-shadow:0 3px 0 #2a6d99,0 6px 0 #2a6d99,2px 0 0 #2a6d99,-2px 0 0 #2a6d99,0 -2px 0 #2a6d99,0 12px 18px rgba(20,60,90,.35)}
+
+/* full-width band with a scalloped clay edge on top: <section class="cc-band" style="--ground:var(--clay-pink)"> */
+.cc-band{position:relative;background:var(--ground,var(--clay-sand));padding:clamp(44px,6vw,80px) 0 clamp(64px,9vw,120px)}
+.cc-band.cc-edge::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26px;background:var(--ground,var(--clay-sand));
+  -webkit-mask:radial-gradient(circle at 50% 32px,#000 31px,transparent 32px) 50% 0/52px 26px repeat-x;
+  mask:radial-gradient(circle at 50% 32px,#000 31px,transparent 32px) 50% 0/52px 26px repeat-x}
+
+/* buttons */
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 28px;border:0;border-radius:99px;
+  background:var(--piece,var(--clay-coral));color:var(--clay-ink);font:400 20px/1.1 var(--clay-display);text-decoration:none;text-align:center;cursor:pointer;
+  box-shadow:var(--clay-press);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cc-btn.is-second{--piece:var(--clay-yellow)}
+.cc-btn.is-plain{--piece:var(--clay-paper)}
+.cc-btn.is-round{width:56px;padding:0}
+.cc-btn:disabled{opacity:.5;cursor:default}
+.cc-btn[aria-pressed=true]{--piece:var(--clay-yellow)}
+
+/* cards, tiles, tags */
+.cc-card{display:block;background:var(--piece,var(--clay-paper));color:var(--clay-ink);border-radius:var(--clay-radius);padding:12px;box-shadow:var(--clay-lift);text-decoration:none}
+.cc-card>img:first-child{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.cc-tile{display:flex;align-items:center;gap:clamp(8px,1.2vw,14px);padding:10px 14px 10px 10px;border-radius:var(--clay-radius);background:var(--piece,var(--clay-yellow));color:var(--clay-ink);
+  font:400 clamp(17px,1.9vw,23px)/1.1 var(--clay-display);text-decoration:none;box-shadow:var(--clay-press)}
+.cc-tag{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--clay-tag);color:var(--clay-ink);font-size:14px;font-weight:700}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,300px)),1fr));gap:clamp(18px,2.6vw,32px)}
+
+/* movement */
+.cc-pop{transition:translate .18s ease-out,scale .18s ease-out}
+@media (hover:hover){.cc-pop:hover{translate:0 -5px;scale:1.02}}
+.cc-pop:active{translate:0 3px;scale:.98}
+@keyframes cc-bob{50%{translate:0 -10px}}
+@keyframes cc-squish{30%{scale:1.12 .86}60%{scale:.94 1.08}}
+@keyframes cc-shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.cc-bob{animation:cc-bob 3.2s ease-in-out infinite}
+.cc-squish{animation:cc-squish .45s ease-out;transform-origin:50% 100%}
+.cc-shake{animation:cc-shake .4s ease-out}
+@media (prefers-reduced-motion:reduce){.cc-bob,.cc-squish,.cc-shake{animation:none}.cc-pop{transition:none}}
