@@ -147,6 +147,15 @@
       "bands": ["band_2", "band_3"],
       "data_file": null,
       "extra_files": ["build-it-bay.js", "build-it-bay-engine.js", "build-it-bay-levels.js", "build-it-bay-scene.js"]
+    },
+    {
+      "game_id": "space-crab",
+      "display_name": { "en": "Space Crab", "fr": "Le crabe de l'espace" },
+      "file": "space-crab.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "space-crab.json",
+      "extra_files": ["space-crab.js", "space-crab-play.js"]
     }
   ]
 }
