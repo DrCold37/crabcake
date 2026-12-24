@@ -319,7 +319,7 @@ return function (canvas) {
     if (v.hide) { load(l.thing, x, 0); return child(4, 0, v.kid || 'think'); }
     c.lineCap = 'round';
     [[1.0, 0], [3.3, 0]].forEach(([px]) => { if (px < 2) return; stroke(px, 0, px, topY, '#c96a3a', .26); stroke(px - .05, 0, px - .05, topY, '#f08f5a', .12); });
-    stroke(-.2, topY, 3.55, topY, '#e09a14', .3); stroke(-.2, topY - .05, 3.55, topY - .05, '#ffd257', .15);
+    stroke(-1.05, topY, 3.55, topY, '#e09a14', .3); stroke(-1.05, topY - .05, 3.55, topY - .05, '#ffd257', .15);
     stroke(3.3, topY + 1, 2.45, topY + .05, '#e09a14', .17);
     const hook = { x: lx, y: ly - size[1] - .12 }, R = .27, spin = up * n * 2.5;
     const tops = Math.ceil(n / 2), lows = Math.floor(n / 2), ty = topY + .62, by = Math.min(hook.y - .42, ly - size[1] - .5);
