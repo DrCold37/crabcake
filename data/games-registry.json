@@ -71,6 +71,16 @@
       "extra_files": ["shape-train/"]
     },
     {
+      "game_id": "bandstand-bop",
+      "display_name": { "en": "Bandstand Bop", "fr": "Le kiosque en musique" },
+      "file": "bandstand-bop.html",
+      "subjects": ["arts"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["bandstand-bop/"]
+    },
+    {
       "game_id": "habitat-heroes",
       "display_name": { "en": "Habitat Heroes", "fr": "Héros des habitats" },
       "file": "habitat-heroes.html",
@@ -108,6 +118,16 @@
       "data_file": "town-rescue.json",
       "data_type": "question_sets",
       "extra_files": ["town-rescue.js"]
+    },
+    {
+      "game_id": "sand-dollar-shop",
+      "display_name": { "en": "Sand Dollar Shop", "fr": "La boutique du dollar des sables" },
+      "file": "sand-dollar-shop.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["sand-dollar-shop/"]
     }
   ]
 }

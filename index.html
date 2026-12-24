@@ -311,7 +311,7 @@
     <div class="cc-wrap">
     <div class="curriculum">
       <strong><img src="/images/ca-logo.webp" width="28" height="28" alt="">Ontario Curriculum Aligned</strong>
-      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, Science &amp; Technology and Social Studies from Kindergarten to Grade 4. More curriculums coming soon, including other Canadian provinces, the UK, and Common Core (US).</span>
+      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, Science &amp; Technology, Social Studies and Music from Kindergarten to Grade 4. More curriculums coming soon, including other Canadian provinces, the UK, and Common Core (US).</span>
     </div>
     <h2 class="cc-title">What do you want to learn?</h2>
     <p class="cc-lead">Pick a category. Every game teaches something amazing.</p>
@@ -321,7 +321,7 @@
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-green)" onclick="showCategory('Science')"><img src="/assets/clay/cat-science.webp" width="192" height="192" alt=""><span>Science<small data-count="Science"></small></span></button>
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-orange)" onclick="showCategory('Social Studies')"><img src="/assets/clay/cat-social.webp" width="192" height="192" alt=""><span>Social Studies<small data-count="Social Studies"></small></span></button>
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-lilac)" onclick="showCategory('Puzzles')"><img src="/assets/clay/cat-puzzles.webp" width="192" height="192" alt=""><span>Puzzles<small data-count="Puzzles"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-blue)" onclick="showCategory('Other')"><img src="/assets/clay/cat-other.webp" width="192" height="192" alt=""><span>Other<small data-count="Other"></small></span></button>
+      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-blue)" onclick="showCategory('Music')"><img src="/assets/clay/cat-music.webp" width="192" height="192" alt=""><span>Music<small data-count="Music"></small></span></button>
     </div>
     </div>
   </section>
@@ -347,6 +347,24 @@
           <p>Learn to code! Line up blocks to lead your avatar to the treasure, use repeats and ifs, and fix the bugs.</p>
           <div class="tags"><span class="cc-tag">Ages 6–10</span><span class="cc-tag">Math</span></div>
           <div class="grade-links" id="links-treasure-code"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-bandstand-bop" data-bands='["band_1","band_2"]' data-subject="arts" data-category="Music" data-file="/games/bandstand-bop.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-bandstand-bop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/bandstand-bop.html">Bandstand Bop</a></h3>
+          <p>Copy the drum beat, guess the hidden instrument, play famous songs and make your own tunes!</p>
+          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Music</span></div>
+          <div class="grade-links" id="links-bandstand-bop"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-sand-dollar-shop" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/sand-dollar-shop.html" data-grades="grade_1 grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-sand-dollar-shop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/sand-dollar-shop.html">Sand Dollar Shop</a></h3>
+          <p>Run your own beach shop! Count Canadian coins and bills, give change and read the clock.</p>
+          <div class="tags"><span class="cc-tag">Ages 6–9</span><span class="cc-tag">Math</span></div>
+          <div class="grade-links" id="links-sand-dollar-shop"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
@@ -412,12 +430,12 @@
           <div class="grade-links" id="links-jungle-words"></div>
         </div>
       </article>
-      <article class="game-card cc-card cc-pop" id="card-potion-game" data-bands='["band_1","band_2","band_3"]' data-subject="science" data-category="Other" data-file="/games/potion-game.html">
+      <article class="game-card cc-card cc-pop" id="card-potion-game" data-bands='["band_1","band_2","band_3"]' data-subject="science" data-category="Puzzles" data-file="/games/potion-game.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-witchs-brew.webp" width="800" height="600" alt="" loading="lazy"></div>
         <div class="game-info">
           <h3><a href="/games/potion-game.html">Witch's Brew Workshop</a></h3>
           <p>Mix magical potions, collect rare ingredients, and cast spells in this enchanting creative adventure!</p>
-          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Other</span></div>
+          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Puzzles</span></div>
           <div class="grade-links" id="links-potion-game"></div>
         </div>
       </article>
@@ -447,12 +465,14 @@
         <div><dt>Treasure Code</dt><dd>Grade 1 to 4 Math, the coding part: putting steps in order, steps at the same time, repeats, and repeats inside repeats.</dd></div>
         <div><dt>Shape Train</dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
         <div><dt>Math Dive</dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
+        <div><dt>Sand Dollar Shop</dt><dd>Grade 1 to 3 Math: Canadian coins and bills, paying in different ways, making change, how long things take, and reading clocks in Grade 3.</dd></div>
         <div><dt>Jungle Words</dt><dd>Kindergarten to Grade 4 Language: letter sounds, reading and spelling words, building sentences and punctuation.</dd></div>
         <div><dt>Town Mysteries</dt><dd>Grade 3 and 4 Language: reading for clues, working out what is not said, and backing up an answer with evidence.</dd></div>
         <div><dt>Kitchen Lab</dt><dd>Kindergarten to Grade 4 Science: predicting and observing, solids and liquids, states of water, forces, soil, food webs, light and sound.</dd></div>
         <div><dt>Habitat Heroes</dt><dd>Grade 1 to 4 Science: what living things need, animals, plants, habitats and food chains.</dd></div>
         <div><dt>Community Helpers</dt><dd>Kindergarten: people in the community and what they do, and what places and buildings are for.</dd></div>
         <div><dt>Town Rescue</dt><dd>Kindergarten: people in the community and what they do. Grade 1 Social Studies: how local services meet people's needs.</dd></div>
+        <div><dt>Bandstand Bop</dt><dd>Kindergarten to Grade 2 Music: rhythm and beat, high and low, fast and slow, instruments, playing songs and making tunes.</dd></div>
       </dl>
       <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark.</p>
     </details>
@@ -707,8 +727,26 @@
   tc_all:{game:'treasurecode',em:'🏴‍☠️',name:'Treasure Hunter',desc:'Finish every level on all five islands',hint:'Finish all five islands'},
   tc_band_2:{game:'treasurecode',em:'🥈',name:'Ages 6–8 Champion',desc:'Finish Step Beach and Twin Lagoon',hint:'Step Beach and Twin Lagoon'},
   tc_band_3:{game:'treasurecode',em:'🥇',name:'Ages 8–10 Champion',desc:'Finish Loop Reef and Nesting Island',hint:'Loop Reef and Nesting Island'},
+  sd_first:{game:'sanddollarshop',em:'🐚',name:'Shop Is Open',desc:'Finish your first day at the Sand Dollar Shop',hint:'Finish any shop day'},
+  sd_perfect:{game:'sanddollarshop',em:'💎',name:'Super Shopkeeper',desc:'Finish a shop day with no mistakes',hint:'A day with no mistakes'},
+  sd_change:{game:'sanddollarshop',em:'🪙',name:'Change Champion',desc:'Give the right change 10 times',hint:'Right change 10 times'},
+  sd_clock:{game:'sanddollarshop',em:'🕰️',name:'Clock Captain',desc:'Get 15 clocks right',hint:'15 clocks right'},
+  sd_decor:{game:'sanddollarshop',em:'🌴',name:'Beach Decorator',desc:'Put 6 decorations around your shop',hint:'Buy 6 decorations'},
+  sd_band_2:{game:'sanddollarshop',em:'🥈',name:'Ages 6–8 Shopkeeper',desc:'Finish every shop day in Grade 1 and Grade 2',hint:'All Grade 1 and 2 days'},
+  sd_band_3:{game:'sanddollarshop',em:'🥇',name:'Ages 8–9 Shopkeeper',desc:'Finish every shop day in Grade 3',hint:'All Grade 3 days'},
+  bb_first:{game:'bandstandbop',em:'🥁',name:'First Beat',desc:'Finish your first show at the Bandstand',hint:'Finish any show'},
+  bb_echo:{game:'bandstandbop',em:'👏',name:'Rhythm Star',desc:'Get 3 stars at Drum Echo',hint:'3 stars at Drum Echo'},
+  bb_who:{game:'bandstandbop',em:'👂',name:'Super Ears',desc:'Get 3 stars at Mystery Music',hint:'3 stars at Mystery Music'},
+  bb_high:{game:'bandstandbop',em:'🐦',name:'High and Low Hero',desc:'Get 3 stars at High and Low',hint:'3 stars at High and Low'},
+  bb_fast:{game:'bandstandbop',em:'🐢',name:'Tempo Champ',desc:'Get 3 stars at Fast and Slow',hint:'3 stars at Fast and Slow'},
+  bb_song:{game:'bandstandbop',em:'🎹',name:'Song Star',desc:'Get 3 stars at Song Time',hint:'3 stars at Song Time'},
+  bb_tune:{game:'bandstandbop',em:'🎼',name:'Composer',desc:'Play your own tune for the crowd',hint:'Play a tune you made'},
+  bb_perfect:{game:'bandstandbop',em:'💎',name:'Perfect Show',desc:'Finish a show with no mistakes',hint:'No mistakes in a show'},
+  bb_repeat:{game:'bandstandbop',em:'🎫',name:'Encore',desc:'Finish 10 shows',hint:'Finish 10 shows'},
+  bb_band_1:{game:'bandstandbop',em:'🥉',name:'Ages 4–6 Musician',desc:'Finish every level for Ages 4–6 at the Bandstand',hint:'All 4–6 levels'},
+  bb_band_2:{game:'bandstandbop',em:'🥈',name:'Ages 6–8 Musician',desc:'Finish every level for Ages 6–8 at the Bandstand',hint:'All 6–8 levels'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -716,7 +754,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -966,7 +1004,7 @@
       card.hidden = !inBand(card) || (!!activeCategory && card.dataset.category !== activeCategory);
       card.querySelector('h3 a').href = activeBand ? `${file}?band=${activeBand}` : file;
       card.querySelector('.grade-links').innerHTML = activeBand
-        ? BANDS[activeBand].grades.map(g => `<a class="cc-btn is-second cc-pop" href="${file}?band=${activeBand}&grade=${g.id}">${g.label}</a>`).join('')
+        ? BANDS[activeBand].grades.filter(g => !card.dataset.grades || card.dataset.grades.split(' ').includes(g.id)).map(g => `<a class="cc-btn is-second cc-pop" href="${file}?band=${activeBand}&grade=${g.id}">${g.label}</a>`).join('')
         : '';
       if (!card.hidden) shown++;
     });
@@ -1005,6 +1043,8 @@
       ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain','mysteries'].map(g => `ck_${g}_progress`),
       'crabcake_hh_progress_v1',
       'crabcake_tc_progress_v1',
+      'crabcake_sd_progress_v1',
+      'ck_bandstandbop_progress',
     ];
 
     function exportBadges() {
