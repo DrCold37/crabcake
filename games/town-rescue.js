@@ -169,8 +169,8 @@ async function act(k,move){
   if(!film[src]){const i=new Image();i.src=src;film[src]=i.decode()}
   try{await film[src]}catch(e){delete film[src];return}
   if(id!==l.act)return;
-  const [cols,frames,ar]=m,rows=Math.ceil(frames/cols),reel=l.who.querySelector('i');
-  reel.style.cssText='background-image:url('+src+');background-size:'+cols*100+'% '+rows*100+'%;aspect-ratio:'+ar;
+  const [cols,frames,ar,high=101,low=0,mid=-50]=m,rows=Math.ceil(frames/cols),reel=l.who.querySelector('i');
+  reel.style.cssText='background-image:url('+src+');background-size:'+cols*100+'% '+rows*100+'%;aspect-ratio:'+ar+';height:'+high+'%;bottom:'+low+'%;translate:'+mid+'% 0';
   l.who.classList.add('is-film');
   for(let f=0;f<frames;f++){
     reel.style.backgroundPosition=(f%cols)*100/(cols-1)+'% '+Math.floor(f/cols)*100/(rows-1)+'%';

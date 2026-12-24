@@ -83,7 +83,7 @@
 @keyframes tr-breathe{50%{scale:1.025 .97}}
 .tr-name{position:absolute;left:50%;bottom:calc(var(--t)*-.1);translate:-50% 0;z-index:2;padding:4px 13px;border-radius:99px;background:var(--clay-paper);box-shadow:0 3px 5px rgba(64,38,79,.3);font:400 clamp(15px,calc(var(--t)*.038),20px)/1.2 var(--clay-display);white-space:nowrap}
 .tr-deco{flex:none;align-self:flex-end;height:calc(var(--t)*var(--h));width:auto;max-width:none;margin:0 calc(var(--t)*-.03) calc(var(--t)*.045);pointer-events:none}
-.tr-car{position:absolute;left:0;bottom:calc(var(--t)*var(--lane,.015));height:calc(var(--t)*var(--h,.2));width:auto;max-width:none;pointer-events:none;will-change:transform;filter:drop-shadow(0 5px 4px rgba(64,38,79,.35))}
+.tr-car{position:absolute;left:0;bottom:calc(var(--t)*var(--lane,.015));height:calc(var(--t)*var(--h,.2)*1.35);width:auto;max-width:none;pointer-events:none;will-change:transform;filter:drop-shadow(0 5px 4px rgba(64,38,79,.35))}
 @media (hover:hover){.tr-lot:hover .bld{scale:1.025}.tr-lot .bld{transition:scale .18s}}
 .tr-lot:focus-visible{outline-offset:-2px}
 .tr-lot.is-no .bld{animation:cc-shake .4s ease-out}
