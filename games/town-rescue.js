@@ -323,6 +323,7 @@ function finish(){
   $('endTitle').textContent=!all?'Good try, rescuer!':stars===S.list.length?'Perfect rescue!':'The town is safe!';
   $('endText').textContent='You solved '+S.album.length+' of '+S.list.length+' emergencies'+(stars?' and earned '+stars+(stars===1?' star.':' stars.'):'.')+
     (S.mastered&&S.grade!=='grade_2'?' You are ready for '+LEVELS[LEVELS.findIndex(l=>l.g===S.grade)+1].label+'!':'');
+  $('againBtn').textContent=S.mastered&&S.grade!=='grade_2'?'Play '+LEVELS[LEVELS.findIndex(l=>l.g===S.grade)+1].label:'Play again';
   $('album').innerHTML=S.album.map(a=>'<figure><img src="'+SCENE+a.id+'-after.webp" alt="'+a.text.replace(/"/g,'&quot;')+'">'+slot(a.star)+'</figure>').join('');
   $('endBadges').hidden=!S.badges.length;
   $('endBadges').innerHTML=S.badges.map(id=>'<div class="badge-coin new-badge"><div class="badge-coin-em" aria-hidden="true">'+BADGES[id].em+'</div><div class="badge-coin-name">'+BADGES[id].name+'</div></div>').join('');
