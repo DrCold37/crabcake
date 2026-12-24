@@ -33,7 +33,7 @@
         "We found the electric bill, and it's stamped PAID.",
         "The library lost its power too, so it can't only be the school's generator."
       ],
-      "fact": "Power lines and pipes are often buried. In Ontario, people must call to find out what's underground before they dig."
+      "fact": "Power lines and pipes are often buried. In Ontario, the law says people must find out what's underground before they dig."
     },
     "my_g3_03": {
       "place": "Country road",
@@ -93,7 +93,7 @@
         "The drain is clogged, so the water will stay. And some kids need medicine tonight.",
         "Officer Oakley says the water is too deep for regular vehicles. Taxis would get stuck."
       ],
-      "fact": "Never walk or drive through flood water. Even water up to your knees can knock you over."
+      "fact": "Never walk or drive through flood water. Even water just over your ankles can knock you over if it moves fast."
     },
     "my_g4_03": {
       "place": "Inside the library",

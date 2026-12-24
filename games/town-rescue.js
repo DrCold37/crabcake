@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const DATA_URL='/data/town-rescue.json?v=1';
+const DATA_URL='/data/town-rescue.json?v=2';
 const TOWN='/assets/clay/town/',SCENE='/assets/clay/rescue/',SFX='/assets/town-rescue/sfx/';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 

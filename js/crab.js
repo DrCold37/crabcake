@@ -25,7 +25,7 @@ const Crab = (() => {
   'use strict';
   const VOICE = '/assets/crab-voice/', ART = '/assets/clay/crab/';
   const FACTS = '/assets/sidekick-voice/', PAL_ART = '/assets/clay/sidekick/';
-  const LINES_URL = VOICE + 'lines.json?v=2', FACTS_URL = FACTS + 'lines.json?v=1';
+  const LINES_URL = VOICE + 'lines.json?v=3', FACTS_URL = FACTS + 'lines.json?v=1';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Things he says in every game */

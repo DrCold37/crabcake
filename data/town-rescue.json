@@ -501,7 +501,7 @@
               "target": "firefighter"
             }
           ],
-          "done": "The fire is out! If you see smoke, get outside and call 9-1-1."
+          "done": "The fire is out! If you see smoke, get outside first, then call 9-1-1."
         },
         {
           "id": "cr_g1_14",

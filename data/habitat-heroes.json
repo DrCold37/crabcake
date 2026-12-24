@@ -21,7 +21,7 @@
     "snail":      {"name": "pond snail", "job": "consumer", "diet": "plants", "fact": "Pond snails scrape algae off rocks with a rough tongue."},
     "tadpole":    {"name": "tadpole", "job": "consumer", "diet": "plants", "fact": "Tadpoles nibble algae. One day they grow legs and become frogs."},
     "minnow":     {"name": "minnow", "job": "consumer", "diet": "plants", "fact": "These little minnows eat mostly algae."},
-    "perch":      {"name": "perch", "job": "consumer", "diet": "animals", "fact": "Perch are striped fish that hunt minnows and tadpoles."},
+    "perch":      {"name": "perch", "job": "consumer", "diet": "animals", "fact": "Perch are striped fish that hunt minnows and insects."},
     "frog":       {"name": "leopard frog", "job": "consumer", "diet": "animals", "fact": "Frogs catch insects with a long, sticky tongue."},
     "dragonfly":  {"name": "dragonfly", "job": "consumer", "diet": "animals", "fact": "Dragonflies catch mosquitoes while they fly."},
     "heron":      {"name": "heron", "job": "consumer", "diet": "animals", "fact": "Herons stand very still, then grab a fish with a long beak."},
@@ -31,7 +31,7 @@
     "caterpillar":{"name": "caterpillar", "job": "consumer", "diet": "plants", "fact": "Caterpillars munch leaves all day so they can grow into moths or butterflies."},
     "chickadee":  {"name": "chickadee", "job": "consumer", "diet": "both", "fact": "Chickadees eat seeds and berries, and hunt for caterpillars too."},
     "hare":       {"name": "snowshoe hare", "job": "consumer", "diet": "plants", "fact": "Snowshoe hares turn white in winter. Their big feet work like snowshoes."},
-    "squirrel":   {"name": "red squirrel", "job": "consumer", "diet": "both", "fact": "Red squirrels eat mostly seeds and nuts, and sometimes bird eggs."},
+    "squirrel":   {"name": "red squirrel", "job": "consumer", "diet": "both", "fact": "Red squirrels eat mostly seeds from cones, and sometimes bird eggs."},
     "deer":       {"name": "deer", "job": "consumer", "diet": "plants", "fact": "Deer eat leaves, twigs, grass and acorns."},
     "fox":        {"name": "red fox", "job": "consumer", "diet": "both", "fact": "Red foxes hunt hares and mice, and eat berries too."},
     "owl":        {"name": "horned owl", "job": "consumer", "diet": "animals", "fact": "Great horned owls hunt at night. Their soft feathers make almost no sound."},
@@ -67,12 +67,12 @@
       "spots": {"cattail": [10, 72, 22], "algae": [34, 97, 13], "tadpole": [44, 80, 12], "minnow": [66, 74, 12], "perch": [45, 62, 18], "snail": [80, 98, 13], "frog": [63, 97, 15], "dragonfly": [62, 28, 16], "heron": [83, 72, 21], "beaver": [17, 97, 23], "duck": [28, 50, 18], "turtle": [48, 99, 16], "bacteria": [94, 97, 9]},
       "grades": {
         "grade_1": [
-          {"type": "home", "items": [["frog", "yes", "Frogs need water to lay their eggs."], ["polarbear", "no", "Polar bears need sea ice. This pond is much too warm."], ["duck", "yes", "Ducks find food, water and hiding places at the pond."], ["orca", "no", "Orcas need the deep, salty ocean."], ["turtle", "yes", "Turtles swim in the pond and warm up on logs."], ["cattail", "yes", "Cattails need wet, muddy ground."]]},
+          {"type": "home", "items": [["frog", "yes", "Frogs need water to lay their eggs."], ["polarbear", "no", "Polar bears need sea ice. This pond is much too warm."], ["duck", "yes", "Ducks find food, water and hiding places at the pond."], ["orca", "no", "Orcas need the big, salty ocean."], ["turtle", "yes", "Turtles swim in the pond and warm up on logs."], ["cattail", "yes", "Cattails need wet, muddy ground."]]},
           {"type": "quiz", "show": "Needs", "items": [
             {"org": "beaver", "q": "The beaver family needs a home. What can they use?", "options": ["Sticks and mud", "Sand and shells", "Snow and ice"], "answer": 0, "why": "Beavers build a lodge from sticks and mud."},
             {"org": "duck", "q": "The duck is thirsty. What does she need?", "options": ["Clean water", "A warm hat", "A shiny rock"], "answer": 0, "why": "All living things need water."},
             {"org": "cattail", "q": "What helps the cattail grow?", "options": ["Sunlight, air and water", "A sandwich", "The dark"], "answer": 0, "why": "Plants need sunlight, air and water to grow."}]},
-          {"type": "chain", "chains": [["algae", "minnow", "heron"], ["algae", "tadpole", "perch"]]}
+          {"type": "chain", "chains": [["algae", "minnow", "heron"], ["algae", "tadpole", "turtle"]]}
         ],
         "grade_2": [
           {"type": "home", "items": [["beaver", "yes", "Beavers have webbed feet for swimming."], ["caribou", "no", "Caribou live on cold northern land."], ["dragonfly", "yes", "Dragonflies lay their eggs in ponds."], ["seastar", "no", "Sea stars need salty ocean water."], ["heron", "yes", "Herons wade in ponds on long legs."], ["snail", "yes", "Pond snails find algae to eat here."]]},
@@ -84,7 +84,7 @@
         ],
         "grade_3": [
           {"type": "diet", "bins": "diet", "items": ["beaver", "heron", "duck", "snail", "perch", "turtle"]},
-          {"type": "chain", "chains": [["sun", "algae", "minnow", "heron"], ["sun", "algae", "tadpole", "perch"]]},
+          {"type": "chain", "chains": [["sun", "algae", "minnow", "heron"], ["sun", "algae", "tadpole", "turtle"]]},
           {"type": "quiz", "show": "Helping", "items": [
             {"org": "cattail", "q": "How do cattails help ducks?", "options": ["They give ducks a place to hide a nest", "They teach ducks to fly", "They keep the sun away all day"], "answer": 0, "why": "Thick cattails hide nests from hungry animals."},
             {"org": "algae", "q": "Where do pond algae get their energy?", "options": ["From the Sun", "From eating fish", "From the moon"], "answer": 0, "why": "Algae use sunlight to make their own food."},
@@ -94,7 +94,7 @@
           {"type": "diet", "bins": "terms", "items": ["beaver", "heron", "duck", "tadpole", "frog", "turtle"]},
           {"type": "chain", "chains": [["sun", "algae", "minnow", "perch", "heron"], ["sun", "algae", "snail", "turtle"]], "extra": ["cattail", "dragonfly"]},
           {"type": "web", "cols": [["algae"], ["snail", "tadpole", "minnow"], ["turtle", "perch"], ["heron"]],
-           "edges": [["algae", "snail"], ["algae", "tadpole"], ["algae", "minnow"], ["snail", "turtle"], ["tadpole", "turtle"], ["tadpole", "perch"], ["minnow", "perch"], ["minnow", "heron"], ["perch", "heron"]],
+           "edges": [["algae", "snail"], ["algae", "tadpole"], ["algae", "minnow"], ["snail", "turtle"], ["tadpole", "turtle"], ["minnow", "perch"], ["minnow", "heron"], ["perch", "heron"]],
            "items": [["eats", "algae"], ["gone", "minnow"], ["fewer", "perch"]]}
         ]
       }
