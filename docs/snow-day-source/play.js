@@ -1,23 +1,24 @@
 // node docs/snow-day-source/play.js [activity ...] : plays every level in both age groups in a real browser, ten times as fast, with one mistake per question.
+// SOUND=1 LEVELS=2 plays at the real speed with the voices on and lists lines without a recording.
 // Needs Playwright and the site on http://localhost:8123 (python3 -m http.server 8123)
 const { chromium } = require('playwright');
 (async () => {
-  const want = process.argv.slice(2), ids = want.length ? want : ['bundle', 'sled', 'melt', 'animals', 'thermo', 'flake'], browser = await chromium.launch();
+  const want = process.argv.slice(2), ids = want.length ? want : ['bundle', 'sled', 'melt', 'animals', 'thermo', 'flake'], browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   await Promise.all(ids.map(async id => {
     const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: 'block' })).newPage(), bad = [];
     page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
-    await page.addInitScript(() => { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, (ms || 0) / 10, ...a); localStorage.setItem('ck_snowday_progress', JSON.stringify({ sound: false })); });
+    await page.addInitScript(sound => { const t = window.setTimeout; if (!sound) window.setTimeout = (f, ms, ...a) => t(f, (ms || 0) / 10, ...a); localStorage.setItem('ck_snowday_progress', JSON.stringify({ sound })); }, !!process.env.SOUND);
     await page.goto('http://localhost:8123/games/snow-day.html');
-    for (const band of (process.env.BAND || 'band_1 band_2').split(' ')) for (let level = 1; level <= 4; level++) {
-      const ok = await page.evaluate(([id, band]) => {
-        const G = SnowDay.G, make = SnowLevels.make, keep = make[id]; let rounds; make[id] = (...a) => rounds = keep(...a);
+    for (const band of (process.env.BAND || 'band_1 band_2').split(' ')) for (const level of (process.env.LEVELS || '1 2 3 4').split(' ')) {
+      const ok = await page.evaluate(([id, band, level]) => {
+        SnowProgress.state.done[band] = { [id]: level - 1 }; const G = SnowDay.G, make = SnowLevels.make, keep = make[id]; let rounds; make[id] = (...a) => rounds = keep(...a);
         SnowProgress.band = band; SnowDay.start(id); make[id] = keep;
         const slip = new Set(), $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], tray = () => all('#tray button');
         const by = n => $(`#play [aria-label="${n}"]`), NAMES = { pants: 'Snow pants', boots: 'Winter boots', coat: 'Winter coat', hat: 'Woolly hat', scarf: 'Scarf', mitts: 'Mittens', raincoat: 'Raincoat', rainboots: 'Rubber boots', tee: 'T-shirt', shorts: 'Shorts', sunhat: 'Sun hat', sandals: 'Sandals' };
         return new Promise(done => {
           const t0 = performance.now(), timer = setInterval(() => {
             if (!$('#end').hidden) { clearInterval(timer); return done(rounds.length + ' rounds, ' + G.misses + ' mistakes'); }
-            if (performance.now() - t0 > 60000) { clearInterval(timer); return done('STUCK in round ' + G.round + ' ' + JSON.stringify(rounds[G.round])); }
+            if (performance.now() - t0 > 150000) { clearInterval(timer); return done('STUCK in round ' + G.round + ' ' + JSON.stringify(rounds[G.round])); }
             const r = rounds[G.round]; if (!r) return;
             if (id === 'sled') { const v = G.view; if (!v || !v.items) return; const it = v.items.find(i => i.ok && !i.n.classList.contains('caught')); if (it) v.steer(it.l); return; }
             if (!G.open || !$('#play .stage').children.length) return;
@@ -34,7 +35,8 @@ const { chromium } = require('playwright');
             else { const b = tray()[r.kind === 'count' ? 1 : r.options.findIndex(a => SnowLevels.same(a, r.arm))]; hit(b, other(b)); }
           }, 60);
         });
-      }, [id, band]);
+      }, [id, band, +level]);
+      for (const line of await page.evaluate(() => [...Crab.missing])) bad.push('no recording: ' + line);
       if (/STUCK/.test(ok)) bad.push(ok);
       console.log(id, band, level, ok);
       const gift = page.locator('#gifts button').first(); if (await gift.count()) await gift.click();
