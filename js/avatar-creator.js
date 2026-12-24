@@ -25,6 +25,7 @@
       { title: 'Eye colour', key: 'eyeColour', dots: Object.keys(A.colours.eyes).map(function (id) { return [id, names.title(id), A.colours.eyes[id]]; }) },
       { title: 'Mouth', key: 'mouth', view: 'face', list: [['smile', 'Smile'], ['grin', 'Grin'], ['laugh', 'Laugh'], ['cheeky', 'Cheeky'], ['smirk', 'Smirk'], ['gap', 'Gap teeth'], ['braces', 'Braces']] },
       { title: 'Freckles', key: 'freckles', view: 'face', list: [[false, 'No freckles'], [true, 'Freckles']] },
+      { title: 'Hearing aids', key: 'aids', view: 'head', list: [[false, 'None'], [true, 'Hearing aids']], with: { hat: 'none' } },
       { title: 'Eyelashes', key: 'lashes', view: 'face', list: [[false, 'Short'], [true, 'Long']] }] },
     { name: 'Clothes', groups: [
       { title: 'Tops', key: 'topStyle', view: 'top', list: items('tops'), off: true, badge: 'outfit' },

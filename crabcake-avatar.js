@@ -34,12 +34,12 @@ const CrabcakeAvatar = (function () {
   };
 
   const CATALOG = /*CATALOG*/{
-    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1, tail: 520 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 }, cap: { label: 'Cap', cut: 1 }, beanie: { label: 'Woolly hat', cut: 1 }, party: { label: 'Party hat' }, antennae: { label: 'Bee antennae' }, safari: { label: 'Safari hat', cut: 1 }, catears: { label: 'Cat ears' }, flowers: { label: 'Flower crown' }, headphones: { label: 'Headphones' }, piratehat: { label: 'Pirate hat', cut: 1 } },
-    tops: { plain: { label: 'Long sleeves', long: 1 }, tee: { label: 'T-shirt' }, polo: { label: 'Polo' }, star: { label: 'Star', c: 1 }, raglan: { label: 'Baseball', c: 1 }, hoodie: { label: 'Hoodie', long: 1 }, stripe: { label: 'Stripes', c: 1 }, sweater: { label: 'Sweater', long: 1 }, puffer: { label: 'Puffy coat', long: 1 }, shirt: { label: 'Bow tie', long: 1, c: 1 } },
+    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1, tail: 520 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 }, cap: { label: 'Cap', cut: 1 }, beanie: { label: 'Woolly hat', cut: 1 }, party: { label: 'Party hat' }, antennae: { label: 'Bee antennae' }, safari: { label: 'Safari hat', cut: 1 }, catears: { label: 'Cat ears' }, flowers: { label: 'Flower crown' }, headphones: { label: 'Headphones' }, piratehat: { label: 'Pirate hat', cut: 1 }, gradcap: { label: 'Graduation cap', cut: 1 }, bunnyears: { label: 'Bunny ears' } },
+    tops: { plain: { label: 'Long sleeves', long: 1, waist: 742 }, tee: { label: 'T-shirt' }, polo: { label: 'Polo' }, star: { label: 'Star', c: 1 }, raglan: { label: 'Baseball', c: 1 }, hoodie: { label: 'Hoodie', long: 1 }, stripe: { label: 'Stripes', c: 1 }, sweater: { label: 'Sweater', long: 1 }, puffer: { label: 'Puffy coat', long: 1 }, shirt: { label: 'Bow tie', long: 1, c: 1 } },
     bottoms: { leggings: { label: 'Leggings', long: 1 }, shorts: { label: 'Shorts' }, denim: { label: 'Denim shorts' }, oliveshorts: { label: 'Cargo shorts' }, jeans: { label: 'Jeans', long: 1 }, joggers: { label: 'Joggers', long: 1 }, trousers: { label: 'Trousers', long: 1 }, skirt: { label: 'Skirt', hem: 612 }, tutu: { label: 'Tutu', hem: 590 }, longskirt: { label: 'Long skirt', hem: 664, long: 1 } },
     shoes: { plain: { label: 'Slip-ons' }, hightops: { label: 'High-tops' }, boots: { label: 'Boots' }, maryjanes: { label: 'Party shoes' } },
     costumes: { pirate: { label: 'Pirate', hem: 615, hat: 'piratehat', glasses: 'eyepatch' }, astronaut: { label: 'Astronaut', hat: 'helmet' }, dino: { label: 'Dinosaur', hat: 'dinohood' }, wizard: { label: 'Wizard', hem: 664, hat: 'witch' }, superhero: { label: 'Superhero', back: 1, glasses: 'mask' }, crab: { label: 'Crab', hat: 'crabhood' }, detective: { label: 'Detective', hem: 616, hat: 'detectivecap' }, royal: { label: 'Royal', hem: 700, hat: 'crown' }, chef: { label: 'Chef', hat: 'chefhat' }, firefighter: { label: 'Firefighter', hat: 'firehelmet' }, hockey: { label: 'Hockey', hat: 'hockeyhelmet' }, knight: { label: 'Knight', hat: 'knighthelm' }, scientist: { label: 'Scientist', hem: 604, glasses: 'goggles' }, soccer: { label: 'Soccer', hat: 'cap', sleeves: false, legs: false }, snowsuit: { label: 'Snowsuit', hat: 'beanie' }, painter: { label: 'Painter', hat: 'party', sleeves: false }, bee: { label: 'Bumblebee', hat: 'antennae' }, explorer: { label: 'Explorer', hat: 'safari', sleeves: false, legs: false } },
-    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' }, round: { label: 'Round glasses' }, hearts: { label: 'Heart shades' }, stars: { label: 'Star glasses' }, eyepatch: { label: 'Eyepatch' } }, backs: { cape: { label: 'Cape' } }, held: { wand: { label: 'Magic wand' }, balloon: { label: 'Balloon' }, paintbrush: { label: 'Paintbrush' } },
+    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' }, round: { label: 'Round glasses' }, hearts: { label: 'Heart shades' }, stars: { label: 'Star glasses' }, eyepatch: { label: 'Eyepatch' } }, backs: { cape: { label: 'Cape' } }, held: { wand: { label: 'Magic wand' }, balloon: { label: 'Balloon' }, paintbrush: { label: 'Paintbrush' }, magnifier: { label: 'Magnifier' }, icecream: { label: 'Ice cream' } },
     pets: { golden: { label: 'Golden' }, husky: { label: 'Husky' }, beagle: { label: 'Beagle' }, tabby: { label: 'Tabby' }, greyfold: { label: 'Grey cat' }, blackcat: { label: 'Black cat' }, bunny: { label: 'Bunny' }, dragon: { label: 'Dragon' }, unicorn: { label: 'Unicorn' }, turtle: { label: 'Turtle' }, penguin: { label: 'Penguin' } }
   }/*END*/;
 
@@ -47,7 +47,7 @@ const CrabcakeAvatar = (function () {
     avatarId: 'g1', gender: 'girl', skin: 0, hairStyle: null, hairColour: 'darkbrown', hat: 'none',
     topStyle: 'plain', top: 'teal', bottomStyle: 'leggings', bottom: 'navy', shoeColour: '#222222', shoeStyle: 'plain',
     petId: 'none', petBg: 'auto', avatarBg: 'none',
-    costume: 'none', eyes: 'round', eyeColour: 'black', mouth: 'smile', glasses: 'none', back: 'none', held: 'none', freckles: false
+    costume: 'none', eyes: 'round', eyeColour: 'black', mouth: 'smile', glasses: 'none', back: 'none', held: 'none', freckles: false, aids: false
   };
 
   function has(list, id) { return !!list && Object.prototype.hasOwnProperty.call(list, id); }
@@ -145,7 +145,8 @@ const CrabcakeAvatar = (function () {
       s.held !== 'none' ? part('held-' + s.held, null, false, scale) : null,
       s.petId !== 'none' ? image('pet-' + s.petId) : null,
       hairItem && hairItem.back && !(hat && hat.hood) ? part('hairback-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, false, scale) : null,
-      hairItem && hairItem.cut ? image('cut-' + s.hairStyle) : null
+      hairItem && hairItem.cut ? image('cut-' + s.hairStyle) : null,
+      s.aids ? part('aids', null, false, scale) : null
     ]);
     const w = Math.round(W * scale), h = Math.round(H * scale);
     const body = canvas(w, h), b = body.getContext('2d');
@@ -159,7 +160,7 @@ const CrabcakeAvatar = (function () {
     b.fill(); b.restore();
     if (get[3]) b.drawImage(get[3], 0, 0);
     if (get[4]) { // the waistband is tucked in under the top
-      b.save(); b.beginPath(); b.rect(316 * scale, 0, 144 * scale, h); b.rect(0, 706 * scale, w, h); b.clip('nonzero'); b.drawImage(get[4], 0, 0); b.restore();
+      b.save(); b.beginPath(); b.rect(316 * scale, 0, 144 * scale, h); const waist = (top && top.waist || 706) * scale; b.rect(0, waist, w, h); b.clip('nonzero'); b.drawImage(get[4], 0, 0); b.restore();
     }
     if (get[5]) b.drawImage(get[5], 0, 0);
     if (get[2]) b.drawImage(get[2], 0, 0);
@@ -172,6 +173,7 @@ const CrabcakeAvatar = (function () {
     if (get[6]) c.drawImage(get[6], 0, 0);
     if (get[8]) { c.globalCompositeOperation = 'destination-out'; c.drawImage(get[8], 0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
     if (hat && hat.cut && hairItem && hairItem.tail) c.clearRect(hairItem.tail * scale, 0, w, h); // a ponytail is tucked up into the hat
+    if (get[15] && !(hat && hat.hood)) c.drawImage(get[15], 0, 0);
     if (get[9]) c.drawImage(get[9], 0, 0);
     if (get[7]) c.drawImage(get[7], 0, 0);
     const hem = (costume || bottom || {}).hem || 540;
