@@ -54,7 +54,7 @@
     @media (max-width:600px){
       #hud{grid-template-columns:auto 1fr auto;row-gap:8px}
       .hud-right{grid-column:1/-1;grid-row:2;justify-content:center}
-      .hud-pill{min-height:44px;padding:4px 12px;font-size:17px}
+      .hud-right{gap:5px}.hud-pill{min-height:44px;padding:4px 10px;font-size:16px;gap:6px}.life-heart{font-size:16px}#hud .mastery-ring{width:30px;height:30px}
       .hud-end{order:3}
     }
 
@@ -790,7 +790,12 @@ function bootPhaser(){
 function phaserPreload(){
   var self=this;
   self.load.on('progress',function(v){$('lBar').style.width=Math.round(20+v*80)+'%';$('lTxt').textContent='Setting out the clay\u2026 '+Math.round(v*100)+'%'});
-  self.load.on('loaderror',function(f){console.warn('Skipped:',f.key)});
+  /* Until every clay building and vehicle is made, the earlier picture stands in for it */
+  self.load.on('loaderror',function(f){
+    var m=/town\/(buildings|vehicles)\/([\w-]+)\.webp/.exec(f.url);
+    if(m)self.load.image(f.key,'/assets/community-builder/town/'+(m[1]==='buildings'?'Buildings/':'Vehicles/')+m[2]+'.png');
+    else console.warn('Skipped:',f.key);
+  });
   CHARS.forEach(function(c){
     self.load.image('h-'+c,TOWN+'helpers/'+c+'.webp');
     self.load.image('b-'+CI[c].b,TOWN+'buildings/'+CI[c].b+'.webp');
@@ -1631,7 +1636,7 @@ function finish(){
   /* Title and emoji based on performance */
   if(G.lives<=0){
     $('fTitle').textContent='Game Over!';$('fEmoji').textContent='\u{1F625}';
-  }else if(a===100){
+  }else if(a===100&&G.ans===G.corr){
     $('fTitle').textContent='Perfect Round!';$('fEmoji').textContent='\u{1F389}\u{1F31F}';
   }else if(a>=80){
     $('fTitle').textContent='Great Round!';$('fEmoji').textContent='\u{1F389}';
