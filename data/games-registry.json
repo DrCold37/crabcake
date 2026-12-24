@@ -156,6 +156,15 @@
       "bands": ["band_2", "band_3"],
       "data_file": "space-crab.json",
       "extra_files": ["space-crab.js", "space-crab-play.js"]
+    },
+    {
+      "game_id": "sprout-garden",
+      "display_name": { "en": "Sprout Garden", "fr": "Le jardin des pousses" },
+      "file": "sprout-garden.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["sprout-garden/game.js", "sprout-garden/plants.js", "sprout-garden/art.js"]
     }
   ]
 }
