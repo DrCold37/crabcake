@@ -43,7 +43,7 @@ const SnowLevels = (() => {
   }
 
   /* ---------- Freeze or Melt ---------- */
-  const PAIRS = { pond: ['pondice', 'pondwater'], man: ['snowman', 'snowmelt'], cube: ['cube', 'water'], pop: ['popsicle', 'popmelt'] };
+  const PAIRS = { pond: ['pondice', 'pondwater'], man: ['snowman', 'snowmelt'], cube: ['cube', 'water'], pop: ['popsicle', 'popmelt2'] };
   const MAKE = [['pond', 'F'], ['pond', 'M'], ['man', 'M'], ['cube', 'F'], ['cube', 'M'], ['pop', 'F'], ['pop', 'M']];
   const SOLID = ['rock', 'snowball', 'icicle', 'cone'], LIQUID = ['milk', 'juice', 'soup', 'cocoa'];
   function melt(band, level) {

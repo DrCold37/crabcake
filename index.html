@@ -1111,7 +1111,13 @@
       const DISMISSED_KEY = 'crabcake_pwa_dismissed';
       if (localStorage.getItem(DISMISSED_KEY)) return;
 
-      let deferredPrompt = null;
+      let deferredPrompt = null, dismissed = false;
+      // Said once, for good: the browser can offer the install again and again
+      function dismiss() {
+        dismissed = true;
+        banner.classList.remove('show');
+        try { localStorage.setItem(DISMISSED_KEY, '1'); } catch (e) { /* private mode */ }
+      }
       const banner = document.getElementById('pwa-banner');
       const iosTip = document.getElementById('pwa-ios-tip');
 
@@ -1126,30 +1132,22 @@
       window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault();
         deferredPrompt = e;
-        setTimeout(() => banner.classList.add('show'), 3000);
+        setTimeout(() => { if (!dismissed) banner.classList.add('show'); }, 3000);
       });
 
       // Install button clicked
-      document.getElementById('pwa-banner-btn').addEventListener('click', async () => {
+      document.getElementById('pwa-banner-btn').addEventListener('click', () => {
         if (!deferredPrompt) return;
-        banner.classList.remove('show');
+        dismiss();
         deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') localStorage.setItem(DISMISSED_KEY, '1');
         deferredPrompt = null;
       });
 
       // Dismiss button
-      document.getElementById('pwa-banner-close').addEventListener('click', () => {
-        banner.classList.remove('show');
-        localStorage.setItem(DISMISSED_KEY, '1');
-      });
+      document.getElementById('pwa-banner-close').addEventListener('click', dismiss);
 
       // Hide banner once installed
-      window.addEventListener('appinstalled', () => {
-        banner.classList.remove('show');
-        localStorage.setItem(DISMISSED_KEY, '1');
-      });
+      window.addEventListener('appinstalled', dismiss);
 
       // iOS: show tip after 3 seconds
       if (isIOS) {

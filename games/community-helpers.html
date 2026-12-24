@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <title>Community Helpers - Free Social Studies Game for Kids Ages 4-6 | Crabcake Kids</title>
 <link rel="stylesheet" href="/css/clay.css?v=6">
-  <link rel="stylesheet" href="/css/clay-game.css?v=2">
+  <link rel="stylesheet" href="/css/clay-game.css?v=3">
   <style>
     :root{--scene:url(/assets/clay/bg-town.webp);--scene-phone:url(/assets/clay/bg-town-phone.webp)}
     html,body{touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -641,9 +641,8 @@ function renderGradeSelector(){
   html+='<div class="grade-pills">';
   G.playGrades.forEach(function(g){
     var done=mastered.indexOf(g)>=0,cur=g===G.currentGrade;
-    var cls='gpill'+(done?' gpill-done':'')+(cur?' gpill-current':'')+(!done&&!cur?' gpill-locked':'');
-    var click=done?'onclick="selectStartGrade(\''+g+'\')"':'';
-    html+='<button class="'+cls+'" '+click+'>'+(GRADE_META[g]?GRADE_META[g].label:g)+(done?' \u2713':'')+'</button>';
+    var cls='gpill'+(done?' gpill-done':'')+(cur?' gpill-current':'');
+    html+='<button type="button" class="'+cls+'" aria-pressed="'+cur+'" onclick="selectStartGrade(\''+g+'\')">'+(GRADE_META[g]?GRADE_META[g].label:g)+(done?' \u2713':'')+'</button>';
   });
   html+='</div></div>';el.innerHTML=html;
 }

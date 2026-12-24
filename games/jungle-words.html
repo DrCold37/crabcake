@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <title>Jungle Words – Free Reading & Writing Game for Kids | Crabcake Kids</title>
   <link rel="stylesheet" href="/css/clay.css?v=6">
-  <link rel="stylesheet" href="/css/clay-game.css?v=2">
+  <link rel="stylesheet" href="/css/clay-game.css?v=3">
   <style>
     :root{--scene:url(/assets/clay/jungle/clearing.webp);--scene-phone:url(/assets/clay/jungle/clearing-phone.webp);--sign:#2b7044}
     body{background:#a8d58a}
@@ -322,17 +322,7 @@ const MASTERY_THRESHOLD = 0.85;
 const BAND_MASTERY_WINDOW   = 20;
 const BAND_MASTERY_REQUIRED = 19;
 
-// Full progression chain per band — includes previous band's top grade
-const PLAY_CHAIN = {
-  band_1: ['jk', 'sk'],
-  band_2: ['sk', 'grade_1', 'grade_2'],
-  band_3: ['grade_2', 'grade_3', 'grade_4']
-};
-// Which cross-band grade to load from which band
-const CROSS_BAND = {
-  band_2: { prevBand: 'band_1', prevGrade: 'sk' },
-  band_3: { prevBand: 'band_2', prevGrade: 'grade_2' }
-};
+// The grades in each age group, easiest first
 const BAND_GRADES = {
   band_1: ['jk', 'sk'],
   band_2: ['grade_1', 'grade_2'],
@@ -341,7 +331,7 @@ const BAND_GRADES = {
 const PROGRESS_KEY = 'ck_junglewords_progress';
 
 let poolsByGrade   = {};
-let playGrades   = [];   // runtime-filtered PLAY_CHAIN (only grades with content)
+let playGrades   = [];   // runtime-filtered BAND_GRADES (only grades with content)
 let answerHistory  = [];
 let resolvedBandG  = null;
 let currentGrade   = null;
@@ -731,22 +721,10 @@ const GRADE_META = {
         poolsByGrade[gid].push(..._normSetJW(s));
       });
 
-      // ── 2. Load cross-band prerequisite grade ──
-      const xb = CROSS_BAND[resolvedBand];
-      if (xb) {
-        poolsByGrade[xb.prevGrade] = [];
-        (data.question_sets || []).forEach(s => {
-          if (s.band_id !== xb.prevBand || s.grade_id !== xb.prevGrade) return;
-          if (!_canHandleJW(s)) return;
-          poolsByGrade[xb.prevGrade].push(..._normSetJW(s));
-        });
-      }
+      // ── 2. Build playGrades — only grades that have content ──
+      playGrades = grades.filter(g => (poolsByGrade[g] || []).length > 0);
 
-      // ── 3. Build playGrades — only grades that have content ──
-      const fullChain = PLAY_CHAIN[resolvedBand] || [];
-      playGrades = fullChain.filter(g => (poolsByGrade[g] || []).length > 0);
-
-      // ── 3b. Determine starting grade ──
+      // ── 3. Determine starting grade ──
       const progress = _loadProgress();
       const bandProgress = progress[resolvedBand];
       const mastered = (bandProgress && bandProgress.mastered_grades) || [];
@@ -755,8 +733,9 @@ const GRADE_META = {
         // URL explicitly pinned a grade
         currentGrade = resolvedGrade;
       } else {
-        // Start at the first non-mastered grade in the chain
-        currentGrade = playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
+        // Go on with the grade played last, or start at the first one not mastered yet
+        const last = bandProgress && bandProgress.current_grade;
+        currentGrade = playGrades.find(g => g === last && !mastered.includes(g)) || playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
       }
       bandMastered = !!(bandProgress && bandProgress.band_mastered);
       if (bandProgress && bandProgress.current_grade === currentGrade && Array.isArray(bandProgress.answer_history)) {
@@ -820,14 +799,11 @@ function renderGradeSelector() {
   playGrades.forEach(g => {
     const isMastered = mastered.includes(g);
     const isCurrent = g === currentGrade;
-    const isLocked = !isMastered && !isCurrent;
     let cls = 'gpill';
     if (isMastered) cls += ' gpill-done';
     if (isCurrent)  cls += ' gpill-current';
-    if (isLocked)   cls += ' gpill-locked';
-    const clickable = isMastered ? `onclick="selectStartGrade('${g}')"` : '';
     const label = GRADE_META[g] ? GRADE_META[g].label : g;
-    html += `<button class="${cls}" ${clickable}>${label}${isMastered ? ' ✓' : ''}</button>`;
+    html += `<button type="button" class="${cls}" aria-pressed="${isCurrent}" onclick="selectStartGrade('${g}')">${label}${isMastered ? ' ✓' : ''}</button>`;
   });
   html += '</div></div>';
   el.innerHTML = html;

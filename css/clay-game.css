@@ -64,10 +64,9 @@ button{font-family:inherit;color:inherit}
 .grade-status{display:flex;flex-direction:column;align-items:center;gap:10px}
 .grade-next-label{padding:4px 14px;border-radius:14px;background:rgba(255,255,255,.88);font-weight:600;font-size:16px}
 .grade-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.gpill{min-height:48px;padding:6px 18px;font-size:17px;cursor:default}
-.gpill-done{--piece:var(--clay-green);cursor:pointer}
+.gpill{min-height:48px;padding:6px 18px;font-size:17px;cursor:pointer}
+.gpill-done{--piece:var(--clay-green)}
 .gpill-current{--piece:var(--clay-yellow)}
-.gpill-locked{--piece:#e4e0ea;color:var(--clay-ink-soft);box-shadow:none}
 
 /* ── grade + progress ring ── */
 .mastery-bar{display:flex;align-items:center;gap:10px;width:min(480px,100%);flex-shrink:0}
@@ -93,8 +92,8 @@ button{font-family:inherit;color:inherit}
 @keyframes feedbackAnim{0%{opacity:1;transform:translate(-50%,0) scale(.8)}25%{transform:translate(-50%,-18px) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80px)}}
 .confetti-piece{position:fixed;z-index:35;pointer-events:none;border-radius:50%;box-shadow:inset 0 -3px 4px rgba(64,38,79,.25),inset 0 2px 2px rgba(255,255,255,.6);animation:confettiFall linear forwards}
 @keyframes confettiFall{to{opacity:0;transform:translateY(200px) rotate(720deg)}}
-.level-up-overlay,.band-mastery-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(64,38,79,.45);opacity:0;pointer-events:none;transition:opacity .3s}
-.level-up-overlay.show,.band-mastery-overlay.show{opacity:1;pointer-events:auto}
+.level-up-overlay,.band-mastery-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(64,38,79,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+.level-up-overlay.show,.band-mastery-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .level-up-inner,.band-mastery-inner{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 38px;border-radius:44px;background:var(--clay-yellow);box-shadow:var(--clay-press);text-align:center}
 .show>.level-up-inner,.show>.band-mastery-inner{animation:countPop .5s ease-out}
 .level-up-emoji,.band-mastery-emoji{font-size:72px;line-height:1.1}

@@ -32,7 +32,7 @@
   <title>Kitchen Lab 👨‍🔬 – Free Science Game for Kids Ages 5–10 | Crabcake Kids</title>
         <noscript></noscript>
 <link rel="stylesheet" href="/css/clay.css?v=6">
-<link rel="stylesheet" href="/css/clay-game.css?v=2">
+<link rel="stylesheet" href="/css/clay-game.css?v=3">
 <style>
 :root{--scene:url(/assets/clay/kitchen/lab.webp);--scene-phone:url(/assets/clay/kitchen/lab-phone.webp);--sign:#1f7a74}
 body{background:#a9e2dc}
@@ -255,7 +255,7 @@ body{background:#a9e2dc}
 
   <!-- ── SCIENCE CHECK QUIZ CARD (from JSON) ── -->
   <div id="quizCard" style="display:none">
-    <div class="qz-badge">Science Check</div>
+    <div class="qz-badge" id="qzBadge">Science Check</div>
     <div class="qz-sign" id="qzSign"></div>
     <div class="qz-prompt" id="qzPrompt"></div>
     <div class="qz-options" id="qzOptions"></div>
@@ -591,7 +591,7 @@ let gameRunning  = false;
 let livesAtExpStart = 3;
 let pipResults   = {}; // expIndex -> lives lost
 let _soundOn     = true;
-Crab.setup({ game: 'kitchen', muted: () => !_soundOn });
+Crab.setup({ game: 'kitchen', voice: 'kitchen', muted: () => !_soundOn });
 Buddy.setup({ at: '#buddy', gear: { hat: 'chefhat' }, start: '#startExpBtn' });
 let audioCtx     = null;
 
@@ -603,17 +603,7 @@ const MASTERY_THRESHOLD = 0.85;
 const BAND_MASTERY_WINDOW   = 20;
 const BAND_MASTERY_REQUIRED = 19;
 
-// Full progression chain per band — includes previous band's top grade
-const PLAY_CHAIN = {
-  band_1: ['jk', 'sk'],
-  band_2: ['sk', 'grade_1', 'grade_2'],
-  band_3: ['grade_2', 'grade_3', 'grade_4']
-};
-// Which cross-band grade to load from which band
-const CROSS_BAND = {
-  band_2: { prevBand: 'band_1', prevGrade: 'sk' },
-  band_3: { prevBand: 'band_2', prevGrade: 'grade_2' }
-};
+// The grades in each age group, easiest first
 const BAND_GRADES = {
   band_1: ['jk', 'sk'],
   band_2: ['grade_1', 'grade_2'],
@@ -622,7 +612,7 @@ const BAND_GRADES = {
 const PROGRESS_KEY = 'ck_kitchenlab_progress';
 
 let quizByGrade   = {};
-let playGrades   = [];   // runtime-filtered PLAY_CHAIN (only grades with content)
+let playGrades   = [];   // runtime-filtered BAND_GRADES (only grades with content)
 let answerHistory  = [];
 let resolvedBandG  = null;
 let currentGrade   = null;
@@ -862,7 +852,7 @@ function _normSetKL(s) {
     .map(q => ({ prompt: q.prompt, answer: q.answer, distractors: q.distractors, symbol: q.symbol, setId: s.set_id }));
 }
 
-// Build the active quizPool from quizByGrade + optional warm-up
+// Build the active quizPool from quizByGrade
 function buildActiveQuizPool() {
   const gradeQs = quizByGrade[currentGrade] || [];
   if (gradeQs.length === 0) return;
@@ -1126,14 +1116,11 @@ function renderGradeSelector() {
   playGrades.forEach(g => {
     const isMastered = mastered.includes(g);
     const isCurrent = g === currentGrade;
-    const isLocked = !isMastered && !isCurrent;
     let cls = 'gpill';
     if (isMastered) cls += ' gpill-done';
     if (isCurrent)  cls += ' gpill-current';
-    if (isLocked)   cls += ' gpill-locked';
-    const clickable = isMastered ? `onclick="selectStartGrade('${g}')"` : '';
     const label = GRADE_META[g] ? GRADE_META[g].label : g;
-    html += `<button class="${cls}" ${clickable}>${label}${isMastered ? ' ✓' : ''}</button>`;
+    html += `<button type="button" class="${cls}" aria-pressed="${isCurrent}" onclick="selectStartGrade('${g}')">${label}${isMastered ? ' ✓' : ''}</button>`;
   });
   html += '</div></div>';
   el.innerHTML = html;
@@ -1222,22 +1209,10 @@ const GRADE_META = {
         quizByGrade[gid].push(..._normSetKL(s));
       });
 
-      // ── 2. Load cross-band prerequisite grade ──
-      const xb = CROSS_BAND[resolvedBand];
-      if (xb) {
-        quizByGrade[xb.prevGrade] = [];
-        (data.question_sets || []).forEach(s => {
-          if (s.band_id !== xb.prevBand || s.grade_id !== xb.prevGrade) return;
-          if (!_canHandleKL(s)) return;
-          quizByGrade[xb.prevGrade].push(..._normSetKL(s));
-        });
-      }
+      // ── 2. Build playGrades — only grades that have content ──
+      playGrades = grades.filter(g => (quizByGrade[g] || []).length > 0);
 
-      // ── 3. Build playGrades — only grades that have content ──
-      const fullChain = PLAY_CHAIN[resolvedBand] || [];
-      playGrades = fullChain.filter(g => (quizByGrade[g] || []).length > 0);
-
-      // ── 3b. Determine starting grade ──
+      // ── 3. Determine starting grade ──
       const progress = _loadProgress();
       const bandProgress = progress[resolvedBand];
       const mastered = (bandProgress && bandProgress.mastered_grades) || [];
@@ -1246,8 +1221,9 @@ const GRADE_META = {
         // URL explicitly pinned a grade
         currentGrade = resolvedGrade;
       } else {
-        // Start at the first non-mastered grade in the chain
-        currentGrade = playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
+        // Go on with the grade played last, or start at the first one not mastered yet
+        const last = bandProgress && bandProgress.current_grade;
+        currentGrade = playGrades.find(g => g === last && !mastered.includes(g)) || playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
       }
       bandMastered = !!(bandProgress && bandProgress.band_mastered);
       if (bandProgress && bandProgress.current_grade === currentGrade && Array.isArray(bandProgress.answer_history)) {
@@ -1889,24 +1865,16 @@ function showResult(correct,outOfLives){
     nextBtn.textContent='See Results →';
     nextBtn.onclick=()=>{ overlay.classList.add('hidden'); endGame(); };
     document.getElementById('quizCard').style.display='none';
-  } else if(correct && quizPool && quizPool.length > 0) {
+  } else if(correct && (expIndex % 2 === 0 || (quizPool && quizPool.length > 0))) {
     // Show quiz card, defer Next button until answered
     nextBtn.textContent='Next Experiment →';
     nextBtn.onclick=nextExperiment;
     nextBtn.disabled=true;
 
-    const q = quizPool[quizPoolIdx % quizPool.length];
-    quizPoolIdx++;
-    if(quizPoolIdx >= quizPool.length) {
-      // Rebuild and reshuffle from current grade
-      if (Object.keys(quizByGrade).length > 0) {
-        buildActiveQuizPool();
-      } else {
-        shuffle(quizPool);
-        quizPoolIdx=0;
-      }
-    }
-
+    // Every other question is about the experiment itself, the rest come from the grade's list
+    const about = expIndex % 2 === 0 && CHECKS[currentExp.target.n];
+    const q = about ? { prompt: about[0], answer: about[1], distractors: about.slice(2) } : nextQuizQuestion();
+    document.getElementById('qzBadge').textContent = about ? 'Science Check' : 'Bonus Question';
     document.getElementById('qzPrompt').textContent = q.prompt;
     document.getElementById('qzSign').textContent = SAFETY_SIGNS[q.symbol] || '';
     const opts = [q.answer, ...q.distractors].sort(() => Math.random() - 0.5);
@@ -1914,7 +1882,7 @@ function showResult(correct,outOfLives){
       `<button class="qz-opt" onclick="answerQuiz(this,${o===q.answer})">${o}</button>`
     ).join('');
     document.getElementById('quizCard').style.display='';
-    lines.push('Quiz time!', q.prompt, ...opts);
+    lines.push(about ? 'Quiz time!' : 'Bonus question!', q.prompt, ...opts);
   } else {
     nextBtn.textContent=correct?'Next Experiment →':'Next →';
     nextBtn.disabled=false;
@@ -1929,6 +1897,32 @@ function showResult(correct,outOfLives){
   Crab.say(correct?lines.slice(1):lines);
 }
 
+function nextQuizQuestion() {
+  const q = quizPool[quizPoolIdx++ % quizPool.length];
+  if (quizPoolIdx >= quizPool.length) buildActiveQuizPool();
+  return q;
+}
+// One question about each experiment, by what it makes. The first answer is the right one.
+const CHECKS = {
+  'Ice': ['What turns water into ice?', 'Cold', 'Heat', 'Salt'],
+  'Steam': ['What does water turn into when it boils?', 'Steam', 'Ice', 'Sand'],
+  'Dough': ['What did we mix with flour to make dough?', 'Water', 'Sand', 'Rocks'],
+  'Salty Water': ['Where does the salt go when it dissolves?', 'It spreads out in the water', 'It turns into ice', 'It floats away in the air'],
+  'Orange': ['Which two colours make orange?', 'Red and yellow', 'Blue and yellow', 'Red and blue'],
+  'Green': ['Which two colours make green?', 'Blue and yellow', 'Red and yellow', 'Red and blue'],
+  'Fizzy Reaction': ['What makes the fizz when vinegar meets baking soda?', 'Bubbles of gas', 'Tiny drops of oil', 'Grains of sand'],
+  'Purple': ['Which two colours make purple?', 'Red and blue', 'Red and yellow', 'Blue and yellow'],
+  'Butter': ['What sticks together to make butter?', 'Tiny drops of fat', 'Grains of sugar', 'Bubbles of gas'],
+  'Lemon Battery': ['What does the lemon battery make?', 'Electricity', 'Sugar', 'Ice'],
+  'Crystal': ['What is left when salty water dries up?', 'Salt crystals', 'Sugar', 'Oil'],
+  'Pink Indicator': ['What colour does red cabbage juice turn in vinegar?', 'Pink', 'Green', 'Black'],
+  'Rust': ['Which metal turns to rust?', 'Iron', 'Gold', 'Silver'],
+  'Glucose': ['What gas do plants give off when they make sugar?', 'Oxygen', 'Helium', 'Methane'],
+  'Slime': ['What links the glue together to make slime?', 'Borax', 'Salt', 'Sugar'],
+  'Neutralisation': ['What do an acid and a base turn into together?', 'Salt and water', 'Oil and sugar', 'Sand and ice'],
+  'Fermentation': ['What does yeast eat to make gas bubbles?', 'Sugar', 'Salt', 'Sand'],
+  'Blue Flame': ['What gas does a flame need to burn?', 'Oxygen', 'Helium', 'Carbon dioxide']
+};
 // The signs that some questions ask about, shown above the question
 const SAFETY_SIGNS = { skull_and_crossbones: '☠️', flame: '🔥', lightning_bolt: '⚡', goggles: '🥽' };
 function answerQuiz(btn, correct) {
