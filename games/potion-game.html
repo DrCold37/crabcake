@@ -191,6 +191,17 @@
       .ibtn .tg{display:none}
       .rscroll{max-height:none}
     }
+    /* Seven things share this row on a phone, so they shrink to fit */
+    @media (max-width:480px){
+      .hud{gap:4px}
+      .hud .hud-btn{flex:1 1 0;min-width:0;padding:4px 2px}
+      .hud .hud-item{flex:1 1 0;min-width:0;padding:4px 2px}
+      .hud .hud-value{font-size:18px}
+      .hud .hud-label,.hud .hud-btn-label{font-size:12px}
+      #wb-avatar-hud{flex:none}
+    }
+    @media (max-width:374px){.cslot{width:56px;height:56px}}
+    @media (max-width:359px){.cw{width:104px}.cslot{width:48px;height:48px;font-size:24px}.cslot-em img{width:34px;height:34px}.brew-btn{font-size:19px}}
     @media (prefers-reduced-motion:reduce){.brew-btn:not(:disabled),.res-em,.new-find,#witch.stirring{animation:none}.cf-piece{display:none}}
   </style>
 </head>
@@ -231,7 +242,7 @@
     </div>
 
     <!-- Cauldron (centre) -->
-    <div class="cauldron-area">
+    <div class="cauldron-area" data-crab-clear>
       <div class="pot">
       <div class="cw" id="cw">
         <div class="brew-glow" id="brew-glow"></div>
@@ -333,7 +344,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=12"></script>
-<script src="/js/crab.js?v=3"></script>
+<script src="/js/crab.js?v=4"></script>
 <script src="/js/buddy.js?v=1"></script>
 <script>
 let _soundOn=true;
