@@ -238,7 +238,7 @@ function showHome(first) {
   const page = el('div', 'sg-home');
   const yard = el('section', 'sg-yard');
   yard.setAttribute('aria-label', 'Your garden');
-  yard.innerHTML = '<div class="sg-sky"></div><h1>Sprout Garden</h1><div class="sg-kid" aria-hidden="true"></div><div class="sg-beds"></div><div class="sg-soil"></div><div class="sg-friends"></div>';
+  yard.innerHTML = '<div class="sg-sky"></div><h1>Sprout Garden</h1><div class="sg-kid" data-crab-clear aria-hidden="true"></div><div class="sg-beds"></div><div class="sg-soil"></div><div class="sg-friends"></div>';
   const beds = yard.querySelector('.sg-beds'), friends = yard.querySelector('.sg-friends');
   const wrap = el('div', 'cc-wrap');
   const choose = el('fieldset', 'sg-grades');
@@ -324,7 +324,7 @@ function start(key) {
   dots.setAttribute('role', 'img');
   const play = el('div', 'sg-play');
   play.innerHTML = '<section class="sg-stage" aria-label="Your garden bed"><div class="sg-sky"></div><i class="sg-sun"></i><div class="sg-clouds"></div><div class="sg-night"></div>' +
-    '<div class="sg-kid" aria-hidden="true"></div><canvas class="sg-plant" role="img"></canvas><div class="sg-soil"><i class="sg-dry"></i><i class="sg-wet"></i></div><img class="sg-roots" alt="" hidden><div class="sg-props"></div><div class="sg-rain" aria-hidden="true"></div><b class="sg-day" hidden></b></section>';
+    '<div class="sg-kid" data-crab-clear aria-hidden="true"></div><canvas class="sg-plant" role="img"></canvas><div class="sg-soil"><i class="sg-dry"></i><i class="sg-wet"></i></div><img class="sg-roots" alt="" hidden><div class="sg-props"></div><div class="sg-rain" aria-hidden="true"></div><b class="sg-day" hidden></b></section>';
   run.stage = play.firstChild;
   run.props = run.stage.querySelector('.sg-props');
   run.task = el('section', 'sg-task');
