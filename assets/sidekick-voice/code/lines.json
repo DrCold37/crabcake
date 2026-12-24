@@ -1,0 +1,20 @@
+{
+"a loop inside a loop is called a nested loop.": "1290cfcdf2",
+"a clock is like a nested loop. the minute hand goes all the way around for every hour!": "bb31692ed9",
+"your screen is made of rows and rows of tiny dots. a nested loop can visit every one!": "ea91e5ec42",
+"if is a question in code. the computer checks first, then picks what to do.": "4bde5bdb43",
+"an automatic door uses an if. if somebody is near, then it opens!": "7664ece01d",
+"robots on mars use ifs. if there's a big rock ahead, they drive around it!": "8a2ad74561",
+"code is a list of steps. a computer does them one at a time, in order.": "45c5ca5b1f",
+"order matters in code! if you dig too soon, there is nothing there.": "a98d152597",
+"a mistake in code is called a bug. fixing it is called debugging.": "d75b463db3",
+"good coders read their code and picture what it will do.": "99fec6aa00",
+"ada lovelace shared a famous computer program in 1843. that was about 100 years before modern computers!": "f880683e78",
+"when two things happen at the same time, coders call them concurrent.": "3f6542d16c",
+"traffic lights work like this too. one side waits while the other side goes.": "ded1914a6a",
+"in 1947, workers found a real moth stuck in a computer. they taped the bug into their notebook!": "02378ba123",
+"repeating steps in code is called a loop.": "daa5b2577b",
+"loops make code shorter. short code is easier to read and to fix.": "93d9a4791e",
+"songs have loops too. the chorus comes back again and again!": "9b472d79d1",
+"canada made a robot arm for the space station. it follows commands that people send from earth!": "57b8349606"
+}

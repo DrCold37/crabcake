@@ -34,12 +34,12 @@ const CrabcakeAvatar = (function () {
   };
 
   const CATALOG = /*CATALOG*/{
-    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1, tail: 520 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 }, cap: { label: 'Cap', cut: 1 }, beanie: { label: 'Woolly hat', cut: 1 }, party: { label: 'Party hat' }, antennae: { label: 'Bee antennae' }, safari: { label: 'Safari hat', cut: 1 }, catears: { label: 'Cat ears' }, flowers: { label: 'Flower crown' }, headphones: { label: 'Headphones' }, piratehat: { label: 'Pirate hat', cut: 1 }, gradcap: { label: 'Graduation cap', cut: 1 }, bunnyears: { label: 'Bunny ears' }, tiara: { label: 'Shell tiara' } },
+    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1, tail: 520 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, traincap: { label: 'Train cap', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 }, cap: { label: 'Cap', cut: 1 }, beanie: { label: 'Woolly hat', cut: 1 }, party: { label: 'Party hat' }, antennae: { label: 'Bee antennae' }, safari: { label: 'Safari hat', cut: 1 }, catears: { label: 'Cat ears' }, flowers: { label: 'Flower crown' }, headphones: { label: 'Headphones' }, piratehat: { label: 'Pirate hat', cut: 1 }, gradcap: { label: 'Graduation cap', cut: 1 }, bunnyears: { label: 'Bunny ears' }, tiara: { label: 'Shell tiara' } },
     tops: { plain: { label: 'Long sleeves', long: 1, waist: 742 }, tee: { label: 'T-shirt' }, polo: { label: 'Polo' }, star: { label: 'Star', c: 1 }, raglan: { label: 'Baseball', c: 1 }, hoodie: { label: 'Hoodie', long: 1 }, stripe: { label: 'Stripes', c: 1 }, sweater: { label: 'Sweater', long: 1 }, puffer: { label: 'Puffy coat', long: 1 }, shirt: { label: 'Bow tie', long: 1, c: 1 } },
     bottoms: { leggings: { label: 'Leggings', long: 1 }, shorts: { label: 'Shorts' }, denim: { label: 'Denim shorts' }, oliveshorts: { label: 'Cargo shorts' }, jeans: { label: 'Jeans', long: 1 }, joggers: { label: 'Joggers', long: 1 }, trousers: { label: 'Trousers', long: 1 }, skirt: { label: 'Skirt', hem: 612 }, tutu: { label: 'Tutu', hem: 590 }, longskirt: { label: 'Long skirt', hem: 664, long: 1 } },
     shoes: { plain: { label: 'Slip-ons' }, hightops: { label: 'High-tops' }, boots: { label: 'Boots' }, maryjanes: { label: 'Party shoes' } },
     costumes: { pirate: { label: 'Pirate', hem: 615, hat: 'piratehat', glasses: 'eyepatch' }, astronaut: { label: 'Astronaut', hat: 'helmet' }, dino: { label: 'Dinosaur', hat: 'dinohood' }, wizard: { label: 'Wizard', hem: 664, hat: 'witch' }, superhero: { label: 'Superhero', back: 1, glasses: 'mask' }, crab: { label: 'Crab', hat: 'crabhood' }, detective: { label: 'Detective', hem: 616, hat: 'detectivecap' }, royal: { label: 'Royal', hem: 700, hat: 'crown' }, chef: { label: 'Chef', hat: 'chefhat' }, firefighter: { label: 'Firefighter', hat: 'firehelmet' }, hockey: { label: 'Hockey', hat: 'hockeyhelmet' }, knight: { label: 'Knight', hat: 'knighthelm' }, scientist: { label: 'Scientist', hem: 604, glasses: 'goggles' }, soccer: { label: 'Soccer', hat: 'cap', sleeves: false, legs: false }, snowsuit: { label: 'Snowsuit', hat: 'beanie' }, painter: { label: 'Painter', hat: 'party', sleeves: false }, bee: { label: 'Bumblebee', hat: 'antennae' }, explorer: { label: 'Explorer', hat: 'safari', sleeves: false, legs: false }, mermaid: { label: 'Mermaid', hem: 700, hat: 'tiara' } },
-    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' }, round: { label: 'Round glasses' }, hearts: { label: 'Heart shades' }, stars: { label: 'Star glasses' }, eyepatch: { label: 'Eyepatch' } }, backs: { cape: { label: 'Cape' }, fairywings: { label: 'Fairy wings' }, dragonwings: { label: 'Dragon wings' } }, held: { wand: { label: 'Magic wand' }, balloon: { label: 'Balloon' }, paintbrush: { label: 'Paintbrush' }, magnifier: { label: 'Magnifier' }, icecream: { label: 'Ice cream' } },
+    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' }, snorkel: { label: 'Snorkel' }, round: { label: 'Round glasses' }, hearts: { label: 'Heart shades' }, stars: { label: 'Star glasses' }, eyepatch: { label: 'Eyepatch' } }, backs: { cape: { label: 'Cape' }, fairywings: { label: 'Fairy wings' }, dragonwings: { label: 'Dragon wings' } }, held: { wand: { label: 'Magic wand' }, balloon: { label: 'Balloon' }, paintbrush: { label: 'Paintbrush' }, magnifier: { label: 'Magnifier' }, icecream: { label: 'Ice cream' } },
     pets: { golden: { label: 'Golden' }, husky: { label: 'Husky' }, beagle: { label: 'Beagle' }, tabby: { label: 'Tabby' }, greyfold: { label: 'Grey cat' }, blackcat: { label: 'Black cat' }, bunny: { label: 'Bunny' }, dragon: { label: 'Dragon' }, unicorn: { label: 'Unicorn' }, turtle: { label: 'Turtle' }, penguin: { label: 'Penguin' } }
   }/*END*/;
 
@@ -49,6 +49,10 @@ const CrabcakeAvatar = (function () {
     petId: 'none', petBg: 'auto', avatarBg: 'none',
     costume: 'none', eyes: 'round', eyeColour: 'black', mouth: 'smile', glasses: 'none', back: 'none', held: 'none', freckles: false, aids: false
   };
+
+  // The friend who plays along until a child has made an avatar.
+  const GUEST = { avatarId: 'b1', hairStyle: 'curlytop', hairColour: 'brown', skin: 2, topStyle: 'star', top: 'yellow', bottomStyle: 'denim', bottom: 'denim',
+    shoeStyle: 'hightops', shoeColour: '#e74c3c', mouth: 'smile', lashes: false };
 
   function has(list, id) { return !!list && Object.prototype.hasOwnProperty.call(list, id); }
 
@@ -70,7 +74,7 @@ const CrabcakeAvatar = (function () {
   function shoeHex(v) { return CLOTH_COLOURS[LEGACY_SHOES[v] || v] || CLOTH_COLOURS.black; }
 
   function load() {
-    try { return normalise(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { return normalise({}); }
+    try { return normalise(JSON.parse(localStorage.getItem(STORAGE_KEY)) || GUEST); } catch (e) { return normalise(GUEST); }
   }
   function save(state) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep playing */ }
@@ -126,15 +130,26 @@ const CrabcakeAvatar = (function () {
   // Stack the chosen parts into a few canvases that only change when the choices do.
   const pick = function (list, id) { return has(CATALOG[list], id) ? CATALOG[list][id] : null; };
 
-  async function build(state, scale) {
-    const s = normalise(state), skin = SKINS[s.skin], hair = HAIR_COLOURS[s.hairColour];
+  // `gear` is what a game lends the child, such as { hat: 'chefhat', held: 'spoon', face: 'snorkel', feet: 'flippers' }.
+  // Their own hat stays on: a lent one only goes on a head without a hat.
+  function lend(s, gear) {
+    if (!gear) return s;
+    const o = Object.assign({}, s);
+    if (gear.hat && s.hat === 'none' && has(CATALOG.hats, gear.hat)) o.hat = gear.hat;
+    if (gear.held && has(CATALOG.held, gear.held)) o.held = gear.held;
+    if (gear.face && has(CATALOG.glasses, gear.face)) o.glasses = gear.face;
+    return o;
+  }
+
+  async function build(state, scale, gear) {
+    const s = lend(normalise(state), gear), feet = gear && gear.feet === 'flippers' ? gear.feet : null, skin = SKINS[s.skin], hair = HAIR_COLOURS[s.hairColour];
     const costume = s.costume !== 'none' ? pick('costumes', s.costume) : null;
     const top = pick('tops', s.topStyle), bottom = pick('bottoms', s.bottomStyle), hat = s.hat !== 'none' ? pick('hats', s.hat) : null;
     const hairItem = s.hairStyle !== 'none' ? pick('hair', s.hairStyle) : null;
     const get = await Promise.all([
       part('body', skin, false, scale), part('head', skin, false, scale),
       costume ? part('costume-' + s.costume, null, false, scale) : null,
-      costume ? null : part('shoes-' + s.shoeStyle, shoeHex(s.shoeColour), false, scale),
+      costume || feet ? null : part('shoes-' + s.shoeStyle, shoeHex(s.shoeColour), false, scale),
       costume ? null : part('bottom-' + s.bottomStyle, CLOTH_COLOURS[s.bottom], bottom && bottom.c, scale),
       costume ? null : part('top-' + s.topStyle, CLOTH_COLOURS[s.top], top && top.c, scale),
       hairItem ? part('hair-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, hairItem.c, scale) : null,
@@ -146,7 +161,8 @@ const CrabcakeAvatar = (function () {
       s.petId !== 'none' ? image('pet-' + s.petId) : null,
       hairItem && hairItem.back && !(hat && hat.hood) ? part('hairback-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, false, scale) : null,
       hairItem && hairItem.cut ? image('cut-' + s.hairStyle) : null,
-      s.aids ? part('aids', null, false, scale) : null
+      s.aids ? part('aids', null, false, scale) : null,
+      feet ? part('shoes-' + feet, null, false, scale) : null
     ]);
     const w = Math.round(W * scale), h = Math.round(H * scale);
     const body = canvas(w, h), b = body.getContext('2d');
@@ -164,6 +180,7 @@ const CrabcakeAvatar = (function () {
     }
     if (get[5]) b.drawImage(get[5], 0, 0);
     if (get[2]) b.drawImage(get[2], 0, 0);
+    if (get[16]) { b.clearRect(0, 890 * scale, w, h); b.drawImage(get[16], 0, 0); }
     // hoods, scarves and brims hide the ears and the top of the head
     [get[8], get[14]].forEach(function (cut) {
       if (!cut || !get[1]) return;
@@ -311,6 +328,10 @@ const CrabcakeAvatar = (function () {
     dance: [1.6, function (u) { const s = sin(u * TAU), d = sin(u * TAU * 2); return { rot: s * .05, bob: Math.abs(d) * -10, legL: Math.max(0, d) * 18, legR: Math.max(0, -d) * 18, armL: .35 + s * .75, armR: .35 - s * .75, headRot: -s * .09, mouth: 'laugh' }; }],
     think: [2.6, function (u) { return { bob: sin(u * TAU) * 2, headRot: -.07 + sin(u * TAU) * .02, armL: REST, armR: .12 + sin(u * TAU) * .05, brow: 5, mouth: 'smirk' }; }],
     oops: [1.4, function (u) { const s = sin(u * TAU * 2) * (1 - u); return { headRot: s * .07, bob: 5, armL: -.1, armR: -.1, worry: true, mouth: 'sad' }; }],
+    swim: [1.5, function (u) { const s = sin(u * TAU), k = sin(u * TAU * 2); return { bob: s * 5, headRot: s * .03, armL: .45 + s * .8, armR: .45 + s * .8, legL: Math.max(0, k) * 26, legR: Math.max(0, -k) * 26 }; }],
+    stir: [1.3, function (u) { const s = sin(u * TAU), c = Math.cos(u * TAU); return { bob: Math.abs(s) * -3, rot: s * .02, headRot: s * .04, armL: REST + .2 + c * .1, armR: .05 + s * .3 }; }],
+    toss: [.7, function (u) { const k = sin(Math.min(1, u * 1.4) * Math.PI); return { bob: -k * 10, headRot: -k * .05, armL: REST, armR: REST + k * 1.75, mouth: 'laugh' }; }],
+    nod: [1.1, function (u) { const k = Math.abs(sin(u * TAU)); return { bob: k * 4, headY: k * 6, armL: REST, armR: REST + .5 + k * .1, mouth: 'smile' }; }],
     talk: [.9, function (u) { const m = Math.floor(u * 6) % 3; return { bob: sin(u * TAU) * 2, headRot: sin(u * TAU) * .025, armL: REST, armR: REST + .25 + sin(u * TAU) * .12, mouth: ['smile', 'laugh', 'oh'][m] }; }]
   };
   function poseAt(action, seconds) {
@@ -336,7 +357,7 @@ const CrabcakeAvatar = (function () {
   // A still picture on a new canvas.
   async function still(options) {
     const o = options || {}, view = o.view || 'body', v = VIEWS[view], h = o.height || 256;
-    const fig = await build(o.state || load(), Math.min(1, h / v[3]));
+    const fig = await build(o.state || load(), Math.min(1, h / v[3]), o.gear);
     const c = canvas(Math.round(h * v[2] / v[3]), h);
     paint(c, fig, view, o.action ? poseAt(o.action, o.time || .3) : { armL: REST, armR: REST }, 0, o.action);
     return c;
@@ -345,7 +366,7 @@ const CrabcakeAvatar = (function () {
   // A live, moving avatar inside an element.
   function mount(el, options) {
     const o = options || {}, cv = canvas(1, 1), x = o.pet === false ? 'body' : null;
-    let view = o.view || x || 'pet', fig = null, action = o.action || 'idle', began = performance.now(), then = null, frame = 0, dead = false, seen = true, turn = 0;
+    let gear = o.gear, view = o.view || x || 'pet', fig = null, action = o.action || 'idle', began = performance.now(), then = null, frame = 0, dead = false, seen = true, turn = 0;
     cv.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.label || 'Your avatar');
     el.appendChild(cv);
     function size() {
@@ -354,26 +375,31 @@ const CrabcakeAvatar = (function () {
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return true; }
       return false;
     }
+    function draw(t) { if (fig) paint(cv, fig, view, calm() ? Object.assign({}, poseAt(action, .3), { blink: 0 }) : poseAt(action, t), calm() ? 0 : t, action, o.flip); }
     function tick(now) {
       frame = 0; if (dead) return;
       let t = (now - began) / 1000;
       if (then && t >= then.after) { action = then.next; began = now; t = 0; then = null; }
-      if (fig) paint(cv, fig, view, calm() ? Object.assign({}, poseAt(action, .3), { blink: 0 }) : poseAt(action, t), calm() ? 0 : t, action, o.flip);
+      draw(t);
       if (seen && (!calm() || then)) frame = requestAnimationFrame(tick);
     }
     function wake() { if (!frame && !dead) frame = requestAnimationFrame(tick); }
+    let own = o.state;
     async function setState(state) {
-      const mine = ++turn; size();
-      const v = VIEWS[view], made = await build(state || load(), Math.min(1, Math.max(.25, cv.height / v[3])));
+      const mine = ++turn; own = state; size();
+      const v = VIEWS[view], made = await build(state || load(), Math.min(1, Math.max(.25, cv.height / v[3])), gear);
       if (mine === turn && !dead) { fig = made; wake(); }
     }
-    const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(fig.state); wake(); } }) : null;
+    const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { draw((performance.now() - began) / 1000); // a new size empties the canvas, so fill it at once
+      if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(own); wake(); } }) : null;
     const io = window.IntersectionObserver ? new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) wake(); }) : null;
     if (ro) ro.observe(el); if (io) io.observe(el);
     const api = {
       canvas: cv, setState: setState,
       // play('cheer') loops; play('cheer', 2) runs it for 2 seconds, then goes back to idle
       play: function (name, seconds, next) { action = ACTIONS[name] ? name : 'idle'; began = performance.now(); then = seconds ? { after: seconds, next: next || 'idle' } : null; wake(); return api; },
+      // lend something for a while: setGear({ held: 'spoon' }), or setGear() to take it back
+      setGear: function (g) { gear = g; return setState(fig ? own : o.state); },
       setView: function (name) { if (VIEWS[name]) { view = name; wake(); } return api; },
       destroy: function () { dead = true; if (frame) cancelAnimationFrame(frame); if (ro) ro.disconnect(); if (io) io.disconnect(); cv.remove(); }
     };
@@ -384,7 +410,7 @@ const CrabcakeAvatar = (function () {
   // Every frame of some actions on one canvas, for canvas and Phaser games.
   async function sheet(options) {
     const o = options || {}, h = o.height || 192, fps = o.fps || 12, names = o.actions || ['idle', 'walk', 'cheer', 'oops'];
-    const fig = await build(o.state || load(), Math.min(1, h / H)), fw = Math.round(h * W / H), anims = {};
+    const fig = await build(o.state || load(), Math.min(1, h / H), o.gear), fw = Math.round(h * W / H), anims = {};
     let n = 0;
     names.forEach(function (name) { const len = Math.max(4, Math.round((ACTIONS[name] || ACTIONS.idle)[0] * fps)); anims[name] = { start: n, end: n + len - 1, frames: len, fps: fps }; n += len; });
     const cols = Math.max(1, Math.min(n, Math.floor(2048 / fw))), c = canvas(cols * fw, Math.ceil(n / cols) * h), one = canvas(fw, h), x = c.getContext('2d');

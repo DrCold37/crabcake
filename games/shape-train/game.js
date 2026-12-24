@@ -58,19 +58,16 @@
   }
 
   /* ---------- the train ---------- */
-  // A child who has made an avatar rides in the cab, and cheers beside the crab at the end.
-  let kidHead;
-  const hasKid = (() => { try { return !!localStorage.getItem('crabcake_avatar_v1') && typeof CrabcakeAvatar !== 'undefined' && !!CrabcakeAvatar.still; } catch (e) { return false; } })();
+  // The child's avatar drives: it looks out of the cab window in a train cap.
+  // When there is no train on the screen it stands beside the instructions instead.
+  let drivers = [];
   function driver(engineNode) {
-    if (!hasKid) return;
-    kidHead = kidHead || CrabcakeAvatar.still({ view: 'face', height: 160 }).catch(() => null);
-    kidHead.then(head => {
-      if (!head) return;
-      const copy = document.createElement('canvas'); copy.width = head.width; copy.height = head.height;
-      copy.getContext('2d').drawImage(head, 0, 0);
-      const d = el('div', 'driver'); d.append(copy); engineNode.prepend(d);
-    });
+    const d = el('div', 'driver'); engineNode.prepend(d);
+    drivers = drivers.filter(x => x.node.isConnected || (x.kid.destroy(), false));
+    drivers.push({ node: d, kid: CrabcakeAvatar.mount(el('div', 'in-cab', d), { view: 'head', gear: CAP, pet: false, label: '' }) });
   }
+  const CAP = { hat: 'traincap' };
+  const drive = (move, secs) => drivers.forEach(x => x.node.isConnected && x.kid.play(move, secs));
   const ENGINE = 560 / 347;
   function engine(parent, width) {
     const e = el('div', 'engine', parent, { width: width + 'px', height: width / ENGINE + 'px' });
@@ -174,6 +171,7 @@
   const stage = $('stage'), tray = $('tray'), host = crab($('crab')), endHost = crab($('endCrab'));
   const alive = trip => G.trip === trip;
 
+  Buddy.setup({ at: '#buddy', gear: CAP, start: '#homeCard' });
   Crab.setup({
     game: 'train', muted: () => A.muted,
     seat: () => !$('play').hidden ? host.img : !$('end').hidden ? endHost.img : null,
@@ -186,7 +184,7 @@
     await A.say(p.prompt);
   }
   function miss(node) {
-    G.misses++; G.here++;
+    G.misses++; G.here++; Buddy.wrong(); drive('oops', 1.4);
     A.sfx('wrong', .8); if (node) pop(node, 'cc-shake');
     if (G.here >= 2) { G.view.hint(); tell('Look closely at the glowing one.'); A.say('glowing'); }
     else if (G.misses % 2) { tell('Hmm, try another one.'); A.say('tryanother'); }
@@ -212,7 +210,7 @@
       await G.view.enter(); if (!alive(trip)) return;
       G.open = true;
       await solved; if (!alive(trip)) return;
-      G.open = false; host.set('cheer');
+      G.open = false; host.set('cheer'); Buddy.right(); drive('cheer', 2);
       await G.view.leave(trip); if (!alive(trip)) return;
     }
     finish(trip);
@@ -458,7 +456,7 @@
     $('won').innerHTML = '';
     won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
     $('end').hidden = false; endHost.set('cheer');
-    if (hasKid) { $('endKid').hidden = false; endKid = endKid || CrabcakeAvatar.mount($('endKid'), { pet: false }); endKid.play('cheer'); } $('endNext').focus({ preventScroll: true });
+    { endKid = endKid || CrabcakeAvatar.mount($('endKid'), { pet: false, gear: CAP }); endKid.play('dance'); } $('endNext').focus({ preventScroll: true });
     A.sfx('fanfare'); await wait(1500); if (!alive(trip)) return;
     if (!await A.say('finished')) return;
     if (won.length) await A.say('badge'); else if (stars === 3) await A.say('threestars');

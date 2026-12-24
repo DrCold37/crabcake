@@ -54,6 +54,9 @@
     .stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,34px)}
 
     .character-wrap{position:relative}
+    /* the child's avatar stands with the lion */
+    .buddy-spot{flex:none;height:clamp(118px,25vh,240px);aspect-ratio:.68}
+    .stage:has(.spell-image-wrap[style*="none"]) .buddy-spot{height:clamp(96px,17vh,190px)}
     .character{display:block;width:auto;height:clamp(110px,24vh,230px);transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(30,60,30,.25))}
     /* no picture to spell: a smaller lion leaves room for all the word tiles */
     .stage:has(.spell-image-wrap[style*="none"]) .character{height:clamp(84px,15vh,170px)}
@@ -87,6 +90,7 @@
     .letter-tile,.letter-built{width:64px;min-height:64px;padding:0;font-size:32px}
     .flash-overlay{position:fixed;inset:0;z-index:100;pointer-events:none;animation:flashFade .35s ease-out forwards}
     @keyframes flashFade{0%{opacity:.2}100%{opacity:0}}
+    @media (max-width:600px){.stage{gap:4px}.stage:has(.spell-image-wrap:not([style*="none"])) .character{height:min(17vh,140px)}.buddy-spot{height:min(18vh,150px)}.spell-image{width:min(17vh,132px);height:min(17vh,132px)}}
     @media (prefers-reduced-motion:reduce){.character.dance,.built-word,.built-word.correct-flash{animation:none}}
   </style>
 </head>
@@ -178,6 +182,8 @@
       <img class="character" id="character" src="/assets/clay/jungle/lion.webp" alt="">
     </div>
 
+    <div class="buddy-spot" id="buddy"></div>
+
     <div class="spell-image-wrap" id="spellImageWrap" style="display:none">
       <img class="spell-image" id="spellImage" src="" alt="" />
     </div>
@@ -218,6 +224,7 @@
 
   <!-- END SCREEN -->
   <div class="screen hidden" id="endScreen">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
     <div class="end-rating" id="endRating">⭐⭐⭐</div>
     <div class="end-title" id="endTitle">Jungle Master!</div>
     <div class="end-score-box">
@@ -250,7 +257,9 @@
     </div>
   </div>
 
-<script src="/js/crab.js?v=2"></script>
+<script src="/crabcake-avatar.js?v=12"></script>
+<script src="/js/crab.js?v=4"></script>
+<script src="/js/buddy.js?v=1"></script>
 <script>
 // ── SENTENCE DATA ──
 const sentences = {
@@ -1055,6 +1064,7 @@ function completeSentence() {
   char.classList.remove('dance');
   void char.offsetWidth;
   char.classList.add('dance');
+  Buddy.right();
   const cheer = getCelebPhrase();
   setSpeech(cheer, 2000);
 
@@ -1144,6 +1154,7 @@ function getAudio() {
 }
 let _soundOn = true;
 Crab.setup({ game: 'jungle', muted: () => !_soundOn });
+Buddy.setup({ at: '#buddy', start: '#startBtn' });
 
 function toggleSound() {
   _soundOn = !_soundOn;
@@ -1255,6 +1266,8 @@ function endGame() {
   renderGradeSelector();
 
   document.getElementById('endScreen').classList.remove('hidden');
+  Buddy.at('#buddyEnd');
+  Buddy.win();
 
   // Award badges
   awardJungleWordsBadges(score, selectedAge);
@@ -1262,6 +1275,7 @@ function endGame() {
 
 function playAgain() {
   document.getElementById('endScreen').classList.add('hidden');
+  Buddy.at();
   gameRunning = false;
   startCountdown();
 }
@@ -1405,7 +1419,6 @@ function awardJungleWordsBadges(sc, lv) {
 
 </script>
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=11" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('jw-avatar-hud');

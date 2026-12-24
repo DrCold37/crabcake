@@ -104,11 +104,16 @@ const GAMES = {
     Object.values(DATA.helpers).forEach(h => out.push(h.hint, h.job, h.name + ' is on the way!', `Let me help you with this one! It’s the ${h.place}!`));
     Object.values(DATA.levels).forEach(l => l.crises.forEach(c => out.push(c.text, c.hint, { fact: c.done }, ...c.steps.map(s => s.prompt))));
     return out;
+  }],
+  code: ['treasure-code.html', () => {
+    const out = [...Object.values(WHY), LOOK, MORE, ...Object.values(SAY)];
+    D.islands.forEach(isle => { out.push(isle.intro); isle.levels.forEach(l => out.push(l.say, l.hint, l.fact && { fact: l.fact })); });
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, code: /games\/treasure-code\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};
