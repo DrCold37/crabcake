@@ -149,7 +149,7 @@ function showHome(first) {
   dots.hidden = true;
   backBtn.textContent = 'Home';
   const page = el('div', 'pp-home');
-  const pier = el('section', 'pp-pier', '<div class="pp-view"><div class="pp-kid" aria-hidden="true"></div></div><h1>Pizza Pier</h1>');
+  const pier = el('section', 'pp-pier', '<div class="pp-view"><div class="pp-kid" data-crab-clear aria-hidden="true"></div></div><h1>Pizza Pier</h1>');
   pier.setAttribute('aria-label', 'Your pizza stand');
   const wrap = el('div', 'cc-wrap'), pick = el('fieldset', 'pp-grades'), week = el('div', 'pp-week');
   pick.append(el('legend', '', 'What grade are you in?'));
@@ -197,7 +197,7 @@ const prizePic = p => p.startsWith('base-') ? '<img src="' + ART + p + '.webp' +
 
 /* ---------- a shift at the stand ---------- */
 function stageHtml() {
-  return '<section class="pp-stage" aria-label="Your pizza stand"><div class="pp-back"></div><div class="pp-kid" aria-hidden="true"></div><div class="pp-visitor"></div><div class="pp-front"></div><div class="pp-counter"></div></section>';
+  return '<section class="pp-stage" aria-label="Your pizza stand"><div class="pp-back"></div><div class="pp-kid" data-crab-clear aria-hidden="true"></div><div class="pp-visitor"></div><div class="pp-front"></div><div class="pp-counter"></div></section>';
 }
 function startShift(n) {
   screen++;
