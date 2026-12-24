@@ -36,7 +36,7 @@ If the game calls `Crab.right()`, `Crab.wrong()`, `Crab.win()` and `Crab.hello()
 
 For results and end screens, put `<div class="ck-buddy-end" id="buddyEnd"></div>` in the screen, call `Buddy.at('#buddyEnd')` when it opens and `Buddy.at()` when play goes on. `.ck-buddy-row` around it and a picture stands them side by side.
 
-Things to lend that fit every child: hats `chefhat`, `witch`, `traincap`, `detectivecap`, `firehelmet`, `helmet`, `piratehat` and the rest of the creator's hats; face `goggles`, `snorkel`; feet `flippers`; held `wand`, `paintbrush`, `magnifier`, `icecream`, `balloon`.
+Things to lend that fit every child: hats `chefhat`, `witch`, `traincap`, `detectivecap`, `firehelmet`, `helmet`, `hardhat`, `piratehat` and the rest of the creator's hats; face `goggles`, `snorkel`; feet `flippers`; held `wand`, `paintbrush`, `magnifier`, `icecream`, `balloon`.
 
 `Buddy.play('stir', 3)` plays any move below, then goes back to idle. `Buddy.gear({ held: 'wand' })` changes the loan during play. `Buddy.show(false)` hides it, for example on menus (or pass `hidden: true` to start hidden). `Buddy.card('#startBtn')` adds only the card. With `place`, set `--buddy-h`, `--buddy-bottom`, `--buddy-side` and `--buddy-z` in CSS. Tapping the avatar makes it do a trick.
 
