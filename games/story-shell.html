@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Shell – Free Storytelling Game for Kids Ages 5–9 | Crabcake Kids</title>
+<meta name="description" content="Pick the characters, the place and the problem, and hear your own story read aloud with your avatar in it. Put mixed-up stories in order and choose what comes next. Story Shell is a free storytelling game for kids ages 5–9.">
+<link rel="canonical" href="https://crabcake.kids/games/story-shell.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/story-shell.html">
+<meta property="og:title" content="Story Shell – Free Storytelling Game for Kids Ages 5–9">
+<meta property="og:description" content="Pick the characters, the place and the problem, and hear your own story read aloud with your avatar in it.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-story-shell.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#f6c3bd">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=5">
+<link rel="stylesheet" href="/games/story-shell/style.css?v=1">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4z"/><path d="M8.7 8.7h.01M15.3 8.7h.01M12 12h.01M8.7 15.3h.01M15.3 15.3h.01"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 5 5 9.5-11"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-sound aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">Story Shell</h1>
+    <div class="ages" id="ages" role="group" aria-label="Age">
+      <button class="cc-btn is-plain" data-band="band_1">Ages 5–6</button>
+      <button class="cc-btn is-plain" data-band="band_2">Ages 6–8</button>
+      <button class="cc-btn is-plain" data-band="band_3">Ages 8–9</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</main>
+
+<main class="screen" id="play" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to the start"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span class="gap"></span>
+    <div class="pips" id="pips" role="img"></div>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-sound aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="talk" id="talk">
+    <div class="crab" id="crab" aria-hidden="true"></div>
+    <button class="say" id="say" aria-live="polite" title="Hear it again"></button>
+    <div class="buddy" id="buddy"></div>
+  </div>
+  <div class="stage" id="stage"></div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party" aria-hidden="true"><div class="crab" id="endCrab"></div><div class="kid" id="endKid"></div></div>
+    <div class="stars" id="stars" role="img"></div>
+    <h2 id="endTitle"></h2>
+    <div class="won" id="won"></div>
+    <div class="end-go">
+      <button class="cc-btn is-plain" id="endHome" aria-label="All activities"><svg class="ico"><use href="#i-home"/></svg></button>
+      <button class="cc-btn is-second" id="endAgain" aria-label="Again"><svg class="ico"><use href="#i-again"/></svg></button>
+      <button class="cc-btn is-main" id="endNext" aria-label="Next"><svg class="ico"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="/crabcake-avatar.js?v=13"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/story-shell/words.js?v=1"></script>
+<script src="/games/story-shell/progress.js?v=1"></script>
+<script src="/games/story-shell/sound.js?v=1"></script>
+<script src="/games/story-shell/scene.js?v=1"></script>
+<script src="/games/story-shell/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+</body>
+</html>
