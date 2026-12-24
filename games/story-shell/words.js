@@ -158,7 +158,7 @@ const ShellWords = (() => {
     'When you guess what comes next, you are making a prediction. Good readers do it all the time.', 'A story that teaches a lesson is called a fable. Many fables have animals that talk.',
     'People told stories out loud long before there were any books.', 'Every story has a beginning, a middle and an end.'
   ];
-  const CAPTAIN = { hello: 'Welcome to the Story Shell! Let’s tell a tale!', silly: ['Do you like my storyteller hat? The feather tickles!', 'Once upon a crab! That’s how all the best stories start.', 'I love books. I just have to turn the pages with my claws!'] };
+  const CAPTAIN = { hello: 'Welcome to the Story Shell! Let’s tell a tale!', silly: ['Do you like my storyteller hat? It has a golden star!', 'Once upon a crab! That’s how all the best stories start.', 'I love books. I just have to turn the pages with my claws!'] };
 
   /* Every text that needs a recording */
   function all() {
