@@ -71,10 +71,10 @@
     .bands{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
     .band-btn{flex:1 1 200px;min-height:76px;flex-direction:column;gap:2px;font-size:22px}
     .band-btn small{font:600 15px/1.2 var(--clay-body)}
-    @media (max-width:560px){.bands{gap:10px}.band-btn{flex:1 1 90px;padding:10px 6px;font-size:19px}.band-btn small{font-size:14px}}
-    .band-note{min-height:28px;margin:0 0 20px;font-weight:600}
-    .game-card{position:relative;transition:translate .18s ease-out,scale .18s ease-out,opacity .2s}
-    .game-card.dimmed{opacity:.45}
+    @media (max-width:560px){.bands{gap:10px}.band-btn{flex:1 1 90px;padding:10px 4px;font-size:17px;white-space:nowrap}.band-btn small{font-size:14px}}
+    .band-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:28px;margin:0 0 20px;font-weight:600}
+    .band-note .cc-btn{min-height:48px;padding:8px 20px;font-size:18px}
+    .game-card{position:relative;transition:translate .18s ease-out,scale .18s ease-out}
     .game-thumb{position:relative;overflow:hidden;border-radius:28px}
     .game-thumb img.cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:scale .5s ease-out}
     @media (hover:hover) and (prefers-reduced-motion:no-preference){.game-card:hover img.cover{scale:1.07}}
@@ -90,6 +90,18 @@
     .grade-links{position:relative;display:flex;gap:10px;margin-top:14px}
     .grade-links:empty{display:none}
     .grade-links .cc-btn{flex:1;min-height:52px;padding:8px 10px;font-size:18px}
+    @media (max-width:359px){.grade-links{flex-direction:column}}
+    /* Phones: two games side by side, picture and name only, so every game is a short scroll away */
+    @media (max-width:560px){
+      #games .cc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      #games .game-info{padding:10px 4px 6px}
+      #games .game-info h3{font-size:19px;text-align:center}
+      #games .game-info p,#games .tags .cc-tag+.cc-tag{display:none}
+      #games .tags{justify-content:center;margin-top:8px}
+      #games .grade-links{gap:8px;margin-top:10px}
+      #games .grade-links .cc-btn{min-height:48px;padding:6px 0;font-size:13.5px;white-space:nowrap}
+      #games .new{top:8px;left:8px;padding:5px 10px;font-size:13px}
+    }
     .feedback{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
     .feedback p{margin:0;flex:1 1 300px;font-size:19px;font-weight:600}
     .feedback .cc-btn{font-size:18px}
@@ -312,7 +324,7 @@
     </div>
     <p class="band-note" id="bandNote" role="status"></p>
 
-    <div class="cc-grid">
+    <div class="cc-grid" style="--min:250px">
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
         <div class="game-info">
@@ -890,42 +902,44 @@
   }
 
   function showAllGames() {
-    activeCategory = null;
+    activeCategory = activeBand = null;
+    localStorage.removeItem('ck_band');
     updateGames();
   }
 
+  const countOf = n => n === 1 ? '1 game' : `${n} games`;
+
   function updateGames() {
     document.querySelectorAll('.band-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.band === activeBand));
-    let playable = 0;
+    const inBand = card => !activeBand || JSON.parse(card.dataset.bands).includes(activeBand);
+    let shown = 0;
     gameCards.forEach(card => {
       const file = card.dataset.file;
-      const inBand = !activeBand || JSON.parse(card.dataset.bands).includes(activeBand);
-      card.hidden = !!activeCategory && card.dataset.category !== activeCategory;
-      card.classList.toggle('dimmed', !inBand);
-      card.querySelector('h3 a').href = activeBand && inBand ? `${file}?band=${activeBand}` : file;
-      card.querySelector('.grade-links').innerHTML = activeBand && inBand
+      card.hidden = !inBand(card) || (!!activeCategory && card.dataset.category !== activeCategory);
+      card.querySelector('h3 a').href = activeBand ? `${file}?band=${activeBand}` : file;
+      card.querySelector('.grade-links').innerHTML = activeBand
         ? BANDS[activeBand].grades.map(g => `<a class="cc-btn is-second cc-pop" href="${file}?band=${activeBand}&grade=${g.id}">${g.label}</a>`).join('')
         : '';
-      if (!card.hidden && inBand) playable++;
+      if (!card.hidden) shown++;
     });
-    const what = activeCategory ? `${activeCategory} games` : 'games';
-    note.textContent = activeBand
-      ? (playable ? `Showing ${what} for ${BANDS[activeBand].label}. Tap a grade to jump right in. ` : `No ${what} for ${BANDS[activeBand].label} yet. `)
-      : (activeCategory ? `Showing ${what}. ` : '');
-    if (activeCategory) {
+    // The category tiles count only the games for the chosen age
+    document.querySelectorAll('[data-count]').forEach(el => {
+      el.textContent = countOf(gameCards.filter(c => c.dataset.category === el.dataset.count && inBand(c)).length);
+    });
+    const age = activeBand ? ` for ${BANDS[activeBand].label}` : '';
+    const kind = activeCategory ? `${activeCategory} ` : '';
+    note.textContent = !age && !kind ? ''
+      : shown ? `${shown} ${kind}${shown === 1 ? 'game' : 'games'}${age}. ` : `No ${kind}games${age} yet. `;
+    if (age || kind) {
       const all = document.createElement('button');
       all.type = 'button';
       all.className = 'cc-btn is-second';
-      all.textContent = 'Show all games';
+      all.textContent = `Show all ${gameCards.length} games`;
       all.onclick = showAllGames;
       note.append(all);
     }
   }
 
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const n = gameCards.filter(c => c.dataset.category === el.dataset.count).length;
-    el.textContent = n === 1 ? '1 game' : `${n} games`;
-  });
   try { if (BANDS[localStorage.getItem('ck_band')]) activeBand = localStorage.getItem('ck_band'); } catch {}
   updateGames();
 </script>
