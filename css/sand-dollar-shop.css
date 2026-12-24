@@ -67,7 +67,7 @@
 
 .sd-task{background:var(--clay-butter);display:flex;flex-direction:column;gap:12px;padding:16px clamp(12px,2vw,28px) max(16px,env(safe-area-inset-bottom));overflow-y:auto;min-height:0}
 .sd-say{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-.sd-say>img{width:clamp(104px,10vw,136px);margin:-34px -14px -12px}
+.sd-say>img{--w:clamp(136px,13vw,180px);width:var(--w);max-width:none;margin:calc(var(--w)*-.38) calc(var(--w)*-.17) calc(var(--w)*-.1)}
 .sd-say h2{font:400 clamp(19px,1.9vw,25px)/1.2 var(--clay-display);margin:0;text-wrap:pretty}
 .sd-say h2:focus{outline:0}
 .sd-time{white-space:nowrap;color:#b3372b;font-weight:400}
@@ -173,7 +173,7 @@
   .sd-dot{width:14px;height:14px}.sd-dots{gap:5px}
   .sd-play{min-height:calc(100dvh - 64px)}
   .sd-task{padding:10px 10px 16px;gap:8px}
-  .sd-say>img{width:96px;margin:-30px -14px -10px -10px}
+  .sd-say>img{--w:128px}
   .sd-note{font-size:17px}
   .sd-week{grid-template-columns:1fr 1fr}
   .sd-week .sd-day:last-child{grid-column:1/-1}
