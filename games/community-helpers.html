@@ -65,32 +65,6 @@
     #navR{right:16px}
     .nav-btn.vis{display:grid}
 
-    /* cards: question (older bands), match prompt, full town */
-    #qOver,#matchOver{position:fixed;top:84px;left:50%;z-index:30;display:none;align-items:center;gap:14px;width:min(520px,100% - 28px);padding:18px 20px;border-radius:36px;background:var(--clay-paper);box-shadow:var(--clay-lift);transform:translateX(-50%)}
-    #qOver{flex-direction:column}
-    #qOver.active,#matchOver.active{display:flex}
-    .qc{display:flex;align-items:center;gap:10px}
-    .qc img,.mc-img{width:76px;height:76px;object-fit:contain}
-    .qc .cn,.mc-name{font:400 21px/1.15 var(--clay-display)}
-    .qt,.mt{font-size:19px;font-weight:600;line-height:1.35}
-    .qog,.match-status{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-    .qb,.cfm-btn,.frb,.fhl{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 26px;border:0;border-radius:99px;background:var(--piece,var(--clay-tag));box-shadow:var(--clay-press);color:var(--clay-ink);font:400 19px/1.15 var(--clay-display);text-decoration:none;cursor:pointer;transition:translate .16s,scale .16s}
-    .qb:active,.cfm-btn:active,.frb:active,.fhl:active{translate:0 3px;scale:.97}
-    .qb.ok{--piece:var(--clay-right)}.qb.no{--piece:var(--clay-wrong)}
-    .qh{display:none;padding:8px 16px;border-radius:18px;background:var(--clay-butter);font-weight:600}
-    .qh.vis{display:block}
-    .ms-item{padding:5px 14px;border-radius:99px;background:var(--clay-tag);font-weight:700}
-    .ms-item.done{background:var(--clay-right)}
-
-    #cityFullModal{position:fixed;inset:0;z-index:62;display:none;place-items:center;padding:20px;background:rgba(64,38,79,.45)}
-    #cityFullModal.show{display:grid}
-    .cfm-inner{width:min(400px,100%);padding:28px 24px;border-radius:44px;background:var(--clay-paper);box-shadow:var(--clay-lift);text-align:center}
-    .cfm-emoji{font-size:58px;line-height:1.1}
-    .cfm-title{font:400 30px/1.1 var(--clay-display);margin:8px 0}
-    .cfm-text{margin-bottom:18px;font-weight:600}
-    .cfm-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-    .cfm-btn-keep{--piece:var(--clay-coral)}
-
     /* the crab who asks the questions */
     #crabWrap{position:fixed;z-index:40;top:88px;left:14px;right:14px;display:none;pointer-events:none}
     #crabWrap.active{display:block}
@@ -158,6 +132,8 @@
     #finishScreen{z-index:50;gap:14px;padding-top:28px}
     .ftn{font:400 24px/1.2 var(--clay-display)}
     .fst{font-weight:600;font-size:18px}
+    .frb,.fhl{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 26px;border:0;border-radius:99px;background:var(--piece);box-shadow:var(--clay-press);color:var(--clay-ink);font:400 19px/1.15 var(--clay-display);text-decoration:none;cursor:pointer;transition:translate .16s,scale .16s}
+    .frb:active,.fhl:active{translate:0 3px;scale:.97}
     .frb{--piece:var(--clay-coral)}
     .fhl{--piece:var(--clay-paper)}
 
@@ -209,7 +185,6 @@
   <div class="hud-left">
     <button class="hud-btn" id="homeBtn"><span class="hud-btn-icon">🏠</span><span class="hud-btn-label">Home</span></button>
     <button class="hud-btn" id="soundBtn"><span class="hud-btn-icon" id="soundIcon">🔊</span><span class="hud-btn-label">Sound</span></button>
-    <button class="hud-btn" id="clearCityBtn" style="display:none"><span class="hud-btn-icon">🗑️</span><span class="hud-btn-label">Clear</span></button>
   </div>
   <div class="hud-center"><div id="cb-avatar-hud" data-hud-size="52"></div></div>
   <div class="hud-right">
@@ -241,24 +216,6 @@
 <button class="nav-btn" id="navL" aria-label="Look left"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5 9 16l11 11"/></svg></button>
 <button class="nav-btn" id="navR" aria-label="Look right"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5 11 11-11 11"/></svg></button>
 
-<!-- Question overlay (bands 2/3) -->
-<div id="qOver">
-  <div class="qc"><img id="qImg" src="" alt="" onerror="this.style.display='none'"><span class="cn" id="qNm"></span></div>
-  <div class="qt" id="qTx"></div>
-  <div class="qog" id="qOp"></div>
-  <div class="qh" id="qHi"></div>
-</div>
-
-<!-- Match prompt (band 1 — legacy, kept for compatibility) -->
-<div id="matchOver">
-  <img class="mc-img" id="mImg" src="" alt="" onerror="this.style.display='none'">
-  <div class="mc-body">
-    <div class="mc-name" id="mNm"></div>
-    <div class="mt" id="mTx">Tap their building!</div>
-    <div class="match-status" id="mSt"></div>
-  </div>
-</div>
-
 <!-- Crab mascot wrap (slides in from edges) -->
 <div id="crabWrap">
   <div class="crab-char" id="crabChar">
@@ -287,19 +244,6 @@
     <div class="cw-sprite"></div>
     <div class="cw-title" id="cwTitle">Let's help our town!</div>
     <div class="cw-text" id="cwText">Find the right helper or building!</div>
-  </div>
-</div>
-
-<!-- City full modal -->
-<div id="cityFullModal">
-  <div class="cfm-inner">
-    <div class="cfm-emoji">&#x1F3D9;&#xFE0F;</div>
-    <div class="cfm-title">Town complete!</div>
-    <div class="cfm-text">Your town is full! Clear it to build it again from scratch?</div>
-    <div class="cfm-btns">
-      <button class="cfm-btn cfm-btn-clear" id="cfmClear">Clear it</button>
-      <button class="cfm-btn cfm-btn-keep" id="cfmKeep">Keep Playing</button>
-    </div>
   </div>
 </div>
 
@@ -372,13 +316,11 @@ var $=function(id){return document.getElementById(id)};
 /* ══════════════════════════════════════════════════════════════════════════
    CONSTANTS & LAYOUT
    ══════════════════════════════════════════════════════════════════════════ */
-var GW=1200,GH=800,WW=4800,RY=700,AP='/assets/community-builder';
-var WALKY=RY+65;
-var ROADY=RY+55;
-var LANE_BOTTOM_Y=ROADY-12;
-var LANE_TOP_Y=ROADY-46;
+var GH=800,WW=4500,RY=700,TOWN='/assets/clay/town/';
+var WALKY=RY+36;                         /* where the helpers' feet are */
+var LANE_BOTTOM_Y=RY+100,LANE_TOP_Y=RY+74; /* where the wheels are in each lane */
+var HELPER_H=122;
 var CHARS=['firefighter','doctor','police','chef','farmer','teacher','librarian','construction','mailcarrier','busdriver','mechanic','vet'];
-var MATCHABLE=['firefighter','doctor','police','chef','farmer','teacher','librarian','construction','mailcarrier','busdriver','mechanic','vet'];
 var CI={
   firefighter:{n:'Firefighter Frank',e:'\u{1F692}',b:'fire-station',v:'firetruck',l:'Fire Station',vl:'Fire Truck'},
   doctor:{n:'Doctor Dan',e:'\u{1F3E5}',b:'hospital',v:'ambulance',l:'Hospital',vl:'Ambulance'},
@@ -393,31 +335,21 @@ var CI={
   mechanic:{n:'Mechanic Max',e:'\u{1F527}',b:'auto-shop',v:'towtruck',l:'Auto Shop',vl:'Tow Truck'},
   vet:{n:'Vet Vivian',e:'\u{1F43E}',b:'vet-clinic',v:'animalvan',l:'Vet Clinic',vl:'Pet Mobile'}
 };
+/* Each helper's building: x is its middle on the street, w its width */
 var SL={
-  busdriver:{x:200,s:0.230,y:25},firefighter:{x:585,s:0.480,y:49},police:{x:970,s:0.400,y:34},
-  doctor:{x:1385,s:0.580,y:71},mailcarrier:{x:1770,s:0.290,y:13},librarian:{x:2090,s:0.380,y:24},
-  farmer:{x:2440,s:0.370,y:53},chef:{x:2720,s:0.300,y:20},teacher:{x:3120,s:0.600,y:60},
-  mechanic:{x:3905,s:0.480,y:109},vet:{x:3540,s:0.330,y:31},construction:{x:4300,s:0.550,y:44}
+  busdriver:{x:200,w:190},firefighter:{x:560,w:310},police:{x:925,w:270},
+  doctor:{x:1310,w:330},mailcarrier:{x:1680,w:250},librarian:{x:2025,w:270},
+  farmer:{x:2360,w:250},chef:{x:2680,w:230},teacher:{x:3080,w:380},
+  vet:{x:3480,w:260},mechanic:{x:3835,w:290},construction:{x:4230,w:320}
 };
 var VM={firefighter:'firetruck',doctor:'ambulance',police:'policecar',chef:'foodtruck',farmer:'tractor',teacher:'teachercar',librarian:'libraryvan',construction:'dumptruck',mailcarrier:'mailvan',busdriver:'bus',mechanic:'towtruck',vet:'animalvan'};
-var CP=[{k:'sign_stop',x:375,s:.45},{k:'sign_warning',x:725,s:.4},{k:'sign_construction_1',x:1075,s:.4},{k:'light_pole_1',x:1425,s:.35},{k:'fence_wood',x:1775,s:.45},{k:'water_hydrant',x:2125,s:.45},{k:'sign_st_name',x:2475,s:.4},{k:'light_pole_2',x:2825,s:.35},{k:'light_pole_3',x:3175,s:.35},{k:'sign_info',x:3525,s:.4}];
-var D={sky:0,bgBuild2:1,bgTree2:2,bgBuild1:3,bgTree1:4,ground:5,tree:6,ghost:7,prop:8,building:10,walker:10.2,vehicle:11,charIntro:50,highlight:55};
+/* Street props between the buildings: k picture, x middle, h height */
+var CP=[{k:'tree',x:372,h:190},{k:'hydrant',x:738,h:52},{k:'lamp',x:1108,h:205},{k:'blossom',x:1512,h:185},{k:'bench',x:1856,h:58},{k:'lamp',x:2202,h:205},{k:'flowers',x:2522,h:50},{k:'pine',x:2842,h:205},{k:'fence',x:3312,h:62},{k:'tree',x:3650,h:185},{k:'hydrant',x:4022,h:52},{k:'blossom',x:4440,h:180},{k:'bush',x:40,h:80}];
+var D={sky:0,ground:5,prop:8,building:10,walker:10.2,vehicle:11};
 
-/* Per-vehicle config: sx=scaleX, sy=scaleY, by=bottomLane Y offset, ty=topLane Y offset */
-var VEH_CFG={
-  firetruck:  {sx:0.265, sy:0.163, by:1,  ty:0},
-  ambulance:  {sx:0.164, sy:0.137, by:10, ty:7},
-  policecar:  {sx:0.167, sy:0.108, by:23, ty:18},
-  foodtruck:  {sx:0.243, sy:0.170, by:11, ty:8},
-  tractor:    {sx:0.155, sy:0.153, by:15, ty:11},
-  teachercar: {sx:0.211, sy:0.150, by:30, ty:24},
-  libraryvan: {sx:0.190, sy:0.176, by:14, ty:11},
-  dumptruck:  {sx:0.223, sy:0.181, by:12, ty:9},
-  mailvan:    {sx:0.209, sy:0.154, by:12, ty:9},
-  bus:        {sx:0.273, sy:0.201, by:8,  ty:7},
-  towtruck:   {sx:0.201, sy:0.163, by:9,  ty:6},
-  animalvan:  {sx:0.190, sy:0.163, by:9,  ty:8}
-};
+/* Width of each vehicle on the road */
+var VEH_W={firetruck:215,ambulance:180,policecar:160,foodtruck:185,tractor:150,teachercar:150,libraryvan:180,dumptruck:205,mailvan:165,bus:235,towtruck:195,animalvan:175};
+
 
 /* ══════════════════════════════════════════════════════════════════════════
    FIND-AND-CLICK DATA (JK/SK)
@@ -485,14 +417,12 @@ var G={
   poolsByGrade:{},playGrades:[],currentGrade:null,
   answerHistory:[],bandAnswerHistory:[],bandMastered:false,
   qs:[],queue:[],score:0,ans:0,corr:0,cp:{},pi:0,ul:0,
-  dm:false,isMatch:false,isFC:false,lives:3,
-  matchChars:[],matchIdx:0,matchBldDone:false,matchVehDone:false,needVehicle:false,
+  lives:3,
   fcQuestions:[],fcIdx:0,fcTries:0,fcConsecWrong:0,fcMaxTries:3,fcIsJK:false,fcCurrent:null,fcAnswered:false,
-  sc:null,gm:null,introSpr:null,camTarget:0,
-  curChar:null,patrolDir:1,patrolSpeed:43,entering:false,
+  sc:null,gm:null,camTarget:0,
   newBadges:[]
 };
-var clouds=[],walkers=[],bldSpr={},propSpr=[],vehSpr={};
+var walkers=[],bldSpr={},vehSpr={};
 
 function showScr(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.add('hidden')});if(id)$(id).classList.remove('hidden')}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -506,7 +436,7 @@ function loseLife(){
     /* Disable all interactives */
     Object.keys(bldSpr).forEach(function(k){var bs=bldSpr[k];if(bs&&bs.sprite)try{bs.sprite.disableInteractive()}catch(e){}});
     Object.keys(vehSpr).forEach(function(k){var vs=vehSpr[k];if(vs&&vs.active)try{vs.disableInteractive()}catch(e){}});
-    setTimeout(function(){$('qOver').classList.remove('active');$('matchOver').classList.remove('active');hideCrab();finish()},800);
+    setTimeout(function(){hideCrab();finish()},800);
   }
 }
 
@@ -514,19 +444,22 @@ function loseLife(){
    BADGE SYSTEM — shared crabcake_badges_v1 store
    ══════════════════════════════════════════════════════════════════════════ */
 var BADGE_DEF={
-  cb_g_jk:{game:'community',em:'\u{1F331}',name:'JK Explorer',desc:'Mastered JK in Community Builder'},
-  cb_g_sk:{game:'community',em:'\u{1F33F}',name:'SK Explorer',desc:'Mastered SK in Community Builder'},
-  cb_g_gr1:{game:'community',em:'\u{1F4D7}',name:'Grade 1 Explorer',desc:'Mastered Grade 1 in Community Builder'},
-  cb_g_gr2:{game:'community',em:'\u{1F4D8}',name:'Grade 2 Explorer',desc:'Mastered Grade 2 in Community Builder'},
-  cb_g_gr3:{game:'community',em:'\u{1F4D9}',name:'Grade 3 Explorer',desc:'Mastered Grade 3 in Community Builder'},
-  cb_g_gr4:{game:'community',em:'\u{1F4D5}',name:'Grade 4 Explorer',desc:'Mastered Grade 4 in Community Builder'},
-  cb_band_1:{game:'community',em:'\u{1F949}',name:'Ages 4\u20136 Builder',desc:'Band mastery for Ages 4\u20136'},
-  cb_band_2:{game:'community',em:'\u{1F948}',name:'Ages 6\u20138 Builder',desc:'Band mastery for Ages 6\u20138'},
-  cb_band_3:{game:'community',em:'\u{1F947}',name:'Ages 8\u201310 Builder',desc:'Band mastery for Ages 8\u201310'},
-  cb_first:{game:'community',em:'\u{1F3D8}\u{FE0F}',name:'Town Founder',desc:'Complete your first round'},
+  cb_g_jk:{game:'community',em:'\u{1F331}',name:'JK Helper',desc:'Mastered JK in Community Helpers'},
+  cb_g_sk:{game:'community',em:'\u{1F33F}',name:'SK Helper',desc:'Mastered SK in Community Helpers'},
+  cb_g_gr1:{game:'community',em:'\u{1F4D7}',name:'Grade 1 Helper',desc:'Mastered Grade 1 in Community Helpers'},
+  cb_g_gr2:{game:'community',em:'\u{1F4D8}',name:'Grade 2 Helper',desc:'Mastered Grade 2 in Community Helpers'},
+  cb_g_gr3:{game:'community',em:'\u{1F4D9}',name:'Grade 3 Helper',desc:'Mastered Grade 3 in Community Helpers'},
+  cb_g_gr4:{game:'community',em:'\u{1F4D5}',name:'Grade 4 Helper',desc:'Mastered Grade 4 in Community Helpers'},
+  cb_band_1:{game:'community',em:'\u{1F949}',name:'Ages 4\u20136 Helper',desc:'Band mastery for Ages 4\u20136'},
+  cb_band_2:{game:'community',em:'\u{1F948}',name:'Ages 6\u20138 Helper',desc:'Band mastery for Ages 6\u20138'},
+  cb_band_3:{game:'community',em:'\u{1F947}',name:'Ages 8\u201310 Helper',desc:'Band mastery for Ages 8\u201310'},
+  cb_first:{game:'community',em:'\u{1F3D8}\u{FE0F}',name:'First Helper',desc:'Finish your first Community Helpers game'},
+  cb_five:{game:'community',em:'\u2B50',name:'Growing Town',desc:'Get 5 correct answers in one game'},
+  cb_complete:{game:'community',em:'\u{1F3C6}',name:'Town Complete',desc:'Find every helper in one game'},
+  cb_helpers:{game:'community',em:'\u{1F91D}',name:'Community Hero',desc:'Find all 12 community helpers'},
   cg_bughunter:{game:'community',em:'🐛',name:'Bug Hunter',desc:'Report a bug'},
   cg_bigideas:{game:'community',em:'💡',name:'Big Ideas',desc:'Suggest a game idea'},
-  cb_perfect:{game:'community',em:'\u{1F4AF}',name:'Perfect Town',desc:'100% accuracy in a round'}
+  cb_perfect:{game:'community',em:'\u{1F48E}',name:'Perfect Mayor',desc:'Finish a game without any wrong taps'}
 };
 var BADGE_KEY='crabcake_badges_v1';
 var PLAYS_KEY='crabcake_plays_v1';
@@ -575,105 +508,6 @@ function _saveHistories(){
   }catch(e){}
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   CITY PERSISTENCE — separate per band (band_2, band_3)
-   ══════════════════════════════════════════════════════════════════════════ */
-var CITY_KEY_PREFIX='ck_city_';
-function _cityKey(){return CITY_KEY_PREFIX+(G.band||'band_2')}
-function _loadCity(){try{return JSON.parse(localStorage.getItem(_cityKey())||'{}')}catch(e){return{}}}
-function _saveCity(data){try{localStorage.setItem(_cityKey(),JSON.stringify(data))}catch(e){}}
-function _saveCityState(){
-  if(!G.band||G.isMatch)return;
-  var state={buildings:[],vehicles:[],walkers:[]};
-  for(var k in G.cp){
-    if(G.cp[k].bld){state.buildings.push(k);state.walkers.push(k)}
-    if(G.cp[k].veh)state.vehicles.push(k);
-  }
-  _saveCity(state);
-}
-function _clearCity(){
-  try{localStorage.removeItem(_cityKey())}catch(e){}
-  /* Remove sprites from scene */
-  if(G.sc){
-    Object.keys(bldSpr).forEach(function(k){var bs=bldSpr[k];if(bs&&bs.sprite){bs.sprite.destroy();bs.sprite=null}});
-    walkers.forEach(function(w){if(w.spr)w.spr.destroy()});walkers=[];
-  }
-  /* Reset cp state */
-  for(var k in G.cp){G.cp[k]={cor:0,bld:false,veh:false}}
-  G.ul=0;updHUD();
-}
-function _isCityFull(){
-  /* All 12 characters must have building + vehicle + walker */
-  for(var k in CI){
-    var p=G.cp[k];
-    if(!p||!p.bld||!p.veh)return false;
-  }
-  return true;
-}
-function _checkCityFull(){
-  if(_isCityFull())$('cityFullModal').classList.add('show');
-}
-function _restoreCity(){
-  if(!G.band||G.isMatch)return;
-  var state=_loadCity();
-  if(!state.buildings)return;
-  /* Restore cp state */
-  (state.buildings||[]).forEach(function(ck){
-    if(!G.cp[ck])G.cp[ck]={cor:0,bld:false,veh:false};
-    G.cp[ck].bld=true;G.cp[ck].cor=Math.max(G.cp[ck].cor,1);
-  });
-  (state.vehicles||[]).forEach(function(ck){
-    if(!G.cp[ck])G.cp[ck]={cor:0,bld:false,veh:false};
-    G.cp[ck].veh=true;G.cp[ck].cor=Math.max(G.cp[ck].cor,2);
-  });
-  /* Place sprites silently (no animation) */
-  var sc=G.sc;if(!sc)return;
-  (state.buildings||[]).forEach(function(ck){
-    var sl=SL[ck];if(!sl)return;
-    var bk='b-'+CI[ck].b;if(!bk||bk==='b-null'||!sc.textures.exists(bk))return;
-    var b=sc.add.image(sl.x,RY+28+(sl.y||0),bk).setScale(sl.s).setOrigin(.5,1).setDepth(D.building);
-    bldSpr[ck].sprite=b;
-    G.ul++;
-  });
-  (state.vehicles||[]).forEach(function(ck){
-    var vn=VM[ck];if(!vn)return;
-    var sl=SL[ck];if(!sl)return;
-    var vk='v-'+vn;
-    var hasAnim=sc.textures.exists('va-'+vn)&&sc.anims.exists(vn+'-da');
-    if(!hasAnim&&!sc.textures.exists(vk))return;
-    var cfg=VEH_CFG[vn]||{sx:0.22,sy:0.18,by:0,ty:0};
-    var bottomY=LANE_BOTTOM_Y+cfg.by;
-    var topY=LANE_TOP_Y+cfg.ty;
-    var v;
-    if(hasAnim){
-      var staticTex=sc.textures.exists(vk)?sc.textures.get(vk).getSourceImage():null;
-      var animMul=staticTex?(staticTex.width/384*2):2;
-      v=sc.add.sprite(sl.x+20,bottomY,'va-'+vn).setScale(cfg.sx*animMul,cfg.sy*animMul).setDepth(D.vehicle);
-      v.play(vn+'-da');
-      v._animMul=animMul;
-      v._baseSX=cfg.sx*animMul;v._baseSY=cfg.sy*animMul;
-    }else{
-      v=sc.add.image(sl.x+20,bottomY,vk).setScale(cfg.sx,cfg.sy).setDepth(D.vehicle);
-      v._animMul=1;
-      v._baseSX=cfg.sx;v._baseSY=cfg.sy;
-    }
-    v._charKey=ck;v._dir=1;v._sp=40+Math.random()*50;v._baseSp=v._sp;
-    v._stopTimer=8000+Math.random()*10000;v._stopped=false;v._stopDur=1000+Math.random()*1500;v._elapsed=0;
-    v._laneBottomY=bottomY;v._laneTopY=topY;
-    v.setFlipX(false);
-    vehSpr[ck]=v;
-  });
-  (state.walkers||[]).forEach(function(ck){
-    if(!sc.textures.exists(ck+'-walk')||!sc.anims.exists(ck+'-wa'))return;
-    /* Skip if walker already exists */
-    for(var wj=0;wj<walkers.length;wj++){if(walkers[wj].spr&&walkers[wj].spr._charKey===ck&&walkers[wj].spr.active)return}
-    var sl=SL[ck]||{x:600};
-    var spr=sc.add.sprite(sl.x,WALKY,ck+'-walk').setScale(.33).setOrigin(.5,1).setDepth(D.walker);spr.play(ck+'-wa');
-    spr._charKey=ck;
-    walkers.push({spr:spr,sp:15+Math.random()*12,dir:Math.random()>.5?1:-1,mn:Math.max(sl.x-80,10),mx:Math.min(sl.x+80,WW-10)});
-  });
-  updHUD();
-}
 function recordAnswer(correct){
   if(!G.band||!G.currentGrade)return;
   G.answerHistory.push(correct);
@@ -708,7 +542,6 @@ function checkMastery(){
   var nextGrade=G.playGrades[idx+1];
   if(!G.poolsByGrade[nextGrade]||G.poolsByGrade[nextGrade].length===0){
     /* band 1 has no text pools — allow promotion anyway */
-    if(!G.isMatch)return;
   }
   var prevGrade=G.currentGrade;
   G.currentGrade=nextGrade;
@@ -721,9 +554,7 @@ function checkMastery(){
   var _gm2={jk:'cb_g_jk',sk:'cb_g_sk',grade_1:'cb_g_gr1',grade_2:'cb_g_gr2',grade_3:'cb_g_gr3',grade_4:'cb_g_gr4'};
   var gmid=_gm2[prevGrade];
   if(gmid&&_award(gmid)){_toast(gmid);G.newBadges.push(gmid)}
-  if(!G.isMatch)buildActivePool();
   /* Update SK matching requirement in real-time */
-  if(G.isMatch)G.needVehicle=(G.currentGrade==='sk');
   renderGradeSelector();updateMasteryVisual();showLevelUp(prevGrade,nextGrade);
 }
 
@@ -816,8 +647,7 @@ function renderGradeSelector(){
 }
 window.selectStartGrade=function(g){
   if(G.playGrades.indexOf(g)===-1)return;
-  G.currentGrade=g;if(!G.isMatch)buildActivePool();
-  if(G.isMatch)G.needVehicle=(g==='sk');
+  G.currentGrade=g;
   renderGradeSelector();updateMasteryVisual();
 };
 
@@ -828,7 +658,7 @@ var params=new URLSearchParams(window.location.search);
 var urlBand=params.get('band');var urlGrade=params.get('grade');
 
 /* Community Helpers: always band_1 */
-G.band='band_1';G.bn=1;G.dm=false;G.isMatch=true;
+G.band='band_1';G.bn=1;
 $('bandDisplay').innerHTML='<div class="band-pill">\u{1F331} Ages 4\u20136 \u00B7 JK / SK</div>';
 $('startBtn').disabled=false;$('startBtn').classList.add('ready');
 $('startBtn').addEventListener('click',startGame);
@@ -841,17 +671,6 @@ $('soundBtn').addEventListener('click',function(){
     try{window.speechSynthesis.cancel()}catch(e){}
   }
 });
-$('clearCityBtn').addEventListener('click',function(){
-  if(confirm('Clear all buildings, vehicles and characters from your city?')){_clearCity()}
-});
-$('cfmClear').addEventListener('click',function(){
-  $('cityFullModal').classList.remove('show');
-  _clearCity();
-});
-$('cfmKeep').addEventListener('click',function(){
-  $('cityFullModal').classList.remove('show');
-});
-
 /* ── Pre-render grade pills on start screen from saved progress ── */
 if(G.band){
   G.playGrades=(PLAY_CHAIN[G.band]||[]).slice();
@@ -875,16 +694,6 @@ showScr=function(id){
   if(sh)sh.style.display=(id==='startScreen'||id==='finishScreen')?'':'none';
 };
 
-/* ══════════════════════════════════════════════════════════════════════════
-   QUESTION POOL BUILDER (bands 2/3 only)
-   ══════════════════════════════════════════════════════════════════════════ */
-var questionPool=null,poolIndex=0;
-function buildActivePool(){
-  if(G.isMatch)return;
-  var gradeQs=G.poolsByGrade[G.currentGrade]||[];
-  if(!gradeQs.length)return;
-  questionPool=shuf(gradeQs.slice());poolIndex=0;
-}
 
 /* ══════════════════════════════════════════════════════════════════════════
    START GAME
@@ -894,7 +703,7 @@ function startGame(){
   /* Init audio context inside user gesture */
   try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}
   G.lives=3;
-  console.log('CB: startGame band='+G.band+' isMatch='+G.isMatch);
+  console.log('CB: startGame band='+G.band);
   showScr('loadScreen');
   $('lBar').style.width='5%';$('lTxt').textContent='Loading questions...';
 
@@ -905,9 +714,8 @@ function startGame(){
     G.qs=d.question_sets||[];
     $('lBar').style.width='15%';
 
-    if(G.isMatch){
-      /* ── BAND 1 — find-and-click mode (JK/SK) ── */
-      G.isFC=true;
+    {
+      /* find-and-click mode (JK/SK) */
       G.playGrades=(PLAY_CHAIN[G.band]||[]).slice();
       var prog=_loadProgress(),bp=prog[G.band];
       var mast=(bp&&bp.mastered_grades)||[];
@@ -940,57 +748,6 @@ function startGame(){
       renderGradeSelector();
       console.log('CB: FC ready, grade='+gradeKey+' questions='+G.fcQuestions.length);
 
-    }else{
-      /* ── BANDS 2/3 — text question flow ── */
-      var grades=BAND_GRADES[G.band]||[];
-      G.poolsByGrade={};
-      grades.forEach(function(g){G.poolsByGrade[g]=[]});
-      /* grade_id fallback for v1 JSON without grade_id fields */
-      var _gidFallback={band_1:'sk',band_2:'grade_1',band_3:'grade_3'};
-      G.qs.forEach(function(s){
-        if(s.band_id!==G.band)return;
-        var gid=s.grade_id||_gidFallback[s.band_id]||null;
-        if(!gid)return;
-        if(!G.poolsByGrade[gid])G.poolsByGrade[gid]=[];
-        s.questions.forEach(function(q){
-          G.poolsByGrade[gid].push({question:q.question,options:q.options,correct:q.correct,hint:q.hint,character:s.character});
-        });
-      });
-      /* Cross-band warmup — only load if pool is still empty (v2 JSON puts warm-up in target band) */
-      var xb=CROSS_BAND[G.band];
-      if(xb&&(!G.poolsByGrade[xb.prevGrade]||G.poolsByGrade[xb.prevGrade].length===0)){
-        G.poolsByGrade[xb.prevGrade]=[];
-        G.qs.forEach(function(s){
-          if(s.band_id!==xb.prevBand)return;
-          var gid2=s.grade_id||_gidFallback[s.band_id]||null;
-          if(gid2!==xb.prevGrade)return;
-          s.questions.forEach(function(q){
-            G.poolsByGrade[xb.prevGrade].push({question:q.question,options:q.options,correct:q.correct,hint:q.hint,character:s.character});
-          });
-        });
-      }
-      var chain=PLAY_CHAIN[G.band]||[];
-      G.playGrades=[];chain.forEach(function(g){if((G.poolsByGrade[g]||[]).length>0)G.playGrades.push(g)});
-      var prog2=_loadProgress(),bp2=prog2[G.band];
-      var mast2=(bp2&&bp2.mastered_grades)||[];
-      if(urlGrade&&G.playGrades.indexOf(urlGrade)>=0){G.currentGrade=urlGrade}
-      else{
-        G.currentGrade=null;
-        for(var j=0;j<G.playGrades.length;j++){if(mast2.indexOf(G.playGrades[j])===-1){G.currentGrade=G.playGrades[j];break}}
-        if(!G.currentGrade)G.currentGrade=G.playGrades[G.playGrades.length-1]||null;
-        G.bandMastered=!!(bp2&&bp2.band_mastered);
-        if(bp2&&Array.isArray(bp2.answer_history))G.answerHistory=bp2.answer_history;
-        if(bp2&&Array.isArray(bp2.band_answer_history))G.bandAnswerHistory=bp2.band_answer_history;
-      }
-      buildActivePool();
-
-      /* Build fully randomized queue */
-      CHARS.forEach(function(c){G.cp[c]={cor:0,bld:false,veh:false}});
-      var gradeQs=G.poolsByGrade[G.currentGrade]||[];
-      G.queue=shuf(gradeQs.slice()).slice(0,10);
-      $('prT').textContent='10';
-      renderGradeSelector();
-      console.log('CB: band'+G.bn+' ready, grade='+G.currentGrade+' playGrades='+G.playGrades+' queue='+G.queue.length);
     }
 
     console.log('CB: booting Phaser');
@@ -1032,70 +789,32 @@ function bootPhaser(){
 
 function phaserPreload(){
   var self=this;
-  var AV='?v=2'; /* Asset version — bump to bust Safari cache */
-  self.load.on('progress',function(v){$('lBar').style.width=Math.round(20+v*75)+'%';$('lTxt').textContent='Loading assets... '+Math.round(v*100)+'%'});
+  self.load.on('progress',function(v){$('lBar').style.width=Math.round(20+v*80)+'%';$('lTxt').textContent='Setting out the clay\u2026 '+Math.round(v*100)+'%'});
   self.load.on('loaderror',function(f){console.warn('Skipped:',f.key)});
   CHARS.forEach(function(c){
-    self.load.spritesheet(c+'-idle',AP+'/sprites/idle/'+c+'-idle.png'+AV,{frameWidth:384,frameHeight:384});
-    self.load.spritesheet(c+'-walk',AP+'/sprites/walk/'+c+'-walk.png'+AV,{frameWidth:384,frameHeight:384});
-    self.load.image(c+'-st',AP+'/sprites/static/'+c+'.png'+AV);
+    self.load.image('h-'+c,TOWN+'helpers/'+c+'.webp');
+    self.load.image('b-'+CI[c].b,TOWN+'buildings/'+CI[c].b+'.webp');
+    self.load.image('v-'+VM[c],TOWN+'vehicles/'+VM[c]+'.webp');
   });
-  ['fire-station','hospital','police-station','pizza-shop','farmers-market','school','library','construction-site','post-office','bus-stop','auto-shop','vet-clinic','bank','donut_shop'].forEach(function(b){self.load.image('b-'+b,AP+'/town/Buildings/'+b+'.png'+AV)});
-  ['building_large_background_1','building_large_background_2','building_medium_background_1','building_medium_background_2','building_small_background_1','building_small_background_2','house_large_background_1','house_large_background_2','house_medium_background_1','house_medium_background_2','warehouse_background_1','warehouse_background_2'].forEach(function(b){self.load.image('bg-'+b,AP+'/town/Buildings/'+b+'.png'+AV)});
-  ['ambulance','policecar','bus','firetruck','foodtruck','tractor','teachercar','libraryvan','mailvan','dumptruck','towtruck','animalvan'].forEach(function(v){self.load.image('v-'+v,AP+'/town/Vehicles/'+v+'.png'+AV)});
-  /* Animated vehicle spritesheets (384x384 frames, 3x3 grid = 9 frames) */
-  var ANIM_VEH=['ambulance','policecar','firetruck'];
-  ANIM_VEH.forEach(function(v){self.load.spritesheet('va-'+v,AP+'/town/Vehicles/'+v+'-animate.png'+AV,{frameWidth:384,frameHeight:384})});
-  ['sign_stop','sign_warning','sign_construction_1','sign_st_name','sign_info','light_pole_1','light_pole_2','light_pole_3','fence_wood','fence_garden_brown','water_hydrant','light_post'].forEach(function(p){self.load.image('p-'+p,AP+'/town/Props/'+p+'.png'+AV)});
-  ['tree_01','tree_02','tree_03','bush_01','bush_02','weeds_01','weeds_02','weeds_03'].forEach(function(v){self.load.image('t-'+v,AP+'/town/Vegetation/'+v+'.png'+AV)});
-  ['tree_01_background_1','tree_01_background_2','tree_02_background_1','tree_02_background_2'].forEach(function(v){self.load.image('tbg-'+v,AP+'/town/Vegetation/'+v+'.png'+AV)});
-  for(var i=1;i<=6;i++)self.load.image('cl-'+i,AP+'/town/Props/cloud_0'+i+'.png'+AV);
+  ['tree','pine','blossom','bush','lamp','hydrant','fence','bench','flowers'].forEach(function(k){self.load.image('p-'+k,TOWN+'street/'+k+'.webp')});
+  self.load.image('sky',TOWN+'street-sky.webp');
 }
 
 function phaserCreate(){
   try{
   console.log('CB: phaserCreate start');
-  G.sc=this;clouds=[];walkers=[];bldSpr={};propSpr=[];vehSpr={};
+  G.sc=this;walkers=[];bldSpr={};vehSpr={};
   var sc=this;
-
-  CHARS.forEach(function(c){
-    if(sc.textures.exists(c+'-idle'))sc.anims.create({key:c+'-ia',frames:sc.anims.generateFrameNumbers(c+'-idle',{start:0,end:8}),frameRate:4,repeat:-1});
-    if(sc.textures.exists(c+'-walk'))sc.anims.create({key:c+'-wa',frames:sc.anims.generateFrameNumbers(c+'-walk',{start:0,end:8}),frameRate:8,repeat:-1});
-  });
-  /* Vehicle drive animations */
-  ['ambulance','policecar','firetruck'].forEach(function(v){
-    if(sc.textures.exists('va-'+v))sc.anims.create({key:v+'-da',frames:sc.anims.generateFrameNumbers('va-'+v,{start:0,end:8}),frameRate:6,repeat:-1});
-  });
 
   sc.cameras.main.setBounds(0,SKY_TOP,WW,TOWN_BOTTOM-SKY_TOP);
   sc.cameras.main.setZoom(townZoom(viewSize()));
 
-  /* Sky */
-  var sky=sc.add.graphics().setDepth(D.sky);
-  sky.fillStyle(0x8fd0f2);sky.fillRect(0,SKY_TOP,WW,TOWN_BOTTOM-SKY_TOP);
-
-  /* Clouds */
-  for(var ci=0;ci<8;ci++){var ck2='cl-'+(ci%6+1);if(!sc.textures.exists(ck2))continue;var cld=sc.add.image(Math.random()*WW,280+Math.random()*120,ck2).setScale(.55+Math.random()*.35).setAlpha(.35+Math.random()*.2).setDepth(D.sky+1).setScrollFactor(.3);cld._sp=3+Math.random()*4;clouds.push(cld)}
-
-  /* BG layer 2 */
-  var bg2=['bg-building_large_background_2','bg-building_medium_background_2','bg-building_small_background_2','bg-house_large_background_2','bg-house_medium_background_2','bg-warehouse_background_2'];
-  for(var bi=0;bi<12;bi++){var k2=bg2[bi%bg2.length];if(sc.textures.exists(k2))sc.add.image(150+bi*300+Math.random()*60,RY-40,k2).setScale(.35+Math.random()*.1).setOrigin(.5,1).setDepth(D.bgBuild2).setScrollFactor(.5)}
-  var tb2=['tbg-tree_01_background_2','tbg-tree_02_background_2'];
-  for(var ti=0;ti<10;ti++){var t2=tb2[ti%tb2.length];if(sc.textures.exists(t2))sc.add.image(100+ti*360+Math.random()*80,RY-10,t2).setScale(.35+Math.random()*.1).setOrigin(.5,1).setDepth(D.bgTree2).setScrollFactor(.55)}
-
-  /* BG layer 1 */
-  var bg1=['bg-building_large_background_1','bg-building_medium_background_1','bg-building_small_background_1','bg-house_large_background_1','bg-house_medium_background_1','bg-warehouse_background_1'];
-  for(var bi2=0;bi2<10;bi2++){var k1=bg1[bi2%bg1.length];if(sc.textures.exists(k1))sc.add.image(250+bi2*350+Math.random()*80,RY-20,k1).setScale(.38+Math.random()*.08).setOrigin(.5,1).setDepth(D.bgBuild1).setScrollFactor(.65)}
-  var tb1=['tbg-tree_01_background_1','tbg-tree_02_background_1'];
-  for(var ti2=0;ti2<8;ti2++){var t1=tb1[ti2%tb1.length];if(sc.textures.exists(t1))sc.add.image(200+ti2*440+Math.random()*100,RY,t1).setScale(.4+Math.random()*.1).setOrigin(.5,1).setDepth(D.bgTree1).setScrollFactor(.7)}
-
-  /* FG trees/bushes/weeds */
-  [100,390,770,1150,1530,1910,2290,2670,3050,3400].forEach(function(tx,i){
-    var k='t-'+(i%3===0?'tree_01':i%3===1?'tree_02':'tree_03');
-    if(sc.textures.exists(k))sc.add.image(tx+Math.random()*40-20,RY+25,k).setScale(.4+Math.random()*.12).setOrigin(.5,1).setDepth(D.tree);
-  });
-  for(var wi=0;wi<20;wi++){var wk='t-weeds_0'+(wi%3+1);if(sc.textures.exists(wk))sc.add.image(wi*185+Math.random()*60,RY+26+Math.random()*4,wk).setScale(.3+Math.random()*.15).setOrigin(.5,1).setDepth(D.tree)}
-  for(var bsi=0;bsi<6;bsi++){var bsk='t-bush_0'+(bsi%2+1);if(sc.textures.exists(bsk))sc.add.image(300+bsi*600+Math.random()*100,RY+26,bsk).setScale(.35+Math.random()*.1).setOrigin(.5,1).setDepth(D.tree)}
+  /* Sky and hills: the picture repeats, every second one mirrored, and moves slower than the street */
+  var skyTop=RY-560;
+  var sky=sc.add.graphics().setDepth(D.sky).setScrollFactor(0,1);
+  sky.fillStyle(0xa8dae6);sky.fillRect(-4000,SKY_TOP,12000,skyTop+4-SKY_TOP);
+  var tile=sc.textures.get('sky').getSourceImage(),tw=(RY+30-skyTop)*tile.width/tile.height;
+  for(var ti=0;ti<9;ti++)sc.add.image(-2600+ti*(tw-1),skyTop,'sky').setOrigin(0,0).setDisplaySize(tw,RY+30-skyTop).setFlipX(ti%2===1).setScrollFactor(.35,1).setDepth(D.sky);
 
   /* Ground */
   var gfx=sc.add.graphics().setDepth(D.ground);
@@ -1107,34 +826,21 @@ function phaserCreate(){
   gfx.fillStyle(0xf9dfae);gfx.fillRect(0,RY+104,WW,10);
   gfx.fillStyle(0x9ad98a);gfx.fillRect(0,RY+114,WW,TOWN_BOTTOM-RY-114);
 
-  /* ═══ BUILD SCENE OBJECTS ═══ */
-  Object.keys(SL).forEach(function(ck){bldSpr[ck]={ghost:null,sprite:null}});
-
-  if(G.isMatch){
-    /* Band 1: pre-place ALL buildings */
-    Object.keys(SL).forEach(function(ck){
-      var sl=SL[ck],bk='b-'+CI[ck].b;
-      if(!bk||!sc.textures.exists(bk))return;
-      var b=sc.add.image(sl.x,RY+28+(sl.y||0),bk).setScale(sl.s).setOrigin(.5,1).setDepth(D.building);
-      bldSpr[ck].sprite=b;
-    });
-    /* All props pre-placed */
-    CP.forEach(function(p){var pk='p-'+p.k;if(sc.textures.exists(pk))sc.add.image(p.x,RY+28,pk).setScale(p.s).setOrigin(.5,1).setDepth(D.prop)});
-    /* All characters walking near their buildings from the start */
-    Object.keys(SL).forEach(function(ck){
-      if(!sc.textures.exists(ck+'-walk')||!sc.anims.exists(ck+'-wa'))return;
-      var sl=SL[ck];
-      var spr=sc.add.sprite(sl.x,WALKY,ck+'-walk').setScale(.33).setOrigin(.5,1).setDepth(D.walker);
-      spr.play(ck+'-wa');
-      spr._charKey=ck;
-      walkers.push({spr:spr,sp:15+Math.random()*12,dir:Math.random()>.5?1:-1,mn:Math.max(sl.x-80,10),mx:Math.min(sl.x+80,WW-10)});
-    });
-    /* Vehicles are NOT pre-placed — they spawn as rewards on correct answers */
-  }else{
-    /* Bands 2/3: empty slots — then restore saved city */
-    CP.forEach(function(){propSpr.push({ghost:null,sprite:null})});
-    _restoreCity();
+  /* A picture standing on the ground line, sized by its width or height */
+  function stand(key,x,y,size,byHeight){
+    var im=sc.add.image(x,y,key).setOrigin(.5,1);
+    return im.setScale(size/(byHeight?im.height:im.width));
   }
+  Object.keys(SL).forEach(function(ck){
+    var sl=SL[ck];
+    bldSpr[ck]={sprite:stand('b-'+CI[ck].b,sl.x,RY+30,sl.w).setDepth(D.building)};
+    /* each helper strolls near their building */
+    var h=stand('h-'+ck,sl.x,WALKY,HELPER_H,true).setDepth(D.walker);
+    h._charKey=ck;h._scale=h.scale;
+    walkers.push({spr:h,sp:15+Math.random()*12,dir:Math.random()>.5?1:-1,step:Math.random()*6,mn:Math.max(sl.x-90,40),mx:Math.min(sl.x+90,WW-40)});
+  });
+  CP.forEach(function(p){stand('p-'+p.k,p.x,RY+30,p.h,true).setDepth(D.prop)});
+  /* Vehicles are not here yet: they drive in as rewards for right answers */
 
   /* Camera target */
   G.camTarget=sc.add.rectangle(WW/2,WALKY,4,4,0x000000,0).setDepth(0);
@@ -1142,7 +848,7 @@ function phaserCreate(){
   sc.cameras.main.startFollow(G.camTarget,true,0.06,0.06,0,40);
 
   /* Band 1: drag-to-pan (only when match overlay not showing a tap target) */
-  if(G.isMatch){
+  {
     var dragSt=null;
     var _dragDist=0; /* Track drag distance to distinguish taps from swipes */
     sc.input.on('pointerdown',function(p){dragSt={x:p.x,y:p.y,camX:G.camTarget.x};_dragDist=0});
@@ -1163,28 +869,24 @@ function phaserCreate(){
   $('lBar').style.width='100%';$('lTxt').textContent='Ready!';
   setTimeout(function(){
     showScr(null);$('gameWrap').classList.add('active');$('hud').classList.add('active');
-    if(!G.isMatch)$('clearCityBtn').style.display='';
     if(typeof CrabcakeAvatar!=='undefined')CrabcakeAvatar.refreshHUD();
     updateMasteryVisual();
     setTimeout(function(){
-      if(G.isFC)showCrabWelcome(nextFC);
-      else setTimeout(G.isMatch?nextMatch:nextQ,800);
+      showCrabWelcome(nextFC);
     },800);
   },400);
   }catch(err){console.error('CB: phaserCreate error',err);$('lTxt').textContent='Scene error: '+err.message}
 }
 
 function phaserUpdate(time,delta){
-  clouds.forEach(function(cl){cl.x+=cl._sp*(delta/1000);if(cl.x>WW+200)cl.x=-200});
-  walkers.forEach(function(w){if(!w.spr||!w.spr.active||w._tw)return;w.spr.x+=w.dir*w.sp*(delta/1000);w.spr.setFlipX(w.dir<0);if(w.spr.x>w.mx)w.dir=-1;if(w.spr.x<w.mn)w.dir=1});
-  /* Patrol intro sprite (bands 2/3) */
-  if(G.introSpr&&G.introSpr.active&&!G.entering){
-    var s=G.introSpr;
-    s.x+=G.patrolDir*G.patrolSpeed*(delta/1000);
-    s.setFlipX(G.patrolDir<0);
-    if(s.x>WW-60)G.patrolDir=-1;if(s.x<60)G.patrolDir=1;
-    if(!G.isMatch)G.camTarget.x+=(s.x-G.camTarget.x)*0.08;
-  }
+  walkers.forEach(function(w){
+    if(!w.spr||!w.spr.active)return;
+    w.spr.x+=w.dir*w.sp*(delta/1000);
+    if(w.spr.x>w.mx)w.dir=-1;if(w.spr.x<w.mn)w.dir=1;
+    /* a little waddle, as if someone is moving the clay figure along */
+    w.step+=delta/1000*7;
+    w.spr.y=WALKY-Math.abs(Math.sin(w.step))*4;w.spr.angle=Math.sin(w.step)*3;
+  });
   /* Vehicle driving — two-lane natural traffic (all bands) */
   var vKeys=Object.keys(vehSpr);
   if(vKeys.length>0){
@@ -1196,6 +898,7 @@ function phaserUpdate(time,delta){
     vKeys.forEach(function(ck){
       var v=vehSpr[ck];if(!v||!v.active)return;
       v._elapsed+=delta;
+      v.setScale(v._baseS*v._lane,v._baseS*v._lane*(v._stopped?1:1+Math.sin(time/90)*.012));
       if(v._stopped){
         if(v._elapsed>=v._stopDur){v._stopped=false;v._elapsed=0;v._stopTimer=8000+Math.random()*10000}
       }else{
@@ -1204,13 +907,13 @@ function phaserUpdate(time,delta){
         if(v.x>WW-60&&v._dir===1){
           v._dir=-1;v.setFlipX(true);
           v.y=v._laneTopY;v.setDepth(D.vehicle-0.5);
-          v.setScale(v._baseSX*0.85,v._baseSY*0.85);
+          v._lane=.85;
         }
         /* Hit left edge → switch to bottom lane */
         if(v.x<60&&v._dir===-1){
           v._dir=1;v.setFlipX(false);
           v.y=v._laneBottomY;v.setDepth(D.vehicle);
-          v.setScale(v._baseSX,v._baseSY);
+          v._lane=1;
         }
         if(v._elapsed>=v._stopTimer){v._stopped=true;v._elapsed=0;v._stopDur=1000+Math.random()*1500}
       }
@@ -1247,102 +950,7 @@ function phaserUpdate(time,delta){
 
 function panTo(wx){if(G.sc&&G.camTarget)G.sc.tweens.add({targets:G.camTarget,x:wx,duration:1200,ease:'Sine.easeInOut'})}
 
-/* ══════════════════════════════════════════════════════════════════════════
-   BAND 1: VISUAL MATCHING
-   ══════════════════════════════════════════════════════════════════════════ */
-function nextMatch(){
-  console.log('CB: nextMatch idx='+G.matchIdx+'/'+G.matchChars.length);
-  if(G.matchIdx>=G.matchChars.length){finish();return}
-  var ck=G.matchChars[G.matchIdx];
-  var isSK=(G.currentGrade==='sk');
-  G.matchBldDone=false;G.matchVehDone=false;
 
-  var c=CI[ck];
-  $('mImg').style.display='';$('mImg').src=AP+'/sprites/static/'+ck+'.png';
-  $('mNm').textContent=c.e+' '+c.n;
-
-  if(isSK){
-    $('mTx').textContent='Find their building and vehicle!';
-    var stH='<span class="ms-item needed" id="msBld">\u{1F3E0} Building</span>';
-    stH+='<span class="ms-item needed" id="msVeh">\u{1F697} Vehicle</span>';
-    $('mSt').innerHTML=stH;
-  }else{
-    /* JK: find building OR vehicle */
-    $('mTx').textContent=c.v?'Find their building or vehicle!':'Find their building!';
-    var stH2='<span class="ms-item needed" id="msBld">\u{1F3E0} Building</span>';
-    if(c.v)stH2+='<span class="ms-item needed" id="msVeh">\u{1F697} Vehicle</span>';
-    $('mSt').innerHTML=stH2;
-  }
-  $('matchOver').classList.add('active');
-
-  /* Make buildings tappable — pixelPerfect to avoid overlapping hitboxes */
-  var sc=G.sc;
-  Object.keys(bldSpr).forEach(function(k){
-    var bs=bldSpr[k];if(!bs||!bs.sprite)return;
-    bs.sprite.setInteractive({useHandCursor:true,pixelPerfect:true,alphaTolerance:100});
-    bs.sprite.off('pointerdown');
-    bs.sprite.on('pointerdown',function(ptr,lx,ly,ev){ev.stopPropagation();handleBldTap(k,ck)});
-  });
-  /* Make vehicles tappable — pixelPerfect */
-  Object.keys(vehSpr).forEach(function(k){
-    var vs=vehSpr[k];if(!vs||!vs.active)return;
-    vs.setInteractive({useHandCursor:true,pixelPerfect:true,alphaTolerance:100});
-    vs.off('pointerdown');
-    vs.on('pointerdown',function(ptr,lx,ly,ev){ev.stopPropagation();handleVehTap(k,ck)});
-  });
-}
-
-function handleBldTap(tapped,target){
-  if(G.matchBldDone)return;
-  if(Date.now()-_navTapBlock<300)return;
-  G.ans++;
-  if(tapped===target){
-    G.matchBldDone=true;G.corr++;
-    playSound('correct');correctFlash();
-    var el=$('msBld');if(el)el.className='ms-item done';
-    var bs=bldSpr[tapped];if(bs&&bs.sprite){G.sc.tweens.add({targets:bs.sprite,scaleX:bs.sprite.scaleX*1.12,scaleY:bs.sprite.scaleY*.92,yoyo:true,duration:300,ease:'Bounce.easeOut'})}
-    checkMatchDone(target);
-  }else{wrongFlash();playSound('wrong');recordAnswer(false);loseLife()}
-}
-function handleVehTap(tapped,target){
-  if(G.matchVehDone)return;
-  if(Date.now()-_navTapBlock<300)return;
-  G.ans++;
-  if(tapped===target){
-    G.matchVehDone=true;G.corr++;
-    playSound('correct');correctFlash();
-    var el=$('msVeh');if(el)el.className='ms-item done';
-    var vs=vehSpr[tapped];if(vs)G.sc.tweens.add({targets:vs,y:vs.y-12,yoyo:true,duration:300,ease:'Bounce.easeOut'});
-    checkMatchDone(target);
-  }else{wrongFlash();playSound('wrong');recordAnswer(false);loseLife()}
-}
-function checkMatchDone(target){
-  var isSK=(G.currentGrade==='sk');
-  if(isSK){
-    if(!G.matchBldDone||!G.matchVehDone){
-      /* Partial match on SK — play a partial chime but keep going */
-      if(G.matchBldDone||G.matchVehDone)playSound('partial');
-      return;
-    }
-  }else{
-    if(!G.matchBldDone&&!G.matchVehDone)return;
-  }
-  recordAnswer(true);G.score+=10;G.ul++;G.matchIdx++;updHUD();
-  /* Disable interactives */
-  Object.keys(bldSpr).forEach(function(k){var bs=bldSpr[k];if(bs&&bs.sprite)bs.sprite.disableInteractive()});
-  Object.keys(vehSpr).forEach(function(k){var vs=vehSpr[k];if(vs&&vs.active)vs.disableInteractive()});
-  /* Pan to matched building */
-  var sl=SL[target];if(sl)panTo(sl.x);
-  $('matchOver').classList.remove('active');
-  /* Big celebration */
-  playSound('matchComplete');
-  doConfetti();doConfetti();
-  var c=CI[target];
-  showMatchCeleb(c?c.e:'⭐',c?c.n+' found!':'Match!');
-  /* Spawn character walking near their building */
-  setTimeout(function(){spWalk(target);playSound('spawn')},800);
-  setTimeout(nextMatch,3000);
-}
 function wrongFlash(){var f=$('wrongFlash');f.classList.add('show');setTimeout(function(){f.classList.remove('show')},250)}
 function correctFlash(){var f=$('correctFlash');f.classList.add('show');setTimeout(function(){f.classList.remove('show')},300)}
 function showMatchCeleb(emoji,text){
@@ -1713,6 +1321,7 @@ function handleFCTap(tapped){
     /* ── CORRECT ── */
     G.fcAnswered=true;
     G.corr++;G.ans++;G.score+=10;G.ul++;G.fcIdx++;
+    _helpersFound(tapped);
     recordAnswer(true);
     playSound('correct');correctFlash();
     disableFCTaps();
@@ -1732,7 +1341,7 @@ function handleFCTap(tapped){
     /* Bounce the walker character */
     walkers.forEach(function(w){
       if(w.spr&&w.spr.active&&w.spr._charKey===tapped){
-        G.sc.tweens.add({targets:w.spr,scaleX:.33*1.15,scaleY:.33*.88,yoyo:true,duration:300,ease:'Bounce.easeOut',onComplete:function(){w.spr.setScale(.33)}});
+        G.sc.tweens.add({targets:w.spr,scaleX:w.spr._scale*1.15,scaleY:w.spr._scale*.88,yoyo:true,duration:300,ease:'Bounce.easeOut',onComplete:function(){w.spr.setScale(w.spr._scale)}});
       }
     });
 
@@ -1950,270 +1559,24 @@ function playSound(type){
   }catch(e){}
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   BANDS 2/3: TEXT QUESTION FLOW
-   ══════════════════════════════════════════════════════════════════════════ */
-function nextQ(){
-  console.log('CB: nextQ queue='+G.queue.length);
-  if(!G.queue.length){dismissIntro(function(){finish()});return}
-  if(G.lives<=0)return;
-  var q=G.queue.shift();
-  if(!q){dismissIntro(function(){finish()});return}
-  var p=G.cp[q.character];
-  /* First time seeing this character and not already in city → walk-in intro */
-  if(p&&p.cor===0&&!p.bld){
-    if(q.character===G.curChar){showQ(q);return}
-    if(G.curChar){dismissIntro(function(){charIntro(q.character,function(){showQ(q)})})}
-    else{charIntro(q.character,function(){showQ(q)})}
-  }else{
-    /* Returning character — dismiss any active intro sprite first */
-    if(G.introSpr||G.curChar){
-      dismissIntro(function(){
-        var ck=q.character;
-        var sl=SL[ck];
-        if(sl){
-          var hasWalker=false;
-          for(var wi=0;wi<walkers.length;wi++){if(walkers[wi].spr&&walkers[wi].spr._charKey===ck&&walkers[wi].spr.active){hasWalker=true;break}}
-          if(!hasWalker)spWalk(ck);
-          panTo(sl.x);
-        }
-        setTimeout(function(){showQ(q)},600);
-      });
-    }else{
-      var ck=q.character;
-      var sl=SL[ck];
-      if(sl){
-        var hasWalker=false;
-        for(var wi=0;wi<walkers.length;wi++){if(walkers[wi].spr&&walkers[wi].spr._charKey===ck&&walkers[wi].spr.active){hasWalker=true;break}}
-        if(!hasWalker)spWalk(ck);
-        panTo(sl.x);
-      }
-      setTimeout(function(){showQ(q)},600);
-    }
-  }
-}
 
-function showQ(q){
-  var c=CI[q.character]||{n:q.character,e:'?'};
-  $('qImg').style.display='';$('qImg').src=AP+'/sprites/static/'+q.character+'.png';
-  $('qNm').textContent=c.e+' '+c.n;
-  $('qTx').textContent=q.question;
-  $('qHi').classList.remove('vis');$('qHi').textContent=q.hint||'';
-  var g=$('qOp');g.innerHTML='';
-  /* Randomize answer positions */
-  var indices=[];for(var i=0;i<q.options.length;i++)indices.push(i);
-  shuf(indices);
-  indices.forEach(function(origIdx){
-    var b=document.createElement('button');b.className='qb';b.textContent=q.options[origIdx];
-    var isCorrect=(origIdx===q.correct);
-    b.addEventListener('click',function(){ansH(isCorrect,q,b,g)});g.appendChild(b);
-  });
-  $('qOver').classList.add('active');
-}
 
-function ansH(isCorrect,q,btn,opWrap){
-  opWrap.querySelectorAll('.qb').forEach(function(b){b.style.pointerEvents='none'});
-  G.ans++;
-  if(isCorrect){
-    btn.classList.add('ok');G.corr++;G.score+=10;
-    playSound('correct');correctFlash();
-    recordAnswer(true);
-    var p=G.cp[q.character];p.cor++;updHUD();
-    if(p.cor===1&&!p.bld){
-      /* First correct → drop building + convert intro sprite to walker at building */
-      p.bld=true;G.ul++;
-      setTimeout(function(){
-        $('qOver').classList.remove('active');
-        var ck=q.character;
-        var sl=SL[ck];
-        /* Pan camera to building slot immediately */
-        if(sl)panTo(sl.x);
-        /* Convert intro sprite to permanent walker — walk at natural speed */
-        if(G.introSpr&&G.curChar===ck){
-          var spr=G.introSpr;
-          spr.setDepth(D.walker);spr._charKey=ck;
-          if(sl){
-            var dist=Math.abs(spr.x-sl.x);
-            var walkSpeed=30; /* px/s — natural walking pace */
-            var walkDur=Math.max((dist/walkSpeed)*1000,800);
-            spr.setFlipX(spr.x>sl.x);
-            /* Add to walkers immediately so duplicate checks work during tween */
-            var wE={spr:spr,sp:15+Math.random()*12,dir:1,mn:Math.max(sl.x-80,10),mx:Math.min(sl.x+80,WW-10),_tw:true};
-            walkers.push(wE);
-            G.sc.tweens.add({targets:spr,x:sl.x,duration:walkDur,ease:'Linear',onComplete:function(){
-              spr.setFlipX(false);wE._tw=false;
-            }});
-          }else{
-            spr._charKey=ck;
-            var cx=spr.x;
-            walkers.push({spr:spr,sp:15+Math.random()*12,dir:G.patrolDir,mn:Math.max(cx-150,10),mx:Math.min(cx+150,WW-10)});
-          }
-          G.introSpr=null;G.curChar=null;G.entering=false;
-        }else{
-          spWalk(ck);
-        }
-        if(SL[ck]){
-          panTo(SL[ck].x);
-          setTimeout(function(){
-            plBld(ck);doConfetti();playSound('matchComplete');_saveCityState();_checkCityFull();
-            /* Construction also places props */
-            if(ck==='construction'){for(var i=0;i<2&&G.pi<CP.length;i++,G.pi++)plProp(G.pi)}
-          },1200);
-        }
-        updHUD();
-        setTimeout(nextQ,3500);
-      },700);
-    }else if(p.cor===2&&!p.veh){
-      /* Second correct → spawn driving vehicle on the road */
-      p.veh=true;
-      setTimeout(function(){
-        $('qOver').classList.remove('active');
-        var ck=q.character;
-        if(SL[ck])panTo(SL[ck].x);
-        setTimeout(function(){
-          spDriveVeh(ck);
-          doConfetti();playSound('matchComplete');_saveCityState();_checkCityFull();
-          var ci=CI[ck];
-          showMatchCeleb(ci?ci.e:'\u2B50',ci?ci.n+'\'s vehicle is on the road!':'Vehicle added!');
-        },1200);
-        updHUD();
-        setTimeout(nextQ,3500);
-      },700);
-    }else{
-      /* 3rd+ correct — just continue */
-      setTimeout(function(){$('qOver').classList.remove('active');setTimeout(nextQ,500)},700);
-    }
-  }else{
-    btn.classList.add('no');$('qHi').classList.add('vis');
-    playSound('wrong');
-    recordAnswer(false);
-    loseLife();
-    /* Show correct answer */
-    opWrap.querySelectorAll('.qb').forEach(function(b2){
-      if(!b2.classList.contains('no')&&!b2.classList.contains('ok')){
-        /* Find the correct one by checking text against correct option */
-        if(b2.textContent===q.options[q.correct])setTimeout(function(){b2.classList.add('ok')},400);
-      }
-    });
-    if(G.lives>0)setTimeout(function(){$('qOver').classList.remove('active');setTimeout(nextQ,500)},2000);
-  }
-}
 
-function plBld(ck){
-  var sc=G.sc;if(!sc)return;var sl=SL[ck];if(!sl)return;
-  var bk='b-'+CI[ck].b;if(!sc.textures.exists(bk))return;
-  if(bldSpr[ck]&&bldSpr[ck].ghost){bldSpr[ck].ghost.destroy();bldSpr[ck].ghost=null}
-  var b=sc.add.image(sl.x,-400,bk).setScale(sl.s).setOrigin(.5,1).setDepth(D.building);
-  sc.tweens.add({targets:b,y:RY+28+(sl.y||0),duration:900,ease:'Bounce.easeOut',onComplete:function(){
-    sc.tweens.add({targets:b,scaleX:sl.s*1.06,scaleY:sl.s*.95,yoyo:true,duration:200});
-  }});
-  bldSpr[ck].sprite=b;
-}
-function plVeh(ck){
-  var sc=G.sc;if(!sc)return;var vn=VM[ck];
-  var hasAnim=sc.textures.exists('va-'+vn)&&sc.anims.exists(vn+'-da');
-  if(!hasAnim&&!sc.textures.exists('v-'+vn))return;
-  var sl=SL[ck];
-  var cfg=VEH_CFG[vn]||{sx:0.22,sy:0.18};
-  var sx=cfg.sx*1.18;var sy=cfg.sy*1.18;
-  if(hasAnim){
-    var staticTex=sc.textures.exists('v-'+vn)?sc.textures.get('v-'+vn).getSourceImage():null;
-    var mul=staticTex?(staticTex.width/384*2):2;
-    sx*=mul;sy*=mul;
-  }
-  var vy=(ck==='teacher')?WALKY+10:WALKY-2;
-  var v;
-  if(hasAnim){
-    v=sc.add.sprite(sl.x+60,vy,'va-'+vn).setScale(sx,sy).setAlpha(0).setDepth(D.vehicle);
-    v.play(vn+'-da');
-  }else{
-    v=sc.add.image(sl.x+60,vy,'v-'+vn).setScale(sx,sy).setAlpha(0).setDepth(D.vehicle);
-  }
-  sc.tweens.add({targets:v,alpha:1,x:sl.x+20,duration:600,ease:'Power2'});
-}
-/* Spawn a driving vehicle (bands 2/3) — same config as band 1 road vehicles */
-function spDriveVeh(ck){
-  var sc=G.sc;if(!sc)return;var vn=VM[ck];if(!vn)return;
-  var vk='v-'+vn;
-  var hasAnim=sc.textures.exists('va-'+vn)&&sc.anims.exists(vn+'-da');
-  if(!hasAnim&&!sc.textures.exists(vk))return;
-  var sl=SL[ck]||{x:600};
-  var cfg=VEH_CFG[vn]||{sx:0.22,sy:0.18,by:0,ty:0};
-  var bottomY=LANE_BOTTOM_Y+cfg.by;
-  var topY=LANE_TOP_Y+cfg.ty;
-  var v;
-  if(hasAnim){
-    var staticTex=sc.textures.exists(vk)?sc.textures.get(vk).getSourceImage():null;
-    var animMul=staticTex?(staticTex.width/384*2):2;
-    v=sc.add.sprite(sl.x+20,bottomY,'va-'+vn).setScale(cfg.sx*animMul,cfg.sy*animMul).setDepth(D.vehicle).setAlpha(0);
-    v.play(vn+'-da');
-    v._animMul=animMul;
-    v._baseSX=cfg.sx*animMul;v._baseSY=cfg.sy*animMul;
-  }else{
-    v=sc.add.image(sl.x+20,bottomY,vk).setScale(cfg.sx,cfg.sy).setDepth(D.vehicle).setAlpha(0);
-    v._animMul=1;
-    v._baseSX=cfg.sx;v._baseSY=cfg.sy;
-  }
-  v._charKey=ck;v._dir=1;v._sp=40+Math.random()*50;v._baseSp=v._sp;
-  v._stopTimer=8000+Math.random()*10000;v._stopped=false;v._stopDur=1000+Math.random()*1500;v._elapsed=0;
-  v._laneBottomY=bottomY;v._laneTopY=topY;
-  v.setFlipX(false);
-  sc.tweens.add({targets:v,alpha:1,duration:600,ease:'Power2'});
-  vehSpr[ck]=v;
-}
-function plProp(idx){
-  if(idx>=CP.length)return;var sc=G.sc;if(!sc)return;
-  var p=CP[idx],pk='p-'+p.k;if(!sc.textures.exists(pk))return;
-  if(propSpr[idx]&&propSpr[idx].ghost){propSpr[idx].ghost.destroy();propSpr[idx].ghost=null}
-  var spr=sc.add.image(p.x,RY+28,pk).setScale(0).setOrigin(.5,1).setAlpha(0).setDepth(D.prop);
-  sc.tweens.add({targets:spr,alpha:1,scaleX:p.s,scaleY:p.s,duration:500,ease:'Back.easeOut'});
-}
-function spWalk(ck){
-  var sc=G.sc;if(!sc||!sc.textures.exists(ck+'-walk')||!sc.anims.exists(ck+'-wa'))return;
-  /* Prevent duplicates */
-  for(var wi=0;wi<walkers.length;wi++){if(walkers[wi].spr&&walkers[wi].spr._charKey===ck&&walkers[wi].spr.active)return}
-  var sl=SL[ck]||{x:600};
-  var spr=sc.add.sprite(sl.x,WALKY,ck+'-walk').setScale(.33).setOrigin(.5,1).setDepth(D.walker);spr.play(ck+'-wa');
-  spr._charKey=ck;
-  walkers.push({spr:spr,sp:15+Math.random()*12,dir:Math.random()>.5?1:-1,mn:Math.max(sl.x-80,10),mx:Math.min(sl.x+80,WW-10)});
-}
 
 /* ── Spawn vehicle reward (Band 1 FC mode) — drives in from off-screen ── */
 function spFCVehicle(ck){
   var sc=G.sc;if(!sc)return;
   var vn=VM[ck];if(!vn)return;
-  var vk='v-'+vn;
-  var hasAnim=sc.textures.exists('va-'+vn)&&sc.anims.exists(vn+'-da');
-  if(!hasAnim&&!sc.textures.exists(vk))return;
-  /* Prevent duplicates */
-  if(vehSpr[ck])return;
-
-  var cfg=VEH_CFG[vn]||{sx:0.22,sy:0.18,by:0,ty:0};
-  var bottomY=LANE_BOTTOM_Y+cfg.by;
-  var topY=LANE_TOP_Y+cfg.ty;
-  var v;
-
-  if(hasAnim){
-    var staticTex=sc.textures.exists(vk)?sc.textures.get(vk).getSourceImage():null;
-    var animMul=staticTex?(staticTex.width/384*2):2;
-    v=sc.add.sprite(-100,bottomY,'va-'+vn).setScale(cfg.sx*animMul,cfg.sy*animMul).setDepth(D.vehicle);
-    v.play(vn+'-da');
-    v._animMul=animMul;
-    v._baseSX=cfg.sx*animMul;v._baseSY=cfg.sy*animMul;
-  }else{
-    v=sc.add.image(-100,bottomY,vk).setScale(cfg.sx,cfg.sy).setDepth(D.vehicle);
-    v._animMul=1;
-    v._baseSX=cfg.sx;v._baseSY=cfg.sy;
-  }
+  if(vehSpr[ck])return; /* already on the road */
+  var v=sc.add.image(-140,LANE_BOTTOM_Y,'v-'+vn).setOrigin(.5,1).setDepth(D.vehicle);
+  v._baseS=VEH_W[vn]/v.width;v._lane=1;v.setScale(v._baseS);
 
   /* Set up traffic properties — vehicle joins normal flow immediately */
   v._charKey=ck;v._dir=1;v._sp=55+Math.random()*40;v._baseSp=v._sp;
   v._stopTimer=8000+Math.random()*10000;v._stopped=false;v._stopDur=1000+Math.random()*1500;v._elapsed=0;
-  v._laneBottomY=bottomY;v._laneTopY=topY;
+  v._laneBottomY=LANE_BOTTOM_Y;v._laneTopY=LANE_TOP_Y;
   v.setFlipX(false);
   vehSpr[ck]=v;
-  /* Track in progress */
-  if(G.cp[ck])G.cp[ck].veh=true;
 
   /* Camera follows vehicle for 2.5 seconds, then returns to building */
   var buildingX=(SL[ck]||{x:600}).x;
@@ -2233,44 +1596,7 @@ function spFCVehicle(ck){
   });
 }
 
-function charIntro(ck,cb){
-  var sc=G.sc;
-  if(!sc||(!sc.textures.exists(ck+'-walk')&&!sc.textures.exists(ck+'-idle'))){if(cb)cb();return}
-  G.curChar=ck;
-  var useW=sc.textures.exists(ck+'-walk')&&sc.anims.exists(ck+'-wa');
-  G.camTarget.x=0;
-  var spr=sc.add.sprite(-50,WALKY,useW?(ck+'-walk'):(ck+'-idle')).setScale(.33).setOrigin(.5,1).setDepth(D.charIntro);
-  if(useW)spr.play(ck+'-wa');else if(sc.anims.exists(ck+'-ia'))spr.play(ck+'-ia');
-  G.introSpr=spr;G.patrolDir=1;G.entering=true;spr.setFlipX(false);
-  sc.tweens.add({targets:spr,x:200,duration:2500,ease:'Linear',onComplete:function(){G.entering=false;G.camTarget.x=spr.x;if(cb)cb()}});
-}
-function dismissIntro(cb){
-  var ck=G.curChar;
-  G.curChar=null;G.entering=false;
-  if(G.introSpr){
-    var spr=G.introSpr;
-    var p=ck?G.cp[ck]:null;
-    /* Check if walker already exists for this character */
-    var hasW=false;
-    if(ck){for(var wi=0;wi<walkers.length;wi++){if(walkers[wi].spr&&walkers[wi].spr._charKey===ck&&walkers[wi].spr.active){hasW=true;break}}}
-    if(hasW){
-      /* Walker already exists — just destroy intro sprite */
-      spr.destroy();
-    }else if(p&&p.bld&&SL[ck]){
-      /* Character has a building — place walker at it */
-      var sl=SL[ck];
-      spr.setDepth(D.walker);spr.x=sl.x;spr._charKey=ck;
-      walkers.push({spr:spr,sp:15+Math.random()*12,dir:1,mn:Math.max(sl.x-80,10),mx:Math.min(sl.x+80,WW-10)});
-    }else{
-      /* No building yet — remove sprite */
-      spr.destroy();
-    }
-    G.introSpr=null;
-  }
-  if(cb)setTimeout(cb,500);
-}
 
-/* ── DRAG & DROP (bands 2/3) ── */
 /* ══════════════════════════════════════════════════════════════════════════
    CONFETTI
    ══════════════════════════════════════════════════════════════════════════ */
@@ -2288,10 +1614,18 @@ function doConfetti(){
 /* ══════════════════════════════════════════════════════════════════════════
    FINISH
    ══════════════════════════════════════════════════════════════════════════ */
+/* Helpers found so far, kept between games for the Community Hero badge */
+function _helpersFound(ck){
+  try{
+    var f=JSON.parse(localStorage.getItem('ck_helpers_found')||'{}');
+    if(ck){f[ck]=1;localStorage.setItem('ck_helpers_found',JSON.stringify(f))}
+    return Object.keys(f).length;
+  }catch(e){return 0}
+}
 function finish(){
-  $('qOver').classList.remove('active');$('matchOver').classList.remove('active');hideCrab();$('hud').classList.remove('active');
+  hideCrab();$('hud').classList.remove('active');
   /* Score: correct out of total questions */
-  var totalQs=G.isFC?G.fcQuestions.length:Math.min(G.ans,10);
+  var totalQs=G.fcQuestions.length;
   var a=totalQs?Math.round(G.corr/totalQs*100):0;
   $('fSc').textContent='\u{1F3AF} '+G.corr+' out of '+totalQs+' correct'+(a>0?' ('+a+'%)':'');
   /* Title and emoji based on performance */
@@ -2308,8 +1642,9 @@ function finish(){
   var adj=['Amazing','Wonderful','Friendly','Happy','Sunny','Cozy','Busy','Peaceful'];
   var noun=['Town','Village','Neighbourhood','Community','Haven'];
   $('fTn').textContent=adj[Math.floor(Math.random()*adj.length)]+' '+noun[Math.floor(Math.random()*noun.length)];
-  if(_award('cb_first')){_toast('cb_first');G.newBadges.push('cb_first')}
-  if(a===100&&G.ans>=4&&_award('cb_perfect')){_toast('cb_perfect');G.newBadges.push('cb_perfect')}
+  [['cb_first',true],['cb_five',G.corr>=5],['cb_complete',a===100],['cb_perfect',a===100&&G.ans===G.corr],['cb_helpers',_helpersFound()>=CHARS.length]].forEach(function(b){
+    if(b[1]&&_award(b[0])){_toast(b[0]);G.newBadges.push(b[0])}
+  });
   _incPlays('helpers');
   _renderEndBadges();
   setTimeout(function(){showScr('finishScreen')},800);
