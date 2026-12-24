@@ -48,6 +48,7 @@ body{background:#a9e2dc}
 .pip.done{background:#46b888}.pip.done-warn{background:#ffc53d}
 .mastery-bar{width:auto;gap:14px;padding:5px 14px 5px 7px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press)}
 .mbar-spacer{display:none}
+.round-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 
 .target-card{display:flex;align-items:center;gap:16px;padding:8px 22px;border-radius:30px;background:var(--clay-yellow);box-shadow:var(--clay-press);text-align:left}
 .target-label{font-weight:700;font-size:15px}
@@ -87,7 +88,7 @@ body{background:#a9e2dc}
 .hint-toast{position:fixed;left:50%;bottom:22px;z-index:60;padding:12px 24px;border-radius:26px;background:var(--clay-yellow);box-shadow:var(--clay-lift);font:400 20px/1.25 var(--clay-display);text-align:center;transform:translate(-50%,120px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.3,.5,1),opacity .25s}
 .hint-toast.show{transform:translate(-50%,0);opacity:1}
 
-#resultOverlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;background:rgba(203,240,234,.95);overflow-y:auto;text-align:center}
+#resultOverlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px;background:rgba(203,240,234,.98);overflow-y:auto;text-align:center}
 #resultOverlay::before,#resultOverlay::after{content:"";flex:1 0 0}
 .result-emoji{font-size:clamp(76px,15vh,116px);line-height:1.1;animation:countPop .5s ease-out}
 .result-title{font:400 clamp(34px,8vw,54px)/1.05 var(--clay-display)}
@@ -157,10 +158,9 @@ body{background:#a9e2dc}
 <!-- ══ GAME SCREEN ══ -->
 <div class="screen hidden" id="gameScreen">
 
-  <!-- Progress dots -->
+  <!-- Progress dots and grade progress -->
+  <div class="round-bar">
   <div class="progress-pips" id="progressPips"></div>
-
-  <!-- Mastery status bar -->
   <div class="mastery-bar" id="masteryBar">
     <div class="mbar-grade" id="mbarGrade"></div>
     <div class="mbar-spacer"></div>
@@ -175,6 +175,8 @@ body{background:#a9e2dc}
       </div>
       <div class="mastery-label" id="masteryLabel"></div>
     </div>
+  </div>
+
   </div>
 
   <!-- Target -->
@@ -308,7 +310,18 @@ body{background:#a9e2dc}
 // EXPERIMENT DATA
 // ══════════════════════════════════════════════
 // Clay pictures in /assets/clay/kitchen/, by ingredient or result name. The emoji is used for any not listed.
-const PICS = {};
+const PICS = {
+  'Water':'water', 'Salt':'salt', 'Sugar':'sugar', 'Vinegar':'vinegar', 'Heat':'heat', 'Oil':'oil', 'Lemon':'lemon',
+  'Flour':'flour', 'Cold':'cold', 'Oxygen':'air', 'Nitrogen':'cloud', 'CO₂':'cloud', 'Methane':'air', 'Shake':'shake',
+  'PVA Glue':'glue', 'Dough':'dough', 'Wood':'wood', 'Soil':'soil', 'Copper':'copper', 'Base (NaOH)':'bleach',
+  'Borax':'powder', 'Ice':'ice', 'Butter':'butter', 'Red Cabbage':'cabbage', 'Cream':'cream', 'Baking Soda':'spoon',
+  'Zinc Nail':'nail', 'Iron':'nail', 'Yeast':'bread', 'Acid (HCl)':'lemon', 'Red':'paint-red', 'Yellow':'paint-yellow',
+  'Blue':'paint-blue', 'Green':'paint-green', 'White':'paint-white', 'Black':'paint-black', 'Orange':'paint-orange',
+  'Purple':'paint-purple', 'Slime':'slime', 'Rust':'rust', 'Crystal':'crystal', 'Fizzy Reaction':'fizz',
+  'Steam':'steam', 'Blue Flame':'flame', 'Fermentation':'ferment', 'Salty Water':'wave', 'Lemon Battery':'battery',
+  'Pink Indicator':'pink', 'Hot Water':'hotwater', 'Sunlight':'sun', 'Hydrogen':'hydrogen', 'Glucose':'glucose',
+  'Neutralisation':'neutral'
+};
 
 const EXPERIMENTS = {
   5: [
@@ -2013,9 +2026,9 @@ const PLAYS_KEY='crabcake_plays_v1';
 
 const BADGE_DEF={
   kl_first:     {game:'kitchenlab',em:'🧪',name:'First Experiment',desc:'Complete your first Kitchen Lab game'},
-  kl_sharp:     {game:'kitchenlab',em:'⭐',name:'Sharp Scientist',desc:'Score 6+ correct in one Kitchen Lab game'},
-  kl_perfect:   {game:'kitchenlab',em:'🏆',name:'Perfect Lab',desc:'Score 10/10 in Kitchen Lab'},
-  kl_chem:      {game:'kitchenlab',em:'⚗️',name:'Chemist',desc:'Complete the Ages 9–10 level'},
+  kl_sharp:     {game:'kitchenlab',em:'⭐',name:'Sharp Scientist',desc:'Get 6 experiments right in one game'},
+  kl_perfect:   {game:'kitchenlab',em:'🏆',name:'Perfect Lab',desc:'Get every experiment right in one game'},
+  kl_chem:      {game:'kitchenlab',em:'⚗️',name:'Chemist',desc:'Finish a game on Ages 8–10'},
   kl_noerror:   {game:'kitchenlab',em:'💎',name:'No Mistakes',desc:'Finish a Kitchen Lab game without losing a life'},
   kl_curious:   {game:'kitchenlab',em:'🔬',name:'Curious Mind',desc:'Play Kitchen Lab 3 times'},
   kl_juniorchef:{game:'kitchenlab',em:'🧑‍🍳',name:'Junior Chef',desc:'Play Kitchen Lab 5 times'},
@@ -2046,7 +2059,7 @@ function _sb(d){try{localStorage.setItem(BADGE_KEY,JSON.stringify(d))}catch{}}
 function _lp(){try{return JSON.parse(localStorage.getItem(PLAYS_KEY)||'{}')}catch{return{}}}
 function _sp(d){try{localStorage.setItem(PLAYS_KEY,JSON.stringify(d))}catch{}}
 function _award(id){const d=_lb();if(d[id])return false;d[id]=Date.now();_sb(d);return true}
-function _incPlays(game){const p=_lp();p[game]=(p[game]||0)+1;_sp(p)}
+function _incPlays(game){const p=_lp();p[game]=(p[game]||0)+1;p._total=(p._total||0)+1;_sp(p)}
 let _tq=[],_tb=false;
 function _toast(id){_tq.push(id);if(!_tb)_nxt();}
 function _nxt(){
@@ -2104,7 +2117,7 @@ function awardKitchenLabBadges(score,total,age,ne){
 </script>
 
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=9" defer></script>
+<script src="/crabcake-avatar.js?v=10" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var hudEl = document.getElementById('kl-avatar-hud');

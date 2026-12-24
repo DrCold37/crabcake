@@ -44,15 +44,19 @@
 
     #gameArea{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,16px);padding:82px 14px 18px;overflow-y:auto}
     #gameArea::before,#gameArea::after{content:"";flex:1 0 0}
-    .progress-dots{display:flex;gap:8px;padding:9px 16px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press)}
-    .dot{width:16px;height:16px;border-radius:50%;background:#e4dcec;transition:transform .2s}
+    .progress-dots{display:flex;gap:7px;padding:9px 13px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press)}
+    .dot{width:15px;height:15px;border-radius:50%;background:#e4dcec;transition:transform .2s}
     .dot.current{background:var(--clay-lilac);transform:scale(1.3)}
     .dot.done{background:#46b888}.dot.done-warn{background:#ffc53d}.dot.done-bad{background:var(--clay-coral)}
     .mastery-bar{width:auto;gap:14px;padding:5px 14px 5px 7px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press)}
     .mbar-spacer{display:none}
+    .round-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+    .stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,34px)}
 
     .character-wrap{position:relative}
     .character{display:block;width:auto;height:clamp(110px,24vh,230px);transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(30,60,30,.25))}
+    /* no picture to spell: a smaller lion leaves room for all the word tiles */
+    .stage:has(.spell-image-wrap[style*="none"]) .character{height:clamp(84px,15vh,170px)}
     .character.dance{animation:dance .9s ease-in-out 2}
     @keyframes dance{25%{transform:translateY(-22px) rotate(-7deg)}50%{transform:scale(1.08,.92)}75%{transform:translateY(-22px) rotate(7deg)}}
     .character.ouch{animation:cc-shake .45s ease-out}
@@ -146,10 +150,9 @@
 
   <!-- GAME AREA -->
   <div id="gameArea" class="hidden">
-    <!-- Progress dots -->
+    <!-- Progress dots and grade progress -->
+    <div class="round-bar">
     <div class="progress-dots" id="progressDots"></div>
-
-    <!-- Mastery status bar -->
     <div class="mastery-bar" id="masteryBar">
       <div class="mbar-grade" id="mbarGrade"></div>
       <div class="mbar-spacer"></div>
@@ -166,15 +169,19 @@
       </div>
     </div>
 
-    <!-- Character -->
+    </div>
+
+    <!-- Character, with the picture to spell beside it -->
+    <div class="stage">
     <div class="character-wrap">
       <div class="speech-bubble" id="speechBubble">Amazing! 🎉</div>
       <img class="character" id="character" src="/assets/clay/jungle/lion.webp" alt="">
     </div>
 
-    <!-- Image hint (for letter-spelling mode) -->
     <div class="spell-image-wrap" id="spellImageWrap" style="display:none">
       <img class="spell-image" id="spellImage" src="" alt="" />
+    </div>
+
     </div>
 
     <!-- Build zone -->
@@ -692,7 +699,7 @@ const GRADE_META = {
 
     // ── FETCH AND BUILD GRADE-TIERED POOLS ─────────────────────────────────
     try {
-      const resp = await fetch('/data/jungle-words-questions.json?v=2');
+      const resp = await fetch('/data/jungle-words-questions.json?v=3');
       if (!resp.ok) throw new Error('fetch failed');
       const text = await resp.text();
       const clean = text.replace(/\/\/[^\n]*/g, '');
@@ -931,7 +938,7 @@ function loadSentence() {
   // ── Hint text ──
   const hintArea = document.getElementById('hintArea');
   if (_isLetterMode) {
-    hintArea.textContent = s.hint || 'Spell the word!';
+    hintArea.textContent = /^spell the word!?$/i.test(s.hint || '') ? '' : s.hint;
   } else {
     hintArea.textContent = s.hint;
   }
@@ -1375,7 +1382,7 @@ function awardJungleWordsBadges(sc, lv) {
 
 </script>
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=9" defer></script>
+<script src="/crabcake-avatar.js?v=10" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('jw-avatar-hud');

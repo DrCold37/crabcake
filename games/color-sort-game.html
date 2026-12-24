@@ -75,7 +75,7 @@
   .btn-primary:active,.btn-ghost:active{translate:0 3px;scale:.97}
   .btn-ghost:disabled{opacity:.5;cursor:default}
 
-  .overlay{display:none;inset:0;flex-direction:column;align-items:center;gap:14px;padding:22px 16px;background:rgba(255,226,212,.95);overflow-y:auto;text-align:center}
+  .overlay{display:none;inset:0;flex-direction:column;align-items:center;gap:14px;padding:22px 16px;background:rgba(255,226,212,.98);overflow-y:auto;text-align:center}
   .overlay::before,.overlay::after{content:"";flex:1 0 0}
   .overlay.show{display:flex}
   .overlay-emoji{font-size:76px;line-height:1.1;animation:countPop .5s ease-out}
@@ -569,7 +569,7 @@ function showLevelComplete() {
 
   document.getElementById('level-emoji').textContent = emoji || '🧪';
   document.getElementById('level-title').textContent = `Level ${currentLevel + 1} done!`;
-  document.getElementById('level-sub').textContent   = `${moves} moves · ${numColors} colours · ${label}`;
+  document.getElementById('level-sub').textContent   = `${moves} ${moves === 1 ? 'move' : 'moves'} · ${numColors} colours · ${label}`;
 
   ['star1','star2','star3'].forEach((id, i) => {
     const el = document.getElementById(id);
@@ -910,7 +910,7 @@ function claimFeedbackBadge(type) {
     }
   </script>
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=9" defer></script>
+<script src="/crabcake-avatar.js?v=10" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('ts-avatar-hud');

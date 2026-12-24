@@ -29,7 +29,7 @@
         {
           "id": "jk_sp001",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/cat.webp",
+          "image": "/assets/clay/words/cat.webp",
           "tiles": [
             "T",
             "C",
@@ -44,7 +44,7 @@
         {
           "id": "jk_sp002",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/dog.webp",
+          "image": "/assets/clay/words/dog.webp",
           "tiles": [
             "O",
             "D",
@@ -59,7 +59,7 @@
         {
           "id": "jk_sp003",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/sun.webp",
+          "image": "/assets/clay/words/sun.webp",
           "tiles": [
             "N",
             "S",
@@ -74,7 +74,7 @@
         {
           "id": "jk_sp004",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/hat.webp",
+          "image": "/assets/clay/words/hat.webp",
           "tiles": [
             "A",
             "H",
@@ -89,7 +89,7 @@
         {
           "id": "jk_sp005",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/cup.webp",
+          "image": "/assets/clay/words/cup.webp",
           "tiles": [
             "U",
             "C",
@@ -104,7 +104,7 @@
         {
           "id": "jk_sp006",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/bus.webp",
+          "image": "/assets/clay/words/bus.webp",
           "tiles": [
             "S",
             "B",
@@ -119,7 +119,7 @@
         {
           "id": "jk_sp007",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/pig.webp",
+          "image": "/assets/clay/words/pig.webp",
           "tiles": [
             "G",
             "P",
@@ -134,7 +134,7 @@
         {
           "id": "jk_sp008",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/bed.webp",
+          "image": "/assets/clay/words/bed.webp",
           "tiles": [
             "E",
             "B",
@@ -149,7 +149,7 @@
         {
           "id": "jk_sp009",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/box.webp",
+          "image": "/assets/clay/words/box.webp",
           "tiles": [
             "X",
             "B",
@@ -164,7 +164,7 @@
         {
           "id": "jk_sp010",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/map.webp",
+          "image": "/assets/clay/words/map.webp",
           "tiles": [
             "P",
             "M",
@@ -179,7 +179,7 @@
         {
           "id": "jk_sp011",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/bat.webp",
+          "image": "/assets/clay/words/bat.webp",
           "tiles": [
             "A",
             "T",
@@ -194,7 +194,7 @@
         {
           "id": "jk_sp012",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/hen.webp",
+          "image": "/assets/clay/words/hen.webp",
           "tiles": [
             "N",
             "H",
@@ -209,7 +209,7 @@
         {
           "id": "jk_sp013",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/fox.webp",
+          "image": "/assets/clay/words/fox.webp",
           "tiles": [
             "O",
             "X",
@@ -224,7 +224,7 @@
         {
           "id": "jk_sp014",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/rug.webp",
+          "image": "/assets/clay/words/rug.webp",
           "tiles": [
             "G",
             "R",
@@ -239,7 +239,7 @@
         {
           "id": "jk_sp015",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/jam.webp",
+          "image": "/assets/clay/words/jam.webp",
           "tiles": [
             "M",
             "J",
@@ -254,7 +254,7 @@
         {
           "id": "jk_sp016",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/net.webp",
+          "image": "/assets/clay/words/net.webp",
           "tiles": [
             "T",
             "N",
@@ -269,7 +269,7 @@
         {
           "id": "jk_sp017",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/van.webp",
+          "image": "/assets/clay/words/van.webp",
           "tiles": [
             "N",
             "V",
@@ -284,7 +284,7 @@
         {
           "id": "jk_sp018",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/log.webp",
+          "image": "/assets/clay/words/log.webp",
           "tiles": [
             "G",
             "L",
@@ -299,7 +299,7 @@
         {
           "id": "jk_sp019",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/mop.webp",
+          "image": "/assets/clay/words/mop.webp",
           "tiles": [
             "P",
             "M",
@@ -314,7 +314,7 @@
         {
           "id": "jk_sp020",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/pan.webp",
+          "image": "/assets/clay/words/pan.webp",
           "tiles": [
             "N",
             "P",
@@ -341,7 +341,7 @@
         {
           "id": "sk_sp001",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/fish.webp",
+          "image": "/assets/clay/words/fish.webp",
           "tiles": [
             "S",
             "F",
@@ -358,7 +358,7 @@
         {
           "id": "sk_sp002",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/duck.webp",
+          "image": "/assets/clay/words/duck.webp",
           "tiles": [
             "C",
             "D",
@@ -375,7 +375,7 @@
         {
           "id": "sk_sp003",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/frog.webp",
+          "image": "/assets/clay/words/frog.webp",
           "tiles": [
             "O",
             "F",
@@ -392,7 +392,7 @@
         {
           "id": "sk_sp004",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/tree.webp",
+          "image": "/assets/clay/words/tree.webp",
           "tiles": [
             "E",
             "T",
@@ -409,7 +409,7 @@
         {
           "id": "sk_sp005",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/cake.webp",
+          "image": "/assets/clay/words/cake.webp",
           "tiles": [
             "K",
             "C",
@@ -426,7 +426,7 @@
         {
           "id": "sk_sp006",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/star.webp",
+          "image": "/assets/clay/words/star.webp",
           "tiles": [
             "T",
             "S",
@@ -443,7 +443,7 @@
         {
           "id": "sk_sp007",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/bear.webp",
+          "image": "/assets/clay/words/bear.webp",
           "tiles": [
             "A",
             "B",
@@ -460,7 +460,7 @@
         {
           "id": "sk_sp008",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/moon.webp",
+          "image": "/assets/clay/words/moon.webp",
           "tiles": [
             "O",
             "M",
@@ -477,7 +477,7 @@
         {
           "id": "sk_sp009",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/book.webp",
+          "image": "/assets/clay/words/book.webp",
           "tiles": [
             "O",
             "B",
@@ -494,7 +494,7 @@
         {
           "id": "sk_sp010",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/drum.webp",
+          "image": "/assets/clay/words/drum.webp",
           "tiles": [
             "U",
             "D",
@@ -511,7 +511,7 @@
         {
           "id": "sk_sp011",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/lamp.webp",
+          "image": "/assets/clay/words/lamp.webp",
           "tiles": [
             "M",
             "L",
@@ -528,7 +528,7 @@
         {
           "id": "sk_sp012",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/nest.webp",
+          "image": "/assets/clay/words/nest.webp",
           "tiles": [
             "S",
             "N",
@@ -545,7 +545,7 @@
         {
           "id": "sk_sp013",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/ship.webp",
+          "image": "/assets/clay/words/ship.webp",
           "tiles": [
             "H",
             "S",
@@ -562,7 +562,7 @@
         {
           "id": "sk_sp014",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/ring.webp",
+          "image": "/assets/clay/words/ring.webp",
           "tiles": [
             "N",
             "R",
@@ -579,7 +579,7 @@
         {
           "id": "sk_sp015",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/wolf.webp",
+          "image": "/assets/clay/words/wolf.webp",
           "tiles": [
             "L",
             "W",
@@ -596,7 +596,7 @@
         {
           "id": "sk_sp016",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/kite.webp",
+          "image": "/assets/clay/words/kite.webp",
           "tiles": [
             "T",
             "K",
@@ -613,7 +613,7 @@
         {
           "id": "sk_sp017",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/leaf.webp",
+          "image": "/assets/clay/words/leaf.webp",
           "tiles": [
             "A",
             "L",
@@ -630,7 +630,7 @@
         {
           "id": "sk_sp018",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/corn.webp",
+          "image": "/assets/clay/words/corn.webp",
           "tiles": [
             "R",
             "C",
@@ -647,7 +647,7 @@
         {
           "id": "sk_sp019",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/bell.webp",
+          "image": "/assets/clay/words/bell.webp",
           "tiles": [
             "L",
             "B",
@@ -664,7 +664,7 @@
         {
           "id": "sk_sp020",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/sock.webp",
+          "image": "/assets/clay/words/sock.webp",
           "tiles": [
             "C",
             "S",
