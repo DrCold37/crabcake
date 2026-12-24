@@ -1,0 +1,651 @@
+{
+ "places": [
+  {
+   "id": "BC",
+   "name": "British Columbia",
+   "hello": "Welcome to British Columbia! There are mountains on one side and an ocean on the other!",
+   "story": "Queen Victoria chose the name British Columbia in 1858.",
+   "capital": "Victoria is on Vancouver Island. You need a boat or a plane to get there!",
+   "symbol": {
+    "q": "Which animal is a symbol of British Columbia?",
+    "options": [
+     "spiritbear",
+     "bighorn",
+     "bison"
+    ],
+    "why": "The spirit bear is a rare black bear with white fur! It lives in the rainforest on the coast."
+   },
+   "land": {
+    "q": "Which ocean does British Columbia touch?",
+    "options": [
+     "The Pacific Ocean",
+     "The Atlantic Ocean",
+     "The Indian Ocean"
+    ],
+    "why": "The Pacific is the biggest ocean on Earth. Salmon swim in from it to lay their eggs in the rivers here."
+   },
+   "known": {
+    "q": "What grows very tall in the rainforest here?",
+    "options": [
+     "Red cedar trees",
+     "Palm trees",
+     "Giant sunflowers"
+    ],
+    "why": "Red cedars can grow as tall as a 20-storey building. First Nations on the coast use cedar for canoes, baskets and hats."
+   },
+   "souvenir": {
+    "id": "cedar",
+    "text": "a little red cedar tree"
+   },
+   "clues": [
+    "I have rainforests and snowy mountains.",
+    "My beaches are on the Pacific Ocean.",
+    "My capital city is Victoria."
+   ]
+  },
+  {
+   "id": "AB",
+   "name": "Alberta",
+   "hello": "Welcome to Alberta! Wow, look at those Rocky Mountains!",
+   "story": "Alberta is named after Princess Louise Caroline Alberta, a daughter of Queen Victoria.",
+   "capital": "A huge river valley runs through Edmonton. It holds the longest stretch of city parks in Canada.",
+   "symbol": {
+    "q": "Which animal is a symbol of Alberta?",
+    "options": [
+     "bighorn",
+     "spiritbear",
+     "bison"
+    ],
+    "why": "Bighorn sheep are great climbers. The males crash their big horns together to see who is stronger."
+   },
+   "land": {
+    "q": "Which mountains can you see in Alberta?",
+    "options": [
+     "The Rocky Mountains",
+     "The Appalachian Mountains",
+     "The Laurentian Mountains"
+    ],
+    "why": "Banff, in the Rockies, was Canada’s very first national park. It began in 1885."
+   },
+   "known": {
+    "q": "What do scientists dig up in Alberta’s Badlands?",
+    "options": [
+     "Dinosaur bones",
+     "Pirate gold",
+     "Sunken ships"
+    ],
+    "why": "About 35 kinds of dinosaurs once lived in the place we now call Dinosaur Provincial Park."
+   },
+   "souvenir": {
+    "id": "dinosaur",
+    "text": "a tiny toy dinosaur"
+   },
+   "clues": [
+    "Scientists dig up lots of dinosaur bones here.",
+    "The town of Banff is in my Rocky Mountains.",
+    "My capital city is Edmonton."
+   ]
+  },
+  {
+   "id": "SK",
+   "name": "Saskatchewan",
+   "hello": "Welcome to Saskatchewan! The sky here looks as big as the sea!",
+   "story": "Saskatchewan’s name comes from the Cree name for a river. It means swift-flowing river.",
+   "capital": "Regina means queen in Latin. The city was named for Queen Victoria.",
+   "symbol": {
+    "q": "Which bird is a symbol of Saskatchewan?",
+    "options": [
+     "grouse",
+     "puffin",
+     "osprey"
+    ],
+    "why": "In spring, male sharp-tailed grouse stamp their feet and dance to impress the females!"
+   },
+   "land": {
+    "q": "What is the land like in southern Saskatchewan?",
+    "options": [
+     "Wide, open prairie",
+     "High, snowy mountains",
+     "Icy islands"
+    ],
+    "why": "The prairies are part of the Interior Plains. You can see very far, because there are few hills or trees."
+   },
+   "known": {
+    "q": "Which crop does Saskatchewan grow more of than any other province?",
+    "options": [
+     "Wheat",
+     "Bananas",
+     "Rice"
+    ],
+    "why": "Wheat is ground into flour. Then it can turn into bread, noodles or cookies!"
+   },
+   "souvenir": {
+    "id": "wheat",
+    "text": "a bundle of golden wheat"
+   },
+   "clues": [
+    "My borders look like four long lines.",
+    "My farmers grow more wheat than any other province.",
+    "My capital city is Regina."
+   ]
+  },
+  {
+   "id": "MB",
+   "name": "Manitoba",
+   "hello": "Welcome to Manitoba! We’re near the middle of Canada now!",
+   "story": "Manitoba’s name may come from Cree words about a narrow part of Lake Manitoba. They mean the strait of the Great Spirit.",
+   "capital": "Winnipeg’s name comes from Cree words for muddy water.",
+   "symbol": {
+    "q": "Which animal is a symbol of Manitoba?",
+    "options": [
+     "bison",
+     "bighorn",
+     "spiritbear"
+    ],
+    "why": "The bison is the heaviest land animal in North America. A big male can weigh as much as a small car!"
+   },
+   "land": {
+    "q": "Which giant lake is in Manitoba?",
+    "options": [
+     "Lake Winnipeg",
+     "Lake Ontario",
+     "Lake Superior"
+    ],
+    "why": "Lake Winnipeg covers more space than Lake Ontario does!"
+   },
+   "known": {
+    "q": "Which animals gather near the town of Churchill every fall?",
+    "options": [
+     "Polar bears",
+     "Penguins",
+     "Kangaroos"
+    ],
+    "why": "The polar bears are waiting for Hudson Bay to freeze. Then they walk out on the ice to hunt seals."
+   },
+   "souvenir": {
+    "id": "polarbear",
+    "text": "a cuddly toy polar bear"
+   },
+   "clues": [
+    "Polar bears visit my town of Churchill.",
+    "I have a giant lake called Lake Winnipeg.",
+    "My capital city is Winnipeg."
+   ]
+  },
+  {
+   "id": "ON",
+   "name": "Ontario",
+   "hello": "Welcome to Ontario! More people live here than in any other province!",
+   "story": "Ontario’s name comes from an Iroquoian word that means sparkling water.",
+   "capital": "Toronto is Canada’s biggest city. But the capital of the whole country is Ottawa. That’s in Ontario too!",
+   "symbol": {
+    "q": "Which bird is a symbol of Ontario?",
+    "options": [
+     "loon",
+     "puffin",
+     "raven"
+    ],
+    "why": "Baby loons ride on their parents’ backs to rest and stay warm."
+   },
+   "land": {
+    "q": "How many of the five Great Lakes touch Ontario?",
+    "options": [
+     "Four",
+     "Two",
+     "None"
+    ],
+    "why": "Lakes Superior, Huron, Erie and Ontario all touch it. Only Lake Michigan does not."
+   },
+   "known": {
+    "q": "Which famous waterfall is in Ontario?",
+    "options": [
+     "Niagara Falls",
+     "Angel Falls",
+     "Victoria Falls"
+    ],
+    "why": "Water from four of the Great Lakes flows over Niagara Falls. It helps make electricity too!"
+   },
+   "souvenir": {
+    "id": "raincoat",
+    "text": "a yellow raincoat from Niagara Falls"
+   },
+   "clues": [
+    "Canada’s capital, Ottawa, is here.",
+    "I touch four of the five Great Lakes.",
+    "My capital city is Toronto."
+   ]
+  },
+  {
+   "id": "QC",
+   "name": "Quebec",
+   "hello": "Bonjour! Welcome to Quebec! This is the biggest province of all!",
+   "story": "Quebec’s name comes from an Algonquin word for the place where the river gets narrow.",
+   "capital": "The old part of Québec City still has stone walls around it. You can walk along the top!",
+   "symbol": {
+    "q": "Which bird is a symbol of Quebec?",
+    "options": [
+     "snowyowl",
+     "bluejay",
+     "osprey"
+    ],
+    "why": "Most owls hunt at night. Snowy owls hunt in the daytime too!"
+   },
+   "land": {
+    "q": "Which big river flows past Québec City?",
+    "options": [
+     "The St. Lawrence River",
+     "The Fraser River",
+     "The Mackenzie River"
+    ],
+    "why": "The St. Lawrence carries water from the Great Lakes all the way to the Atlantic Ocean."
+   },
+   "known": {
+    "q": "Quebec makes most of the world’s supply of what sweet treat?",
+    "options": [
+     "Maple syrup",
+     "Chocolate",
+     "Bubble gum"
+    ],
+    "why": "It takes about 40 litres of maple sap to make just one litre of syrup!"
+   },
+   "souvenir": {
+    "id": "syrup",
+    "text": "a jar of maple syrup"
+   },
+   "clues": [
+    "Most of the world’s maple syrup comes from here.",
+    "French is my official language.",
+    "My capital has almost the same name as me!"
+   ]
+  },
+  {
+   "id": "NB",
+   "name": "New Brunswick",
+   "hello": "Welcome to New Brunswick! Watch your toes, the tide is coming in!",
+   "story": "New Brunswick was named for King George the Third. He was also the Duke of Brunswick.",
+   "capital": "Fredericton sits beside a long river. The Wolastoqey people call it Wolastoq, the beautiful river.",
+   "symbol": {
+    "q": "Which bird is a symbol of New Brunswick?",
+    "options": [
+     "chickadee",
+     "raven",
+     "snowyowl"
+    ],
+    "why": "Chickadees hide seeds in hundreds of places. They remember where to find them later!"
+   },
+   "land": {
+    "q": "What is special about the Bay of Fundy?",
+    "options": [
+     "It has the highest tides in the world",
+     "It never has any waves",
+     "It is full of warm coral reefs"
+    ],
+    "why": "At Hopewell Rocks, you can walk on the sea floor. A few hours later, it is deep under water!"
+   },
+   "known": {
+    "q": "What are New Brunswick’s two official languages?",
+    "options": [
+     "English and French",
+     "English and Spanish",
+     "French and German"
+    ],
+    "why": "New Brunswick is the only province with both English and French as official languages."
+   },
+   "souvenir": {
+    "id": "bridge",
+    "text": "a little covered bridge. The longest one in the world is here, in Hartland"
+   },
+   "clues": [
+    "I have two official languages, English and French.",
+    "The highest tides in the world are in my Bay of Fundy.",
+    "My capital city is Fredericton."
+   ]
+  },
+  {
+   "id": "NS",
+   "name": "Nova Scotia",
+   "hello": "Welcome to Nova Scotia! Mmm, smell that salty air!",
+   "story": "Nova Scotia means New Scotland in Latin. The Mi’kmaq have lived here for thousands of years. They call their homeland Mi’kma’ki.",
+   "capital": "Halifax has one of the largest natural harbours in the world. Giant ships can sail right in!",
+   "symbol": {
+    "q": "Which bird is a symbol of Nova Scotia?",
+    "options": [
+     "osprey",
+     "grouse",
+     "bluejay"
+    ],
+    "why": "An osprey dives feet first into the water to catch a fish."
+   },
+   "land": {
+    "q": "What goes almost all the way around Nova Scotia?",
+    "options": [
+     "The sea",
+     "Mountains",
+     "A desert"
+    ],
+    "why": "Only a narrow strip of land joins Nova Scotia to New Brunswick. The rest is surrounded by the sea."
+   },
+   "known": {
+    "q": "Which seafood is Nova Scotia famous for?",
+    "options": [
+     "Lobster",
+     "Piranha",
+     "Jellyfish"
+    ],
+    "why": "Lobsters in the sea are mostly greenish brown. They turn bright red when they are cooked."
+   },
+   "souvenir": {
+    "id": "lighthouse",
+    "text": "a tiny lighthouse. Nova Scotia has more of them than any other province"
+   },
+   "clues": [
+    "I have more lighthouses than any other province.",
+    "My name means New Scotland.",
+    "My capital city is Halifax."
+   ]
+  },
+  {
+   "id": "PE",
+   "name": "Prince Edward Island",
+   "hello": "Welcome to Prince Edward Island! It’s small, just like a crab!",
+   "story": "The Mi’kmaq call this island Epekwitk. It means something lying on the water.",
+   "capital": "In 1864, leaders met in Charlottetown to talk about making one new country. Three years later, Canada began.",
+   "symbol": {
+    "q": "Which bird is a symbol of Prince Edward Island?",
+    "options": [
+     "bluejay",
+     "loon",
+     "gyrfalcon"
+    ],
+    "why": "Blue jays are copycats! They can sound just like a hawk."
+   },
+   "land": {
+    "q": "What colour is the soil on Prince Edward Island?",
+    "options": [
+     "Red",
+     "Blue",
+     "White"
+    ],
+    "why": "The soil has iron in it. The iron rusts and turns red, just like an old nail."
+   },
+   "known": {
+    "q": "Which vegetable grows in fields all over the Island?",
+    "options": [
+     "Potatoes",
+     "Pumpkins",
+     "Broccoli"
+    ],
+    "why": "The Island is the smallest province. But only Alberta and Manitoba grow more potatoes!"
+   },
+   "souvenir": {
+    "id": "bucket",
+    "text": "a bucket of red sand"
+   },
+   "clues": [
+    "I’m the smallest province.",
+    "My soil is red, and I grow lots of potatoes.",
+    "My capital city is Charlottetown."
+   ]
+  },
+  {
+   "id": "NL",
+   "name": "Newfoundland and Labrador",
+   "hello": "Welcome to Newfoundland and Labrador! One part is an island, and the other part is not!",
+   "story": "In 1497, John Cabot sailed here from England. King Henry the Seventh called it the New Found Land.",
+   "capital": "St. John’s is close to Cape Spear. That is the farthest east you can stand in Canada!",
+   "symbol": {
+    "q": "Which bird is a symbol of Newfoundland and Labrador?",
+    "options": [
+     "puffin",
+     "loon",
+     "gyrfalcon"
+    ],
+    "why": "Puffins flap their wings under water. They look like they are flying through the sea!"
+   },
+   "land": {
+    "q": "What floats past the coast here every spring?",
+    "options": [
+     "Icebergs",
+     "Palm trees",
+     "Hot air balloons"
+    ],
+    "why": "You only see the tip of an iceberg. Almost all of it is hidden under the water."
+   },
+   "known": {
+    "q": "Who built houses at L’Anse aux Meadows about 1,000 years ago?",
+    "options": [
+     "Vikings",
+     "Romans",
+     "Pirates"
+    ],
+    "why": "The Vikings sailed here from Greenland. Indigenous peoples had already lived here for thousands of years."
+   },
+   "souvenir": {
+    "id": "houses",
+    "text": "some jellybean houses, like the bright ones in St. John’s"
+   },
+   "clues": [
+    "Vikings built houses here about 1,000 years ago.",
+    "Part of me is a big island in the Atlantic Ocean.",
+    "My capital city is St. John’s."
+   ]
+  },
+  {
+   "id": "YT",
+   "name": "Yukon",
+   "hello": "Welcome to Yukon! Look up! The mountains here are giants!",
+   "story": "Yukon’s name comes from a First Nations word for great river.",
+   "capital": "Whitehorse was named for river rapids. The white foam looked like the manes of white horses!",
+   "symbol": {
+    "q": "Which bird is a symbol of Yukon?",
+    "options": [
+     "raven",
+     "chickadee",
+     "bluejay"
+    ],
+    "why": "Ravens are very clever. They solve puzzles, and they do rolls and somersaults in the air!"
+   },
+   "land": {
+    "q": "Which Canadian record does Yukon hold?",
+    "options": [
+     "The highest mountain",
+     "The biggest city",
+     "The longest beach"
+    ],
+    "why": "Mount Logan is 5,959 metres high. That is taller than ten CN Towers on top of each other!"
+   },
+   "known": {
+    "q": "Why did thousands of people rush to Dawson City in 1898?",
+    "options": [
+     "To look for gold",
+     "To see the ocean",
+     "To race cars"
+    ],
+    "why": "It was called the Klondike Gold Rush. First Nations people already lived there, and they still do today."
+   },
+   "souvenir": {
+    "id": "goldpan",
+    "text": "a pan with a speck of gold"
+   },
+   "clues": [
+    "People rushed here to look for gold.",
+    "Canada’s highest mountain, Mount Logan, is here.",
+    "My capital city is Whitehorse."
+   ]
+  },
+  {
+   "id": "NT",
+   "name": "Northwest Territories",
+   "the": "the Northwest Territories",
+   "hello": "Welcome to the Northwest Territories! Keep your eyes on the night sky!",
+   "story": "The Northwest Territories have 11 official languages. Nine of them are Indigenous languages.",
+   "capital": "Yellowknife is on the shore of Great Slave Lake. It is the deepest lake in North America!",
+   "symbol": {
+    "q": "Which bird is a symbol of the Northwest Territories?",
+    "options": [
+     "gyrfalcon",
+     "bluejay",
+     "osprey"
+    ],
+    "why": "The gyrfalcon is the largest falcon in the world."
+   },
+   "land": {
+    "q": "Canada’s longest river system is here. What is it called?",
+    "options": [
+     "The Mackenzie River",
+     "The Red River",
+     "The Ottawa River"
+    ],
+    "why": "The Mackenzie flows north to the Arctic Ocean. The Dene call it Dehcho, which means big river."
+   },
+   "known": {
+    "q": "What might you see glowing in the sky here on a dark night?",
+    "options": [
+     "The northern lights",
+     "A rainbow",
+     "Fireflies"
+    ],
+    "why": "Tiny bits from the Sun crash into the air high above Earth. That makes the sky glow!"
+   },
+   "souvenir": {
+    "id": "diamond",
+    "text": "a sparkly diamond. They have been mined here"
+   },
+   "clues": [
+    "The Mackenzie River flows through me to the Arctic Ocean.",
+    "I have 11 official languages.",
+    "My capital city is Yellowknife."
+   ]
+  },
+  {
+   "id": "NU",
+   "name": "Nunavut",
+   "hello": "Welcome to Nunavut! This is the biggest place on our whole trip!",
+   "story": "Nunavut means our land in Inuktitut, the language of the Inuit. It became a territory in 1999.",
+   "capital": "Iqaluit means place of many fish in Inuktitut.",
+   "symbol": {
+    "q": "Which bird is a symbol of Nunavut?",
+    "options": [
+     "ptarmigan",
+     "puffin",
+     "loon"
+    ],
+    "why": "A rock ptarmigan is white in winter and brown in summer. That makes it hard to spot!"
+   },
+   "land": {
+    "q": "What is most of Nunavut’s land like?",
+    "options": [
+     "Tundra with no trees",
+     "Thick jungle",
+     "Fields of corn"
+    ],
+    "why": "It is too cold for tall trees here. But in the short summer, tiny flowers cover the ground!"
+   },
+   "known": {
+    "q": "How do people travel from one town to another in Nunavut?",
+    "options": [
+     "By plane, boat or snowmobile",
+     "By subway",
+     "On a big highway"
+    ],
+    "why": "No roads join Nunavut’s towns to each other. So people fly, or go by boat or snowmobile."
+   },
+   "souvenir": {
+    "id": "narwhal",
+    "text": "a toy narwhal. Its tusk is really a long tooth"
+   },
+   "clues": [
+    "No roads join my towns together.",
+    "I’m the biggest of all, and I have lots of Arctic islands.",
+    "My capital city is Iqaluit."
+   ]
+  }
+ ],
+ "symbols": {
+  "spiritbear": "Spirit bear",
+  "bighorn": "Bighorn sheep",
+  "bison": "Bison",
+  "grouse": "Sharp-tailed grouse",
+  "loon": "Common loon",
+  "snowyowl": "Snowy owl",
+  "chickadee": "Chickadee",
+  "osprey": "Osprey",
+  "bluejay": "Blue jay",
+  "puffin": "Puffin",
+  "raven": "Raven",
+  "gyrfalcon": "Gyrfalcon",
+  "ptarmigan": "Rock ptarmigan"
+ },
+ "regions": [
+  {
+   "id": "cordillera",
+   "name": "Western Cordillera",
+   "find": "Find the Western Cordillera. It has rows of tall mountains along the west coast.",
+   "clue": "Skiers zoom down my slopes, and rivers rush through my deep valleys. Which region am I?",
+   "fact": "Cordillera is a word for a big group of mountain ranges. The Rocky Mountains are just one of them!"
+  },
+  {
+   "id": "plains",
+   "name": "Interior Plains",
+   "find": "Find the Interior Plains. This wide, flat land is just east of the tall mountains.",
+   "clue": "Farmers grow wheat and canola on me, and ranchers raise cattle. Which region am I?",
+   "fact": "The plains go all the way from the United States to the Arctic. The south is grassland, and the north is forest and tundra."
+  },
+  {
+   "id": "shield",
+   "name": "Canadian Shield",
+   "find": "Find the Canadian Shield. It’s the biggest region, and it wraps around Hudson Bay.",
+   "clue": "Miners dig for nickel and gold in my very old, hard rock. Which region am I?",
+   "fact": "Some rock in the Canadian Shield is about four billion years old. It is some of the oldest rock on Earth!"
+  },
+  {
+   "id": "hudson",
+   "name": "Hudson Bay Lowlands",
+   "find": "Find the Hudson Bay Lowlands. This flat, soggy land is along the south shore of Hudson Bay.",
+   "clue": "I’m wet and boggy. Polar bears and millions of birds visit me, but few people live here. Which region am I?",
+   "fact": "The Hudson Bay Lowlands are one of the largest wetlands in the world."
+  },
+  {
+   "id": "lowlands",
+   "name": "St. Lawrence Lowlands",
+   "find": "Find the Great Lakes and St. Lawrence Lowlands. It’s the smallest region, but it has the most people.",
+   "clue": "I’m small, but I’m packed with big cities, factories and farms. Which region am I?",
+   "fact": "More than half of all Canadians live in this small region. Toronto and Montréal are both here!"
+  },
+  {
+   "id": "appalachian",
+   "name": "Appalachian Region",
+   "find": "Find the Appalachian Region. It has old, rounded mountains near the Atlantic Ocean.",
+   "clue": "Fishing boats sail from my small harbours, below hills covered in trees. Which region am I?",
+   "fact": "These mountains were once much taller. Wind, water and ice wore them down over millions of years."
+  },
+  {
+   "id": "arctic",
+   "name": "Arctic Lands",
+   "find": "Find the Arctic Lands. These islands are as far north as you can go in Canada.",
+   "clue": "No trees grow on me, and my ground stays frozen all year. Which region am I?",
+   "fact": "In the middle of summer, the Sun never sets in the far north. In the middle of winter, it does not rise!"
+  }
+ ],
+ "talk": {
+  "passport": "Here’s your passport! Every place you explore gives you a stamp.",
+  "pickPuzzle": "Which part of Canada do you want to build?",
+  "pick": "Where should we fly next? Tap a place on the map!",
+  "first": "Pack your bag! We’re flying all over Canada. Tap a place on the map to start!",
+  "all": "You’ve been everywhere in Canada! Visit any place again, or try a map game.",
+  "capital": "Now find the capital city. Tap a star!",
+  "stamp": "That’s a new stamp for your passport!",
+  "again": "Welcome back! Let’s see what you remember.",
+  "regions": "Canada has seven big land regions. Tap each one on the map!",
+  "regions2": "Now for the tricky part. Listen to the clue, and tap the right region!",
+  "regionsDone": "You know all seven regions of Canada!",
+  "puzzle": "Put Canada back together! Drag each piece to its place.",
+  "puzzleDone": "You put the map back together!",
+  "where": "I’m thinking of a place. Listen to my clue, then tap the map!",
+  "whereNext": "Here’s another place.",
+  "whereDone": "What a clever explorer! You know your way around Canada!",
+  "more": "Here’s one more clue.",
+  "answer": "It was this one!",
+  "near": "Not quite. Look at the map again."
+ }
+}
