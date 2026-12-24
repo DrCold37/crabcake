@@ -541,7 +541,7 @@ const JOBS = {
   ruler(j) {
     const t = ask(TEXT.ruler, TEXT.rulerHint), MAX = 18, board = el('div', 'sg-measure');
     let marks = '';
-    for (let c = 0; c <= MAX; c++) marks += '<i style="--n:' + c + '"' + (c % 2 ? ' class="is-odd"' : '') + '>' + (c % 2 ? '' : c) + '</i>';
+    for (let c = 0; c <= MAX; c++) marks += '<i style="--n:' + c + '"' + (c % 2 ? ' class="is-odd"' : '') + '>' + (c % 2 || c === MAX ? '' : c) + '</i>';
     board.style.setProperty('--max', MAX);
     board.style.setProperty('--cm', j.cm);
     board.innerHTML = '<div class="sg-stick" role="img" aria-label="A ruler in centimetres. The plant reaches ' + j.cm + '.">' + marks + '<em>cm</em></div>';
