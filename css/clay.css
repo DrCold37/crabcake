@@ -130,7 +130,8 @@
 
 /* movement */
 .cc-pop{transition:translate .18s ease-out,scale .18s ease-out}
-@media (hover:hover){.cc-pop:hover{translate:0 -5px;scale:1.02}}
+/* grow in place: a button that lifts away from the pointer flickers at its lower edge */
+@media (hover:hover){.cc-pop:hover{scale:1.04}}
 .cc-pop:active{translate:0 3px;scale:.98}
 @keyframes cc-bob{50%{translate:0 -10px}}
 @keyframes cc-squish{30%{scale:1.12 .86}60%{scale:.94 1.08}}

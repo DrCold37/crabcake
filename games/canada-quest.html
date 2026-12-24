@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canada Quest – Free Canada Map Game for Kids Ages 8–10 | Crabcake Kids</title>
+<meta name="description" content="Canada Quest is a free geography game for kids ages 8–10. Fly to every province and territory, find the capitals, build the map and explore Canada's seven land regions. Follows Ontario Grade 4 social studies.">
+<link rel="canonical" href="https://crabcake.kids/games/canada-quest.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/canada-quest.html">
+<meta property="og:title" content="Canada Quest – Free Canada Map Game for Kids Ages 8–10">
+<meta property="og:description" content="Fly to every province and territory, find the capitals, build the map and explore Canada's land regions.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-canada-quest.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#fffdf8">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/data/canada-quest.json?v=1" as="fetch" crossorigin>
+<link rel="preload" href="/data/canada-map.json?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=4">
+<link rel="stylesheet" href="/css/canada-quest.css?v=1">
+</head>
+<body class="cc cq">
+
+<header class="cq-bar">
+  <button class="cc-btn is-plain" id="backBtn" type="button">Home</button>
+  <div class="cq-dots" id="dots" role="img" hidden></div>
+  <button class="cc-btn is-plain" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<main id="app">
+  <noscript><p class="cq-loading">Canada Quest needs JavaScript to play.</p></noscript>
+  <p class="cq-loading" id="loading">Packing the plane…</p>
+</main>
+
+<div class="cq-live" id="live" aria-live="polite"></div>
+<div class="cq-toast" id="toast" role="status"></div>
+
+<script src="/crabcake-avatar.js?v=12" defer></script>
+<script src="/js/crab.js?v=4" defer></script>
+<script src="/games/canada-quest.js?v=1" defer></script>
+</body>
+</html>

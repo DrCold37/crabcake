@@ -128,6 +128,16 @@
       "data_type": "generated",
       "multi_file": true,
       "extra_files": ["sand-dollar-shop/"]
+    },
+    {
+      "game_id": "canada-quest",
+      "display_name": { "en": "Canada Quest", "fr": "À la découverte du Canada" },
+      "file": "canada-quest.html",
+      "subjects": ["social_studies"],
+      "bands": ["band_3"],
+      "data_file": "canada-quest.json",
+      "data_type": "question_sets",
+      "extra_files": ["canada-quest.js", "data/canada-map.json"]
     }
   ]
 }

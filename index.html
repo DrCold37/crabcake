@@ -42,7 +42,7 @@
   <meta name="twitter:title" content="Crabcake – Fun Educational Games for Kids Ages 4–10"/>
   <meta name="twitter:description" content="Free educational browser games for kids ages 4–10. Math, reading, science, puzzles and more — safe, fun, and always free!"/>
   <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png"/>
-  <link rel="stylesheet" href="/css/clay.css?v=2">
+  <link rel="stylesheet" href="/css/clay.css?v=4">
   <style>
     html{scroll-behavior:smooth;scroll-padding-top:84px}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -367,6 +367,15 @@
           <div class="grade-links" id="links-sand-dollar-shop"></div>
         </div>
       </article>
+      <article class="game-card cc-card cc-pop" id="card-canada-quest" data-bands='["band_3"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/canada-quest.html" data-grades="grade_4">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-canada-quest.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/canada-quest.html">Canada Quest</a></h3>
+          <p>Fly to every province and territory with your avatar, collect passport stamps and put the map of Canada together!</p>
+          <div class="tags"><span class="cc-tag">Ages 8–10</span><span class="cc-tag">Social Studies</span></div>
+          <div class="grade-links" id="links-canada-quest"></div>
+        </div>
+      </article>
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
@@ -472,6 +481,7 @@
         <div><dt>Habitat Heroes</dt><dd>Grade 1 to 4 Science: what living things need, animals, plants, habitats and food chains.</dd></div>
         <div><dt>Community Helpers</dt><dd>Kindergarten: people in the community and what they do, and what places and buildings are for.</dd></div>
         <div><dt>Town Rescue</dt><dd>Kindergarten: people in the community and what they do. Grade 1 Social Studies: how local services meet people's needs.</dd></div>
+        <div><dt>Canada Quest</dt><dd>Grade 4 Social Studies: provinces, territories and their capitals, reading a map of Canada, and the seven land regions.</dd></div>
         <div><dt>Bandstand Bop</dt><dd>Kindergarten to Grade 2 Music: rhythm and beat, high and low, fast and slow, instruments, playing songs and making tunes.</dd></div>
       </dl>
       <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark.</p>
@@ -745,8 +755,14 @@
   bb_repeat:{game:'bandstandbop',em:'🎫',name:'Encore',desc:'Finish 10 shows',hint:'Finish 10 shows'},
   bb_band_1:{game:'bandstandbop',em:'🥉',name:'Ages 4–6 Musician',desc:'Finish every level for Ages 4–6 at the Bandstand',hint:'All 4–6 levels'},
   bb_band_2:{game:'bandstandbop',em:'🥈',name:'Ages 6–8 Musician',desc:'Finish every level for Ages 6–8 at the Bandstand',hint:'All 6–8 levels'},
+  cq_first:{game:'canadaquest',em:'✈️',name:'First Flight',desc:'Get your first passport stamp',hint:'Finish any place'},
+  cq_perfect:{game:'canadaquest',em:'💎',name:'Super Traveller',desc:'Explore a place with no wrong answers',hint:'A place with no mistakes'},
+  cq_all:{game:'canadaquest',em:'🍁',name:'Coast to Coast to Coast',desc:'Get all 13 passport stamps',hint:'All 13 stamps'},
+  cq_puzzle:{game:'canadaquest',em:'🧩',name:'Map Maker',desc:'Put the whole map of Canada together',hint:'Finish the map puzzle'},
+  cq_regions:{game:'canadaquest',em:'⛰️',name:'Land Expert',desc:'Find all seven land regions of Canada',hint:'Find all seven land regions'},
+  cq_where:{game:'canadaquest',em:'🧭',name:'Clue Finder',desc:'Get three stars in Where Am I?',hint:'3 stars in Where Am I?'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -754,7 +770,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -1045,6 +1061,7 @@
       'crabcake_tc_progress_v1',
       'crabcake_sd_progress_v1',
       'ck_bandstandbop_progress',
+      'crabcake_cq_progress_v1',
     ];
 
     function exportBadges() {
