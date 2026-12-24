@@ -250,6 +250,7 @@
     </div>
   </div>
 
+<script src="/js/crab.js?v=2"></script>
 <script>
 // ── SENTENCE DATA ──
 const sentences = {
@@ -469,6 +470,7 @@ function showLevelUp(from, to) {
   const text = document.getElementById('levelUpText');
   if (!overlay || !text) return;
   text.textContent = `${label} unlocked!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   if (typeof spawnConfetti === 'function') spawnConfetti();
   try {
@@ -526,6 +528,7 @@ function showBandMastery() {
                   : resolvedBandG === 'band_2' ? 'Ages 6–8'
                   : 'Ages 8–10';
   text.textContent = `${bandLabel} Mastered!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   // Big confetti
   if (typeof spawnConfetti === 'function') {
@@ -881,6 +884,7 @@ function startGame() {
   document.getElementById('gameArea').classList.remove('hidden');
   updateMasteryVisual();
 
+  Crab.hello();
   loadSentence();
 }
 
@@ -976,6 +980,14 @@ function loadSentence() {
 
   updateProgressDots();
   setSpeech('');
+  readTask();
+}
+
+// The crab reads the task. In spelling mode he also says the word in the picture.
+function readTask() {
+  const s = sentenceQueue[sentenceIndex];
+  if (_isLetterMode) Crab.say(['Spell the word!', s.words.join('')]);
+  else Crab.say(/tiles/i.test(s.hint || '') ? s.hint : ['Build the sentence!', s.hint]);
 }
 
 // ── WORD TAP ──
@@ -990,6 +1002,7 @@ function onWordTap(tile, word) {
     nextWordIndex++;
     addBuiltWord(word, true);
     playSound('tap');
+    if (nextWordIndex < currentSentence.length) Crab.say(_isLetterMode ? word.toUpperCase() : word);
 
     if (nextWordIndex === currentSentence.length) {
       // Sentence complete!
@@ -1009,7 +1022,9 @@ function onWordTap(tile, word) {
     document.getElementById('character').classList.add('ouch');
     flashScreen('#FF6B6B');
     playSound('wrong');
-    setSpeech(getOuchPhrase(), 1500);
+    const ouch = getOuchPhrase();
+    setSpeech(ouch, 1500);
+    Crab.wrong(ouch);
 
     if (lives <= 0) { setTimeout(() => endGame(), 600); }
   }
@@ -1040,20 +1055,25 @@ function completeSentence() {
   char.classList.remove('dance');
   void char.offsetWidth;
   char.classList.add('dance');
-  setSpeech(getCelebPhrase(), 2000);
+  const cheer = getCelebPhrase();
+  setSpeech(cheer, 2000);
 
   flashScreen('#4CAF50');
   spawnConfetti();
   playSound('correct');
 
-  setTimeout(() => {
+  // Read back what the child built, then cheer, before moving on
+  const built = _isLetterMode ? currentSentence.join('') : currentSentence.join(' ').replace(/ ([.,!?])/g, '$1');
+  const read = sentencesDone % 2 ? Crab.visit('cheer', [cheer, built]) : Crab.say([built, cheer]);
+  Promise.all([read, new Promise(r => setTimeout(r, 2000))]).then(() => {
+    if (!gameRunning) return;
     sentenceIndex++;
     if (sentenceIndex >= sentenceQueue.length || sentenceIndex >= SENTENCES_PER_GAME) {
       endGame();
     } else {
       loadSentence();
     }
-  }, 2000);
+  });
 }
 
 // ── PHRASES ──
@@ -1123,9 +1143,11 @@ function getAudio() {
   return audioCtx;
 }
 let _soundOn = true;
+Crab.setup({ game: 'jungle', muted: () => !_soundOn });
 
 function toggleSound() {
   _soundOn = !_soundOn;
+  if (!_soundOn) Crab.hush();
   const btn = document.getElementById('soundToggleBtn');
   if (btn) {
     btn.querySelector('.hud-btn-icon').textContent = _soundOn ? '🔊' : '🔇';
@@ -1201,6 +1223,7 @@ function endGame() {
   document.getElementById('endScoreNum').textContent = score;
   document.getElementById('endScoreSub').textContent = `out of ${Math.min(sentenceIndex, SENTENCES_PER_GAME)} rounds`;
   document.getElementById('endMessage').textContent  = message;
+  Crab.visit('cheer', [title, message]);
 
   // ── Progression summary ──
   const promoLine = document.getElementById('endPromoLine');

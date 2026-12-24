@@ -56,7 +56,7 @@ function award(id, list) {
 /* ---------- sound ---------- */
 let soundOn = store.get('crabcake_hh_sound_v1', true) !== false;
 const clips = {};
-let music = null, voice = null, voices = {};
+let music = null;
 
 function clip(name) {
   return clips[name] || (clips[name] = new Audio(ART + 'audio/' + name + '.mp3'));
@@ -73,29 +73,13 @@ function playLoop(name, volume) {
   const audio = clip(name);
   audio.loop = true;
   audio.volume = volume;
-  music = { name, audio };
+  music = { name, audio, volume };
   if (soundOn) audio.play().catch(() => {});
 }
-function hush() {
-  if (voice) { voice.pause(); voice = null; }
-  if (window.speechSynthesis) speechSynthesis.cancel();
-}
-function speak(text) {
-  hush();
-  if (!soundOn) return;
-  if (voices[text]) {
-    voice = new Audio(ART + 'audio/voice/' + voices[text] + '.mp3');
-    voice.play().catch(() => {});
-    return;
-  }
-  if (!window.speechSynthesis) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = 0.95; u.pitch = 1.15;
-  const en = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
-  u.voice = en.find(v => v.lang === 'en-CA') || en[0] || null;
-  speechSynthesis.speak(u);
-}
-const readsAloud = () => grade === 'grade_1' || grade === 'grade_2';
+const hush = () => Crab.hush();
+const speak = text => Crab.say(text);
+Crab.setup({ game: 'habitat', muted: () => !soundOn, seat: () => document.querySelector('.hh-say img, .hh-hero img') });
+document.addEventListener('voicetalk', e => { if (music) music.audio.volume = music.volume * (e.detail ? 0.4 : 1); });
 
 function showSound() {
   soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
@@ -175,8 +159,7 @@ function showMap() {
   const home = el('div', 'hh-home');
   const wrap = el('div', 'cc-wrap');
   wrap.innerHTML =
-    '<div class="hh-hero"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab.webp">' +
-    '<img src="/assets/clay/crab-wave.webp" alt="Crabcake the crab, waving"></picture>' +
+    '<div class="hh-hero"><img src="' + Crab.art('silly') + '" alt="Captain Crabcake, waving">' +
     '<div><h1>Habitat Heroes</h1><p>Four wild places have gone quiet. Bring the animals home and build food chains!</p></div><div class="hh-kid" aria-hidden="true"></div></div>';
 
   const pick = el('fieldset', 'hh-grades');
@@ -285,13 +268,13 @@ function showFact(id) {
   const box = el('div', 'hh-fact', '<b>' + org(id).name + '</b>' + org(id).fact);
   run.scene.append(box);
   sfx('pop');
-  speak(org(id).fact);
+  speak({ fact: org(id).fact });
   setTimeout(() => box.remove(), 6500);
 }
 
 /* the crab asks, the child answers, the note explains */
 function ask(text) {
-  const say = el('div', 'hh-say', '<img src="/assets/clay/crab.webp" alt="">');
+  const say = el('div', 'hh-say', '<img src="' + Crab.art('still') + '" alt="">');
   const h = el('h2', '', text);
   h.tabIndex = -1;
   const read = el('button', 'cc-btn is-second is-round', SPEAKER);
@@ -303,12 +286,12 @@ function ask(text) {
   run.task.replaceChildren(say, body, note);
   run.task.scrollTop = 0;
   h.focus({ preventScroll: true });
-  if (readsAloud()) speak(text);
+  speak(text);
   return {
     body,
-    good(msg) { tell(note, 'good', 'Yes!', msg); sfx('right'); },
-    oops(msg) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg); sfx('wrong'); },
-    ask(t) { h.textContent = t; if (readsAloud()) speak(t); },
+    good(msg, fact) { tell(note, 'good', 'Yes!', msg, fact); sfx('right'); },
+    oops(msg, fact) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg, fact); sfx('wrong'); },
+    ask(t) { h.textContent = t; speak(t); },
     clear() { note.className = 'hh-note'; note.textContent = ''; },
     next(label, fn) {
       // on a small screen the answer and the button may be below the fold
@@ -319,12 +302,13 @@ function ask(text) {
     }
   };
 }
-function tell(note, kind, word, msg) {
+/* A message that explains something (fact) is read by the sidekick */
+function tell(note, kind, word, msg, fact) {
   note.className = 'hh-note ' + kind;
   note.innerHTML = '<b>' + word + '</b>';
   note.append(el('span', '', msg));
   document.getElementById('live').textContent = word + ' ' + msg;
-  if (readsAloud()) speak(msg);
+  Crab.say([word, fact ? { fact: msg } : msg]);
 }
 function shake(n) {
   n.classList.remove('cc-shake');
@@ -361,11 +345,11 @@ function sort(m) {
         if (b.id !== it.bin) {
           btn.disabled = true;
           shake(btn);
-          t.oops(kind === 'home' ? 'Think about what ' + the(it.id) + ' needs to live.' : it.why);
+          t.oops(kind === 'home' ? 'Think about what ' + the(it.id) + ' needs to live.' : it.why, kind !== 'home');
           return;
         }
         row.replaceWith(t.next(i === items.length - 1 ? 'Keep going' : 'Next', () => { i++; turn(); }));
-        t.good(it.why);
+        t.good(it.why, true);
         if (it.bin === 'no') who.classList.add('leave-right');
         else { who.classList.add('leave-in'); moveIn(it.id); }
       });
@@ -395,7 +379,7 @@ function quiz(m) {
         }
         row.replaceChildren(el('div', 'cc-btn is-yes cc-squish', o.text));
         hop(it.org);
-        t.good(it.why);
+        t.good(it.why, true);
         t.body.append(t.next(i === m.items.length - 1 ? 'Keep going' : 'Next', () => { i++; turn(); }));
       });
       row.append(btn);
@@ -683,7 +667,7 @@ function finish() {
   run.task.replaceChildren(box);
   showKid(box.querySelector('.hh-kid'), 'dance');
   box.querySelector('h2').focus({ preventScroll: true });
-  if (readsAloud()) speak(msg);
+  Crab.visit('cheer', [msg, box.querySelector('p').textContent]);
   if (fresh.length) setTimeout(() => toast(fresh), 1400);
 }
 
@@ -701,11 +685,10 @@ function firstGrade() {
 }
 
 showSound();
-fetch('/data/habitat-heroes.json?v=2')
+fetch('/data/habitat-heroes.json?v=3')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     D = data;
-    voices = data.voice || {};
     grade = firstGrade();
     showMap();
     const hud = document.getElementById('hh-avatar-hud');

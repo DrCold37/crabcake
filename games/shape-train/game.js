@@ -49,38 +49,13 @@
   }
 
   /* ---------- the crab ---------- */
-  // Sprite sheets. w, h: one frame; floor: empty pixels under the feet, so both moods stand in the same place
-  const SHEETS = {
-    idle: { src: 'crab-idle.webp?v=1', cols: 4, n: 16, fps: 7.5, w: 296, h: 229, floor: 8 },
-    cheer: { src: 'crab-cheer.webp?v=1', cols: 5, n: 25, fps: 12, w: 317, h: 380, floor: 58 }
-  }, BASE = SHEETS.idle;
-  const crabs = [];
+  // His place beside the instructions and at the end. Crab (js/crab.js) moves his mouth while he talks.
   function crab(node) {
-    const art = {}; // one layer for each mood, so changing mood never flashes
-    for (const m in SHEETS) {
-      const s = SHEETS[m];
-      art[m] = el('i', '', node, {
-        width: s.w / BASE.w * 100 + '%', height: s.h / BASE.h * 100 + '%', left: (1 - s.w / BASE.w) * 50 + '%', bottom: (BASE.floor - s.floor) / BASE.h * 100 + '%',
-        backgroundImage: `url(${ART}${s.src})`, backgroundSize: `${s.cols * 100}% ${s.n / s.cols * 100}%`
-      });
-    }
-    const c = { node, art, t: 0, mood: '', set(m) {
-      if (c.mood === m) return; c.mood = m; c.t = 0; show(c);
-      for (const k in art) art[k].style.visibility = k === m ? '' : 'hidden';
-    } };
-    crabs.push(c); c.set('idle');
+    const img = el('img', '', node); img.alt = '';
+    const c = { node, img, set(m) { img.src = Crab.art(m === 'cheer' ? 'cheer' : 'still'); } };
+    c.set('idle');
     return c;
   }
-  function show(c) {
-    const s = SHEETS[c.mood], f = Math.floor(c.t) % s.n, rows = s.n / s.cols;
-    c.art[c.mood].style.backgroundPosition = `${f % s.cols / (s.cols - 1) * 100}% ${(f / s.cols | 0) / (rows - 1) * 100}%`;
-  }
-  let last = 0;
-  if (!calm) requestAnimationFrame(function tick(now) {
-    const dt = Math.min(.1, (now - last) / 1000); last = now;
-    crabs.forEach(c => { if (c.node.offsetParent) { c.t += dt * SHEETS[c.mood].fps; show(c); } });
-    requestAnimationFrame(tick);
-  });
 
   /* ---------- the train ---------- */
   // A child who has made an avatar rides in the cab, and cheers beside the crab at the end.
@@ -199,6 +174,11 @@
   const stage = $('stage'), tray = $('tray'), host = crab($('crab')), endHost = crab($('endCrab'));
   const alive = trip => G.trip === trip;
 
+  Crab.setup({
+    game: 'train', muted: () => A.muted,
+    seat: () => !$('play').hidden ? host.img : !$('end').hidden ? endHost.img : null,
+    playing: () => $('play').hidden ? !$('home').hidden : G.open
+  });
   function tell(text) { $('say').textContent = text; }
   async function instruct() {
     const p = G.puzzle; tell(TEXT[p.prompt]);
@@ -518,7 +498,7 @@
       pic.style.setProperty('--ground', PICS[id][0]); b.append(NAMES[id]);
       const d = el('div', 'dots', b); d.setAttribute('role', 'img'); d.setAttribute('aria-label', `${n} of 4 levels finished`); d.innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
       picture(id, pic);
-      b.addEventListener('click', async () => { A.unlock(); A.sfx('whistle', .8); start(id); });
+      b.addEventListener('click', async () => { A.unlock(); A.sfx('whistle', .8); start(id); Crab.quick([Crab.GAMES.train.hello, A.LINES['s_' + id]]); });
     });
     const t = $('homeTrain'); t.innerHTML = ''; track(t);
     if (t.clientHeight) {

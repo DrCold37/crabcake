@@ -213,6 +213,7 @@
       <div class="hud-item streak-hb" id="h-streak-b"><span class="hud-label">Streak</span><span class="hud-value" id="h-streak">×1</span></div>
       <div class="hud-item tries-hb" id="h-tries-b"><span class="hud-label">Tries</span><span class="hud-value" id="h-tries">10</span></div>
       <div id="wb-avatar-hud" data-hud-size="44"></div>
+      <button class="hud-btn" id="sound-btn" aria-label="Turn sound off"><span class="hud-btn-icon">🔊</span><span class="hud-btn-label">Sound</span></button>
       <button class="hud-btn" id="new-game-btn"><span class="hud-btn-icon">🔄</span><span class="hud-btn-label">New</span></button>
     </div>
     <h1 class="game-title">Witch's Brew Workshop</h1>
@@ -323,7 +324,11 @@
   </div>
 </div>
 
+<script src="/js/crab.js?v=2"></script>
 <script>
+let _soundOn=true;
+Crab.setup({game:'witch',muted:()=>!_soundOn});
+
 // ═══════════════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════════════
@@ -356,64 +361,64 @@ const M='moonflower',BW='bat_wing',SW='spider_web',FT='frog_tongue',
 
 const RCP=[
   // COMMON (25)
-  {id:'flying',      r:'common',   n:'🦋 Flying Potion',      i:[M,BW,SD],  col:'#cc66ff',em:'🪄',  fx:'💜 Your arms sprout wings and you soar above the clouds!',sci:'🔬 Wings create lift the same way airplane wings do!'},
-  {id:'jump',        r:'common',   n:'🐸 Super Jump Juice',   i:[FT,LI,SL], col:'#44ff44',em:'⚡🐸',fx:'💚 BOING! You bounce so high you can see your house from the sky!',sci:'🔬 Frogs jump 20x their body length using tendons like springs!'},
+  {id:'flying',      r:'common',   n:'🦋 Flying Potion',      i:[M,BW,SD],  col:'#cc66ff',em:'🪄',  fx:'💜 Your arms sprout wings and you soar above the clouds!',sci:'🔬 A bird’s wings lift it into the air, a lot like airplane wings do!'},
+  {id:'jump',        r:'common',   n:'🐸 Super Jump Juice',   i:[FT,LI,SL], col:'#44ff44',em:'⚡🐸',fx:'💚 BOING! You bounce so high you can see your house from the sky!',sci:'🔬 Some frogs can jump 20 times their own body length! Stretchy tendons in their legs work like springs.'},
   {id:'invisible',   r:'common',   n:'👻 Invisibility Brew',  i:[EN,SW,CR], col:'#aaffff',em:'👻',  fx:'🌀 POP! You vanish! Your sibling keeps walking into you.',sci:'🔬 Some animals use camouflage to disappear into surroundings!'},
   {id:'fire_breath', r:'common',   n:'🔥 Dragon Breath',      i:[DS,LI,MU], col:'#ff4400',em:'🐉🔥',fx:'🔥 WHOOSH! You breathe real fire! Great for toasting marshmallows!',sci:'🔬 Bombardier beetles shoot boiling liquid — nature\'s fire breath!'},
-  {id:'sizechange',  r:'common',   n:'🍄 Wobbly Size Potion', i:[MU,SL,FT], col:'#ff44cc',em:'🍄✨',fx:'🌀 You grow huge then shrink tiny then huge again for 10 minutes!',sci:'🔬 Some materials stretch over 1000% their size — like super-elastic polymers!'},
-  {id:'skeleton',    r:'common',   n:'💀 Spooky Dancer',      i:[BO,BW,SW], col:'#8844aa',em:'💀🕺',fx:'💀 Your skeleton pops out and does a funky dance, then climbs back in!',sci:'🔬 Humans have 206 bones. Babies start with ~270 — some fuse as you grow!'},
-  {id:'wish',        r:'common',   n:'⭐ Wish Potion',        i:[SD,M,CR],  col:'#ffd700',em:'⭐🌟',fx:'✨ A tiny genie appears and grants one silly wish. (You wished for a pet cloud.)',sci:'🔬 Stars make light through nuclear fusion — turning hydrogen into helium!'},
-  {id:'bubble',      r:'common',   n:'🫧 Bubble Bath Brew',   i:[SL,SW,M],  col:'#88ccff',em:'🫧',  fx:'🫧 You turn into a giant soap bubble and float for 5 minutes!',sci:'🔬 Bubbles are spheres because that shape uses the least surface area!'},
+  {id:'sizechange',  r:'common',   n:'🍄 Wobbly Size Potion', i:[MU,SL,FT], col:'#ff44cc',em:'🍄✨',fx:'🌀 You grow huge then shrink tiny then huge again for 10 minutes!',sci:'🔬 Some stretchy materials can grow to more than ten times their length, then snap right back!'},
+  {id:'skeleton',    r:'common',   n:'💀 Spooky Dancer',      i:[BO,BW,SW], col:'#8844aa',em:'💀🕺',fx:'💀 Your skeleton pops out and does a funky dance, then climbs back in!',sci:'🔬 Grown-ups have 206 bones. Babies are born with more, and some join together as they grow!'},
+  {id:'wish',        r:'common',   n:'⭐ Wish Potion',        i:[SD,M,CR],  col:'#ffd700',em:'⭐🌟',fx:'✨ A tiny genie appears and grants one silly wish. (You wished for a pet cloud.)',sci:'🔬 Stars shine by squeezing hydrogen together until it turns into helium. That gives off light and heat!'},
+  {id:'bubble',      r:'common',   n:'🫧 Bubble Bath Brew',   i:[SL,SW,M],  col:'#88ccff',em:'🫧',  fx:'🫧 You turn into a giant soap bubble and float for 5 minutes!',sci:'🔬 Bubbles are round because their stretchy skin pulls in as small as it can!'},
   {id:'rainbow',     r:'common',   n:'🌈 Rainbow Sneeze',     i:[M,SD,SL],  col:'#ff99cc',em:'🌈',  fx:'🌈 Every time you sneeze you shoot rainbows out of your nose!',sci:'🔬 Rainbows form when sunlight bends through water droplets!'},
-  {id:'speed',       r:'common',   n:'💨 Speed Dash Brew',    i:[LI,FT,BW], col:'#88ffff',em:'💨⚡',fx:'💨 You zip around so fast everything looks like a blur!',sci:'🔬 The fastest humans run ~45 km/h. Cheetahs reach 120 km/h!'},
-  {id:'glow',        r:'common',   n:'💡 Glowworm Gulp',      i:[CR,LI,M],  col:'#ccffaa',em:'💡',  fx:'💡 You glow bright green in the dark. Night-lights are obsolete!',sci:'🔬 Fireflies glow using a chemical reaction called bioluminescence!'},
+  {id:'speed',       r:'common',   n:'💨 Speed Dash Brew',    i:[LI,FT,BW], col:'#88ffff',em:'💨⚡',fx:'💨 You zip around so fast everything looks like a blur!',sci:'🔬 The fastest person ever ran about 45 kilometres an hour. A cheetah can run about 100!'},
+  {id:'glow',        r:'common',   n:'💡 Glowworm Gulp',      i:[CR,LI,M],  col:'#ccffaa',em:'💡',  fx:'💡 You glow bright green in the dark. Night-lights are obsolete!',sci:'🔬 Fireflies mix chemicals inside their bodies to make their own light. It’s called bioluminescence!'},
   {id:'echo',        r:'common',   n:'📢 Echo Elixir',        i:[BO,CR,SW], col:'#aaaacc',em:'📢',  fx:'📢 Everything you say echoes 5 times. Conversations take forever.',sci:'🔬 Echoes happen when sound waves bounce off hard surfaces!'},
-  {id:'magnet',      r:'common',   n:'🧲 Magnet Milk',        i:[LI,BO,CR], col:'#ff8866',em:'🧲',  fx:'🧲 You attract all metal within 10 metres. Very inconvenient.',sci:'🔬 Magnets attract iron because their electrons all spin the same way!'},
-  {id:'sticky',      r:'common',   n:'🍯 Sticky Finger Syrup',i:[SL,SW,FT], col:'#ffcc44',em:'🍯',  fx:'🍯 Your hands are super sticky. You can walk on walls but can\'t put down your sandwich.',sci:'🔬 Geckos stick to walls using van der Waals forces from tiny hairs!'},
-  {id:'shrink',      r:'common',   n:'🔬 Shrink Drop',        i:[MU,CR,EN], col:'#44ccaa',em:'🔬',  fx:'🔬 You shrink to the size of a grape! Everything looks enormous!',sci:'🔬 At tiny scales, surface tension becomes so strong insects can walk on water!'},
-  {id:'bouncy',      r:'common',   n:'🏀 Bouncy Brew',        i:[BO,BW,SL], col:'#ff9933',em:'🏀',  fx:'🏀 Your body becomes rubber and you bounce off every surface!',sci:'🔬 Rubber bounces because it stores kinetic energy in its elastic bonds!'},
+  {id:'magnet',      r:'common',   n:'🧲 Magnet Milk',        i:[LI,BO,CR], col:'#ff8866',em:'🧲',  fx:'🧲 You attract all metal within 10 metres. Very inconvenient.',sci:'🔬 A magnet has a north end and a south end. Opposite ends pull together, and matching ends push apart!'},
+  {id:'sticky',      r:'common',   n:'🍯 Sticky Finger Syrup',i:[SL,SW,FT], col:'#ffcc44',em:'🍯',  fx:'🍯 Your hands are super sticky. You can walk on walls but can\'t put down your sandwich.',sci:'🔬 Geckos can walk up walls because their toes have millions of tiny hairs that cling!'},
+  {id:'shrink',      r:'common',   n:'🔬 Shrink Drop',        i:[MU,CR,EN], col:'#44ccaa',em:'🔬',  fx:'🔬 You shrink to the size of a grape! Everything looks enormous!',sci:'🔬 Water has a stretchy skin on top. Some insects are so light that they can walk on it!'},
+  {id:'bouncy',      r:'common',   n:'🏀 Bouncy Brew',        i:[BO,BW,SL], col:'#ff9933',em:'🏀',  fx:'🏀 Your body becomes rubber and you bounce off every surface!',sci:'🔬 Rubber squishes when it hits the ground and stores up energy. Then it springs back, and boing!'},
   {id:'frog',        r:'common',   n:'🐸 Frog Transform',     i:[BW,FT,MU], col:'#44aa44',em:'🐸',  fx:'🐸 You turn into a small green frog! Everything looks tastier.',sci:'🔬 Frogs breathe through their skin as well as their lungs!'},
   {id:'hairy',       r:'common',   n:'🦁 Hairy Hulk Brew',    i:[BO,MU,BW], col:'#cc8844',em:'🦁',  fx:'🦁 You grow fur all over! Warm in winter, but brushing takes forever.',sci:'🔬 Hair is made of keratin — the same protein as rhino horns!'},
-  {id:'loud',        r:'common',   n:'📣 Loud Mouth Lemonade',   i:[LI,EN,BO], col:'#ff6644',em:'📣',  fx:'📣 Your voice is 1000x louder. Whispering shatters windows.',sci:'🔬 Whispering is ~30dB; a jet engine is 140dB!'},
+  {id:'loud',        r:'common',   n:'📣 Loud Mouth Lemonade',   i:[LI,EN,BO], col:'#ff6644',em:'📣',  fx:'📣 Your voice is 1000x louder. Whispering shatters windows.',sci:'🔬 We measure how loud things are in decibels. A whisper is about 30, and a jet engine can be 140!'},
   {id:'cold',        r:'common',   n:'❄️ Iceberg Icicle',      i:[CR,SW,M],  col:'#aaddff',em:'❄️',  fx:'❄️ You breathe out blizzards! Great in summer, less great at cinema.',sci:'🔬 Ice takes up more space than liquid water — which is why it floats!'},
-  {id:'smelly',      r:'common',   n:'💨 Stinky Stench',      i:[BO,FT,SD], col:'#aacc44',em:'💨',  fx:'💨 You emit an unbelievable stench. Even skunks avoid you.',sci:'🔬 Skunk spray is detectable by humans at incredibly small concentrations!'},
-  {id:'night',       r:'common',   n:'🌙 Night Vision Noggin',i:[EN,BW,CR], col:'#334466',em:'🌙',  fx:'🌙 You can see perfectly in total darkness! Torches now blind you.',sci:'🔬 Cats have a reflective layer behind their eyes that amplifies light!'},
+  {id:'smelly',      r:'common',   n:'💨 Stinky Stench',      i:[BO,FT,SD], col:'#aacc44',em:'💨',  fx:'💨 You emit an unbelievable stench. Even skunks avoid you.',sci:'🔬 Skunk spray is so strong that people can smell it from very far away!'},
+  {id:'night',       r:'common',   n:'🌙 Night Vision Noggin',i:[EN,BW,CR], col:'#334466',em:'🌙',  fx:'🌙 You can see perfectly in total darkness! Torches now blind you.',sci:'🔬 Cats have a shiny layer at the back of their eyes. It bounces light back, so they see well when it’s dim!'},
   {id:'copy',        r:'common',   n:'👯 Copycat Concoction', i:[M,EN,MU],  col:'#ff88aa',em:'👯',  fx:'👯 An exact copy of you appears! It copies everything you do.',sci:'🔬 Identical twins are natural clones — same DNA from one egg!'},
-  {id:'forgetful',   r:'common',   n:'🧠 Forgetful Flask',    i:[MU,BO,SW], col:'#cc9999',em:'🧠',  fx:'🧠 You forget every word except "banana". Conversations are limited.',sci:'🔬 Memory is stored as patterns of connected neurons!'},
-  {id:'hiccup',      r:'common',   n:'🫁 Hiccup Hex Brew',    i:[SL,BO,LI], col:'#ff99bb',em:'🫁',  fx:'🫁 You get hiccups that shoot you 2 metres in the air each time!',sci:'🔬 Hiccups are caused by spasms of the diaphragm!'},
+  {id:'forgetful',   r:'common',   n:'🧠 Forgetful Flask',    i:[MU,BO,SW], col:'#cc9999',em:'🧠',  fx:'🧠 You forget every word except "banana". Conversations are limited.',sci:'🔬 Your brain stores memories by linking up lots of tiny brain cells!'},
+  {id:'hiccup',      r:'common',   n:'🫁 Hiccup Hex Brew',    i:[SL,BO,LI], col:'#ff99bb',em:'🫁',  fx:'🫁 You get hiccups that shoot you 2 metres in the air each time!',sci:'🔬 Hiccups happen when the muscle under your lungs, the diaphragm, suddenly jumps!'},
   // RARE (15)
-  {id:'time_slow',   r:'rare',     n:'⏱️ Time Slowing Tonic', i:[CR,LI,SD], col:'#4488ff',em:'⏱️',  fx:'⏱️ Time slows to a crawl! You dodge anything. Lunch takes 3 hours.',sci:'🔬 Einstein\'s relativity shows time moves slower near massive objects!'},
-  {id:'teleport',    r:'rare',     n:'🌀 Teleport Tincture',  i:[SD,M,LI],  col:'#8844ff',em:'🌀',  fx:'🌀 You teleport to random locations every 30 seconds!',sci:'🔬 Quantum teleportation is real — scientists have teleported particles!'},
-  {id:'mind_read',   r:'rare',     n:'🧠 Mind Reader Mix',    i:[EN,CR,SD], col:'#ff44aa',em:'🧠',  fx:'🧠 You can hear everyone\'s thoughts. Mostly sandwiches.',sci:'🔬 EEG machines can literally read brain wave patterns!'},
-  {id:'clone',       r:'rare',     n:'👥 Clone Concoction',   i:[M,SD,MU],  col:'#44ffaa',em:'👥',  fx:'👥 You split into 3 clones! Great for chores, chaos for everything else.',sci:'🔬 Identical twins are natural clones from one fertilised egg!'},
-  {id:'plant',       r:'rare',     n:'🌿 Plant Person Potion',i:[FT,MU,M],  col:'#44cc44',em:'🌿',  fx:'🌿 You grow roots and photosynthesise! Sunlight and water only.',sci:'🔬 Plants convert CO₂ + water + sunlight into glucose using chlorophyll!'},
+  {id:'time_slow',   r:'rare',     n:'⏱️ Time Slowing Tonic', i:[CR,LI,SD], col:'#4488ff',em:'⏱️',  fx:'⏱️ Time slows to a crawl! You dodge anything. Lunch takes 3 hours.',sci:'🔬 Time runs a tiny bit slower close to something very heavy, like a planet or a star. Albert Einstein worked that out!'},
+  {id:'teleport',    r:'rare',     n:'🌀 Teleport Tincture',  i:[SD,M,LI],  col:'#8844ff',em:'🌀',  fx:'🌀 You teleport to random locations every 30 seconds!',sci:'🔬 Scientists can “teleport” information from one tiny particle to another. But nobody can teleport people!'},
+  {id:'mind_read',   r:'rare',     n:'🧠 Mind Reader Mix',    i:[EN,CR,SD], col:'#ff44aa',em:'🧠',  fx:'🧠 You can hear everyone\'s thoughts. Mostly sandwiches.',sci:'🔬 Doctors can see your brain’s electric signals with a machine called an EEG. But it can’t read your thoughts!'},
+  {id:'clone',       r:'rare',     n:'👥 Clone Concoction',   i:[M,SD,MU],  col:'#44ffaa',em:'👥',  fx:'👥 You split into 3 clones! Great for chores, chaos for everything else.',sci:'🔬 Identical twins start out as one egg that splits in two!'},
+  {id:'plant',       r:'rare',     n:'🌿 Plant Person Potion',i:[FT,MU,M],  col:'#44cc44',em:'🌿',  fx:'🌿 You grow roots and photosynthesise! Sunlight and water only.',sci:'🔬 Leaves are green because of chlorophyll. Plants use it to catch sunlight and make their food!'},
   {id:'metal',       r:'rare',     n:'🤖 Metal Skin Serum',   i:[BO,BW,CR], col:'#8899aa',em:'🤖',  fx:'🤖 Your skin turns to steel! Bulletproof, but swimming is tricky.',sci:'🔬 Spider silk is stronger than steel by weight!'},
-  {id:'antigrav',    r:'rare',     n:'🚀 Anti-Gravity Gulp',  i:[CR,SD,BW], col:'#aaccff',em:'🚀',  fx:'🚀 Gravity reverses for you! You float helplessly towards the ceiling.',sci:'🔬 Astronauts in orbit are in constant free fall around Earth!'},
+  {id:'antigrav',    r:'rare',     n:'🚀 Anti-Gravity Gulp',  i:[CR,SD,BW], col:'#aaccff',em:'🚀',  fx:'🚀 Gravity reverses for you! You float helplessly towards the ceiling.',sci:'🔬 Astronauts float because they and their spaceship are falling around the Earth together!'},
   {id:'weather',     r:'rare',     n:'🌩️ Weather Wizard Brew',i:[LI,CR,BW], col:'#6688cc',em:'🌩️',  fx:'🌩️ You control the weather! It rains on enemies, not you.',sci:'🔬 Lightning is 5x hotter than the surface of the sun!'},
-  {id:'undersea',    r:'rare',     n:'🐙 Deep Sea Drops',   i:[SL,CR,FT], col:'#2255aa',em:'🐙',  fx:'🐙 You grow gills and tentacles! Breathing underwater is great.',sci:'🔬 Deep ocean animals use bioluminescence — no sunlight reaches there!'},
+  {id:'undersea',    r:'rare',     n:'🐙 Deep Sea Drops',   i:[SL,CR,FT], col:'#2255aa',em:'🐙',  fx:'🐙 You grow gills and tentacles! Breathing underwater is great.',sci:'🔬 It’s so dark in the deep ocean that many animals there make their own light!'},
   {id:'fire_immune', r:'rare',     n:'🔥 Fireproof Flask',    i:[DS,CR,BO], col:'#ff6600',em:'🔥',  fx:'🔥 Fire cannot hurt you! Best barbecue companion ever.',sci:'🔬 Salamanders were once thought to be born from fire!'},
-  {id:'siren',       r:'rare',     n:'🎵 Siren Song Serum',   i:[M,BO,SD],  col:'#ff66cc',em:'🎵',  fx:'🎵 Your voice is irresistible. Everyone does what you sing!',sci:'🔬 The fork-tailed drongo mimics alarm calls to manipulate other species!'},
+  {id:'siren',       r:'rare',     n:'🎵 Siren Song Serum',   i:[M,BO,SD],  col:'#ff66cc',em:'🎵',  fx:'🎵 Your voice is irresistible. Everyone does what you sing!',sci:'🔬 A bird called the drongo fakes alarm calls. The other animals run away, and it steals their snacks!'},
   {id:'electric',    r:'rare',     n:'⚡ Electric Eel Elixir',i:[LI,SL,BO], col:'#ffffaa',em:'⚡',  fx:'⚡ You generate 600 volts! Handy for charging phones.',sci:'🔬 Electric eels can generate 600 volts — enough to stun a horse!'},
-  {id:'shadow',      r:'rare',     n:'🌑 Shadow Walker',      i:[BW,EN,BO], col:'#330033',em:'🌑',  fx:'🌑 You step into shadows and travel through darkness instantly!',sci:'🔬 Shadows are the absence of light — photons travel in straight lines!'},
-  {id:'telepathy',   r:'rare',     n:'📡 Telepathy Tea',      i:[EN,SD,M],  col:'#cc88ff',em:'📡',  fx:'📡 You send thoughts directly into people\'s heads. Very startling.',sci:'🔬 BCI research aims to let humans communicate brain-to-brain!'},
-  {id:'lava',        r:'rare',     n:'🌋 Lava Lad Lotion',    i:[DS,LI,SL], col:'#ff3300',em:'🌋',  fx:'🌋 Your footsteps melt the floor! Great for dramatic entrances.',sci:'🔬 Lava reaches 1200°C. From Latin "labes" meaning a falling!'},
+  {id:'shadow',      r:'rare',     n:'🌑 Shadow Walker',      i:[BW,EN,BO], col:'#330033',em:'🌑',  fx:'🌑 You step into shadows and travel through darkness instantly!',sci:'🔬 Light travels in straight lines. A shadow is the dark spot where something blocks it!'},
+  {id:'telepathy',   r:'rare',     n:'📡 Telepathy Tea',      i:[EN,SD,M],  col:'#cc88ff',em:'📡',  fx:'📡 You send thoughts directly into people\'s heads. Very startling.',sci:'🔬 Scientists are building machines that let people move a computer mouse just by thinking!'},
+  {id:'lava',        r:'rare',     n:'🌋 Lava Lad Lotion',    i:[DS,LI,SL], col:'#ff3300',em:'🌋',  fx:'🌋 Your footsteps melt the floor! Great for dramatic entrances.',sci:'🔬 Lava is melted rock, and it can be as hot as 1200°C!'},
   // EPIC (10)
-  {id:'immortal',    r:'epic',     n:'♾️ Immortality Infusion',i:[M,MU,CR], col:'#cc44ff',em:'♾️',  fx:'♾️ You stop ageing! Great news — you still have homework forever.',sci:'🔬 Lobsters don\'t age — they get stronger each year thanks to telomerase!'},
-  {id:'omnilingual', r:'epic',     n:'🗣️ All-Tongue Tincture',i:[FT,EN,M], col:'#ff88ff',em:'🗣️',  fx:'🗣️ You speak every language — including Dog, Cat, Whale, and Bee!',sci:'🔬 Bees communicate through a "waggle dance" giving direction and distance!'},
-  {id:'matter',      r:'epic',     n:'🧱 Matter Moulding Mix',i:[CR,DS,BO], col:'#aaccff',em:'🧱',  fx:'🧱 You reshape any solid object with your hands. LEGO is irrelevant.',sci:'🔬 At the quantum level, matter is mostly empty space!'},
-  {id:'dream',       r:'epic',     n:'💤 Dream Diver Drops',i:[M,MU,SW], col:'#6644aa',em:'💤',  fx:'💤 You step into other people\'s dreams! Mostly flying or forgetting exams.',sci:'🔬 During REM sleep your brain is almost as active as when awake!'},
-  {id:'dimension',   r:'epic',     n:'🚪 Dimension Door',     i:[BO,CR,EN], col:'#ff44ff',em:'🚪',  fx:'🚪 A portal appears! It leads to a dimension made of jelly.',sci:'🔬 String theory suggests there could be 11 dimensions!'},
-  {id:'blackhole',   r:'epic',     n:'🕳️ Black Hole Beverage',i:[DS,BW,CR], col:'#110022',em:'🕳️',  fx:'🕳️ A tiny black hole forms in your hand! It ate your homework.',sci:'🔬 Black holes warp spacetime so severely not even light can escape!'},
-  {id:'elements',    r:'epic',     n:'🌊 Elemental Essence',  i:[LI,FT,DS], col:'#44aaff',em:'🌊',  fx:'🌊 You control fire, water, earth and wind! Power is great, aim is challenging.',sci:'🔬 Ancient Greeks believed in 4 elements — we now know of 118!'},
-  {id:'mindctrl',    r:'epic',     n:'🎮 Mind Control Milkshake',i:[EN,MU,LI],col:'#ff3388',em:'🎮',fx:'🎮 You control anyone like a video game character! Your dog goes wild.',sci:'🔬 The zombie fungus Ophiocordyceps literally hijacks ant brains!'},
-  {id:'timetravel',  r:'epic',     n:'⏰ Time Travel Twist', i:[BO,CR,SD], col:'#ffaa00',em:'⏰',  fx:'⏰ You travel 100 years into the future! Robots wave politely.',sci:'🔬 Time dilation is real — GPS satellites must account for time in orbit!'},
-  {id:'universe',    r:'epic',     n:'🌌 Universe Viewer',    i:[BW,DS,SD], col:'#220044',em:'🌌',  fx:'🌌 You see the entire universe simultaneously. Very humbling.',sci:'🔬 The observable universe is 93 billion light-years across!'},
+  {id:'immortal',    r:'epic',     n:'♾️ Immortality Infusion',i:[M,MU,CR], col:'#cc44ff',em:'♾️',  fx:'♾️ You stop ageing! Great news — you still have homework forever.',sci:'🔬 Lobsters keep growing for their whole lives. They wiggle out of their old shell and grow a bigger one!'},
+  {id:'omnilingual', r:'epic',     n:'🗣️ All-Tongue Tincture',i:[FT,EN,M], col:'#ff88ff',em:'🗣️',  fx:'🗣️ You speak every language — including Dog, Cat, Whale, and Bee!',sci:'🔬 Honeybees do a waggle dance to tell their friends which way the flowers are, and how far!'},
+  {id:'matter',      r:'epic',     n:'🧱 Matter Moulding Mix',i:[CR,DS,BO], col:'#aaccff',em:'🧱',  fx:'🧱 You reshape any solid object with your hands. LEGO is irrelevant.',sci:'🔬 Everything is made of tiny atoms, and atoms are mostly empty space!'},
+  {id:'dream',       r:'epic',     n:'💤 Dream Diver Drops',i:[M,MU,SW], col:'#6644aa',em:'💤',  fx:'💤 You step into other people\'s dreams! Mostly flying or forgetting exams.',sci:'🔬 When you dream, your brain is almost as busy as when you’re awake!'},
+  {id:'dimension',   r:'epic',     n:'🚪 Dimension Door',     i:[BO,CR,EN], col:'#ff44ff',em:'🚪',  fx:'🚪 A portal appears! It leads to a dimension made of jelly.',sci:'🔬 We live in three dimensions: up and down, side to side, and front to back. Some scientists think there could be more!'},
+  {id:'blackhole',   r:'epic',     n:'🕳️ Black Hole Beverage',i:[DS,BW,CR], col:'#110022',em:'🕳️',  fx:'🕳️ A tiny black hole forms in your hand! It ate your homework.',sci:'🔬 A black hole pulls so hard that not even light can escape!'},
+  {id:'elements',    r:'epic',     n:'🌊 Elemental Essence',  i:[LI,FT,DS], col:'#44aaff',em:'🌊',  fx:'🌊 You control fire, water, earth and wind! Power is great, aim is challenging.',sci:'🔬 Some ancient Greeks thought everything was made of 4 elements. Today we know of 118!'},
+  {id:'mindctrl',    r:'epic',     n:'🎮 Mind Control Milkshake',i:[EN,MU,LI],col:'#ff3388',em:'🎮',fx:'🎮 You control anyone like a video game character! Your dog goes wild.',sci:'🔬 There’s a real fungus that takes control of ants and makes them climb up plants!'},
+  {id:'timetravel',  r:'epic',     n:'⏰ Time Travel Twist', i:[BO,CR,SD], col:'#ffaa00',em:'⏰',  fx:'⏰ You travel 100 years into the future! Robots wave politely.',sci:'🔬 Clocks on satellites tick at a slightly different speed than clocks on Earth. Scientists have to correct them!'},
+  {id:'universe',    r:'epic',     n:'🌌 Universe Viewer',    i:[BW,DS,SD], col:'#220044',em:'🌌',  fx:'🌌 You see the entire universe simultaneously. Very humbling.',sci:'🔬 The part of the universe we can see is about 93 billion light-years across!'},
   // LEGENDARY (5)
-  {id:'omnipotence', r:'legendary',n:'🌟 Omnipotence Opus',   i:[SD,DS,CR], col:'#ff9900',em:'🌟',  fx:'🌟 You become all-powerful for 3 seconds. You make perfect toast.',sci:'🔬 The energy in 1g of matter (E=mc²) equals a small city\'s daily power!'},
-  {id:'creation',    r:'legendary',n:'✨ Creation Cascade',    i:[DS,M,SW],  col:'#ffdd44',em:'✨',  fx:'✨ You create a planet! It\'s purple and rains toffee. You name it Gerald.',sci:'🔬 Planets form from collapsing clouds of gas and dust around new stars!'},
-  {id:'truemagic',   r:'legendary',n:'🔮 True Magic Mastery', i:[M,CR,DS],  col:'#cc00ff',em:'🔮',  fx:'🔮 You master magic! First spell turns the moon into a disco ball.',sci:'🔬 "Any sufficiently advanced technology is indistinguishable from magic"!'},
-  {id:'grandwitch',  r:'legendary',n:'🧙 Grand Witch Ascension',i:[BW,M,MU],col:'#ff6600',em:'🧙',  fx:'🧙 You become Grand Witch of the Universe! Cauldron is moon-sized.',sci:'🔬 The largest known star UY Scuti is 1700x the size of our sun!'},
-  {id:'bigbang',     r:'legendary',n:'💥 Big Bang Brew',       i:[DS,LI,M],  col:'#ff0000',em:'💥',  fx:'💥 You recreate the Big Bang in miniature! A new tiny universe waves hello.',sci:'🔬 The Big Bang happened 13.8 billion years ago — all matter came from one point!'},
+  {id:'omnipotence', r:'legendary',n:'🌟 Omnipotence Opus',   i:[SD,DS,CR], col:'#ff9900',em:'🌟',  fx:'🌟 You become all-powerful for 3 seconds. You make perfect toast.',sci:'🔬 Even a tiny paper clip has a gigantic amount of energy locked up inside it!'},
+  {id:'creation',    r:'legendary',n:'✨ Creation Cascade',    i:[DS,M,SW],  col:'#ffdd44',em:'✨',  fx:'✨ You create a planet! It\'s purple and rains toffee. You name it Gerald.',sci:'🔬 Planets form from the gas and dust that swirl around a brand new star!'},
+  {id:'truemagic',   r:'legendary',n:'🔮 True Magic Mastery', i:[M,CR,DS],  col:'#cc00ff',em:'🔮',  fx:'🔮 You master magic! First spell turns the moon into a disco ball.',sci:'🔬 A writer named Arthur C. Clarke said that really advanced technology looks just like magic!'},
+  {id:'grandwitch',  r:'legendary',n:'🧙 Grand Witch Ascension',i:[BW,M,MU],col:'#ff6600',em:'🧙',  fx:'🧙 You become Grand Witch of the Universe! Cauldron is moon-sized.',sci:'🔬 The biggest stars we know are more than a thousand times wider than our Sun!'},
+  {id:'bigbang',     r:'legendary',n:'💥 Big Bang Brew',       i:[DS,LI,M],  col:'#ff0000',em:'💥',  fx:'💥 You recreate the Big Bang in miniature! A new tiny universe waves hello.',sci:'🔬 The universe began about 13.8 billion years ago with the Big Bang, and it’s still growing today!'},
 ];
 
 
@@ -544,6 +549,7 @@ function addIng(id){
   // Visual feedback on button
   const btn=document.querySelector(`.ibtn[data-id="${id}"]`);
   if(btn){ btn.classList.add('sel'); flyIng(btn,ingPic(ing)); playSound('add'); }
+  Crab.say(ing.name+'!');
   // Cauldron effects
   setTimeout(()=>{ spawnMist(ing.col); spawnMist(ing.col); spawnStir(ing.col); },350);
   addBub(ing.col);addBub(ing.col);addBub(ing.col);
@@ -751,6 +757,7 @@ function brew(){
     const btn=document.getElementById('brew-btn');
     const orig=btn.textContent;
     btn.textContent='Already brewed!';
+    Crab.say(['Already brewed!','Try a different mix!']);
     btn.disabled=true;
     setTimeout(()=>{btn.textContent=orig;btn.disabled=sel.length<3;},1800);
     return;
@@ -794,6 +801,7 @@ function brew(){
       : FAIL_LINES[Math.floor(Math.random()*FAIL_LINES.length)];
     const wr=ww.getBoundingClientRect();
     showWitchBubble(line, wr.left+65, wr.top+10);
+    Crab.quick(line);
     // More bubbles while stirring
     for(let k=0;k<8;k++) setTimeout(()=>{
       sel.forEach(id=>{const ing=ING.find(x=>x.id===id);if(ing)addBub(ing.col);});
@@ -902,21 +910,20 @@ function showResult(recipe,snap){
   document.getElementById('res-ovl').classList.add('show');
   // Update button label for last brew
   document.getElementById('close-btn').textContent = triesLeft <= 0 ? 'See Results!' : 'Keep Brewing!';
+  // Read the card. It stays open until he has finished.
+  const reading=Crab.say(recipe?[isNew&&'New discovery!',recipe.n+'!',recipe.fx,{fact:recipe.sci}]
+    :['Mystery Brew!',document.getElementById('res-fx').textContent,'Try a different mix next time!']);
   // Play sound
   if(recipe){ playSound(recipe.r==='legendary'?'legendary':'success'); } else { playSound('fail'); }
   // Auto-close: 8s for success, 5s for fail. If game just ended, close sooner and show game over.
   // Exception: if last brew was a SUCCESS, use full 10s so user can read the result.
   const isLastBrew = triesLeft <= 0;
   const autoDelay = isLastBrew ? (recipe ? 10000 : 2000) : (recipe ? 10000 : 5000);
-  startResAutoClose(recipe && triesLeft>0);
-  if(triesLeft<=0){
-    clearTimeout(resAutoCloseTimer);
-    resAutoCloseTimer=setTimeout(()=>{
-      document.getElementById('res-ovl').classList.remove('show');
-      clearCauldron();
-      endGame();
-    }, autoDelay);
-  }
+  const opened=Date.now(), card=++resCardId;
+  reading.then(()=>{
+    // unless the child has already closed this card
+    if(card===resCardId) startResAutoClose(Math.max(2500, autoDelay-(Date.now()-opened)));
+  });
 }
 
 function calcPts(rar,tries){
@@ -944,6 +951,7 @@ function endGame(){
   document.getElementById('go-legendary').textContent=rc.legendary;
   document.getElementById('gameover-ovl').classList.add('show');
   playSound('gameover');
+  Crab.visit('cheer','All brewed up! What a lot of potions!');
   awardWitchBrewEndBadges();
 }
 
@@ -1086,6 +1094,7 @@ function doLightning(col,cRect){
 let audioCtx=null;
 function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function playSound(type){
+  if(!_soundOn)return;
   try{
     const ac=getAudio();
     if(type==='add'){
@@ -1140,11 +1149,10 @@ function playSound(type){
 // ═══════════════════════════════════════════════
 // AUTO-CLOSE TIMERS
 // ═══════════════════════════════════════════════
-let resAutoCloseTimer=null;
+let resAutoCloseTimer=null, resCardId=0;
 
-function startResAutoClose(isSuccess){
+function startResAutoClose(delay){
   clearTimeout(resAutoCloseTimer);
-  const delay=isSuccess?10000:5000;
   resAutoCloseTimer=setTimeout(()=>{
     const ovl=document.getElementById('res-ovl');
     if(ovl.classList.contains('show')){
@@ -1156,6 +1164,7 @@ function startResAutoClose(isSuccess){
 }
 
 function cancelResAutoClose(){
+  resCardId++;
   clearTimeout(resAutoCloseTimer);
   resAutoCloseTimer=null;
 }
@@ -1321,9 +1330,20 @@ function init(){
   // Close result — cancel auto-close when manually dismissed
   document.getElementById('close-btn').addEventListener('click',()=>{
     cancelResAutoClose();
+    Crab.hush();
     document.getElementById('res-ovl').classList.remove('show');
     clearCauldron();
     if(triesLeft<=0) endGame();
+  });
+
+  // Sound on and off
+  document.getElementById('sound-btn').addEventListener('click',e=>{
+    _soundOn=!_soundOn;
+    if(!_soundOn)Crab.hush();
+    const b=e.currentTarget;
+    b.querySelector('.hud-btn-icon').textContent=_soundOn?'🔊':'🔇';
+    b.querySelector('.hud-btn-label').textContent=_soundOn?'Sound':'Muted';
+    b.setAttribute('aria-label',_soundOn?'Turn sound off':'Turn sound on');
   });
 
   // Play again (from game over modal)
@@ -1351,6 +1371,7 @@ function init(){
 }
 
 init();
+Crab.hello();
 </script>
   <script>
     if ('serviceWorker' in navigator) {

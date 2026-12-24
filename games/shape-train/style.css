@@ -40,7 +40,7 @@ button{font-family:inherit;color:inherit}
 .pips i.now{background:var(--clay-yellow);scale:1.15}
 .talk{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:0;z-index:2;margin-top:6px}
 .crab{width:var(--cw,120px);aspect-ratio:296/229;position:relative;flex:none;pointer-events:none}
-.crab i{position:absolute;background-repeat:no-repeat}
+.crab img{position:absolute;left:-14%;bottom:-6%;width:128%}
 .say{border:0;cursor:pointer;background:var(--clay-paper);border-radius:28px;padding:12px 20px;font:600 clamp(18px,1vw + 1.5vh,28px)/1.25 var(--clay-body);box-shadow:var(--clay-lift);max-width:min(560px,66vw);min-height:56px;text-wrap:balance}
 .stage{flex:1;position:relative;min-height:0;z-index:1}
 .tray{flex:none;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;min-height:124px;padding:12px;border-radius:34px;background:rgba(255,253,248,.82);box-shadow:var(--clay-lift);position:relative;z-index:2;width:fit-content;min-width:min(100%,420px);max-width:100%;margin-inline:auto}
