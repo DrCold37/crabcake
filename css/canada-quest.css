@@ -172,7 +172,7 @@
   .has-pictures img{height:88px}
   .cq-choices{gap:9px}
   .cq-choices .cc-btn{font-size:18px;min-height:60px}
-  .cq-city{font-size:15px;max-width:140px}
+  .cq-city{font-size:15px;max-width:165px}
   .cq-photo{width:min(74%,260px,34vh)}
   .cq-go{min-height:112px}
   .cq-book{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;padding:12px}
