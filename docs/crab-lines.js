@@ -118,7 +118,8 @@ const GAMES = {
     const out = [...Object.values(WHY), LOOK, MORE, ...Object.values(SAY)];
     D.islands.forEach(isle => { out.push(isle.intro); isle.levels.forEach(l => out.push(l.say, l.hint, l.fact && { fact: l.fact })); });
     return out;
-  }]
+  }],
+  story: ['story-shell.html', () => { const { crab, finley } = ShellWords.all(); return [...crab, ...finley.map(fact => ({ fact }))]; }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
