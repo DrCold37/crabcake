@@ -35,6 +35,9 @@
 .hh-scene::after{content:"";position:absolute;inset:0;background:#e9e2ee;mix-blend-mode:saturation;opacity:var(--quiet,0);transition:opacity 1.2s;pointer-events:none}
 .hh-crit{position:absolute;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-100%);width:calc(var(--w)*1.05cqmin);-webkit-tap-highlight-color:transparent}
 .hh-crit img{display:block;width:100%;transform-origin:50% 100%;filter:drop-shadow(0 .8cqmin .6cqmin rgba(64,38,79,.25))}
+/* moving art carries a clear edge of 12% of the animal's width, so it lines up with the still art */
+.hh-crit img.is-moving{width:124%;max-width:none;margin:-12%;transform-origin:50% 88%}
+.hh-visitor img.is-moving{scale:1.2}
 .hh-crit.is-plant img{animation:hh-sway 5s ease-in-out infinite}
 .hh-crit.is-float img{animation:hh-float 4.4s ease-in-out infinite}
 .hh-crit.arrive{animation:hh-arrive .7s cubic-bezier(.3,1.5,.5,1)}

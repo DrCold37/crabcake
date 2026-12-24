@@ -265,6 +265,7 @@ function moveIn(id) {
   b.style.cssText = 'left:' + spot[0] + '%;top:' + spot[1] + '%;--w:' + spot[2] + ';z-index:' + (spot[1] > 60 ? 2 : 1);
   const img = el('img');
   img.src = moving(id);
+  img.classList.toggle('is-moving', img.src.endsWith('-move.webp'));
   img.alt = '';
   b.append(img);
   b.addEventListener('click', () => { hop(id); showFact(id); });
@@ -349,7 +350,7 @@ function sort(m) {
     let q = question(it.id);
     if (kind === 'home' && i === 0) q = run.h.intro + ' ' + q;
     const t = ask(q);
-    const who = el('div', 'hh-visitor enter', '<img src="' + moving(it.id) + '" alt=""><strong>' + org(it.id).name + '</strong>');
+    const who = el('div', 'hh-visitor enter', '<img' + (moving(it.id).endsWith('-move.webp') ? ' class="is-moving"' : '') + ' src="' + moving(it.id) + '" alt=""><strong>' + org(it.id).name + '</strong>');
     who.querySelector('strong').style.display = 'block';
     const row = el('div', 'hh-choices cols');
     row.style.setProperty('--n', bins.length);
@@ -381,7 +382,7 @@ function quiz(m) {
     if (!it) return nextMission();
     moveIn(it.org);
     const t = ask(it.q);
-    const who = el('div', 'hh-visitor enter', '<img src="' + moving(it.org) + '" alt="">');
+    const who = el('div', 'hh-visitor enter', '<img' + (moving(it.org).endsWith('-move.webp') ? ' class="is-moving"' : '') + ' src="' + moving(it.org) + '" alt="">');
     const row = el('div', 'hh-choices');
     shuffle(it.options.map((text, k) => ({ text, right: k === it.answer }))).forEach(o => {
       const btn = el('button', 'cc-btn cc-pop is-second', o.text);
