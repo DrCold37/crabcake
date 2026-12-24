@@ -12,16 +12,16 @@ const GRADES = [
 ];
 const FLOATERS = ['dragonfly', 'chickadee', 'hawk', 'tadpole', 'minnow', 'perch', 'krill', 'herring', 'salmon', 'orca', 'otter', 'jellyfish', 'cod', 'plankton', 'bacteria'];
 const BADGES = {
-  hh_first:    { name: 'First Habitat', desc: 'Bring your first habitat back to life' },
-  hh_perfect:  { name: 'Nature Whiz', desc: 'Finish a habitat with no wrong answers' },
-  hh_chain:    { name: 'Chain Champion', desc: 'Build 8 food chains' },
-  hh_web:      { name: 'Web Wizard', desc: 'Solve a Grade 4 food web' },
-  hh_all:      { name: 'Habitat Hero', desc: 'Bring all four habitats back to life' },
-  hh_band_2:   { name: 'Ages 6–8 Champion', desc: 'Finish every habitat in Grade 1 and Grade 2' },
-  hh_band_3:   { name: 'Ages 8–10 Champion', desc: 'Finish every habitat in Grade 3 and Grade 4' },
-  cg_earlybird: { name: 'Early Bird', desc: 'Play any game before 8am' },
-  cg_dedicated: { name: 'Dedicated', desc: 'Play 10 games in total' },
-  cg_collector: { name: 'Badge Collector', desc: 'Earn 10 badges' }
+  hh_first:    { em: '🦫', name: 'First Habitat', desc: 'Bring your first habitat back to life' },
+  hh_perfect:  { em: '💎', name: 'Nature Whiz', desc: 'Finish a habitat with no wrong answers' },
+  hh_chain:    { em: '🔗', name: 'Chain Champion', desc: 'Build 8 food chains' },
+  hh_web:      { em: '🕸️', name: 'Web Wizard', desc: 'Solve a Grade 4 food web' },
+  hh_all:      { em: '🌎', name: 'Habitat Hero', desc: 'Bring all four habitats back to life' },
+  hh_band_2:   { em: '🥈', name: 'Ages 6–8 Champion', desc: 'Finish every habitat in Grade 1 and Grade 2' },
+  hh_band_3:   { em: '🥇', name: 'Ages 8–10 Champion', desc: 'Finish every habitat in Grade 3 and Grade 4' },
+  cg_earlybird: { em: '🌅', name: 'Early Bird', desc: 'Play any game before 8am' },
+  cg_dedicated: { em: '🎮', name: 'Dedicated', desc: 'Play 10 games in total' },
+  cg_collector: { em: '🏅', name: 'Badge Collector', desc: 'Earn 10 badges' }
 };
 const SPEAKER = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
@@ -146,11 +146,20 @@ const listNames = ids => ids.map(the).join(' and ').replace(/ and (?=.* and )/g,
 function toast(ids) {
   const box = document.getElementById('toast');
   ids.forEach((id, i) => setTimeout(() => {
-    box.innerHTML = '<b>New badge: ' + BADGES[id].name + '</b>' + BADGES[id].desc;
+    box.innerHTML = '<i>' + BADGES[id].em + '</i><span>New badge!<b>' + BADGES[id].name + '</b>' + BADGES[id].desc + '</span>';
     box.classList.add('show');
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => box.classList.remove('show'), 3000);
   }, i * 3400));
+}
+
+/* The child's own avatar. The game plays the same without it. */
+let kid = null;
+function showKid(box, move) {
+  if (kid) { kid.destroy(); kid = null; }
+  if (typeof CrabcakeAvatar === 'undefined' || !CrabcakeAvatar.mount) { box.remove(); return; }
+  kid = CrabcakeAvatar.mount(box, { pet: false });
+  kid.play(move, 4);
 }
 
 /* ---------- start screen and map ---------- */
@@ -166,7 +175,7 @@ function showMap() {
   wrap.innerHTML =
     '<div class="hh-hero"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab.webp">' +
     '<img src="/assets/clay/crab-wave.webp" alt="Crabcake the crab, waving"></picture>' +
-    '<div><h1>Habitat Heroes</h1><p>Four wild places have gone quiet. Bring the animals home and build food chains!</p></div></div>';
+    '<div><h1>Habitat Heroes</h1><p>Four wild places have gone quiet. Bring the animals home and build food chains!</p></div><div class="hh-kid" aria-hidden="true"></div></div>';
 
   const pick = el('fieldset', 'hh-grades');
   pick.append(el('legend', '', 'What grade are you in?'));
@@ -195,6 +204,7 @@ function showMap() {
   wrap.append(pick, map);
   home.append(wrap);
   app.replaceChildren(home);
+  showKid(home.querySelector('.hh-kid'), 'wave');
   scrollTo(0, 0);
   playLoop('music', 0.22);
 }
@@ -211,6 +221,7 @@ function startHabitat(h) {
   dots.innerHTML = '';
   dots.setAttribute('role', 'img');
 
+  if (kid) { kid.destroy(); kid = null; }
   const play = el('div', 'hh-play');
   run.scene = el('section', 'hh-scene');
   run.scene.setAttribute('aria-label', h.name);
@@ -658,7 +669,7 @@ function finish() {
   const later = D.habitats.slice(D.habitats.indexOf(h) + 1).concat(D.habitats);
   const next = later.find(x => !mine[x.id]);
   const msg = h.name + ' is alive again!';
-  const box = el('div', 'hh-body hh-done', '<h2 tabindex="-1">' + msg + '</h2><div class="hh-big-stars" role="img" aria-label="' + stars + ' of 3 stars">' + starRow(stars) + '</div>' +
+  const box = el('div', 'hh-body hh-done', '<div class="hh-kid" aria-hidden="true"></div><h2 tabindex="-1">' + msg + '</h2><div class="hh-big-stars" role="img" aria-label="' + stars + ' of 3 stars">' + starRow(stars) + '</div>' +
     '<p>' + (next ? 'Tap the animals to learn about them.' : 'You brought every habitat back in ' + GRADES.find(g => g.id === grade).label + '! Tap the animals to learn about them.') + '</p>');
   const btns = el('div', 'hh-btns');
   const add = (label, cls, fn) => { const b = el('button', 'cc-btn cc-pop ' + cls, label); b.addEventListener('click', fn); btns.append(b); };
@@ -667,6 +678,7 @@ function finish() {
   add('Map', 'is-plain', showMap);
   box.append(btns);
   run.task.replaceChildren(box);
+  showKid(box.querySelector('.hh-kid'), 'dance');
   box.querySelector('h2').focus({ preventScroll: true });
   if (readsAloud()) speak(msg);
   if (fresh.length) setTimeout(() => toast(fresh), 1400);
