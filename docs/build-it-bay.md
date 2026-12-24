@@ -47,12 +47,12 @@ This is our own reading of public documents. No teacher has reviewed it.
 ## Badges, for the home page list
 
 ```js
-bb_first:{game:'builditbay',em:'🌉',name:'Bridge Builder',desc:'Build a bridge that holds',hint:'Finish any bridge'},
-bb_truss:{game:'builditbay',em:'🔺',name:'Triangle Power',desc:'Build the great truss',hint:'Finish the last bridge'},
-bb_fix:{game:'builditbay',em:'🔧',name:'Try, Try Again',desc:'Fix 5 builds that didn\'t work the first time',hint:'Keep trying until it works'},
-bb_machines:{game:'builditbay',em:'⚙️',name:'Machine Master',desc:'Finish every ramp, lever and pulley level',hint:'All ramps, levers and pulleys'},
-bb_perfect:{game:'builditbay',em:'💎',name:'Smart Builder',desc:'Get 3 stars on every level in one place',hint:'3 stars all over one place'},
-bb_boss:{game:'builditbay',em:'👷',name:'Harbour Boss',desc:'Finish every big job',hint:'All the big jobs'},
-bb_band_2:{game:'builditbay',em:'🥈',name:'Ages 7–8 Builder',desc:'Finish Ramp Rock and Lever Landing',hint:'All ramps and levers'},
-bb_band_3:{game:'builditbay',em:'🥇',name:'Ages 8–10 Builder',desc:'Finish Bridge Bay and Big Jobs Harbour',hint:'All bridges and big jobs'},
+build_first:{game:'builditbay',em:'🌉',name:'Bridge Builder',desc:'Build a bridge that holds',hint:'Finish any bridge'},
+build_truss:{game:'builditbay',em:'🔺',name:'Triangle Power',desc:'Build the great truss',hint:'Finish the last bridge'},
+build_fix:{game:'builditbay',em:'🔧',name:'Try, Try Again',desc:'Fix 5 builds that didn\'t work the first time',hint:'Keep trying until it works'},
+build_machines:{game:'builditbay',em:'⚙️',name:'Machine Master',desc:'Finish every ramp, lever and pulley level',hint:'All ramps, levers and pulleys'},
+build_perfect:{game:'builditbay',em:'💎',name:'Smart Builder',desc:'Get 3 stars on every level in one place',hint:'3 stars all over one place'},
+build_boss:{game:'builditbay',em:'👷',name:'Harbour Boss',desc:'Finish every big job',hint:'All the big jobs'},
+build_band_2:{game:'builditbay',em:'🥈',name:'Ages 7–8 Builder',desc:'Finish Ramp Rock and Lever Landing',hint:'All ramps and levers'},
+build_band_3:{game:'builditbay',em:'🥇',name:'Ages 8–10 Builder',desc:'Finish Bridge Bay and Big Jobs Harbour',hint:'All bridges and big jobs'},
 ```

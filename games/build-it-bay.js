@@ -10,14 +10,14 @@ const ART = '/assets/clay/build/';
 const MACHINES = AREAS.slice(0, 4).map(a => a.id);
 const NAMES = { bridge: 'Bridge', ramp: 'Ramp', lever: 'Lever', pulley: 'Pulley' };
 const BADGES = {
-  bb_first:  { em: '🌉', name: 'Bridge Builder', desc: 'Build a bridge that holds' },
-  bb_truss:  { em: '🔺', name: 'Triangle Power', desc: 'Finish the great truss bridge' },
-  bb_fix:    { em: '🔧', name: 'Try, Try Again', desc: 'Fix 5 builds that didn’t work at first' },
-  bb_machines:{ em: '⚙️', name: 'Machine Master', desc: 'Finish every ramp, lever and pulley' },
-  bb_perfect:{ em: '💎', name: 'Smart Builder', desc: 'Get 3 stars on every level in one place' },
-  bb_boss:   { em: '👷', name: 'Harbour Boss', desc: 'Finish all the big jobs' },
-  bb_band_2: { em: '🥈', name: 'Ages 7–8 Builder', desc: 'Finish Ramp Rock and Lever Landing' },
-  bb_band_3: { em: '🥇', name: 'Ages 8–10 Builder', desc: 'Finish Bridge Bay and Big Jobs Harbour' },
+  build_first:  { em: '🌉', name: 'Bridge Builder', desc: 'Build a bridge that holds' },
+  build_truss:  { em: '🔺', name: 'Triangle Power', desc: 'Finish the great truss bridge' },
+  build_fix:    { em: '🔧', name: 'Try, Try Again', desc: 'Fix 5 builds that didn’t work at first' },
+  build_machines:{ em: '⚙️', name: 'Machine Master', desc: 'Finish every ramp, lever and pulley' },
+  build_perfect:{ em: '💎', name: 'Smart Builder', desc: 'Get 3 stars on every level in one place' },
+  build_boss:   { em: '👷', name: 'Harbour Boss', desc: 'Finish all the big jobs' },
+  build_band_2: { em: '🥈', name: 'Ages 7–8 Builder', desc: 'Finish Ramp Rock and Lever Landing' },
+  build_band_3: { em: '🥇', name: 'Ages 8–10 Builder', desc: 'Finish Bridge Bay and Big Jobs Harbour' },
   cg_earlybird: { em: '🌅', name: 'Early Bird', desc: 'Play any game before 8am' },
   cg_dedicated: { em: '🎮', name: 'Dedicated', desc: 'Play 10 games in total' },
   cg_collector: { em: '🏅', name: 'Badge Collector', desc: 'Earn 10 badges' }
@@ -726,14 +726,14 @@ function win(own) {
   store.set('crabcake_plays_v1', plays);
 
   const fresh = [], done = id => isDone(p, id);
-  if (area.id === 'bridge') award('bb_first', fresh);
-  if (starsOf(p, AREAS[0])[7]) award('bb_truss', fresh);
-  if (p.fixed >= 5) award('bb_fix', fresh);
-  if (done('ramp') && done('lever') && done('pulley')) award('bb_machines', fresh);
-  if (AREAS.some(a => starsOf(p, a).every(s => s === 3))) award('bb_perfect', fresh);
-  if (done('jobs')) award('bb_boss', fresh);
-  if (done('ramp') && done('lever')) award('bb_band_2', fresh);
-  if (done('bridge') && done('jobs')) award('bb_band_3', fresh);
+  if (area.id === 'bridge') award('build_first', fresh);
+  if (starsOf(p, AREAS[0])[7]) award('build_truss', fresh);
+  if (p.fixed >= 5) award('build_fix', fresh);
+  if (done('ramp') && done('lever') && done('pulley')) award('build_machines', fresh);
+  if (AREAS.some(a => starsOf(p, a).every(s => s === 3))) award('build_perfect', fresh);
+  if (done('jobs')) award('build_boss', fresh);
+  if (done('ramp') && done('lever')) award('build_band_2', fresh);
+  if (done('bridge') && done('jobs')) award('build_band_3', fresh);
   if (new Date().getHours() < 8) award('cg_earlybird', fresh);
   if (plays._total >= 10) award('cg_dedicated', fresh);
   if (Object.keys(store.get('crabcake_badges_v1', {})).length >= 10) award('cg_collector', fresh);
