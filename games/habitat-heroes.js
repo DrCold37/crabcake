@@ -79,7 +79,7 @@ function playLoop(name, volume) {
 const hush = () => Crab.hush();
 const speak = text => Crab.say(text);
 Crab.setup({ game: 'habitat', muted: () => !soundOn, seat: () => document.querySelector('.hh-say img, .hh-hero img') });
-document.addEventListener('crabtalk', e => { if (music) music.audio.volume = music.volume * (e.detail ? 0.4 : 1); });
+document.addEventListener('voicetalk', e => { if (music) music.audio.volume = music.volume * (e.detail ? 0.4 : 1); });
 
 function showSound() {
   soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
@@ -268,7 +268,7 @@ function showFact(id) {
   const box = el('div', 'hh-fact', '<b>' + org(id).name + '</b>' + org(id).fact);
   run.scene.append(box);
   sfx('pop');
-  speak(org(id).fact);
+  speak({ fact: org(id).fact });
   setTimeout(() => box.remove(), 6500);
 }
 
@@ -289,8 +289,8 @@ function ask(text) {
   speak(text);
   return {
     body,
-    good(msg) { tell(note, 'good', 'Yes!', msg); sfx('right'); },
-    oops(msg) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg); sfx('wrong'); },
+    good(msg, fact) { tell(note, 'good', 'Yes!', msg, fact); sfx('right'); },
+    oops(msg, fact) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg, fact); sfx('wrong'); },
     ask(t) { h.textContent = t; speak(t); },
     clear() { note.className = 'hh-note'; note.textContent = ''; },
     next(label, fn) {
@@ -302,12 +302,13 @@ function ask(text) {
     }
   };
 }
-function tell(note, kind, word, msg) {
+/* A message that explains something (fact) is read by the sidekick */
+function tell(note, kind, word, msg, fact) {
   note.className = 'hh-note ' + kind;
   note.innerHTML = '<b>' + word + '</b>';
   note.append(el('span', '', msg));
   document.getElementById('live').textContent = word + ' ' + msg;
-  Crab.say([word, msg]);
+  Crab.say([word, fact ? { fact: msg } : msg]);
 }
 function shake(n) {
   n.classList.remove('cc-shake');
@@ -344,11 +345,11 @@ function sort(m) {
         if (b.id !== it.bin) {
           btn.disabled = true;
           shake(btn);
-          t.oops(kind === 'home' ? 'Think about what ' + the(it.id) + ' needs to live.' : it.why);
+          t.oops(kind === 'home' ? 'Think about what ' + the(it.id) + ' needs to live.' : it.why, kind !== 'home');
           return;
         }
         row.replaceWith(t.next(i === items.length - 1 ? 'Keep going' : 'Next', () => { i++; turn(); }));
-        t.good(it.why);
+        t.good(it.why, true);
         if (it.bin === 'no') who.classList.add('leave-right');
         else { who.classList.add('leave-in'); moveIn(it.id); }
       });
@@ -378,7 +379,7 @@ function quiz(m) {
         }
         row.replaceChildren(el('div', 'cc-btn is-yes cc-squish', o.text));
         hop(it.org);
-        t.good(it.why);
+        t.good(it.why, true);
         t.body.append(t.next(i === m.items.length - 1 ? 'Keep going' : 'Next', () => { i++; turn(); }));
       });
       row.append(btn);
@@ -684,7 +685,7 @@ function firstGrade() {
 }
 
 showSound();
-fetch('/data/habitat-heroes.json?v=2')
+fetch('/data/habitat-heroes.json?v=3')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     D = data;

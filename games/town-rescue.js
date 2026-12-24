@@ -92,7 +92,7 @@ const hush=()=>Crab.hush();
 /* He sits on the emergency card and reads it. lastSaid is for the Hear it button. */
 function speak(parts){lastSaid=parts;return Crab.say(parts)}
 Crab.setup({game:'rescue',muted:()=>muted,seat:()=>$('game').hidden?null:$('crab'),playing:()=>$('game').hidden?$('end').hidden:S.open});
-document.addEventListener('crabtalk',e=>{music.volume=e.detail?.07:.16});
+document.addEventListener('voicetalk',e=>{music.volume=e.detail?.07:.16});
 function crabFeel(c){const el=$('crab');el.classList.remove('is-happy','is-sad');void el.offsetWidth;el.classList.add(c)}
 const line={
   ask(){const c=S.list[S.i],st=c.steps[S.step];return[S.step===0&&c.text,st.prompt||(S.step>0&&c.text)]},
@@ -283,7 +283,7 @@ async function tap(k){
   sfx('rescued',.6);confetti();kidDo('cheer',2.5);$('step').hidden=true;say('<p>'+c.done+'</p>');
   $('nextBtn').hidden=$('hearBtn').hidden=false;
   $('nextBtn').textContent=S.i+1<S.list.length&&S.hearts>0?'Next':'Finish';$('nextBtn').focus({preventScroll:true});
-  speak([pick(PRAISE),line.done()]);
+  speak([pick(PRAISE),{fact:line.done()}]);
 }
 function next(){
   if(S.open||$('nextBtn').hidden)return;

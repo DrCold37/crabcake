@@ -1,22 +1,26 @@
-/* Crabcake the crab: the one voice of every game, and the friend who pops up while you play.
+/* Crabcake the crab: the voice of every game, and the friend who pops up while you play.
+   His small, brainy sidekick swims in to read the fun facts, in a voice of its own.
 
    Crab.setup({ game, muted, playing, seat })   once per page, before anything else.
                                        seat: where the page shows him already: his <img>, a function
                                        that finds it, or a function returning true when the page
                                        animates him itself (it can listen for 'crabtalk')
    Crab.say(text | [texts], opts)      read it aloud. Resolves true at the end, false if cut off
+   { fact: text }                      a text in say(): the sidekick pops up and reads this one
    Crab.quick(text | [texts])          a short cheer that the next say() waits for
    Crab.right() .wrong() .win() .hello()   what just happened; he decides how to react
    Crab.visit(move, text)              pop up: 'cheer', 'silly' or 'talk'
    Crab.hush()                         stop talking
 
    Lines are looked up by their text in /assets/crab-voice/lines.json. A line without a
-   recording stays silent: he never borrows the device's voice. New text needs a new
+   recording stays silent: he never borrows the device's voice. The sidekick's lines and
+   recordings are in /assets/sidekick-voice/. New text needs a new
    recording, see docs/crab-voice.md. */
 const Crab = (() => {
   'use strict';
   const VOICE = '/assets/crab-voice/', ART = '/assets/clay/crab/';
-  const LINES_URL = VOICE + 'lines.json?v=1';
+  const FACTS = '/assets/sidekick-voice/', PAL_ART = '/assets/clay/sidekick/';
+  const LINES_URL = VOICE + 'lines.json?v=1', FACTS_URL = FACTS + 'lines.json?v=1';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Things he says in every game */
@@ -41,28 +45,33 @@ const Crab = (() => {
   };
 
   let game = 'math', muted = () => false, seat = () => null;
-  let clips = null, loading = null;
+  let clips = null, facts = null, loading = null;
   const missing = new Set();
 
   /* ---------- words ---------- */
   const key = t => String(t).replace(/<[^>]*>/g, ' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u200D\uFE0F]/gu, ' ')
     .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
-  /* The files for a text: the whole text if it was recorded in one go, otherwise its sentences */
+  /* The recordings for a text, as [{ pal, src }]: the whole text if it was recorded in one go,
+     otherwise its sentences */
   function find(text) {
-    const k = key(text);
+    const pal = !!text.fact, k = key(pal ? text.fact : text), book = pal ? facts : clips, dir = pal ? FACTS : VOICE;
+    const file = t => ({ pal, src: dir + book[t] + '.mp3' });
     if (!/[\p{L}\d]/u.test(k)) return []; // nothing to say in a full stop
-    if (clips[k]) return [clips[k]];
+    if (book[k]) return [file(k)];
     const parts = k.match(/.+?[.!?…]+["')]*(?=\s|$)|.+$/g).map(s => s.trim()).filter(Boolean), out = [];
     for (let i = 0; i < parts.length;) {
       let n = parts.length;
-      while (n > i && !clips[parts.slice(i, n).join(' ')]) n--;
-      if (n === i) { missing.add(parts[i]); i++; } else { out.push(clips[parts.slice(i, n).join(' ')]); i = n; }
+      while (n > i && !book[parts.slice(i, n).join(' ')]) n--;
+      if (n === i) { missing.add(parts[i]); i++; } else { out.push(file(parts.slice(i, n).join(' '))); i = n; }
     }
     return out;
   }
+  const book = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   function load() {
-    return loading = loading || fetch(LINES_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { clips = d; }).catch(() => { clips = {}; loading = null; });
+    return loading = loading || Promise.all([
+      book(LINES_URL).then(d => { clips = d; }).catch(() => { clips = {}; loading = null; }),
+      book(FACTS_URL).then(d => { facts = d; }).catch(() => { facts = {}; loading = null; })
+    ]);
   }
 
   /* ---------- voice ---------- */
@@ -71,13 +80,13 @@ const Crab = (() => {
   player.preload = 'auto';
   let turn = 0, stopClip = null, quickly = null, waiting = null, talking = false;
 
-  function playFile(id) {
+  function playFile(src) {
     return new Promise(done => {
       const end = how => { if (stopClip !== end) return; stopClip = null; player.onended = player.onerror = null; done(how); };
       stopClip = end;
       player.onended = () => end('ended');
       player.onerror = () => end('error');
-      player.src = VOICE + id + '.mp3';
+      player.src = src;
       player.play().catch(e => {
         if (stopClip !== end) return;
         if (e.name === 'NotAllowedError') end('blocked'); else if (e.name !== 'AbortError') end('error');
@@ -89,28 +98,49 @@ const Crab = (() => {
     player.pause();
     if (stopClip) stopClip('cut');
     setTalking(false);
+    palTalks(false);
   }
   async function speak(texts, opts) {
     const me = ++turn;
     waiting = null;
     player.pause();
     if (stopClip) stopClip('cut');
-    if (muted()) { setTalking(false); return true; }
-    if (!clips) await load();
+    if (muted()) {
+      setTalking(false);
+      palTalks(false);
+      if (texts.some(t => t.fact)) palLooksIn();
+      return true;
+    }
+    if (!clips || !facts) await load();
     if (me !== turn) return false;
     const files = texts.flatMap(find);
-    if (!files.length) { setTalking(false); return true; }
+    if (!files.length) { setTalking(false); palTalks(false); return true; }
     if (opts.start) opts.start();
-    setTalking(true, opts);
-    for (const id of files) {
-      const how = await playFile(id);
+    let who = null;
+    for (const { pal, src } of files) {
+      if (pal !== who) { // the other one takes over
+        who = pal;
+        if (pal) {
+          setTalking(false);
+          palThinks();
+          await new Promise(r => setTimeout(r, 550));
+          if (me !== turn) return false;
+          palTalks(true);
+        } else {
+          palTalks(false);
+          setTalking(true, opts);
+        }
+      }
+      const how = await playFile(src);
       if (me !== turn) return false;
       if (how === 'blocked') { // no tap yet: say it at the first one
         setTalking(false);
+        palTalks(false);
         return new Promise(done => { waiting = () => speak(texts, opts).then(done); });
       }
     }
     setTalking(false);
+    palTalks(false);
     return true;
   }
   const list = t => (Array.isArray(t) ? t : [t]).filter(Boolean);
@@ -133,9 +163,10 @@ const Crab = (() => {
     if (waiting) { const w = waiting; waiting = null; w(); }
   }
   ['pointerup', 'keydown'].forEach(t => addEventListener(t, onTap, true));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); leave(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); leave(); palLeaves(); } });
 
   /* ---------- the crab himself ---------- */
+  let mate = null, matePic = null, mateGone = null, mateTalking = false;
   let pal = null, pic = null, bubble = null, gone = null, busyMove = null, seated = null, away = null, guard = 0;
   const art = move => ART + game + '-' + (calm.matches ? 'still' : move) + '.webp';
 
@@ -157,23 +188,31 @@ const Crab = (() => {
 .crab-pal[data-at=br] p,.crab-pal[data-at=mr] p{right:14px;transform-origin:80% 100%}
 .crab-pal[data-at=ml] p{left:38%;rotate:-14deg}.crab-pal[data-at=mr] p{right:38%;rotate:14deg}
 .crab-pal.has-words p{opacity:1;scale:1}
+.crab-pal.is-small{width:clamp(84px,14vmin,140px);z-index:9001}
 @media (prefers-reduced-motion:reduce){.crab-pal,.crab-pal p{transition:none}}`;
     document.head.append(css);
-    pal = document.createElement('div');
-    pal.className = 'crab-pal';
-    pal.dataset.at = 'bl';
-    pal.setAttribute('aria-hidden', 'true');
-    pic = document.createElement('img');
-    pic.alt = '';
-    pic.src = art('still');
+    [pal, pic] = actor('crab-pal', 'bl', art('still'));
     bubble = document.createElement('p');
-    pal.append(pic, bubble);
-    document.body.append(pal);
+    pal.append(bubble);
+    [mate, matePic] = actor('crab-pal is-small', 'br', palArt('still'));
+  }
+
+  function actor(cls, at, src) {
+    const box = document.createElement('div'), img = document.createElement('img');
+    box.className = cls;
+    box.dataset.at = at;
+    box.setAttribute('aria-hidden', 'true');
+    img.alt = '';
+    img.src = src;
+    box.append(img);
+    document.body.append(box);
+    return [box, img];
   }
 
   /* Pick the place where he covers the least: buttons matter most, then words */
   const SPOTS = ['bl', 'br', 'ml', 'mr'];
-  function settle() {
+  function settle(pal, other) {
+    const o = other.classList.contains('is-in') && other.getBoundingClientRect();
     const s = pal.offsetWidth, W = innerWidth, H = innerHeight, ys = [.55, .4, .25, .7];
     let best = null;
     const tries = [['bl', 0, H - s], ['br', W - s, H - s]];
@@ -184,6 +223,7 @@ const Crab = (() => {
       for (let i = 1; i < 6; i++) for (let j = 1; j < 6; j++) {
         const px = x + s * i / 6, py = y + s * j / 6;
         if (px < 0 || px >= W) continue;
+        if (o && px > o.left && px < o.right && py > o.top && py < o.bottom) cost += 6;
         const n = document.elementFromPoint(px, py);
         if (!n) continue;
         if (n.closest('button,a,input,select,[onclick],[role=button],[draggable=true],[data-crab-clear]')) cost += 3;
@@ -195,13 +235,13 @@ const Crab = (() => {
     if (!best) return;
     pal.dataset.at = best.at;
     pal.style.setProperty('--y', best.y + 'px');
+    pal.style.transition = 'none'; void pal.offsetWidth; pal.style.transition = '';
   }
   function come(move, words) {
     build();
     clearTimeout(gone);
     if (!pal.classList.contains('is-in')) {
-      settle();
-      pal.style.transition = 'none'; void pal.offsetWidth; pal.style.transition = '';
+      settle(pal, mate);
     }
     // there is only one Crabcake, so his place on the page is empty while he is here
     emptySeat();
@@ -228,12 +268,39 @@ const Crab = (() => {
   }
   const leaveIn = ms => { clearTimeout(gone); gone = setTimeout(leave, ms); };
 
+  /* ---------- the sidekick ---------- */
+  const palArt = move => PAL_ART + (calm.matches ? 'still' : move) + '.webp';
+  function palComes(move) {
+    build();
+    clearTimeout(mateGone);
+    if (!mate.classList.contains('is-in')) settle(mate, pal);
+    if (!matePic.src.endsWith(palArt(move))) matePic.src = palArt(move);
+    mate.classList.add('is-in');
+  }
+  function palLeaves() {
+    clearTimeout(mateGone);
+    if (mate) mate.classList.remove('is-in');
+  }
+  /* 'voicetalk' tells the page that somebody is talking, for example to turn the music down */
+  const voiceOn = () => document.dispatchEvent(new CustomEvent('voicetalk', { detail: talking || mateTalking }));
+  const palThinks = () => { mateTalking = true; voiceOn(); palComes('think'); };
+  const palLooksIn = () => { palComes('think'); mateGone = setTimeout(palLeaves, 3200); }; // when the sound is off
+  function palTalks(on) {
+    if (on) { mateTalking = true; palComes('talk'); return; }
+    if (!mateTalking) return;
+    mateTalking = false;
+    voiceOn();
+    palComes('still');
+    mateGone = setTimeout(palLeaves, 900);
+  }
+
   /* While he talks: the crab already on the page moves his mouth, or he pops up in a corner */
   function setTalking(on, opts = {}) {
     if (on === talking && !on) return;
     talking = on;
     if (seated) { if (seated.src.endsWith(art('talk'))) seated.src = art('still'); seated = null; }
     document.dispatchEvent(new CustomEvent('crabtalk', { detail: on }));
+    voiceOn();
     if (!on) { if (!busyMove) leaveIn(900); return; }
     const s = !opts.move && seat();
     if (s === true) return;
@@ -285,7 +352,7 @@ const Crab = (() => {
   let playing = () => true;
   function tick() {
     const now = Date.now(), quiet = now - Math.max(lastTouch, lastTalk);
-    if (document.hidden || talking || busyMove || waiting || !playing()) return;
+    if (document.hidden || talking || mateTalking || busyMove || waiting || !playing()) return;
     if (!nextDrop) nextDrop = now + 40000;
     if (now > nextDrop && quiet > 3500) {
       nextDrop = now + 55000 + Math.random() * 35000;
@@ -306,11 +373,11 @@ const Crab = (() => {
       build();
       setInterval(tick, 1000);
       // fetch his moves once the game itself has loaded
-      if (!calm.matches) setTimeout(() => ['talk', 'cheer', 'silly'].forEach(m => { new Image().src = art(m); }), 1500);
+      if (!calm.matches) setTimeout(() => [...['talk', 'cheer', 'silly'].map(art), palArt('think'), palArt('talk')].forEach(u => { new Image().src = u; }), 1500);
     };
     if (document.body) ready(); else addEventListener('DOMContentLoaded', ready);
   }
 
-  return { art, setup, say, quick, hush, visit, right, wrong, win, hello, key, missing, TALK, GAMES, SPOTS, get talking() { return talking; } };
+  return { art, setup, say, quick, hush, visit, right, wrong, win, hello, key, missing, TALK, GAMES, SPOTS, get talking() { return talking || mateTalking; } };
 })();
 window.Crab = Crab;

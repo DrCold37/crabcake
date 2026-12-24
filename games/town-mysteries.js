@@ -113,7 +113,7 @@ Crab.setup({
   seat: () => [...document.querySelectorAll('.screen:not([hidden]) [data-crab] img')].find(i => i.src.endsWith('.webp') && i.dataset.seat && !$('layer').firstChild),
   playing: () => screen !== 'end'
 });
-document.addEventListener('crabtalk', e => { sound.music.volume = e.detail ? .07 : .22; });
+document.addEventListener('voicetalk', e => { sound.music.volume = e.detail ? .07 : .22; });
 
 /* ---------- sprite sheets: a still picture that swaps to moving frames ---------- */
 const SHEETS = {
@@ -638,7 +638,7 @@ function finish() {
   $('endFact').textContent = c.fact;
   sound.play('solved', .55);
   confetti();
-  setTimeout(() => { if (screen === 'end') sound.say([c.resolution, c.fact]); }, 1900);
+  setTimeout(() => { if (screen === 'end') sound.say([c.resolution, { fact: c.fact }]); }, 1900);
   const done = store.get(PROGRESS).cases, inGrade = cases.filter(k => k.grade === c.grade);
   award('tm_first');
   if (stars === 3) award('tm_proof');
