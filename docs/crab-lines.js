@@ -61,6 +61,7 @@ const GAMES = {
     const src = await (await fetch(document.querySelector('script[src*="shape-train/audio.js"]').src)).text();
     return Object.values(Function('return ' + src.match(/LINES = (\{[\s\S]*?\n  \})/)[1])());
   }],
+  band: ['bandstand-bop.html', () => [...Object.values(BopWords.LINES), ...[...Object.values(BopWords.FACTS), ...Object.values(BopWords.ENDS).flat()].map(fact => ({ fact }))]],
   habitat: ['habitat-heroes.html', () => {
     const out = ['Yes!', 'Not quite.', 'Try another one.', 'Look for the one that comes first.', 'Look! Energy moves along the chain.', 'Who uses sunlight to make food?',
       'Build the food chain! What gives everything energy?', 'Build the food chain! Start with the one that makes its own food.', 'Build the food chain! Start with the smallest one.', 'Tap the animals to learn about them.'];

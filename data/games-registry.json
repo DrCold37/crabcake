@@ -71,6 +71,16 @@
       "extra_files": ["shape-train/"]
     },
     {
+      "game_id": "bandstand-bop",
+      "display_name": { "en": "Bandstand Bop", "fr": "Le kiosque en musique" },
+      "file": "bandstand-bop.html",
+      "subjects": ["arts"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["bandstand-bop/"]
+    },
+    {
       "game_id": "habitat-heroes",
       "display_name": { "en": "Habitat Heroes", "fr": "Héros des habitats" },
       "file": "habitat-heroes.html",

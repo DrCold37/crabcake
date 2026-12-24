@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bandstand Bop – Free Music and Rhythm Game for Kids Ages 4–8 | Crabcake Kids</title>
+<meta name="description" content="Copy the drum beat, guess the hidden instrument, tell high from low and fast from slow, play famous songs and make your own tunes. Bandstand Bop is a free music game for kids ages 4–8, with every instruction spoken aloud and every beat shown on screen.">
+<link rel="canonical" href="https://crabcake.kids/games/bandstand-bop.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/bandstand-bop.html">
+<meta property="og:title" content="Bandstand Bop – Free Music and Rhythm Game for Kids Ages 4–8">
+<meta property="og:description" content="Copy the drum beat, guess the hidden instrument, play famous songs and make your own tunes. Every beat can be heard and seen.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-bandstand-bop.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#7cc8ec">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=2">
+<link rel="stylesheet" href="/games/bandstand-bop/style.css?v=1">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hush" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z" fill="currentColor"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4z"/><path d="M8.7 8.7h.01M15.3 8.7h.01M12 12h.01M8.7 15.3h.01M15.3 15.3h.01"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="see" aria-label="See the sounds"><svg class="ico"><use href="#i-eye"/></svg></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">Bandstand Bop</h1>
+    <div class="ages" id="ages" role="group" aria-label="Age">
+      <button class="cc-btn is-plain" data-band="band_1">Ages 4–6</button>
+      <button class="cc-btn is-plain" data-band="band_2">Ages 6–8</button>
+    </div>
+    <div class="stations" id="stations"></div>
+  </div>
+  <div class="home-band" id="homeBand" aria-hidden="true"></div>
+</main>
+
+<main class="screen play-screen" id="play" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to the start"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span class="gap"></span>
+    <div class="pips" id="pips" role="img"></div>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="see" aria-label="See the sounds"><svg class="ico"><use href="#i-eye"/></svg></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="talk">
+    <div class="crab" id="crab" aria-hidden="true"></div>
+    <button class="say" id="say" aria-live="polite" title="Hear it again"></button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="tray" id="tray"></div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party" aria-hidden="true"><div class="crab" id="endCrab"></div><div class="kid" id="endKid"></div></div>
+    <div class="stars" id="stars" role="img"></div>
+    <h2 id="endTitle"></h2>
+    <div class="won" id="won"></div>
+    <div class="end-go">
+      <button class="cc-btn is-plain" id="endHome" aria-label="All activities"><svg class="ico"><use href="#i-home"/></svg></button>
+      <button class="cc-btn is-second" id="endAgain" aria-label="Play again"><svg class="ico"><use href="#i-again"/></svg></button>
+      <button class="cc-btn is-main" id="endNext" aria-label="Next activity"><svg class="ico"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="/crabcake-avatar.js?v=12"></script>
+<script src="/js/crab.js?v=4"></script>
+<script src="/js/buddy.js?v=1"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/bandstand-bop/sound.js?v=1"></script>
+<script src="/games/bandstand-bop/words.js?v=1"></script>
+<script src="/games/bandstand-bop/levels.js?v=1"></script>
+<script src="/games/bandstand-bop/progress.js?v=1"></script>
+<script src="/games/bandstand-bop/player.js?v=1"></script>
+<script src="/games/bandstand-bop/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+</body>
+</html>
