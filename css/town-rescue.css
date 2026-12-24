@@ -7,8 +7,7 @@
 /* start and end */
 .tr-screen{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:20px 18px;
   background:var(--clay-sky) url(/assets/clay/bg-town.webp) 50% 100%/cover}
-.tr-screen .cc-title{text-align:center}
-.tr-start .cc-title{font-size:clamp(44px,9vw,84px);margin-top:56px}
+.tr-start .game-title{font-size:clamp(44px,9vw,84px);margin-top:56px}
 .tr-home{position:absolute;top:14px;left:14px}
 .tr-start-crab{width:clamp(150px,30vh,300px);height:auto;margin-bottom:-34px;position:relative;z-index:1;pointer-events:none}
 .tr-start-card{width:min(680px,100%);padding:26px 22px 22px;text-align:center}
@@ -56,6 +55,10 @@
 @keyframes tr-hop{40%{translate:0 -26px;scale:.95 1.07}85%{translate:0 0;scale:1.08 .9}}
 @keyframes tr-talk{50%{scale:1.03 .97}}
 
+.tr-kid{display:none}
+@media (min-width:1080px) and (min-height:560px){.tr-kid{display:block;position:absolute;right:calc(100% - 16px);bottom:-20px;width:150px;height:200px}}
+.tr-endkid{float:none;width:150px;height:170px;margin:0 auto}
+
 /* the town */
 .tr-townwrap{position:relative;min-height:0}
 .tr-hills{position:absolute;inset:-12% 0 16%;background:url(/assets/clay/rescue/hills.webp) 0 100%/auto 100% repeat-x;pointer-events:none}
@@ -97,24 +100,19 @@
 
 /* end */
 .tr-end-card{width:min(820px,100%);padding:26px 22px;text-align:center}
-.tr-end-card .cc-lead{margin:0 auto 16px}
+.tr-end-card .cc-lead{margin:4px auto 16px}
+.tr-end .end-title{text-align:center}
 .tr-album{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
 .tr-album figure{position:relative;margin:0}
 .tr-album img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;box-shadow:0 5px 8px rgba(64,38,79,.25)}
 .tr-album .tr-slot{position:absolute;right:-5px;top:-7px;width:32px;height:32px}
-.tr-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
-.tr-badge{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:99px;background:var(--clay-yellow);font-weight:700;box-shadow:var(--clay-press)}
-.tr-badge span{font-size:26px;line-height:1}
+.tr-badges{margin-bottom:18px}
 .tr-end-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .tr-leave{border:0;max-width:min(400px,100% - 36px);padding:24px;text-align:center;margin:auto}
 .tr-leave:not([open]){display:none}
 .tr-leave .cc-btn{margin:5px}
 .tr-leave::backdrop{background:rgba(64,38,79,.5)}
 .tr-leave p{margin:0 0 16px}
-.tr-toast{position:fixed;z-index:30;left:50%;bottom:22px;translate:-50% 180%;transition:translate .45s cubic-bezier(.3,1.4,.5,1);display:flex;align-items:center;gap:12px;padding:12px 24px 12px 16px;visibility:hidden}
-.tr-toast.is-on{translate:-50% 0;visibility:visible}
-.tr-toast span{font-size:36px;line-height:1}
-.tr-toast b{display:block;font:400 20px/1.2 var(--clay-display)}
 
 /* phone, upright */
 @media (max-aspect-ratio:4/5){
@@ -151,7 +149,7 @@
   .tr-acts{margin-top:4px;flex-wrap:nowrap}.tr-acts .cc-btn{min-height:44px;font-size:16px;padding:4px 16px}
   .tr-crab{width:92px!important;right:-14px;bottom:-12px}
   .tr-start{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;padding-top:8px}
-  .tr-start .cc-title{grid-column:1/-1;margin:0;font-size:44px}.tr-start-crab{margin:0;width:190px}
+  .tr-start .game-title{grid-column:1/-1;margin:0;font-size:44px}.tr-start-crab{margin:0;width:190px}
 }
 @media (prefers-reduced-motion:reduce){
   .tr *,.tr *::before{animation:none!important;transition:none!important}

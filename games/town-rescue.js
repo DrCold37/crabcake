@@ -136,6 +136,13 @@ const line={
   done(){const c=S.list[S.i];return{file:VOICE+c.id+'-done.mp3',text:c.done}}
 };
 
+/* ── The child's own avatar: beside the card on wide screens, on the end screen everywhere ── */
+let kid=null,endKid=null;
+const roomForKid=matchMedia('(min-width: 1080px) and (min-height: 560px)');
+function mountKid(id,opt){try{return CrabcakeAvatar.mount($(id),opt)}catch(e){return null}}
+function kidDo(move,secs){if(kid)kid.play(move,secs)}
+function showKid(){if(!kid&&roomForKid.matches)kid=mountKid('kid',{pet:false})}
+
 /* ── Building the town ── */
 function img(cls,src){const i=new Image();i.className=cls;i.src=src;i.alt='';i.decoding='async';i.draggable=false;i.onerror=()=>{i.style.visibility='hidden'};return i}
 function buildTown(){
@@ -239,6 +246,7 @@ function startLevel(g){
   if(!muted)music.play().catch(()=>{});
   clearMarks();town.scrollLeft=0;navState();
   if(typeof CrabcakeAvatar!=='undefined')CrabcakeAvatar.refreshHUD();
+  showKid();if(endKid){endKid.destroy();endKid=null}
   crisis();
 }
 function crisis(){
@@ -257,7 +265,7 @@ function ask(){
   if(st.prompt)p.push('<p>'+st.prompt+'</p>');
   say(p.join(''));
   $('hintBtn').hidden=$('hearBtn').hidden=false;$('nextBtn').hidden=true;
-  speak(line.ask());
+  kidDo('think');speak(line.ask());
 }
 function hint(){
   if(!S.open)return;
@@ -274,7 +282,7 @@ async function tap(k){
   if(!right){
     if(S.tries>=2){l.el.classList.remove('is-no');void l.el.offsetWidth;l.el.classList.add('is-no');lookAt(st.target);return}
     S.tries++;if(S.tries===1){record(false);S.steps++;S.clean=false}
-    clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');
+    clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');kidDo('oops',1.6);
     const b=document.createElement('span');b.className='tr-bubble';b.textContent=DATA.helpers[k].job;l.el.append(b);lookAt(k);
     if(S.tries===1)return hint();
     /* Second miss: one heart, then the crab shows the way. The rescue still happens. */
@@ -287,7 +295,7 @@ async function tap(k){
   }
   S.open=false;
   if(S.tries===0){record(true);S.first++;S.steps++}
-  clearMarks();l.el.classList.add('is-yes');lookAt(k);sfx('right',.6);crabFeel('is-happy');
+  clearMarks();l.el.classList.add('is-yes');lookAt(k);sfx('right',.6);crabFeel('is-happy');kidDo('cheer',2.5);
   $('hintBtn').hidden=$('hearBtn').hidden=true;
   say('<p><b>'+DATA.helpers[k].name+'</b> is on the way!</p>');
   const cheer=speak([line.praise()]);
@@ -298,7 +306,7 @@ async function tap(k){
   /* Rescued */
   $('picA').classList.add('is-off');$('picB').classList.remove('is-off');$('desk').classList.add('is-done');
   S.album.push({id:c.id,star:S.clean,text:c.done});drawHud();
-  sfx('rescued',.6);confetti();$('step').hidden=true;say('<p>'+c.done+'</p>');
+  sfx('rescued',.6);confetti();kidDo('cheer',2.5);$('step').hidden=true;say('<p>'+c.done+'</p>');
   $('nextBtn').hidden=$('hearBtn').hidden=false;
   $('nextBtn').textContent=S.i+1<S.list.length&&S.hearts>0?'Next':'Finish';$('nextBtn').focus({preventScroll:true});
   speak([line.done()]);
@@ -317,9 +325,11 @@ function finish(){
     (S.mastered&&S.grade!=='grade_2'?' You are ready for '+LEVELS[LEVELS.findIndex(l=>l.g===S.grade)+1].label+'!':'');
   $('album').innerHTML=S.album.map(a=>'<figure><img src="'+SCENE+a.id+'-after.webp" alt="'+a.text.replace(/"/g,'&quot;')+'">'+slot(a.star)+'</figure>').join('');
   $('endBadges').hidden=!S.badges.length;
-  $('endBadges').innerHTML=S.badges.map(id=>'<div class="tr-badge"><span aria-hidden="true">'+BADGES[id].em+'</span>'+BADGES[id].name+'</div>').join('');
+  $('endBadges').innerHTML=S.badges.map(id=>'<div class="badge-coin new-badge"><div class="badge-coin-em" aria-hidden="true">'+BADGES[id].em+'</div><div class="badge-coin-name">'+BADGES[id].name+'</div></div>').join('');
   $('game').hidden=true;$('end').hidden=false;$('end').scrollTop=0;$('againBtn').focus({preventScroll:true});
   if(all)confetti();
+  if(kid){kid.destroy();kid=null}
+  if(!endKid)endKid=mountKid('endKid',{});if(endKid)endKid.play(all?'dance':'wave',5);
   const f=!all?'crab-end-ok.mp3':stars>=S.list.length*.8?'crab-end-great.mp3':'crab-end-good.mp3';
   speak([{file:CRAB+f,text:!all?'Nice try! Let\u2019s play again to learn more!':'Amazing work!'}]);
 }
@@ -338,8 +348,8 @@ function toast(id){toasts.push(id);if(!toasting)nextToast()}
 function nextToast(){
   const id=toasts.shift();if(!id){toasting=false;return}
   toasting=true;const t=$('toast'),b=BADGES[id];
-  t.innerHTML='<span aria-hidden="true">'+b.em+'</span><div><b>New badge!</b>'+b.name+'</div>';t.classList.add('is-on');
-  setTimeout(()=>{t.classList.remove('is-on');setTimeout(nextToast,500)},3000);
+  t.innerHTML='<div class="badge-toast-em" aria-hidden="true">'+b.em+'</div><div class="badge-toast-text"><div class="badge-toast-label">New badge!</div><div class="badge-toast-name">'+b.name+'</div></div>';t.classList.add('show');
+  setTimeout(()=>{t.classList.remove('show');setTimeout(nextToast,500)},3000);
 }
 
 /* ── Start screen ── */
@@ -365,7 +375,7 @@ async function start(g){
 $('hearBtn').onclick=()=>{if(lastSaid)speak(lastSaid)};
 $('hintBtn').onclick=hint;$('nextBtn').onclick=next;
 $('againBtn').onclick=()=>startLevel(S.mastered&&S.grade!=='grade_2'?LEVELS[LEVELS.findIndex(l=>l.g===S.grade)+1].g:S.grade);
-$('levelsBtn').onclick=()=>{hush();$('end').hidden=true;$('start').hidden=false;drawLevels()};
+$('levelsBtn').onclick=()=>{hush();if(endKid){endKid.destroy();endKid=null}$('end').hidden=true;$('start').hidden=false;drawLevels()};
 $('homeBtn').onclick=()=>{hush();$('leave').showModal()};
 $('stayBtn').onclick=()=>$('leave').close();
 $('soundBtn').onclick=()=>{
