@@ -303,6 +303,7 @@ function drawMap(k) {
   G.map = m;
   G.scene.replaceChildren();
   const board = G.board = el('div', 'tc-board');
+  board.setAttribute('data-crab-clear', '');   // the Captain keeps off the map
   board.style.setProperty('--cols', m.w);
   board.style.setProperty('--rows', m.h);
   G.cells = {};
