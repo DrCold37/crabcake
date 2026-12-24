@@ -155,7 +155,7 @@ const Crab = (() => {
 .crab-pal p{position:absolute;bottom:76%;margin:0;width:max-content;max-width:min(230px,56vw);padding:10px 14px;border-radius:18px;background:#fff;color:#3d2a4a;font-family:inherit;font-weight:700;font-size:clamp(15px,2.3vmin,19px);line-height:1.25;box-shadow:0 5px 0 rgba(74,45,86,.16),0 8px 18px rgba(74,45,86,.2);opacity:0;scale:.7;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
 .crab-pal[data-at=bl] p,.crab-pal[data-at=ml] p{left:14px;transform-origin:20% 100%}
 .crab-pal[data-at=br] p,.crab-pal[data-at=mr] p{right:14px;transform-origin:80% 100%}
-.crab-pal[data-at=ml] p{rotate:-14deg}.crab-pal[data-at=mr] p{rotate:14deg}
+.crab-pal[data-at=ml] p{left:38%;rotate:-14deg}.crab-pal[data-at=mr] p{right:38%;rotate:14deg}
 .crab-pal.has-words p{opacity:1;scale:1}
 @media (prefers-reduced-motion:reduce){.crab-pal,.crab-pal p{transition:none}}`;
     document.head.append(css);

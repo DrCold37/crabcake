@@ -78,7 +78,7 @@ function playLoop(name, volume) {
 }
 const hush = () => Crab.hush();
 const speak = text => Crab.say(text);
-Crab.setup({ game: 'habitat', muted: () => !soundOn, seat: () => document.querySelector('.hh-say img') });
+Crab.setup({ game: 'habitat', muted: () => !soundOn, seat: () => document.querySelector('.hh-say img, .hh-hero img') });
 document.addEventListener('crabtalk', e => { if (music) music.audio.volume = music.volume * (e.detail ? 0.4 : 1); });
 
 function showSound() {
