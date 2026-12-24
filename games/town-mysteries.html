@@ -58,6 +58,8 @@ body[data-screen=search] .bar h2{color:#fff}
 .board-in{width:min(1080px,100% - 32px);margin:auto;padding:4px 0 40px}
 .board-in h1{font:400 clamp(42px,8vw,84px)/1 var(--clay-display);text-align:center;margin:0 0 14px}
 .board-in .crab{margin-bottom:6px}
+.board-in{text-align:center}
+.work .crab .kid{flex:none;width:clamp(74px,11vmin,120px);aspect-ratio:.68}
 .grades{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:4px 0 20px}
 @media (max-width:480px){.grades{gap:8px}.grades .cc-btn{padding:8px 16px;font-size:17px}}
 .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -121,6 +123,9 @@ body[data-screen=search] .bar h2{color:#fff}
 .talk .spr{width:100%;overflow:visible}
 .talk .card{background:var(--clay-paper);border-radius:var(--clay-radius);box-shadow:var(--clay-lift);padding:22px 26px 24px;margin-bottom:30px;position:relative}
 .talk .card::before{content:"";position:absolute;left:-16px;bottom:56px;width:36px;height:28px;background:inherit;border-radius:50% 0 60% 50%/60% 0 80% 40%}
+.talk .who{grid-area:1/1}.talk .card{grid-area:1/2}
+.talk .kid{position:relative;z-index:1;grid-area:1/2;align-self:end;justify-self:end;width:clamp(90px,17vmin,150px);aspect-ratio:.68;margin:0 -56px 16px 0}
+@media (max-width:640px){.talk .card{grid-area:2/1}.talk .kid{grid-area:1/1;width:27%;margin:0 0 -10px}}
 .talk h2{font:400 24px/1.1 var(--clay-display);margin-bottom:2px}
 .talk .job{color:var(--clay-ink-soft);font-weight:600;margin-bottom:12px}
 .talk .line{font-size:clamp(19px,2.6vmin,23px);line-height:1.42;margin-bottom:18px;user-select:text;-webkit-user-select:text}
@@ -215,12 +220,13 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
       <div class="crab"><div class="spr" data-crab="wave"></div><p class="bubble" id="boardSay"></p></div>
       <div class="grades" id="grades"></div>
       <div class="cases" id="cases"></div>
+      <div id="boardCard" hidden></div>
     </div>
   </main>
 
   <main class="screen scroll" id="intro" hidden>
     <div class="story">
-      <div class="cc-card pic"><img id="introPic" alt=""></div>
+      <div class="cc-card pic"><img id="introPic" alt=""><div class="kid" id="introKid"></div></div>
       <div class="side">
         <h1 id="introTitle"></h1>
         <div class="crab"><div class="spr" data-crab="wave"></div><p class="bubble" id="introSay"></p></div>
@@ -250,7 +256,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 
   <main class="screen scroll" id="solve" hidden>
     <div class="work">
-      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="solveSay" aria-live="polite"></p></div>
+      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="solveSay" aria-live="polite"></p><div class="kid" id="solveKid"></div></div>
       <div class="guesses" id="guesses"></div>
       <div class="answers" id="answers"></div>
     </div>
@@ -258,7 +264,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 
   <main class="screen scroll" id="prove" hidden>
     <div class="work">
-      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="proveSay" aria-live="polite"></p></div>
+      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="proveSay" aria-live="polite"></p><div class="kid" id="proveKid"></div></div>
       <div class="clues" id="proveClues"></div>
       <div class="sticky"><button class="cc-btn" id="proveGo">That proves it!</button></div>
     </div>
@@ -281,8 +287,9 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 <div id="layer"></div>
 <div class="sr" id="live" aria-live="polite"></div>
 
-<script src="/crabcake-avatar.js?v=11"></script>
+<script src="/crabcake-avatar.js?v=12"></script>
 <script src="/js/crab.js?v=3"></script>
-<script src="/games/town-mysteries.js?v=4"></script>
+<script src="/js/buddy.js?v=1"></script>
+<script src="/games/town-mysteries.js?v=5"></script>
 </body>
 </html>

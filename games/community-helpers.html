@@ -276,6 +276,7 @@
 </div>
 
 <div id="finishScreen" class="screen hidden">
+  <div class="ck-buddy-end" id="buddyEnd"></div>
   <div class="end-icon" id="fEmoji">🏘️</div>
   <h2 class="end-title" id="fTitle">Round complete!</h2>
   <div class="end-score-box">
@@ -305,7 +306,9 @@
   </div>
 </div>
 
+<script src="/crabcake-avatar.js?v=12"></script>
 <script src="/js/crab.js?v=3"></script>
+<script src="/js/buddy.js?v=1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
 <script>
 /* Community Builder v19 — visual matching + progression engine + badges */
@@ -320,6 +323,7 @@ var GH=800,WW=4500,RY=700,TOWN='/assets/clay/town/';
 var WALKY=RY+36;                         /* where the helpers' feet are */
 var LANE_BOTTOM_Y=RY+100,LANE_TOP_Y=RY+74; /* where the wheels are in each lane */
 var HELPER_H=122;
+var KIDY=RY+146,KID_H=140;               /* the child's avatar, nearer to us */
 var CHARS=['firefighter','doctor','police','chef','farmer','teacher','librarian','construction','mailcarrier','busdriver','mechanic','vet'];
 var CI={
   firefighter:{n:'Firefighter Frank',e:'\u{1F692}',b:'fire-station',v:'firetruck',l:'Fire Station',vl:'Fire Truck'},
@@ -839,6 +843,14 @@ function phaserCreate(){
   CP.forEach(function(p){stand('p-'+p.k,p.x,RY+30,p.h,true).setDepth(D.prop)});
   /* Vehicles are not here yet: they drive in as rewards for right answers */
 
+  /* The child's own avatar walks along the near side of the road, wherever the camera looks */
+  G.kid=null;
+  CrabcakeAvatar.addToPhaser(sc,'kid',{height:300,actions:['idle','walk','cheer','oops','nod','wave']}).then(function(s){
+    if(!s)return;
+    G.kid=sc.add.sprite(300,KIDY,'kid').setOrigin(s.originX,s.originY).setDepth(D.vehicle+2).setScale(KID_H/300);
+    G.kid.until=0;kidDo('wave',2.4);
+  });
+
   /* Camera target */
   G.camTarget=sc.add.rectangle(WW/2,WALKY,4,4,0x000000,0).setDepth(0);
   G.camTarget.x=300;
@@ -875,7 +887,32 @@ function phaserCreate(){
   }catch(err){console.error('CB: phaserCreate error',err);$('lTxt').textContent='Scene error: '+err.message}
 }
 
+/* A move for a few seconds. Otherwise the avatar walks after the camera, or waits.
+   When the street has moved on, it catches up first and does the move there. */
+function kidDo(move,secs,then){if(G.kid)G.kid.wish={move:move,secs:secs,then:then}}
+function kidStep(delta){
+  var k=G.kid;if(!k||!k.active)return;
+  var cam=G.sc.cameras.main,see=cam.displayWidth,to=Phaser.Math.Clamp(cam.midPoint.x-Math.min(90,see*.12),40,WW-40),d=to-k.x,far=Math.abs(d)>see*.3;
+  if(!far){
+    if(k.wish){
+      var w=k.wish;k.wish=null;k.walking=false;k.setFlipX(false);
+      k.until=Date.now()+w.secs*1000;k.then=w.then;
+      if(!_calm)k.play('kid-'+w.move,true);
+      return;
+    }
+    if(Date.now()<k.until)return;
+    if(k.then){var f=k.then;k.then=null;return f()}
+  }
+  if(Math.abs(d)>see*.62)k.x=to-Math.sign(d)*see*.62; /* never further behind than just out of sight */
+  if(Math.abs(d)>(k.walking?6:50)){
+    k.walking=true;k.setFlipX(d<0);if(!_calm)k.play('kid-walk',true);
+    k.x+=Math.sign(d)*Math.min(Math.abs(d),Math.max(170,Math.abs(d)*2.4)*delta/1000);
+  }else{k.walking=false;if(!_calm)k.play('kid-idle',true)}
+}
+var _calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function phaserUpdate(time,delta){
+  kidStep(delta);
   walkers.forEach(function(w){
     if(!w.spr||!w.spr.active||w.cheering)return;
     w.spr.x+=w.dir*w.sp*(delta/1000);
@@ -1205,6 +1242,7 @@ function handleFCTap(tapped){
     _helpersFound(tapped);
     recordAnswer(true);
     playSound('correct');correctFlash();
+    kidDo('cheer',2.6);
     disableFCTaps();
 
     /* Crab celebrates in place — swap text and expression */
@@ -1246,6 +1284,7 @@ function handleFCTap(tapped){
     G.fcTries++;G.fcConsecWrong++;G.ans++;
     recordAnswer(false);
     wrongFlash();playSound('wrong');
+    kidDo('oops',1.3,function(){kidDo('nod',1.6)});
 
     /* Crab reacts sad */
     setCrabExpr('sad');
@@ -1369,6 +1408,7 @@ function showCrabEnd(){
 var audioCtx=null;
 var _soundOn=true;
 /* On the start and finish screens he pops up in a corner. In the round he asks from his own bubble. */
+Buddy.setup({at:'#buddyEnd',start:'#startBtn'});
 Crab.setup({game:'town',muted:function(){return !_soundOn},
   playing:function(){return !$('crabWrap').classList.contains('active')&&$('startScreen').classList.contains('hidden')&&!$('crabWelcome').classList.contains('show')},
   seat:function(){return $('crabWrap').classList.contains('active')||$('crabWelcome').classList.contains('show')||null}});
@@ -1516,7 +1556,7 @@ function finish(){
   });
   _incPlays('helpers');
   _renderEndBadges();
-  setTimeout(function(){showScr('finishScreen')},800);
+  setTimeout(function(){showScr('finishScreen');Buddy.win()},800);
 }
 
 function _renderEndBadges(){
@@ -1582,6 +1622,5 @@ if(typeof CrabcakeAvatar!=='undefined')setTimeout(function(){CrabcakeAvatar.refr
 })();
 </script>
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=11" defer></script>
 </body>
 </html>

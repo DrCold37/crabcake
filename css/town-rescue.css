@@ -53,8 +53,11 @@
 .tr-crab.is-sad{animation:cc-shake .4s ease-out}
 @keyframes tr-hop{40%{translate:0 -26px;scale:.95 1.07}85%{translate:0 0;scale:1.08 .9}}
 
-.tr-kid{display:none}
-@media (min-width:1080px) and (min-height:560px){.tr-kid{display:block;position:absolute;right:calc(100% - 16px);bottom:-20px;width:150px;height:200px}}
+/* the avatar is in front of the street; taps go through to the buildings */
+.tr-kid{position:absolute;z-index:3;left:max(76px,13%);bottom:calc(var(--t)*.03);height:calc(var(--t)*.44);aspect-ratio:.68;pointer-events:none}
+.tr-kid .ck-buddy{pointer-events:none}
+.tr-kid.is-left{scale:-1 1}
+.tr-start .ck-me{position:relative}
 .tr-endkid{float:none;width:150px;height:170px;margin:0 auto}
 
 /* the town */
@@ -132,8 +135,11 @@
   .tr-acts{padding-right:92px;margin-top:4px;flex-wrap:nowrap}
   .tr-acts .cc-btn{padding-inline:16px;font-size:18px;white-space:nowrap}
   .tr-nav{top:auto;bottom:4px}
+  .tr-kid{left:62px;height:calc(var(--t)*.32)}
   .tr-album{grid-template-columns:repeat(3,1fr)}
 }
+/* short phones: a smaller picture leaves the street and the avatar in view */
+@media (max-aspect-ratio:4/5) and (max-height:700px){.tr-pic{height:16dvh}#say p{font-size:16px;margin-bottom:2px}}
 @media (max-width:460px){.tr-levels{gap:9px}.tr-level{font-size:19px}}
 /* phone on its side */
 @media (max-height:500px) and (min-aspect-ratio:4/5){
@@ -151,6 +157,7 @@
   .tr-step{font-size:13px;margin-bottom:2px}
   .tr-acts{margin-top:4px;flex-wrap:nowrap}.tr-acts .cc-btn{min-height:44px;font-size:16px;padding:4px 16px}
   .tr-crab{width:92px!important;right:-14px;bottom:-12px}
+  .tr-start .ck-me{position:absolute;top:8px;right:14px;margin:0}
   .tr-start{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;padding-top:8px}
   .tr-start .game-title{grid-column:1/-1;margin:0;font-size:44px}.tr-start-crab{margin:0;width:190px}
 }

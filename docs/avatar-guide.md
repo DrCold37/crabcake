@@ -3,10 +3,44 @@
 One file draws every avatar: `/crabcake-avatar.js`. Children make theirs on `/avatar.html`. It is saved on their device as `crabcake_avatar_v1`, and avatars from the old creator are carried over when they are read.
 
 ```html
-<script src="/crabcake-avatar.js?v=11" defer></script>
+<script src="/crabcake-avatar.js?v=12" defer></script>
 ```
 
 Use the same `?v=` as `avatar.html`, because the service worker keeps old copies. Everything works before a child has made an avatar: they get the starter kid.
+
+## The avatar plays along (every game)
+
+Jim's rule: children bring their avatar with them into every game. The avatar **is the player**.
+
+1. **Does someone in the game move or act?** Then that someone is the avatar: the diver, the train driver, the detective on the map. Lend it what the job needs with `gear`.
+2. **Is it a quiet game of questions?** Then the avatar stands beside the play area and reacts: it cheers for a right answer, and after a wrong one it says "oops" and nods to try again. It is never sad and never blamed.
+3. **It keeps one spot of its own**, away from anything a child has to tap. Captain Crabcake and Finley take turns in another spot; they stay off the avatar because it has `data-crab-clear`.
+4. **On phones** it can be small (90 to 120px tall) but it is not left out. It shrinks by itself while the Captain or Finley talks.
+5. **No avatar yet?** A friendly guest plays, and the start screen invites the child to make their own.
+
+```html
+<script src="/crabcake-avatar.js?v=12"></script>
+<script src="/js/crab.js?v=3"></script>
+<script src="/js/buddy.js?v=1"></script>
+```
+
+```js
+Buddy.setup({
+  at: '#buddy',                     // your own element with a width and height; or place: 'br' / 'bl' for a screen corner
+  gear: { hat: 'chefhat' },         // optional loan: hat, held, face, feet. A child's own hat stays on
+  start: '#startBtn'                // optional: puts the "You're playing!" card after this element
+});
+```
+
+If the game calls `Crab.right()`, `Crab.wrong()`, `Crab.win()` and `Crab.hello()`, the avatar reacts by itself. If it speaks its own feedback, call `Buddy.right()`, `Buddy.wrong()`, `Buddy.win()` and `Buddy.hello()`. Do not do both.
+
+For results and end screens, put `<div class="ck-buddy-end" id="buddyEnd"></div>` in the screen, call `Buddy.at('#buddyEnd')` when it opens and `Buddy.at()` when play goes on. `.ck-buddy-row` around it and a picture stands them side by side.
+
+Things to lend that fit every child: hats `chefhat`, `witch`, `traincap`, `detectivecap`, `firehelmet`, `helmet`, `piratehat` and the rest of the creator's hats; face `goggles`, `snorkel`; feet `flippers`; held `wand`, `paintbrush`, `magnifier`, `icecream`, `balloon`.
+
+`Buddy.play('stir', 3)` plays any move below, then goes back to idle. `Buddy.gear({ held: 'wand' })` changes the loan during play. `Buddy.show(false)` hides it, for example on menus (or pass `hidden: true` to start hidden). `Buddy.card('#startBtn')` adds only the card. With `place`, set `--buddy-h`, `--buddy-bottom`, `--buddy-side` and `--buddy-z` in CSS. Tapping the avatar makes it do a trick.
+
+In Phaser and canvas games, draw the avatar with the calls further down (they take `gear` too) and use `Buddy.card()` for the start screen.
 
 ## Moving avatar on a page
 
@@ -17,7 +51,7 @@ kid.play('walk');              // until the next play()
 kid.destroy();                 // when the screen closes
 ```
 
-Options: `{ pet: false, action: 'idle', flip: true, view: 'head' }`. The pet is shown unless you turn it off. The feet stand on the bottom edge of the element. It pauses off screen, and stays still for children who ask for reduced motion.
+Options: `{ pet: false, action: 'idle', flip: true, view: 'head', gear: { hat: 'chefhat' } }`. The pet is shown unless you turn it off. The feet stand on the bottom edge of the element. It pauses off screen, and stays still for children who ask for reduced motion.
 
 ## Moves
 
@@ -30,6 +64,7 @@ Options: `{ pet: false, action: 'idle', flip: true, view: 'head' }`. The pet is 
 | `talk` | Reading out instructions |
 | `wave` | Hello and goodbye |
 | `walk`, `jump`, `dance` | Moving about, celebrating |
+| `swim`, `stir`, `toss`, `nod` | Under water, cooking, throwing something in, "try again" |
 
 ## Phaser games
 

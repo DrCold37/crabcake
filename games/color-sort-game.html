@@ -69,6 +69,11 @@
   .tube-wrapper.done::after{content:"✓";position:absolute;z-index:2;top:-16px;left:50%;translate:-50% 0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--clay-right);box-shadow:var(--clay-press);font:400 19px/1 var(--clay-display)}
   .tube-wrapper.shake{animation:cc-shake .4s ease-out}
 
+  .foot{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+  .buddy-spot{flex:none;height:clamp(120px,24vh,210px);aspect-ratio:.68;margin-top:-60px}
+  .foot .controls{padding-bottom:6px}
+  @media (max-width:600px){.foot{gap:4px}.buddy-spot{height:128px;margin:-6px 0 0 -8px}.foot .controls{justify-content:flex-start;padding:0}}
+  @media (max-width:380px){.buddy-spot{height:100px}.foot .controls>*{padding:8px 14px;font-size:16px;min-height:50px}}
   .controls,.overlay-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   .btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border:0;border-radius:99px;background:var(--piece,var(--clay-paper));box-shadow:var(--clay-press);font:400 19px/1.1 var(--clay-display);color:var(--clay-ink);cursor:pointer;touch-action:manipulation;transition:translate .16s,scale .16s}
   .btn-primary{--piece:var(--clay-coral)}
@@ -113,16 +118,22 @@
 
 <div class="game-area" id="game-area"></div>
 
+<div class="foot">
+<div class="buddy-spot" id="buddy"></div>
 <div class="controls">
   <button class="btn-ghost" id="sound-btn" onclick="toggleSound()" aria-label="Turn sound off">🔊</button>
   <button class="btn-ghost" id="prev-btn" onclick="prevLevel()">Back</button>
   <button class="btn-ghost" onclick="restartLevel()">Start over</button>
   <button class="btn-primary" onclick="skipLevel()">Next level</button>
 </div>
+</div>
 
 <!-- Level complete -->
 <div class="overlay" id="level-overlay">
-  <div class="overlay-emoji" id="level-emoji">🧪</div>
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
+    <div class="overlay-emoji" id="level-emoji">🧪</div>
+  </div>
   <div class="overlay-title" id="level-title">Level 1 done!</div>
   <div class="stars">
     <span class="star" id="star1">⭐</span>
@@ -156,7 +167,10 @@
 
 <!-- Final win -->
 <div class="overlay" id="win-overlay">
-  <img class="overlay-hero" src="/assets/clay/crab/tubes-cheer.webp" alt="">
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyWin"></div>
+    <img class="overlay-hero" src="/assets/clay/crab/tubes-cheer.webp" alt="">
+  </div>
   <div class="overlay-title">All sorted!</div>
   <div class="overlay-sub">You mastered all 15 levels!</div>
   <div class="overlay-btns">
@@ -164,7 +178,9 @@
   </div>
 </div>
 
+<script src="/crabcake-avatar.js?v=12"></script>
 <script src="/js/crab.js?v=3"></script>
+<script src="/js/buddy.js?v=1"></script>
 <script>
 // ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
 const COLOR_HEX = {
@@ -206,6 +222,7 @@ const TUBE_CAPACITY = 4;
 // ─── Sound on and off ─────────────────────────────────────────────────────────
 let _soundOn = true;
 Crab.setup({ game: 'tubes', muted: () => !_soundOn, seat: () => document.querySelector('#win-overlay.show img') });
+Buddy.setup({ at: '#buddy' });
 function toggleSound() {
   _soundOn = !_soundOn;
   if (!_soundOn) Crab.hush();
@@ -363,8 +380,8 @@ function buildLevel() {
   selectedTube     = null;
 }
 
-function newGame()      { buildLevel(); updateHeader(); render(); Crab.say(`Level ${currentLevel + 1}!`); }
-function restartLevel() { buildLevel(); updateHeader(); render(); }
+function newGame()      { Buddy.at(); buildLevel(); updateHeader(); render(); Crab.say(`Level ${currentLevel + 1}!`); }
+function restartLevel() { Buddy.at(); buildLevel(); updateHeader(); render(); }
 
 function restartFromOverlay() {
   document.getElementById('level-overlay').classList.remove('show');
@@ -382,6 +399,8 @@ function nextLevel() {
   if (currentLevel >= LEVELS.length) {
     spawnFireworks(12);
     document.getElementById('win-overlay').classList.add('show');
+    Buddy.at('#buddyWin');
+    Buddy.play('dance', 8);
     Crab.visit('cheer', ['All sorted!', 'You mastered all 15 levels!']);
     return;
   }
@@ -536,6 +555,7 @@ function handleClick(idx) {
       if (el) {
         spawnTubeParticles(el, COLOR_HEX[tubes[i][0]]);
         playSound('complete');
+        Buddy.right();
         Crab.quick(`${COLOR_NAME[tubes[i][0]]}! All sorted!`);
       }
     });
@@ -543,6 +563,7 @@ function handleClick(idx) {
     checkLevelComplete();
   } else {
     playSound('invalid');
+    Buddy.play('think', 1.6);
     if (Math.random() < .3) Crab.wrong('Hmm, that tube is full.');
     selectedTube = idx;
     render();
@@ -595,6 +616,8 @@ function showLevelComplete() {
   });
 
   document.getElementById('level-overlay').classList.add('show');
+  Buddy.at('#buddyEnd');
+  Buddy.play('dance', 4);
   Crab.visit('cheer', [`Level ${currentLevel + 1} done!`, ['You got one star!', 'You got two stars!', 'Three stars! Wow!'][earned - 1]]);
 
   // Award badges
@@ -930,7 +953,6 @@ function claimFeedbackBadge(type) {
     }
   </script>
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=11" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('ts-avatar-hud');
