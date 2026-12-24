@@ -1,13 +1,14 @@
 /* node play.js <address of the site> <width> <height> [grade] : a bot plays every shop day by clicking, with a slip now and then.
+   SOUND=1 in front plays it with the voices on and lists lines that have no recording.
    Fails on any page error, on a job that does not accept the right answer, or on a page that scrolls sideways. */
 const { chromium } = require('playwright');
-const [, , SITE, W, H, ONLY] = process.argv;
+const [, , SITE, W, H, ONLY] = process.argv, SOUND = !!process.env.SOUND;
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +W, height: +H }, reducedMotion: 'reduce' });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +W, height: +H }, reducedMotion: SOUND ? 'no-preference' : 'reduce' });
   const errors = [], wide = new Set(), missing = new Set();
   p.on('pageerror', e => errors.push(String(e)));
   p.on('response', r => { if (r.status() >= 400) missing.add(r.url()); });
-  await p.addInitScript(() => { if (!localStorage.crabcake_sd_sound_v1) localStorage.crabcake_sd_sound_v1 = 'false'; });
+  await p.addInitScript(on => { if (!localStorage.crabcake_sd_sound_v1) localStorage.crabcake_sd_sound_v1 = String(on); }, SOUND);
   await p.goto(SITE + '/games/sand-dollar-shop.html');
   const T = require('../../games/sand-dollar-shop/tasks.js'), click = (sel, text) => p.evaluate(([sel, text]) => {
     const x = [...document.querySelectorAll(sel)].find(n => !n.disabled && !n.classList.contains('is-out') && (text == null || (n.textContent.trim() || n.querySelector('img').alt) === text));
@@ -66,5 +67,6 @@ const [, , SITE, W, H, ONLY] = process.argv;
   }
   console.log(W + 'x' + H, ONLY || '', done + ' jobs played;', 'too wide:', [...wide].join(' ') || 'none;', 'errors:', errors.join(' | ') || 'none;', 'missing files:', [...missing].join(' ') || 'none');
   console.log(await p.evaluate(() => localStorage.crabcake_sd_progress_v1 + ' ' + Object.keys(JSON.parse(localStorage.crabcake_badges_v1)) + ' ' + localStorage.crabcake_plays_v1));
+  if (SOUND) console.log('lines without a recording:', await p.evaluate(() => [...Crab.missing].join(' | ')) || 'none');
   await b.close();
 })().catch(e => { console.error('FAILED', e.message); process.exit(1); });
