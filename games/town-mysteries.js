@@ -121,8 +121,14 @@ const SHEETS = {
   'crab-walk': {"src": "/assets/clay/mysteries/crab-walk.webp", "cols": 4, "rows": 4, "frames": 16, "fps": 20, "w": 200, "h": 170, "still": "/assets/clay/mysteries/crab-walk-still.webp"},
   'crab-wave': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"},
   'crab-happy': {"src": "/assets/clay/mysteries/crab-happy.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 12, "w": 300, "h": 379, "still": "/assets/clay/mysteries/crab-happy-still.webp"},
+  'talk-police': {"src": "/assets/clay/mysteries/talk-police.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 256, "h": 395},
   'talk-firefighter': {"src": "/assets/clay/mysteries/talk-firefighter.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 289, "h": 388},
+  'talk-librarian': {"src": "/assets/clay/mysteries/talk-librarian.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 280, "h": 389},
+  'talk-mailcarrier': {"src": "/assets/clay/mysteries/talk-mailcarrier.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 316, "h": 392},
   'talk-chef': {"src": "/assets/clay/mysteries/talk-chef.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 269, "h": 389},
+  'talk-farmer': {"src": "/assets/clay/mysteries/talk-farmer.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 320, "h": 382},
+  'talk-construction': {"src": "/assets/clay/mysteries/talk-construction.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 292, "h": 388},
+  'talk-teacher': {"src": "/assets/clay/mysteries/talk-teacher.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 276, "h": 389},
   'crab-think': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"}
 };
 class Sprite {
