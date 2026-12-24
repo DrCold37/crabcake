@@ -16,4 +16,17 @@
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
+
+# Working files that are on the host but should stay out of search results
+/docs/*
+  X-Robots-Tag: noindex
+
+/sprite-preview
+  X-Robots-Tag: noindex
+
+/building-tuner
+  X-Robots-Tag: noindex
+
+/games/cb-diag
+  X-Robots-Tag: noindex

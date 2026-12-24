@@ -125,7 +125,7 @@
 .hh-toast b{display:block;font:400 20px/1.15 var(--clay-display)}
 .hh-buddy{position:absolute;z-index:3;left:var(--x,10%);bottom:1.5cqmin;translate:-50% 0;height:clamp(104px,33cqmin,250px);aspect-ratio:.68;pointer-events:none} /* taps go through to the animals */
 .hh-buddy .ck-buddy{pointer-events:none}
-.hh-home .ck-me{display:flex;width:max-content;margin-bottom:18px}
+.hh-home .ck-me{display:flex;width:max-content;max-width:100%;margin-bottom:18px}
 .hh-kid{width:120px;height:160px;flex:none}
 .hh-done .hh-kid{width:min(180px,20vh);height:min(240px,26vh)}
 

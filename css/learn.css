@@ -1,0 +1,21 @@
+/* The grown-ups' pages in /learn/. Loads after clay.css. */
+.cc-read .cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:28px;margin-bottom:22px}
+.cc-read .lead{font-size:20px;font-weight:600}
+.cc-read .cc-card h2:not(:first-child){margin-top:30px}
+.codes{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:17px;line-height:1.4}
+.codes caption{padding:0 0 8px;text-align:left;font-size:15px;color:var(--clay-ink-soft)}
+.codes th,.codes td{padding:10px 12px;border-top:2px solid #efe4f6;text-align:left;vertical-align:top}
+.codes thead th{border-top:0;padding-block:4px;font-size:14px;color:var(--clay-ink-soft)}
+.codes tbody th{width:4.6em;font-weight:700;white-space:nowrap}
+.codes.three td:last-child{width:32%}
+@media (max-width:480px){.cc-read .cc-card{padding:20px 16px}.codes th,.codes td{padding:9px 6px}.codes{font-size:16px}.codes tbody th{width:3.6em}}
+.picks{display:flex;flex-wrap:wrap;gap:14px}
+.mini{padding-bottom:18px}
+.mini span{display:block;padding:0 10px;font-size:16px;color:var(--clay-ink-soft)}
+.mini .mini-name{padding-top:14px;font:400 23px/1.15 var(--clay-display);color:var(--clay-ink)}
+.cc-wrap>.cc-title:not(:first-child){margin-top:56px}
+.cc-wrap>.cc-title{margin-bottom:20px}
+/* one or two cards keep the size they have in a full row */
+.list{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.all{margin:34px 0 0;text-align:center}
+@media (max-width:560px){.cc-grid:has(.mini){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{padding:8px 8px 14px;border-radius:30px}.mini .mini-name{font-size:19px}.mini span{padding:0 4px;font-size:14.5px}}

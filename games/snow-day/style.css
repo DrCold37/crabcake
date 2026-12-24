@@ -112,6 +112,7 @@ button.friend-spot{cursor:pointer}
 /* Freeze or Melt, Winter Animals */
 .show{position:relative;flex:0 1 460px;min-width:0;height:min(100%,400px);align-self:center;display:grid;place-items:center}
 .show>img,.show>.flake{grid-area:1/1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(40,60,110,.25));min-height:0}
+.show>img[src*="/pop"]{width:72%;height:72%}
 .show .half{transition:opacity 1.4s}
 .show.freezing{animation:cold 1.5s}.show.warming{animation:warm 1.5s}
 @keyframes cold{50%{filter:brightness(1.12) saturate(.75) hue-rotate(12deg)}}
