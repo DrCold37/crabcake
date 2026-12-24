@@ -63,7 +63,7 @@ function stage(view) {
   canvas.className = 'sx-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   view.prepend(canvas);
-  const S = { W: 1, H: 1, c, canvas, held: [], down: false, show(s) { S.held.length = 0; S.down = false; scene = s; if (s.start) s.start(S); } };
+  const S = { W: 1, H: 1, c, canvas, held: [], down: false, show(s) { S.down = false; scene = s; if (s.start) s.start(S); } };
   let scene = null, then = 0, began = 0, lastX = 0, lastY = 0;
   function size() {
     const r = view.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);

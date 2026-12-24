@@ -19,7 +19,7 @@ const BADGES = {
 const PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 /* Where each stop is on the map, in % of the view, and how big: [x, y, size]. Not to scale. */
 const WIDE = { sun: [4, 50, 44], mercury: [20, 30, 8], venus: [27, 66, 12], earth: [38, 34, 13], moon: [46.5, 15, 6.5], mars: [46, 70, 10], jupiter: [59, 42, 25], saturn: [73, 74, 19], uranus: [83, 30, 14], neptune: [93.5, 60, 13.5] };
-const TALL = { sun: [10, 11, 44], mercury: [45, 11, 10], venus: [73, 15, 15], earth: [76, 42, 16], moon: [87, 26, 8.5], mars: [52, 35, 12], jupiter: [23, 48, 29], saturn: [62, 65, 24], uranus: [20, 85, 17], neptune: [80, 87, 17] };
+const TALL = { sun: [10, 11, 44], mercury: [45, 11, 10], venus: [71, 12, 15], earth: [77, 45, 16], moon: [86, 30, 8.5], mars: [52, 35, 12], jupiter: [23, 48, 29], saturn: [62, 65, 24], uranus: [20, 85, 17], neptune: [80, 87, 17] };
 const TRAILS = [
   { id: 'fire', name: 'Fire', need: 0 }, { id: 'bubbles', name: 'Bubbles', need: 40 },
   { id: 'hearts', name: 'Hearts', need: 100 }, { id: 'rainbow', name: 'Rainbow', need: 200 }
@@ -316,9 +316,10 @@ function showHome() {
       const [x, y, size] = spots[s.id];
       nodes[s.id].style.cssText = 'left:' + x + '%;top:' + y + '%;--size:' + size + (spots === TALL ? 'cqw' : 'cqmin');
     });
-    const [x, y] = spots[p.at];
-    ship.style.left = Math.min(88, Math.max(12, x)) + '%';
-    ship.style.top = 'calc(' + y + '% - ' + (spots === TALL ? 9 : 10) + 'cqmin)';
+    // the rocket hovers above its planet, or beside the Moon, whose name is on top
+    const [x, y] = spots[p.at], tall = spots === TALL, moon = p.at === 'moon';
+    ship.style.left = moon ? (tall ? 64 : 56) + '%' : Math.min(88, Math.max(12, x)) + '%';
+    ship.style.top = moon ? y + (tall ? -1 : -3) + '%' : 'calc(' + y + '% - ' + (tall ? 9 : 10) + 'cqmin)';
   };
   new ResizeObserver(layout).observe(map);
   layout();
@@ -428,6 +429,7 @@ function visit(id) {
       pic, sfx, calm: calm.matches, suit: hasAvatar ? suit() : null, corner, act,
       /* big buttons that do the same as playing in the picture: [label, name, while held or once, fn] */
       pads(list) {
+        scene.held.length = 0;
         pads.replaceChildren(...list.map(([label, name, hold, fn]) => {
           const b = button(label, name ? 'is-second sx-pad' : 'is-second sx-wide', e => { if (!hold || e.detail === 0) fn(e.detail === 0 && hold ? .25 : 0); });
           if (name) b.setAttribute('aria-label', name);

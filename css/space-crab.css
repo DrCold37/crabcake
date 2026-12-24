@@ -32,7 +32,7 @@
 .sx-note.oops{background:var(--clay-orange)}
 .sx-note b{font:400 19px var(--clay-display);margin-right:8px}
 .sx-next{min-width:200px}
-.sx-kid{width:min(150px,17vh);height:min(200px,23vh);flex:none}
+.sx-kid{width:min(210px,24vh);height:min(280px,32vh);flex:none}
 .sx-sign{position:absolute;top:16px;left:50%;translate:-50% 0;width:max-content;max-width:90%;padding:8px 26px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-lift);font:400 clamp(19px,3.2cqw,30px)/1.1 var(--clay-display);pointer-events:none}
 
 .is-mercury .sx-sign{left:14px;translate:none}
@@ -129,14 +129,14 @@
 .is-rainbow i{background:linear-gradient(#ff7f73 0 17%,#ffb35c 0 33%,#ffe27a 0 50%,#8fdca8 0 67%,#7cc8f5 0 83%,#b794f6 0)}
 
 /* ---- planet order ---- */
-.sx-lane{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;gap:4cqh 2cqw;padding:3cqh 3cqw 3cqh 17cqw}
-.sx-lane-sun{position:absolute;left:-13cqmin;top:50%;translate:0 -50%;width:40cqmin}
+.sx-lane{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;gap:4cqh 2cqw;padding:3cqh 3cqw 3cqh 21cqw}
+.sx-lane-sun{position:absolute;left:-20cqmin;top:50%;translate:0 -50%;width:40cqmin}
 .sx-slot{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;height:min(36cqh,24cqw);border-radius:28px;border:5px dotted rgba(255,255,255,.55);color:#fff}
 .sx-slot b{font:400 clamp(26px,7cqmin,48px)/1 var(--clay-display);opacity:.65}
 .sx-slot.is-now{border-color:var(--clay-yellow);background:rgba(255,226,122,.2)}
 .sx-slot.is-now b{opacity:1;color:var(--clay-yellow)}
 .sx-slot.is-full{border-color:transparent;animation:cc-squish .5s}
-.sx-slot.is-full b{position:absolute;left:8px;top:4px;font-size:clamp(17px,4cqmin,26px);opacity:1}
+.sx-slot.is-full b{position:absolute;left:2px;top:0;text-shadow:0 0 5px #2a1540,0 2px 3px #2a1540;font-size:clamp(17px,4cqmin,26px);opacity:1}
 .sx-slot img{width:min(25cqh,17cqw);height:min(25cqh,17cqw);object-fit:contain}
 .sx-slot span{font:600 clamp(14px,3.4cqmin,21px)/1 var(--clay-body);text-shadow:0 0 5px #2a1540,0 2px 3px #2a1540}
 .sx-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
@@ -191,12 +191,15 @@
   .sx-book{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;padding:12px}
   .sx-chip span{font-size:14px}
   .sx-sign{top:8px;padding:6px 18px}
+  .is-mars .sx-sign{left:auto;right:10px;translate:none}
 }
 @media (max-height:520px) and (orientation:landscape){
   .sx-bar{padding-block:4px}
   .sx-panel{gap:8px;padding-block:10px}
   .sx-play{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr)}
   .sx-play.is-flight{grid-template-columns:minmax(0,1fr)}
+  .sx-pad.cc-btn{width:58px;min-height:58px}
+  .sx-pads{gap:8px}
   .is-visit .sx-body>.sx-kid:not([data-when]){display:none}
 }
 @media (prefers-reduced-motion:reduce){
