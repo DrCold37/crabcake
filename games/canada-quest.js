@@ -121,7 +121,7 @@ soundBtn.addEventListener('click', () => {
   else if (loop) loop.audio.play().catch(() => {});
 });
 Crab.setup({
-  game: 'canada', voice: 'canada', muted: () => !soundOn, seat: () => document.querySelector('.cq-say img'),
+  game: 'canada', voice: 'canada', v: 2, muted: () => !soundOn, seat: () => document.querySelector('.cq-say img'),
   lines: {
     hello: 'Goggles on! Let’s explore Canada!',
     silly: ['Do you like my pilot goggles?', 'Zoom! Look at me, I’m flying!', 'Are we there yet?']
