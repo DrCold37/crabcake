@@ -761,9 +761,8 @@ function showMaker() {
   const again = button('New pizza', 'is-plain', () => { if (baking) return; on = {}; again.hidden = true; visitor(T.pick(PEOPLE)); draw(); act('idle'); });
   again.hidden = true;
   foot.append(bake, again);
-  body.append(toppings, board, label, cuts);
+  body.append(toppings, board, foot, label, cuts);
   if (bases.length > 1) body.append(sauce);
-  body.append(foot);
   run.task.append(head, body);
   draw();
   Crab.say(SAY.maker);

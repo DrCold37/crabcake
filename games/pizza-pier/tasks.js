@@ -59,7 +59,7 @@ const TEXT = {
 };
 const WORDY = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 8: 'Eight', 10: 'Ten' };
 const FACTS = [
-  'Pizza with pineapple was invented right here in Ontario, by a cook in Chatham.',
+  'Many people say pizza with pineapple was invented right here in Ontario, in Chatham.',
   'One fourth is also called one quarter. Four quarters make a whole.',
   'The word fraction comes from an old Latin word that means to break.',
   'People in ancient Egypt used fractions more than three thousand years ago.',

@@ -154,8 +154,7 @@
 .pp-label span{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:99px;background:var(--clay-paper)}
 .pp-label img{width:28px;height:28px;object-fit:contain}
 .is-maker .pp-body{justify-content:flex-start}
-.is-maker .pp-board{width:min(100%,38dvh,400px)}
-.is-maker .pp-foot{position:sticky;bottom:0;z-index:2;width:100%;padding:8px 0;background:linear-gradient(transparent,var(--clay-butter) 30%)}
+.is-maker .pp-board{width:min(100%,32dvh,400px)}
 .is-maker .pp-pick button{width:50px;height:50px}
 .is-baking svg{animation:pp-bake 2.2s ease-in-out}
 @keyframes pp-bake{35%,75%{filter:brightness(1.12) saturate(1.4) sepia(.25) drop-shadow(0 0 22px #ff8b3d);scale:.96}}
@@ -186,6 +185,8 @@
   .pp-say h2{font-size:27px}
 }
 @media (max-width:480px){
+  .pp-play.is-maker{grid-template-rows:21dvh minmax(0,1fr)}
+  .is-maker .pp-board{width:35dvh}
   .pp-bar{padding:0 10px;gap:6px;height:64px}
   .pp .pp-small{padding:8px 13px;font-size:15px}
   .pp-bar-end{gap:6px}

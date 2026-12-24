@@ -26,9 +26,12 @@ const T = require('../../games/pizza-pier/tasks.js');
         else if (['name', 'bigger', 'rather'].includes(j.type)) await answer(j.options.indexOf(j.value), slip, j.options.length);
         else if (j.type === 'line') { const o = j.options.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]); if (slip) await nth('.pp-choices button', o[1][1]); for (const x of o) await nth('.pp-choices button', x[1]); }
         else if (j.type === 'cut') {
-          const box = await p.locator('.pp-board').boundingBox(), c = { x: box.x + box.width / 2, y: box.y + box.height / 2 }, r = box.width * .4, step = j.ticks / j.n;
+          const step = j.ticks / j.n;
+          let c, r;
+          const look = async () => { await p.locator('.pp-board').evaluate(x => x.scrollIntoView({ block: 'center' })); const box = await p.locator('.pp-board').boundingBox(); c = { x: box.x + box.width / 2, y: box.y + box.height / 2 }; r = box.width * .4; };
           const at = i => { const a = i * 2 * Math.PI / j.ticks; return [c.x + r * Math.sin(a), c.y - r * Math.cos(a)]; };
-          if (slip) { await p.mouse.click(...at(0)); await p.mouse.click(...at(1)); await nth('.pp-give', 0); await p.mouse.click(...at(1)); await p.mouse.click(...at(0)); }
+          await look();
+          if (slip) { await p.mouse.click(...at(0)); await p.mouse.click(...at(1)); await nth('.pp-give', 0); await look(); await p.mouse.click(...at(1)); await p.mouse.click(...at(0)); }
           if (j.n === 2 || j.n === 4) for (let k = 0; k < j.n / 2; k++) { await p.mouse.move(...at(k * step)); await p.mouse.down(); await p.mouse.move(c.x, c.y); await p.mouse.move(...at(k * step + j.ticks / 2)); await p.mouse.up(); } // swipes
           else for (let k = 0; k < j.n; k++) await p.mouse.click(...at(k * step));
           await nth('.pp-give', 0);
