@@ -236,7 +236,7 @@ $('sound').onclick = () => sound.toggle();
 let cases = [], rules = {}, proofNeeded = {};
 async function load() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-  const [bank, extra] = await Promise.all([get('/data/community-builder-questions.json'), get('/data/town-mysteries.json')]);
+  const [bank, extra] = await Promise.all([get('/data/community-builder-questions.json'), get('/data/town-mysteries.json?v=2')]);
   proofNeeded = extra.proof_needed;
   for (const grade in GRADES) {
     const set = bank.mystery_mode[grade];

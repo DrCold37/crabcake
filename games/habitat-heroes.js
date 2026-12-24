@@ -696,7 +696,7 @@ function firstGrade() {
 }
 
 showSound();
-fetch('/data/habitat-heroes.json?v=3')
+fetch('/data/habitat-heroes.json?v=4')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     D = data;
