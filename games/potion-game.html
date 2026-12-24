@@ -5,12 +5,8 @@
   <meta name="description" content="Brew magical potions by matching ingredients in this enchanting free game for kids! Witch's Brew Workshop builds colour recognition and logic skills in a spooky-fun setting.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- PWA -->
-  <!-- Preload critical fonts -->
-  <link rel="preload" href="/fonts/Fredoka-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Nunito-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Creepster-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/BubblegumSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://crabcake.kids/games/potion-game.html">
   <!-- Open Graph -->
   <meta property="og:type" content="website"/>
@@ -33,557 +29,209 @@
   <meta name="apple-mobile-web-app-title" content="Crabcake">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>Witch's Brew Workshop 🧙‍♀️ – Free Puzzle Game for Kids | Crabcake Kids</title>
+  <link rel="stylesheet" href="/css/clay.css?v=2">
+  <link rel="stylesheet" href="/css/clay-game.css?v=1">
   <style>
-    @font-face {
-      font-family: 'Creepster';
-      src: url('/fonts/Creepster-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
+    :root{--scene:url(/assets/clay/witch/workshop.webp);--scene-phone:url(/assets/clay/witch/workshop-phone.webp);--sign:#6b3fa8}
+    html,body{height:auto;min-height:100%;overflow:visible}
+    body{background:#c3a8e8;overflow-x:hidden}
+
+    .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:12px 18px 28px}
+    h1.game-title{font-size:clamp(28px,4.4vw,52px);text-align:center;margin:8px 0 10px}
+    .hud{display:flex;justify-content:center;align-items:center;gap:10px}
+    .streak-hb.on{background:var(--clay-orange)}
+    .tries-hb.danger{background:var(--clay-rose)}
+
+    .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px) minmax(0,1fr);gap:22px;align-items:start}
+    .panel{padding:16px;border-radius:38px;background:rgba(255,253,248,.94);box-shadow:var(--clay-lift)}
+    .ptitle{font:400 24px/1.2 var(--clay-display);text-align:center;margin-bottom:12px}
+    #sb-found{margin-left:6px;padding:3px 12px;border-radius:99px;background:var(--clay-tag);font:700 16px/1.2 var(--clay-body);vertical-align:middle}
+    .xpbar{height:16px;margin:0 6px 14px;border-radius:99px;background:#e8def5;box-shadow:inset 0 3px 5px rgba(64,38,79,.25);overflow:hidden}
+    .xpfill{height:100%;border-radius:99px;background:linear-gradient(#ffdf7c,#f5b52e);transition:width .5s}
+
+    .igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .ibtn{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:104px;padding:9px 4px;border:0;border-radius:26px;background:var(--piece,var(--clay-paper));box-shadow:var(--clay-press);text-align:center;cursor:pointer;touch-action:manipulation;transition:translate .16s,scale .16s,opacity .2s}
+    @media (hover:hover){.ibtn:hover{translate:0 -4px}}
+    .ibtn:active{translate:0 3px;scale:.96}
+    .ibtn .em{display:grid;place-items:center;height:50px;font-size:38px;line-height:1}
+    .em img,.cslot-em img{display:block;object-fit:contain}
+    .em img{width:58px;height:50px}
+    .ibtn .nm{font:600 15px/1.1 var(--clay-body)}
+    .ibtn .tg{font:500 14px/1.1 var(--clay-body);color:var(--clay-ink-soft)}
+    .ibtn.sel{--piece:#bdeea8;outline:4px solid #46a35c;outline-offset:-4px}
+    .ibtn.disabled-ing{opacity:.5;pointer-events:none}
+
+    .cauldron-area{position:sticky;top:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .cw{position:relative;width:min(300px,100%);aspect-ratio:1;pointer-events:none}
+    .cauldron-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(50,20,80,.35))}
+    .brew{position:absolute;left:var(--brew-x,50%);top:var(--brew-y,24%);width:var(--brew-w,66%);height:var(--brew-h,16%);translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.55),transparent 45%),var(--brew,#7ed957);box-shadow:inset 0 -6px 10px rgba(40,20,60,.3),inset 0 4px 6px rgba(255,255,255,.4);transition:background-color .8s}
+    .brew-glow{position:absolute;left:50%;top:var(--brew-y,24%);translate:-50% -50%;border-radius:50%;filter:blur(18px);transition:all .5s}
+    #bub-c{position:absolute;inset:0}
+    .bub{position:absolute;border-radius:50%;box-shadow:inset 0 -3px 4px rgba(64,38,79,.25),inset 0 2px 3px rgba(255,255,255,.75);animation:bub-rise linear forwards}
+    @keyframes bub-rise{0%{transform:translateY(0) scale(.4)}80%{opacity:1}100%{transform:translateY(-80px) scale(1.25);opacity:0}}
+    @keyframes cshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+    .cshake{animation:cshake .5s ease}
+    @keyframes ctilt{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-7deg) scale(1.04)}30%{transform:rotate(7deg) scale(1.06)}55%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.01)}}
+    .ctilt{animation:ctilt .9s ease}
+
+    .cauldron-slots{display:flex;gap:12px;justify-content:center}
+    .cslot{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:rgba(255,253,248,.7);box-shadow:inset 0 5px 11px rgba(64,38,79,.28);font-size:36px;line-height:1}
+    .cslot.filled{background:var(--piece,var(--clay-paper));box-shadow:var(--clay-press);animation:cc-squish .35s ease-out}
+    .cslot-em:empty{display:none}
+    .cslot-em img{width:52px;height:52px}
+    .cslot.empty-slot::after{content:"?";font:400 32px/1 var(--clay-display);color:var(--clay-ink-soft)}
+    .brew-swirl{position:fixed;pointer-events:none;z-index:200;font-size:36px;line-height:1}
+    .brew-swirl img,.ing-fly img{width:52px;height:52px;object-fit:contain}
+
+    .brew-btn,.mbtn,.again-btn,.confirm-yes,.confirm-no,.fbtn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 30px;border:0;border-radius:99px;background:var(--piece,var(--clay-coral));color:var(--clay-ink);box-shadow:var(--clay-press);font:400 21px/1.1 var(--clay-display);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:translate .16s,scale .16s}
+    .brew-btn:active,.mbtn:active,.again-btn:active,.confirm-yes:active,.confirm-no:active,.fbtn:active{translate:0 3px;scale:.97}
+    .brew-btn{width:100%;min-height:70px;font-size:28px}
+    .brew-btn:not(:disabled){animation:startPulse 1.3s ease-in-out infinite}
+    .brew-btn:disabled{--piece:#e4e0ea;color:var(--clay-ink-soft);cursor:default}
+
+    .bfilter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+    .fbtn{--piece:#fff;min-height:44px;padding:5px 15px;font-size:16px}
+    .fbtn.on{outline:4px solid var(--clay-ink);outline-offset:-4px}
+    .fbtn[data-f=common],.rtag.common{--piece:#dcd7e4;background:var(--piece)}
+    .fbtn[data-f=rare],.rtag.rare{--piece:var(--clay-blue);background:var(--piece)}
+    .fbtn[data-f=epic],.rtag.epic{--piece:var(--clay-lilac);background:var(--piece)}
+    .fbtn[data-f=legendary],.rtag.legendary{--piece:var(--clay-orange);background:var(--piece)}
+    .rscroll{display:flex;flex-direction:column;gap:9px;max-height:min(560px,62vh);padding:2px 4px 8px;overflow-y:auto}
+    .rc{flex-shrink:0;padding:10px 14px;border-radius:22px;background:#f1eaf9}
+    .rc.disc{background:#fff;box-shadow:var(--clay-press)}
+    .rtag{float:right;margin:0 0 2px 8px;padding:4px 11px;border-radius:99px;font:700 14px/1.2 var(--clay-body)}
+    .rname{font:400 18px/1.25 var(--clay-display)}
+    .rhint,.rfx{font-size:15px;line-height:1.35}
+    .rhint{color:var(--clay-ink-soft)}
+
+    .ovl{position:fixed;inset:0;z-index:250;display:flex;padding:16px;background:rgba(64,38,79,.5);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
+    .ovl.show{opacity:1;pointer-events:auto}
+    .card{width:min(470px,100%);margin:auto;padding:24px 22px;border-radius:44px;background:var(--clay-paper);box-shadow:var(--clay-lift);text-align:center;transform:scale(.8);transition:transform .35s cubic-bezier(.2,1.4,.5,1)}
+    .ovl.show .card{transform:none}
+    .card.win{background:#e6f8dc}.card.miss{background:#ffe6de}
+    .res-em{display:block;font-size:84px;line-height:1.1;animation:cc-bob 2.4s ease-in-out infinite}
+    .res-title{font:400 clamp(27px,7vw,36px)/1.1 var(--clay-display);text-wrap:balance}
+    .res-rar{margin:8px 0;font-weight:700}
+    .res-rar .rtag{float:none;display:inline-block;margin:0;font-size:16px}
+    .cstrip{height:14px;margin:10px 26px;border-radius:99px;box-shadow:inset 0 -3px 4px rgba(64,38,79,.2),inset 0 3px 3px rgba(255,255,255,.6)}
+    .res-fx,.res-sci,.pts-box{margin:10px 0;padding:12px 16px;border-radius:24px;text-align:left}
+    .res-fx{background:#fff;font-size:19px;font-weight:600;line-height:1.35}
+    .res-sci{background:#d9effc;font-size:17px;line-height:1.4}
+    .pts-box{background:#fff0c2;font-size:16px}
+    .pr{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+    .ptot{margin-top:4px;font:400 21px/1.3 var(--clay-display)}
+    .new-find{display:none;width:max-content;margin:0 auto 8px;padding:7px 20px;border-radius:99px;background:var(--clay-yellow);box-shadow:var(--clay-press);font:400 19px/1.2 var(--clay-display);animation:cc-squish .5s ease-out .3s 2}
+
+    .go-title,.confirm-title{font:400 36px/1.1 var(--clay-display)}
+    .go-note{margin-top:4px;font-weight:600}
+    .go-score{font:400 68px/1.1 var(--clay-display);color:#6b3fa8}
+    .go-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+    .go-stat{padding:9px 4px;border-radius:22px;background:#f1eaf9}
+    .go-lbl{font-size:14px;font-weight:600;line-height:1.15}
+    .go-val{font:400 26px/1.2 var(--clay-display)}
+    .go-badges-wrap{margin:14px 0}
+    .again-btn{width:100%;margin-top:12px}
+    .again-btn.is-home{--piece:#fff}
+    .card .feedback-strip{width:100%;margin-top:18px;background:#f1eaf9;box-shadow:none}
+    .confirm-msg{margin:10px 0 20px;font-size:18px}
+    .confirm-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+    .confirm-no{--piece:#fff}
+
+    /* effects */
+    .cf-piece{position:fixed;top:-40px;z-index:260;pointer-events:none;animation:cf-fall linear forwards}
+    @keyframes cf-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+    .fpts{position:fixed;z-index:270;pointer-events:none;color:#fff;font:400 40px/1 var(--clay-display);text-shadow:0 3px 0 #6b3fa8,2px 0 0 #6b3fa8,-2px 0 0 #6b3fa8,0 -2px 0 #6b3fa8;animation:fpts-up 1.4s ease-out forwards}
+    @keyframes fpts-up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.3)}}
+    .ing-fly{position:fixed;pointer-events:none;z-index:100;font-size:36px;transition:left .45s cubic-bezier(.4,0,.6,1),top .45s cubic-bezier(.4,0,.6,1),transform .45s,opacity .45s}
+    .fx-mist{position:fixed;border-radius:50%;pointer-events:none;z-index:40;animation:mist-up ease-out forwards}
+    @keyframes mist-up{0%{opacity:.8;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--mx)),calc(-50% - 60px)) scale(1.8)}}
+    .fx-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:40;animation:ring-out ease-out forwards}
+    @keyframes ring-out{0%{transform:translate(-50%,-50%) scale(.1);opacity:1}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+    .fx-star{position:fixed;pointer-events:none;z-index:40;font-size:28px;animation:star-spin linear forwards}
+    @keyframes star-spin{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) translateX(var(--rd)) scale(0)}20%,80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(360deg) translateX(var(--rd)) scale(1.3)}}
+    #lightning-canvas{position:fixed;pointer-events:none;z-index:41}
+
+    #witch-wrap{position:fixed;pointer-events:none;z-index:90;opacity:0;transform-origin:50% 100%}
+    #witch{display:block;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(50,20,80,.35))}
+    #witch.stirring{animation:witch-stir .55s ease-in-out infinite alternate}
+    @keyframes witch-stir{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.03,.97)}}
+    #witch-wrap.fly-in{animation:witch-arrive .55s cubic-bezier(.2,1,.4,1) forwards}
+    #witch-wrap.fly-out{animation:witch-leave .5s cubic-bezier(.6,0,.8,1) forwards}
+    @keyframes witch-arrive{0%{opacity:1;transform:translateX(-300px) translateY(30px) rotate(-8deg)}100%{opacity:1;transform:none}}
+    @keyframes witch-leave{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-300px) translateY(-20px) rotate(-12deg)}}
+    #witch-bubble{position:fixed;pointer-events:none;z-index:95;padding:11px 20px;border-radius:26px;background:#fff;box-shadow:0 8px 14px rgba(64,38,79,.25);font:400 20px/1.2 var(--clay-display);white-space:nowrap;opacity:0;transform:scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.5,1)}
+    #witch-bubble.show{opacity:1;transform:none}
+    .brew-smoke{position:fixed;pointer-events:none;z-index:85;border-radius:50%;animation:brew-smoke-grow ease-out forwards}
+    @keyframes brew-smoke-grow{0%{transform:translate(-50%,-50%) scale(0);opacity:0}30%{opacity:.92}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+    #cw-glow-reveal{position:fixed;pointer-events:none;z-index:82;border-radius:50%;opacity:0}
+    #cw-glow-reveal.pulse{animation:reveal-pulse 1.1s ease-out forwards}
+    @keyframes reveal-pulse{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:.7;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+
+    @media (max-width:900px){
+      .wrap{padding:8px 10px 24px}
+      h1.game-title{font-size:26px;margin:6px 0 4px}
+      .hud{gap:6px}
+      .hud .hud-item{min-width:50px;padding:4px 8px}
+      .hud .hud-value{font-size:20px}
+      .main{grid-template-columns:minmax(0,1fr);gap:12px}
+      .cauldron-area{order:-1;position:relative;top:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;width:min(440px,100%);margin:0 auto}
+      .cw{width:150px;grid-row:1/3}
+      .cauldron-slots{gap:7px;align-self:end}
+      .cslot{width:60px;height:60px;font-size:30px}
+      .cslot-em img{width:42px;height:42px}
+      .brew-btn{min-height:58px;padding:6px 12px;font-size:22px;align-self:start}
+      .panel{padding:12px;border-radius:32px}
+      .panel .ptitle{font-size:20px;margin-bottom:8px}
+      .igrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+      .ibtn{min-height:92px;padding:7px 2px;border-radius:22px}
+      .ibtn .tg{display:none}
+      .rscroll{max-height:none}
     }
-    @font-face {
-      font-family: 'Bubblegum Sans';
-      src: url('/fonts/BubblegumSans-Regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
+    @media (prefers-reduced-motion:reduce){.brew-btn:not(:disabled),.res-em,.new-find,#witch.stirring{animation:none}.cf-piece{display:none}}
   </style>
-<style>
-:root{
-  --bg:#0d0a1a;--purple:#6a0dad;--bright:#b44fff;
-  --green:#39ff14;--orange:#ff6b1a;--yellow:#ffd700;--text:#e8d5ff;
-  --c-common:#aaa;--c-rare:#4488ff;--c-epic:#cc44ff;--c-legendary:#ff9900;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);font-family:'Bubblegum Sans',cursive;color:var(--text);min-height:100vh;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(1px 1px at 10% 15%,#fff 0%,transparent 100%),
-  radial-gradient(1px 1px at 30% 5%,#fff 0%,transparent 100%),
-  radial-gradient(2px 2px at 50% 20%,#ffd700 0%,transparent 100%),
-  radial-gradient(1px 1px at 70% 8%,#fff 0%,transparent 100%),
-  radial-gradient(1px 1px at 85% 25%,#fff 0%,transparent 100%),
-  radial-gradient(2px 2px at 20% 40%,#b44fff 0%,transparent 100%),
-  radial-gradient(1px 1px at 45% 45%,#fff 0%,transparent 100%),
-  radial-gradient(2px 2px at 60% 70%,#ffd700 0%,transparent 100%),
-  radial-gradient(1px 1px at 80% 80%,#fff 0%,transparent 100%),
-  radial-gradient(2px 2px at 15% 90%,#b44fff 0%,transparent 100%);
-  animation:twinkle 3s infinite alternate;}
-@keyframes twinkle{0%{opacity:.6}100%{opacity:1}}
-.moon{display:inline-block;font-size:2.2rem;vertical-align:middle;pointer-events:none;filter:drop-shadow(0 0 20px rgba(255,215,0,.6));animation:moon-glow 4s infinite alternate;}ow 4s infinite alternate;}
-@keyframes moon-glow{from{filter:drop-shadow(0 0 10px rgba(255,215,0,.4))}to{filter:drop-shadow(0 0 30px rgba(255,215,0,.9))}}
-49%{transform:scaleX(1)}50%{left:105%;transform:scaleX(-1)}100%{left:-5%;transform:scaleX(-1)}}
-
-/* LAYOUT */
-.wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:16px;}
-header{text-align:center;padding:16px 0 8px;}
-h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--bright);text-shadow:0 0 8px var(--purple),0 0 18px var(--purple);letter-spacing:2px;animation:glow 2s infinite alternate;}
-@keyframes glow{from{text-shadow:0 0 10px var(--purple)}to{text-shadow:0 0 30px var(--bright),0 0 60px var(--purple)}}
-.subtitle{font-size:1rem;color:var(--yellow);margin-top:4px;}
-
-/* HUD */
-.hud{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;}
-.hb{background:rgba(0,0,0,.4);border:1px solid rgba(180,79,255,.35);border-radius:12px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;min-width:65px;}
-.hl{font-size:.58rem;color:#888;letter-spacing:1px;text-transform:uppercase;}
-.hv{font-family:'Creepster',cursive;font-size:1.3rem;color:var(--yellow);line-height:1.2;}
-.streak-hb.on{border-color:var(--orange);background:rgba(255,107,26,.15);}
-.streak-hb.on .hv{color:#ff8844;}
-.tries-hb.danger .hv{color:#ff4444;}
-.xpbar{background:rgba(255,255,255,.1);border-radius:10px;height:6px;margin:4px 0;overflow:hidden;max-width:400px;margin:4px auto;}
-.xpfill{height:100%;background:linear-gradient(90deg,var(--purple),var(--bright));border-radius:10px;transition:width .5s;}
-.hint{font-size:.68rem;color:#666;text-align:center;margin-bottom:4px;}
-
-/* GRID */
-.main{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start;margin-top:12px;}
-.panel{background:rgba(106,13,173,.12);border:2px solid var(--purple);border-radius:20px;padding:14px;box-shadow:0 0 20px rgba(106,13,173,.3);min-height:200px;}
-.ptitle{font-family:'Creepster',cursive;font-size:1.3rem;color:var(--yellow);text-align:center;margin-bottom:10px;}
-.igrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-.ibtn{background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:14px;padding:9px 5px;cursor:pointer;transition:all .2s;text-align:center;font-family:'Bubblegum Sans',cursive;color:var(--text);}
-.ibtn .em{font-size:1.8rem;display:block;margin-bottom:3px;}
-.ibtn .nm{display:block;font-size:.72rem;}
-.ibtn .tg{display:block;font-size:.6rem;margin-top:2px;padding:1px 5px;border-radius:8px;font-weight:bold;}
-.ibtn:hover{transform:scale(1.05);background:rgba(180,79,255,.2);border-color:var(--bright);}
-.ibtn:active{transform:scale(.95);}
-.ibtn.sel{border-color:var(--green);background:rgba(57,255,20,.1);}
-.ibtn.disabled-ing{opacity:.4;pointer-events:none;}
-.tag-magic{background:rgba(180,79,255,.4);color:#e0b0ff;}
-.tag-nature{background:rgba(57,255,20,.3);color:#80ff50;}
-.tag-spooky{background:rgba(255,107,26,.3);color:#ffb080;}
-.tag-science{background:rgba(0,200,255,.3);color:#80e8ff;}
-
-/* CAULDRON AREA — key: no overflow issues */
-.cauldron-area{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:260px;}
-
-/* Flame wrapper sits ABOVE the cauldron wrapper in DOM so it can't overlap buttons */
-.flame-row{display:flex;gap:4px;justify-content:center;margin-bottom:-8px;pointer-events:none;}
-.flame{width:13px;border-radius:50% 50% 20% 20%;animation:flicker ease-in-out infinite alternate;transform-origin:bottom;}
-.flame:nth-child(1){height:30px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffdd00 30%,#ff8800 60%,transparent 100%);animation-duration:.4s;}
-.flame:nth-child(2){height:22px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffcc00 30%,#ff5500 60%,transparent 100%);animation-duration:.5s;animation-delay:.1s;}
-.flame:nth-child(3){height:34px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffee00 30%,#ff7700 60%,transparent 100%);animation-duration:.35s;animation-delay:.2s;}
-.flame:nth-child(4){height:20px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffcc00 30%,#ff4400 60%,transparent 100%);animation-duration:.45s;animation-delay:.05s;}
-.flame:nth-child(5){height:28px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffdd00 30%,#ff6600 60%,transparent 100%);animation-duration:.38s;animation-delay:.15s;}
-@keyframes flicker{0%{transform:scaleX(1) scaleY(1) rotate(-2deg)}100%{transform:scaleX(.85) scaleY(1.1) rotate(2deg)}}
-
-/* Cauldron wrapper: fixed size, NO overflow, NO isolation */
-.cw{position:relative;width:240px;height:240px;}
-/* All children of .cw that aren't interactive */
-.cw *{pointer-events:none;}
-#brew-liquid{transition:fill .8s ease;}
-
-/* Bubbles */
-.bub{position:absolute;border-radius:50%;animation:bub-rise linear forwards;pointer-events:none;}
-@keyframes bub-rise{0%{transform:translateY(0) scale(.5);opacity:.8}100%{transform:translateY(-55px) scale(1.2);opacity:0}}
-.brew-glow{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:100px;height:28px;border-radius:50%;filter:blur(14px);transition:all .5s ease;pointer-events:none;}
-.steam{position:absolute;top:10px;font-size:1.7rem;animation:steam-rise 2s infinite ease-out;pointer-events:none;}
-.steam:nth-child(1){left:35%;animation-delay:0s;}
-.steam:nth-child(2){left:55%;animation-delay:.7s;}
-.steam:nth-child(3){left:45%;animation-delay:1.4s;font-size:1.2rem;}
-@keyframes steam-rise{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px) scale(1.5)}}
-
-/* Cauldron shake (only on wrapper, won't affect buttons outside) */
-@keyframes cshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
-.cshake{animation:cshake .5s ease;}
-@keyframes ctilt{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-7deg) scale(1.04)}30%{transform:rotate(7deg) scale(1.06)}55%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.01)}}
-.ctilt{animation:ctilt .9s ease;}
-
-/* Cauldron ingredient slots */
-.cauldron-slots{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:6px;min-height:64px;}
-.cslot{width:54px;height:54px;border-radius:50%;border:2px dashed rgba(180,79,255,.35);background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:1.8rem;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;}
-.cslot.filled{border-color:var(--green);background:rgba(57,255,20,.12);box-shadow:0 0 12px rgba(57,255,20,.3);transform:scale(1.08);}
-.cslot.filled .cslot-em{animation:slotPop .35s cubic-bezier(.34,1.56,.64,1);}
-@keyframes slotPop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-.cslot-em{display:block;line-height:1;}
-.cslot.empty-slot::after{content:'?';color:rgba(180,79,255,.4);font-size:1.4rem;font-family:'Creepster',cursive;}
-/* Brew swirl — ingredients dissolve into cauldron */
-.brew-swirl{position:fixed;pointer-events:none;z-index:200;font-size:1.9rem;will-change:transform,opacity;}
-@keyframes swirlIn{
-  0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);}
-  60%{opacity:.8;transform:translate(-50%,-50%) scale(.6) rotate(270deg);}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(540deg);}
-}
-@keyframes dissolve{
-  0%{opacity:1;filter:blur(0);}
-  100%{opacity:0;filter:blur(8px) brightness(3);}
-}
-
-/* BUTTONS — outside cw, no z-index conflicts */
-.brew-btn{background:linear-gradient(135deg,#6a0dad,#b44fff);border:none;border-radius:22px;padding:13px 24px;font-family:'Creepster',cursive;font-size:1.35rem;color:#fff;cursor:pointer;transition:all .2s;box-shadow:0 0 20px rgba(180,79,255,.5);width:100%;}
-.brew-btn:hover:not(:disabled){transform:scale(1.04);box-shadow:0 0 30px rgba(180,79,255,.8);}
-.brew-btn:active:not(:disabled){transform:scale(.97);}
-.brew-btn:disabled{opacity:.4;cursor:not-allowed;}
-.clr-btn{background:transparent;border:1px solid #555;border-radius:18px;padding:5px 14px;font-family:'Bubblegum Sans',cursive;color:#888;cursor:pointer;font-size:.78rem;transition:all .2s;width:100%;}
-.clr-btn:hover{border-color:#ff6b6b;color:#ff6b6b;}
-
-/* SPELLBOOK */
-.rscroll{max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}
-.rscroll::-webkit-scrollbar{width:5px;}
-.rscroll::-webkit-scrollbar-thumb{background:var(--purple);border-radius:4px;}
-.rc{background:rgba(0,0,0,.3);border-radius:11px;padding:7px 9px;font-size:.76rem;transition:all .2s;}
-.rc.unk{border:1px solid rgba(180,79,255,.2);}
-.rc.unk:hover{border-color:var(--bright);background:rgba(180,79,255,.08);}
-.rc.disc{border:1px dashed;}
-.rc.disc.common{border-color:var(--c-common);}
-.rc.disc.rare{border-color:var(--c-rare);}
-.rc.disc.epic{border-color:var(--c-epic);}
-.rc.disc.legendary{border-color:var(--c-legendary);box-shadow:0 0 8px rgba(255,153,0,.3);}
-.rtag{font-size:.6rem;font-weight:bold;padding:1px 6px;border-radius:6px;float:right;text-transform:uppercase;}
-.rtag.common{background:rgba(170,170,170,.25);color:var(--c-common);}
-.rtag.rare{background:rgba(68,136,255,.25);color:var(--c-rare);}
-.rtag.epic{background:rgba(204,68,255,.25);color:var(--c-epic);}
-.rtag.legendary{background:rgba(255,153,0,.25);color:var(--c-legendary);}
-.rname{color:var(--yellow);font-size:.86rem;}
-.rings{font-size:.95rem;margin-top:2px;letter-spacing:1px;}
-.rhint{color:#777;font-size:.68rem;margin-top:2px;}
-.rfx{color:#bba0dd;font-size:.72rem;margin-top:4px;font-style:italic;line-height:1.35;}
-.bfilter{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;}
-.fbtn{background:transparent;border:1px solid #444;border-radius:10px;padding:3px 9px;font-family:'Bubblegum Sans',cursive;color:#888;cursor:pointer;font-size:.7rem;transition:all .2s;}
-.fbtn.on{border-color:var(--bright);color:var(--bright);background:rgba(180,79,255,.15);}
-
-/* MODALS */
-.ovl{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;}
-.ovl.show{opacity:1;pointer-events:all;}
-.card{background:linear-gradient(135deg,#1a0d2e,#2a1050);border:3px solid var(--bright);border-radius:24px;padding:26px;max-width:400px;width:92%;text-align:center;box-shadow:0 0 50px rgba(180,79,255,.5);transform:scale(.85);transition:transform .3s;max-height:92vh;overflow-y:auto;}
-.ovl.show .card{transform:scale(1);}
-#gameover-ovl .card{border-color:var(--yellow);}
-.res-em{font-size:3.5rem;display:block;margin-bottom:8px;animation:wobble 1s infinite alternate;}
-@keyframes wobble{0%{transform:rotate(-5deg) scale(1)}100%{transform:rotate(5deg) scale(1.1)}}
-.res-title{font-family:'Creepster',cursive;font-size:1.7rem;color:var(--bright);}
-.res-rar{font-size:.75rem;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin:4px 0;}
-.cstrip{height:7px;border-radius:4px;margin:8px 0;}
-.res-fx{background:rgba(0,0,0,.4);border-radius:13px;padding:10px;margin:10px 0;font-size:.92rem;line-height:1.5;border-left:3px solid var(--yellow);text-align:left;}
-.res-sci{background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.3);border-radius:11px;padding:9px;font-size:.78rem;color:#80e8ff;margin-bottom:10px;text-align:left;}
-.new-badge{display:none;background:linear-gradient(135deg,#ffd700,#ff8800);color:#1a0a2e;font-family:'Creepster',cursive;font-size:.95rem;border-radius:18px;padding:4px 14px;margin-bottom:8px;animation:pulse .6s ease infinite alternate;}
-@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.05)}}
-.pts-box{background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.25);border-radius:11px;padding:9px 13px;margin:8px 0;font-size:.78rem;text-align:left;}
-.pr{display:flex;justify-content:space-between;padding:2px 0;color:#ccc;}
-.ptot{border-top:1px solid rgba(255,215,0,.3);margin-top:5px;padding-top:5px;color:var(--yellow);font-size:.95rem;font-family:'Creepster',cursive;}
-.mbtn{background:linear-gradient(135deg,#6a0dad,#b44fff);border:none;border-radius:18px;padding:9px 26px;font-family:'Creepster',cursive;font-size:1.1rem;color:#fff;cursor:pointer;transition:transform .2s;margin-top:4px;}
-.mbtn:hover{transform:scale(1.05);}
-
-/* GAME OVER */
-.go-title{font-family:'Creepster',cursive;font-size:2.2rem;color:var(--yellow);}
-.go-score{font-family:'Creepster',cursive;font-size:3rem;color:var(--bright);}
-.go-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}
-.go-stat{background:rgba(0,0,0,.3);border:1px solid rgba(180,79,255,.3);border-radius:12px;padding:8px;}
-.go-lbl{font-size:.62rem;color:#888;text-transform:uppercase;letter-spacing:.5px;}
-.go-val{font-family:'Creepster',cursive;font-size:1.3rem;color:var(--yellow);}
-.again-btn{background:linear-gradient(135deg,#6a0dad,#b44fff);color:#fff;border:none;border-radius:18px;padding:9px 26px;font-family:'Creepster',cursive;font-size:1.1rem;cursor:pointer;width:100%;margin-top:8px;}
-.again-btn:hover{opacity:.9;}
-
-/* VISUAL EFFECTS (all fixed, all pointer-events:none) */
-.cf-piece{position:fixed;top:-20px;font-size:1.4rem;animation:cf-fall linear forwards;pointer-events:none;z-index:150;}
-@keyframes cf-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
-.ptcl{position:fixed;pointer-events:none;border-radius:50%;animation:ptcl-out ease-out forwards;z-index:50;}
-@keyframes ptcl-out{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
-.fpts{position:fixed;font-family:'Creepster',cursive;font-size:1.3rem;color:#ffd700;text-shadow:0 0 8px gold;pointer-events:none;z-index:210;animation:fpts-up 1.4s ease-out forwards;}
-@keyframes fpts-up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.3)}}
-.ing-fly{position:fixed;pointer-events:none;z-index:100;font-size:1.8rem;transition:left .45s cubic-bezier(.4,0,.6,1),top .45s cubic-bezier(.4,0,.6,1),transform .45s,opacity .45s;}
-.fx-mist{position:fixed;border-radius:50%;pointer-events:none;z-index:40;animation:mist-up ease-out forwards;}
-@keyframes mist-up{0%{opacity:.6;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--mx)),calc(-50% - 60px)) scale(1.8)}}
-.fx-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:40;animation:ring-out ease-out forwards;}
-@keyframes ring-out{0%{transform:translate(-50%,-50%) scale(.1);opacity:1}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
-.fx-rune{position:fixed;pointer-events:none;z-index:40;font-size:1.2rem;animation:rune-spin linear forwards;}
-@keyframes rune-spin{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) translateX(var(--rd)) rotate(0deg) scale(0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(360deg) translateX(var(--rd)) rotate(-360deg) scale(0)}}
-.fx-bottle{position:fixed;pointer-events:none;z-index:40;font-size:2.5rem;animation:bottle-up ease-out forwards;}
-@keyframes bottle-up{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) translateY(20px)}30%{opacity:1}70%{opacity:1;transform:translate(-50%,-50%) scale(1.2) translateY(-70px)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8) translateY(-100px)}}
-.fx-smoke{position:fixed;border-radius:50%;pointer-events:none;z-index:40;animation:smoke-up ease-out forwards;}
-@keyframes smoke-up{0%{transform:translate(-50%,-50%) scale(.2);opacity:.7}100%{transform:translate(-50%,-50%) scale(2.5) translateY(-40px);opacity:0}}
-
-/* SVG lightning canvas */
-#lightning-canvas{position:fixed;pointer-events:none;z-index:41;}
-
-@media(max-width:700px){
-  /* Layout */
-  .main{grid-template-columns:1fr;}
-  .cauldron-area{order:-1;}
-  .panel:last-child{order:2;}
-  .wrap{padding:6px 10px;}
-
-  /* Header — shrink title aggressively */
-  header{padding:4px 0 2px;}
-  h1{font-size:1.3rem;letter-spacing:1px;}
-  .subtitle{display:none;}
-  .moon{font-size:1.6rem;}
-
-  /* HUD — compact single row */
-  .hud{gap:4px;margin:4px 0 3px;flex-wrap:nowrap;justify-content:center;}
-  .hb{padding:3px 6px;min-width:48px;}
-  .hv{font-size:1rem;}
-  .hl{font-size:.44rem;letter-spacing:.5px;}
-  .new-game-btn{padding:4px 8px;font-size:.78rem;}
-  #wb-avatar-hud svg{width:36px!important;height:auto!important;}
-
-  /* XP bar + hint — reduce */
-  .xpbar{height:4px;margin:2px auto;}
-  .hint{font-size:.55rem;margin-bottom:2px;}
-
-  /* Cauldron — shrink significantly */
-  .cw{width:160px;height:160px;}
-  .cauldron-area{gap:6px;}
-  .brew-btn{padding:9px 16px;font-size:1.05rem;}
-
-  /* Ingredient buttons — more compact */
-  .igrid{grid-template-columns:repeat(3,1fr);gap:4px;}
-  .ibtn{padding:5px 2px;}
-  .ibtn .em{font-size:1.3rem;}
-  .ibtn .nm{font-size:.58rem;}
-  .ibtn .tg{font-size:.48rem;padding:1px 4px;}
-  .panel{padding:8px;}
-  .ptitle{font-size:1rem;margin-bottom:6px;}
-}
-
-/* ═══════════════════════ WITCH BREW SEQUENCE ═══════════════════════ */
-
-/* Overlay that dims the cauldron area during brew */
-#brew-stage{
-  position:fixed;inset:0;pointer-events:none;z-index:80;
-  display:flex;align-items:center;justify-content:center;
-}
-
-/* Witch SVG wrapper — flies in from right */
-#witch-wrap{
-  position:fixed;pointer-events:none;z-index:90;
-  transform-origin:bottom center;
-  /* default hidden */
-  opacity:0;
-  transition:none;
-}
-#witch-wrap.fly-in{
-  animation:witch-arrive .55s cubic-bezier(.2,1,.4,1) forwards;
-}
-#witch-wrap.brew-stir{
-  animation:witch-stir .0s forwards; /* position hold — stir handled by arm */
-}
-#witch-wrap.fly-out{
-  animation:witch-leave .5s cubic-bezier(.6,0,.8,1) forwards;
-}
-@keyframes witch-arrive{
-  0%  {opacity:1;transform:translateX(-300px) translateY(30px) rotate(-8deg);}
-  100%{opacity:1;transform:translateX(0px)    translateY(0px)  rotate(0deg);}
-}
-@keyframes witch-leave{
-  0%  {opacity:1;transform:translateX(0)     translateY(0)     rotate(0deg);}
-  100%{opacity:1;transform:translateX(220px) translateY(-20px) rotate(12deg);}
-}
-
-/* Witch stirring arm oscillation */
-#witch-arm{
-  transform-origin:45px 8px; /* left shoulder pivot */
-  animation:none;
-}
-#witch-arm.stirring{
-  animation:arm-stir .55s ease-in-out infinite alternate;
-}
-@keyframes arm-stir{
-  0%  {transform:rotate(-30deg);}
-  100%{transform:rotate(30deg);}
-}
-
-/* Witch hat bob */
-#witch-hat{
-  transform-origin:center bottom;
-}
-#witch-hat.bobbing{
-  animation:hat-bob .55s ease-in-out infinite alternate;
-}
-@keyframes hat-bob{
-  0%  {transform:rotate(-4deg) translateY(0px);}
-  100%{transform:rotate(4deg)  translateY(-3px);}
-}
-
-/* Big smoke cloud that covers cauldron */
-.brew-smoke{
-  position:fixed;pointer-events:none;z-index:85;
-  border-radius:50%;
-  animation:brew-smoke-grow ease-out forwards;
-}
-@keyframes brew-smoke-grow{
-  0%  {transform:translate(-50%,-50%) scale(0);   opacity:0;}
-  30% {opacity:.92;}
-  70% {opacity:.85;}
-  100%{transform:translate(-50%,-50%) scale(1);   opacity:0;}
-}
-
-/* Cauldron rarity glow pulse (the big reveal) */
-#cw-glow-reveal{
-  position:fixed;pointer-events:none;z-index:82;
-  border-radius:50%;
-  opacity:0;
-  transition:none;
-}
-#cw-glow-reveal.pulse{
-  animation:reveal-pulse 1.1s ease-out forwards;
-}
-@keyframes reveal-pulse{
-  0%  {opacity:0;  transform:translate(-50%,-50%) scale(.2);}
-  25% {opacity:1;  transform:translate(-50%,-50%) scale(1);}
-  70% {opacity:.7; transform:translate(-50%,-50%) scale(1.15);}
-  100%{opacity:0;  transform:translate(-50%,-50%) scale(1.4);}
-}
-
-/* Witch speech bubble */
-#witch-bubble{
-  position:fixed;pointer-events:none;z-index:95;
-  background:rgba(20,5,40,.92);
-  border:2px solid var(--bright);
-  border-radius:14px;
-  padding:7px 14px;
-  font-family:'Bubblegum Sans',cursive;
-  font-size:.95rem;
-  color:var(--text);
-  white-space:nowrap;
-  opacity:0;
-  transform:scale(.8);
-  transition:opacity .25s,transform .25s;
-}
-#witch-bubble::after{
-  content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
-  border:5px solid transparent;border-top-color:var(--bright);
-}
-#witch-bubble.show{opacity:1;transform:scale(1);}
-
-
-/* NEW GAME CONFIRM MODAL */
-.confirm-card{max-width:340px;text-align:center;}
-.confirm-title{font-family:'Creepster',cursive;font-size:1.6rem;color:var(--yellow);margin-bottom:8px;}
-.confirm-msg{font-size:.92rem;color:#ccc;margin-bottom:20px;line-height:1.5;}
-.confirm-btns{display:flex;gap:10px;justify-content:center;}
-.confirm-yes{background:linear-gradient(135deg,#cc2200,#ff4422);color:#fff;border:none;border-radius:16px;padding:10px 26px;font-family:'Creepster',cursive;font-size:1.1rem;cursor:pointer;}
-.confirm-yes:hover{opacity:.85;}
-.confirm-no{background:transparent;border:2px solid #666;color:#aaa;border-radius:16px;padding:10px 26px;font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;}
-.confirm-no:hover{border-color:#aaa;color:#fff;}
-.new-game-btn{background:transparent;border:1px solid rgba(180,79,255,.5);border-radius:12px;padding:6px 12px;font-family:'Bubblegum Sans',cursive;color:#fff;cursor:pointer;font-size:.78rem;transition:all .2s;margin-top:6px;white-space:nowrap;}
-.new-game-btn:hover{background:rgba(180,79,255,.15);border-color:var(--bright);}
-.hud-btn{margin-top:0;align-self:stretch;display:flex;align-items:center;justify-content:center;}
-/* ── FEEDBACK STRIP ── */
-.feedback-strip{margin-top:16px;padding:12px 16px;background:rgba(180,79,255,.06);border:1px solid rgba(180,79,255,.2);border-radius:14px;text-align:center;}
-.feedback-text{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:10px;}
-.feedback-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
-.feedback-btn{font-size:.7rem;padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:rgba(255,255,255,.65);text-decoration:none;transition:all .2s;white-space:nowrap;font-family:'Bubblegum Sans',cursive;}
-.feedback-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff;}
-.feedback-claim{display:none;margin-top:10px;}
-.feedback-claim-btn{font-family:'Bubblegum Sans',cursive;font-size:.72rem;padding:8px 18px;border-radius:20px;border:none;background:linear-gradient(135deg,#ffd700,#ff8800);color:#1a0a2e;font-weight:bold;cursor:pointer;transition:all .2s;animation:claimPop .4s cubic-bezier(.34,1.56,.64,1);}
-@keyframes claimPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-.feedback-claim-btn:hover{transform:scale(1.06);box-shadow:0 4px 16px rgba(255,215,0,.4);}
-.feedback-claim-btn:disabled{opacity:.5;cursor:default;transform:none;background:#555;}
-</style>
-<style>
-.badge-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,#0d0a1a,#1a0d2e);border:2px solid #ffd700;border-radius:20px;padding:14px 22px;display:flex;align-items:center;gap:14px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 24px rgba(255,215,0,.3);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;opacity:0;pointer-events:none;max-width:340px;}
-.badge-toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
-.badge-toast-em{font-size:2.4rem;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(255,215,0,.8));animation:badgePop .6s cubic-bezier(.34,1.56,.64,1);}
-@keyframes badgePop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.3) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-.badge-toast-text{display:flex;flex-direction:column;gap:2px;}
-.badge-toast-label{font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:#ffd700;font-weight:bold;}
-.badge-toast-name{font-size:1.05rem;color:#fff;font-weight:bold;}
-.badge-toast-desc{font-size:.72rem;color:#e0b0ff;}
-.badges-earned-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px;}
-.badge-coin{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;}
-.badge-coin-em{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid #ffd700;background:radial-gradient(circle at 35% 30%,#fff9e6,#ffd700 60%,#b8860b);box-shadow:0 0 16px rgba(255,215,0,.5),inset 0 2px 4px rgba(255,255,255,.4);animation:coinShimmer 2s ease-in-out infinite alternate;}
-@keyframes coinShimmer{from{box-shadow:0 0 10px rgba(255,215,0,.4)}to{box-shadow:0 0 24px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.3)}}
-.badge-coin-name{font-size:.6rem;color:#ffd700;text-align:center;max-width:60px;line-height:1.2;}
-.badge-coin.new-badge .badge-coin-em::after{content:'NEW!';position:absolute;top:-6px;right:-6px;background:#ff4444;color:#fff;font-size:.45rem;font-weight:bold;padding:2px 5px;border-radius:6px;letter-spacing:.5px;}
-.badges-section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:#e0b0ff;text-align:center;margin-bottom:8px;}
-.go-badges-wrap{margin:10px 0;padding:12px;background:rgba(180,79,255,.07);border:1px solid rgba(180,79,255,.25);border-radius:14px;}
-</style>
 </head>
 <body>
+
+<div class="scene"></div>
 
 <canvas id="lightning-canvas" width="200" height="200"></canvas>
 
 
-<!-- Brew stage overlay -->
-<div id="brew-stage"></div>
 <!-- Witch speech bubble -->
 <div id="witch-bubble"></div>
 <!-- Cauldron glow reveal overlay -->
 <div id="cw-glow-reveal"></div>
 
-<!-- The witch herself — detailed SVG, fixed positioned by JS -->
-<div id="witch-wrap">
-<svg id="witch-svg" width="130" height="180" viewBox="0 0 130 180" xmlns="http://www.w3.org/2000/svg">
-  <!-- Broom -->
-  <g id="witch-broom">
-    <line x1="120" y1="155" x2="20" y2="140" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
-    <path d="M 30 138 Q 15 130 12 128 Q 15 135 12 142 Q 18 138 30 142 Z" fill="#C8A060"/>
-    <path d="M 30 140 Q 22 132 14 128" stroke="#A07840" stroke-width="1.5" fill="none"/>
-    <path d="M 28 143 Q 20 138 12 136" stroke="#A07840" stroke-width="1.5" fill="none"/>
-  </g>
-  <!-- Robe / body -->
-  <path d="M 88 95 Q 100 120 105 165 Q 80 170 65 168 Q 50 170 25 165 Q 30 120 42 95 Z" fill="#2a0a4a"/>
-  <path d="M 88 95 Q 100 120 105 165 Q 80 170 65 168 Q 50 170 25 165 Q 30 120 42 95 Z" fill="none" stroke="#6a0dad" stroke-width="1.5"/>
-  <!-- Robe stars -->
-  <text x="82" y="130" font-size="9" fill="#ffd700" opacity=".7">✦</text>
-  <text x="47" y="150" font-size="7" fill="#b44fff" opacity=".8">✦</text>
-  <text x="65" y="155" font-size="6" fill="#ffd700" opacity=".6">✦</text>
-  <!-- Belt -->
-  <rect x="40" y="112" width="50" height="7" rx="3" fill="#4a1a7a"/>
-  <rect x="60" y="110" width="10" height="11" rx="2" fill="#ffd700" opacity=".8"/>
-  <!-- Neck -->
-  <rect x="58" y="80" width="14" height="16" rx="5" fill="#f4c090"/>
-  <!-- Head -->
-  <ellipse cx="65" cy="72" rx="22" ry="20" fill="#f4c090"/>
-  <!-- Hair -->
-  <path d="M 87 70 Q 92 80 94 90" stroke="#1a0a00" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M 83 68 Q 88 79 89 88" stroke="#2a1000" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M 43 70 Q 38 80 36 90" stroke="#1a0a00" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <!-- Eyes -->
-  <ellipse cx="56" cy="70" rx="5" ry="5.5" fill="white"/>
-  <ellipse cx="74" cy="70" rx="5" ry="5.5" fill="white"/>
-  <ellipse cx="57" cy="71" rx="3.5" ry="3.5" fill="#1a0040"/>
-  <ellipse cx="75" cy="71" rx="3.5" ry="3.5" fill="#1a0040"/>
-  <circle cx="58.5" cy="69.5" r="1" fill="white"/>
-  <circle cx="76.5" cy="69.5" r="1" fill="white"/>
-  <!-- Eyebrows -->
-  <path d="M 51 64 Q 56 61 61 63" stroke="#2a1000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M 69 63 Q 74 61 79 64" stroke="#2a1000" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- Nose -->
-  <path d="M 63 74 Q 61 79 65 80 Q 69 79 67 74" fill="#e8a870" stroke="none"/>
-  <!-- Smile -->
-  <path d="M 57 83 Q 65 87 73 83" stroke="#c07050" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- Wart -->
-  <circle cx="57" cy="78" r="2" fill="#d4a06a"/>
-  <!-- Cheek blush -->
-  <ellipse cx="50" cy="78" rx="5" ry="3" fill="#ff8888" opacity=".3"/>
-  <ellipse cx="80" cy="78" rx="5" ry="3" fill="#ff8888" opacity=".3"/>
-  <!-- Hat brim -->
-  <ellipse cx="65" cy="52" rx="30" ry="8" fill="#1a0030"/>
-  <ellipse cx="65" cy="52" rx="30" ry="8" fill="none" stroke="#6a0dad" stroke-width="1.5"/>
-  <!-- Hat cone -->
-  <g id="witch-hat">
-    <path d="M 65 0 L 38 52 L 92 52 Z" fill="#1a0030"/>
-    <path d="M 65 0 L 38 52 L 92 52 Z" fill="none" stroke="#6a0dad" stroke-width="1.5"/>
-    <rect x="40" y="43" width="50" height="8" rx="2" fill="#6a0dad"/>
-    <rect x="59" y="42" width="12" height="10" rx="2" fill="#ffd700" opacity=".9"/>
-    <rect x="61" y="44" width="8" height="6" rx="1" fill="#1a0030"/>
-    <text x="74" y="35" font-size="8" fill="#ffd700" opacity=".8">★</text>
-    <text x="48" y="28" font-size="6" fill="#b44fff" opacity=".9">★</text>
-    <text x="60" y="20" font-size="5" fill="#ffd700" opacity=".7">✦</text>
-  </g>
-  <!-- LEFT stirring arm — pivot at shoulder ~(45,95) -->
-  <g id="witch-arm">
-    <path d="M 45 98 Q 32 108 25 125" stroke="#2a0a4a" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <ellipse cx="25" cy="126" rx="7" ry="5" fill="#4a1a7a" transform="rotate(20,25,126)"/>
-    <ellipse cx="22" cy="133" rx="7" ry="6" fill="#f4c090" transform="rotate(20,22,133)"/>
-    <path d="M 26 130 Q 30 125 28 120" stroke="#e8a870" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M 17 130 Q 13 124 15 119" stroke="#e8a870" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <!-- Wand / spoon -->
-    <line x1="18" y1="128" x2="2" y2="155" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="0" cy="157" r="5" fill="#ffd700" opacity=".9"/>
-    <circle cx="0" cy="157" r="3" fill="white" opacity=".6"/>
-  </g>
-  <!-- Right arm (resting) -->
-  <path d="M 85 98 Q 98 112 102 128" stroke="#2a0a4a" stroke-width="9" fill="none" stroke-linecap="round"/>
-  <ellipse cx="103" cy="130" rx="7" ry="5" fill="#4a1a7a" transform="rotate(-20,103,130)"/>
-  <ellipse cx="106" cy="137" rx="7" ry="6" fill="#f4c090" transform="rotate(-20,106,137)"/>
-</svg>
-</div>
+<!-- The witch, placed beside the cauldron by JS -->
+<div id="witch-wrap"><img id="witch" src="/assets/clay/witch/witch.webp" alt=""></div>
 
 <div class="wrap">
   <header>
-    <h1>🧙‍♀️ Witch's Brew Workshop <span class="moon">🌕</span></h1>
     <div class="hud">
-      <div class="hb"><span class="hl">⭐</span><span class="hv" id="h-score">0</span></div>
-      <div class="hb streak-hb" id="h-streak-b"><span class="hl">🔥</span><span class="hv" id="h-streak">×1</span></div>
-      <div class="hb tries-hb" id="h-tries-b"><span class="hl">🧪</span><span class="hv" id="h-tries">10</span></div>
-      <div id="wb-avatar-hud" data-hud-size="44" style="display:flex;align-items:center;"></div>
-      <button class="new-game-btn hud-btn" id="new-game-btn">🔄 New</button>
-      <a href="/index.html#games" class="new-game-btn hud-btn" style="text-decoration:none;">🏠 Home</a>
+      <a href="/index.html#games" class="hud-btn"><span class="hud-btn-icon">🏠</span><span class="hud-btn-label">Home</span></a>
+      <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="h-score">0</span></div>
+      <div class="hud-item streak-hb" id="h-streak-b"><span class="hud-label">Streak</span><span class="hud-value" id="h-streak">×1</span></div>
+      <div class="hud-item tries-hb" id="h-tries-b"><span class="hud-label">Tries</span><span class="hud-value" id="h-tries">10</span></div>
+      <div id="wb-avatar-hud" data-hud-size="44"></div>
+      <button class="hud-btn" id="new-game-btn"><span class="hud-btn-icon">🔄</span><span class="hud-btn-label">New</span></button>
     </div>
-    <div class="xpbar"><div class="xpfill" id="xpfill" style="width:0%"></div></div>
-    </header>
+    <h1 class="game-title">Witch's Brew Workshop</h1>
+  </header>
 
   <div class="main">
     <!-- Ingredients -->
     <div class="panel">
-      <div class="ptitle">🌿 Ingredient Shelf</div>
+      <div class="ptitle">Ingredient Shelf</div>
       <div class="igrid" id="igrid"></div>
     </div>
 
     <!-- Cauldron (centre) -->
     <div class="cauldron-area">
-      <!-- Fixed-size wrapper with pointer-events:none on all children -->
       <div class="cw" id="cw">
-        <div id="bub-c" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"></div>
-        <div class="steam">💨</div><div class="steam">💨</div><div class="steam">💨</div>
-        <svg style="width:100%;height:100%;pointer-events:none;" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-          <rect x="55" y="150" width="12" height="25" rx="4" fill="#1a0a2e"/>
-          <rect x="113" y="150" width="12" height="25" rx="4" fill="#1a0a2e"/>
-          <path d="M 30 90 Q 15 70 30 55 Q 45 40 55 60" stroke="#3d2060" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M 150 90 Q 165 70 150 55 Q 135 40 125 60" stroke="#3d2060" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <ellipse cx="90" cy="145" rx="65" ry="15" fill="#0d0720" opacity="0.6"/>
-          <path d="M 30 90 Q 25 145 90 155 Q 155 145 150 90 Z" fill="#1a0a2e"/>
-          <path d="M 30 90 Q 25 145 90 155 Q 155 145 150 90 Z" fill="none" stroke="#3d2060" stroke-width="3"/>
-          <ellipse cx="90" cy="90" rx="60" ry="18" fill="#2a1050"/>
-          <ellipse cx="90" cy="90" rx="60" ry="18" fill="none" stroke="#6a0dad" stroke-width="3"/>
-          <ellipse id="brew-liquid" cx="90" cy="90" rx="55" ry="14" fill="#1a4a1a" opacity="0.85"/>
-          <ellipse cx="75" cy="85" rx="20" ry="5" fill="white" opacity="0.07"/>
-        </svg>
-        <div class="brew-glow" id="brew-glow" style="background:rgba(57,255,20,.3);"></div>
-      </div>
-      <!-- Flames overlap the bottom of the cauldron -->
-      <div class="flame-row" style="margin-top:-52px;">
-        <div class="flame"></div><div class="flame"></div><div class="flame"></div>
-        <div class="flame"></div><div class="flame"></div>
+        <div class="brew-glow" id="brew-glow"></div>
+        <img class="cauldron-img" src="/assets/clay/witch/cauldron.webp" alt="">
+        <div class="brew" id="brew-liquid"></div>
+        <div id="bub-c"></div>
       </div>
       <!-- Ingredient slots above brew button -->
       <div class="cauldron-slots" id="cauldron-slots">
@@ -591,18 +239,19 @@ h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--
         <div class="cslot empty-slot" id="cslot-1"><span class="cslot-em"></span></div>
         <div class="cslot empty-slot" id="cslot-2"><span class="cslot-em"></span></div>
       </div>
-      <button class="brew-btn" id="brew-btn" disabled>🔮 BREW IT!</button>
+      <button class="brew-btn" id="brew-btn" disabled>Brew it!</button>
     </div>
 
     <!-- Spell Book -->
     <div class="panel">
-      <div class="ptitle">📖 Spell Book <span id="sb-found" style="font-family:'Bubblegum Sans',cursive;font-size:.85rem;color:#888;font-weight:normal;vertical-align:middle;margin-left:4px;">0/55</span></div>
+      <div class="ptitle">Spell Book <span id="sb-found">0/55</span></div>
+      <div class="xpbar"><div class="xpfill" id="xpfill" style="width:0%"></div></div>
       <div class="bfilter" id="bfilter">
         <button class="fbtn on" data-f="all">All</button>
-        <button class="fbtn" data-f="common" style="color:var(--c-common)">Common</button>
-        <button class="fbtn" data-f="rare" style="color:var(--c-rare)">Rare</button>
-        <button class="fbtn" data-f="epic" style="color:var(--c-epic)">Epic</button>
-        <button class="fbtn" data-f="legendary" style="color:var(--c-legendary)">Legendary</button>
+        <button class="fbtn" data-f="common">Common</button>
+        <button class="fbtn" data-f="rare">Rare</button>
+        <button class="fbtn" data-f="epic">Epic</button>
+        <button class="fbtn" data-f="legendary">Legendary</button>
       </div>
       <div class="rscroll" id="rlist"></div>
     </div>
@@ -614,7 +263,7 @@ h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--
 <!-- Result modal -->
 <div class="ovl" id="res-ovl">
   <div class="card">
-    <div class="new-badge" id="new-badge">⭐ NEW DISCOVERY! ⭐</div>
+    <div class="new-find" id="new-badge">New discovery!</div>
     <span class="res-em" id="res-em">✨</span>
     <div class="res-title" id="res-name"></div>
     <div class="res-rar" id="res-rar"></div>
@@ -622,15 +271,15 @@ h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--
     <div class="res-fx" id="res-fx"></div>
     <div class="res-sci" id="res-sci"></div>
     <div class="pts-box" id="res-pts" style="display:none"></div>
-    <button class="mbtn" id="close-btn">🌟 Keep Brewing!</button>
+    <button class="mbtn" id="close-btn">Keep Brewing!</button>
   </div>
 </div>
 
 <!-- Game over modal -->
 <div class="ovl" id="gameover-ovl">
   <div class="card">
-    <div class="go-title">🧙‍♀️ Time's Up!</div>
-    <div style="font-size:.9rem;color:#aaa;margin:6px 0">10 tries used. Here's your result:</div>
+    <div class="go-title">All brewed up!</div>
+    <div class="go-note">10 tries used. Here's your score:</div>
     <div class="go-score" id="go-score">0</div>
     <div class="go-grid">
       <div class="go-stat"><div class="go-lbl">Potions Found</div><div class="go-val" id="go-found">0</div></div>
@@ -641,22 +290,22 @@ h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--
       <div class="go-stat"><div class="go-lbl">Legendary</div><div class="go-val" id="go-legendary">0</div></div>
     </div>
     <div class="go-badges-wrap" id="goBadgesWrap" style="display:none">
-      <div class="badges-section-title">🏆 Badges Earned!</div>
+      <div class="badges-section-title">Badges Earned!</div>
       <div class="badges-earned-row" id="goBadgesRow"></div>
     </div>
-    <button class="again-btn" id="again-btn">🔄 Play Again</button>
-    <a href="/index.html" class="again-btn" style="text-decoration:none;display:block;text-align:center;margin-top:8px;background:linear-gradient(135deg,#1a0d2e,#2a1050);border:2px solid rgba(180,79,255,.5);">🏠 Home</a>
+    <button class="again-btn" id="again-btn">Play Again</button>
+    <a href="/index.html#games" class="again-btn is-home">Home</a>
     <div class="feedback-strip">
-      <p class="feedback-text">💌 Found a bug or have a game idea?</p>
+      <p class="feedback-text">Found a bug or have a game idea?</p>
       <div class="feedback-btns">
-        <a class="feedback-btn" href="#" onclick="showClaim('bug')">🐛 Report a Bug</a>
-        <a class="feedback-btn" href="#" onclick="showClaim('idea')">💡 Suggest a Game</a>
+        <a class="feedback-btn" href="#" data-feedback="bug">🐛 Report a Bug</a>
+        <a class="feedback-btn" href="#" data-feedback="idea">💡 Suggest a Game</a>
       </div>
       <div class="feedback-claim" id="feedback-claim-bug">
-        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('bug')">✅ I sent it! Claim my 🐛 Bug Hunter badge</button>
+        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('bug')">I sent it! Claim my 🐛 Bug Hunter badge</button>
       </div>
       <div class="feedback-claim" id="feedback-claim-idea">
-        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('idea')">✅ I sent it! Claim my 💡 Big Ideas badge</button>
+        <button class="feedback-claim-btn" onclick="claimFeedbackBadge('idea')">I sent it! Claim my 💡 Big Ideas badge</button>
       </div>
     </div>
   </div>
@@ -665,11 +314,11 @@ h1{font-family:'Creepster',cursive;font-size:clamp(2rem,6vw,3.5rem);color:var(--
 <!-- New game confirm modal -->
 <div class="ovl" id="confirm-ovl">
   <div class="card confirm-card">
-    <div class="confirm-title">&#x26A0;&#xFE0F; Start New Game?</div>
-    <div class="confirm-msg">This will reset your current game — score, tries and discoveries will be lost.<br><br>Are you sure?</div>
+    <div class="confirm-title">Start a new game?</div>
+    <div class="confirm-msg">Your score and tries start again from zero. The potions you have found stay in your Spell Book.</div>
     <div class="confirm-btns">
-      <button class="confirm-yes" id="confirm-yes-btn">Yes, reset!</button>
-      <button class="confirm-no" id="confirm-no-btn">Cancel</button>
+      <button class="confirm-yes" id="confirm-yes-btn">Yes, start again</button>
+      <button class="confirm-no" id="confirm-no-btn">Keep playing</button>
     </div>
   </div>
 </div>
@@ -699,6 +348,8 @@ const ING=[
   {id:'crystal',    em:'💎',name:'Witch Crystal',tag:'magic', tc:'tag-magic',  col:'#00ffff'},
   {id:'bones',      em:'🦴',name:'Creaky Bones',tag:'spooky', tc:'tag-spooky', col:'#f0e0b0'},
 ];
+// The clay picture for an ingredient
+const ingPic=ing=>`<img src="/assets/clay/witch/${ing.id}.webp" alt="">`;
 const M='moonflower',BW='bat_wing',SW='spider_web',FT='frog_tongue',
       DS='dragon_scale',SD='star_dust',MU='mushroom',EN='eye_newt',
       LI='lightning',SL='slime',CR='crystal',BO='bones';
@@ -833,7 +484,7 @@ function renderIng(){
     b.className='ibtn'+(sel.includes(ing.id)?' sel':'');
     b.dataset.id=ing.id;
     if(!gameActive)b.classList.add('disabled-ing');
-    b.innerHTML=`<span class="em">${ing.em}</span><span class="nm">${ing.name}</span><span class="tg ${ing.tc}">${ing.tag}</span>`;
+    b.innerHTML=`<span class="em">${ingPic(ing)}</span><span class="nm">${ing.name}</span><span class="tg ${ing.tc}">${ing.tag}</span>`;
     b.addEventListener('click',()=>addIng(ing.id));
     g.appendChild(b);
   });
@@ -851,7 +502,7 @@ function renderBook(){
     const d=document.createElement('div');
     d.className='rc '+(disc?'disc '+r.r:'unk');
     d.innerHTML=`<span class="rtag ${r.r}">${cfg.em} ${cfg.label}</span>`+
-      `<div class="rname">${disc?r.n:'??? Unknown Potion'}${disc?' <span style="color:var(--green);font-size:.65rem">✓</span>':''}</div>`+
+      `<div class="rname">${disc?r.n:'??? Unknown Potion'}${disc?' ✓':''}</div>`+
       (disc?`<div class="rfx">${r.fx}</div>`:'')+
       `<div class="rhint">${disc?'+'+cfg.base+' base pts':'Needs 3 ingredients'}</div>`;
     list.appendChild(d);
@@ -892,7 +543,7 @@ function addIng(id){
   const ing=ING.find(x=>x.id===id);
   // Visual feedback on button
   const btn=document.querySelector(`.ibtn[data-id="${id}"]`);
-  if(btn){ btn.classList.add('sel'); flyIng(btn,ing.em); playSound('add'); }
+  if(btn){ btn.classList.add('sel'); flyIng(btn,ingPic(ing)); playSound('add'); }
   // Cauldron effects
   setTimeout(()=>{ spawnMist(ing.col); spawnMist(ing.col); spawnStir(ing.col); },350);
   addBub(ing.col);addBub(ing.col);addBub(ing.col);
@@ -930,18 +581,12 @@ function updateCauldronSlots(){
       emEl.textContent='';
       slot.classList.remove('filled','empty-slot');
       void slot.offsetWidth;
-      emEl.textContent=ing.em;
+      emEl.innerHTML=ingPic(ing);
       slot.classList.add('filled');
-      slot.style.borderColor=ing.col;
-      slot.style.background=ing.col+'22';
-      slot.style.boxShadow=`0 0 14px ${ing.col}66`;
     } else {
       emEl.textContent='';
       slot.classList.remove('filled');
       slot.classList.add('empty-slot');
-      slot.style.borderColor='';
-      slot.style.background='';
-      slot.style.boxShadow='';
     }
   }
 }
@@ -958,10 +603,10 @@ function brewSwirlEffect(onDone){
     const r=slot.getBoundingClientRect();
     const startX=r.left+r.width/2;
     const startY=r.top+r.height/2;
-    const em=slot.querySelector('.cslot-em').textContent;
+    const em=slot.querySelector('.cslot-em').innerHTML;
     const el=document.createElement('div');
     el.className='brew-swirl';
-    el.textContent=em;
+    el.innerHTML=em;
     el.style.cssText=`left:${startX}px;top:${startY}px;`;
     document.body.appendChild(el);
     const delay=i*120;
@@ -985,12 +630,7 @@ function brewSwirlEffect(onDone){
         else{
           el.remove();
           count--;
-          // Spawn dissolve flash at cauldron
-          const flash=document.createElement('div');
-          flash.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;font-size:1.6rem;transform:translate(-50%,-50%);pointer-events:none;z-index:201;animation:dissolve .5s forwards;`;
-          flash.textContent=em;
-          document.body.appendChild(flash);
-          setTimeout(()=>flash.remove(),500);
+          addBub(ING.find(x=>x.id===sel[i%sel.length])?.col||'#fff');
           if(count===0&&onDone)setTimeout(onDone,200);
         }
       }
@@ -1014,16 +654,12 @@ let witchScrollHandler = null;
 
 function positionWitch(cRect){
   const w=document.getElementById('witch-wrap');
-  const svg=document.getElementById('witch-svg');
-  const scale = window.innerWidth <= 700 ? 0.72 : 1;
-  const sw = Math.round(130 * scale);
-  const sh = Math.round(180 * scale);
-  if(svg){ svg.style.width=sw+'px'; svg.style.height=sh+'px'; }
-  // Position at left side of cauldron, facing right (no flip)
-  const wx = cRect.left - sw + 75;
-  const wy = cRect.top - 10;
-  w.style.left = wx+'px';
-  w.style.top  = wy+'px';
+  const img=document.getElementById('witch');
+  const h = Math.round(cRect.height * 1.05);
+  img.style.height = h+'px';
+  // Just left of the cauldron, but never off the screen
+  w.style.left = Math.max(4, cRect.left - h*.45)+'px';
+  w.style.top  = Math.max(60, cRect.bottom - h)+'px';
   w.style.transform = '';
 }
 
@@ -1054,7 +690,7 @@ function stopWitchScrollTracking(){
 function showWitchBubble(text, wx, wy){
   const b=document.getElementById('witch-bubble');
   b.textContent=text;
-  b.style.left=(wx-30)+'px';
+  b.style.left=Math.max(8,Math.min(wx-30,innerWidth-b.offsetWidth-8))+'px';
   b.style.top =(wy-44)+'px';
   b.classList.add('show');
 }
@@ -1090,9 +726,9 @@ function cauldronGlowReveal(cx,cy,col,size){
   el.classList.remove('pulse');
   void el.offsetWidth;
   el.classList.add('pulse');
-  // Also flash the SVG
+  // Also light up the cauldron
   try{
-    const svg=document.querySelector('.cw svg');
+    const svg=document.querySelector('.cauldron-img');
     svg.style.filter=`drop-shadow(0 0 40px ${col}) drop-shadow(0 0 80px ${col})`;
     setTimeout(()=>{ svg.style.transition='filter 1.2s ease'; svg.style.filter='none'; setTimeout(()=>{svg.style.transition='';},1300); },200);
   }catch(e){}
@@ -1114,7 +750,7 @@ function brew(){
     shakeCauldron();
     const btn=document.getElementById('brew-btn');
     const orig=btn.textContent;
-    btn.textContent='⚗️ Already brewed!';
+    btn.textContent='Already brewed!';
     btn.disabled=true;
     setTimeout(()=>{btn.textContent=orig;btn.disabled=sel.length<3;},1800);
     return;
@@ -1134,9 +770,9 @@ function brew(){
   const cRect=document.getElementById('cw').getBoundingClientRect();
   const cx=cRect.left+cRect.width/2, cy=cRect.top+cRect.height/2;
 
-  const rColors={common:'#aaaaaa',rare:'#4488ff',epic:'#cc44ff',legendary:'#ff9900'};
-  const smokeCol = matched ? rColors[matched.r] : '#333344';
-  const smokeCol2 = matched ? (matched.col||smokeCol) : '#554466';
+  const rColors={common:'#ffe08a',rare:'#6cc3f5',epic:'#c79bf5',legendary:'#ffae4a'};
+  const smokeCol = matched ? rColors[matched.r] : '#b9a6c9';
+  const smokeCol2 = matched ? (matched.col||smokeCol) : '#e3d8ec';
 
   // ── PHASE 1 (0s): bubbles + witch flies in ──────────────────────────────
   sel.forEach(id=>{ const ing=ING.find(x=>x.id===id); for(let k=0;k<5;k++) setTimeout(()=>addBub(ing.col),k*90); });
@@ -1152,8 +788,7 @@ function brew(){
   // ── PHASE 2 (0.55s): witch stirs, speech bubble ─────────────────────────
   setTimeout(()=>{
     ww.classList.remove('fly-in'); ww.style.opacity='1';
-    document.getElementById('witch-arm').classList.add('stirring');
-    document.getElementById('witch-hat').classList.add('bobbing');
+    document.getElementById('witch').classList.add('stirring');
     const line = matched
       ? WITCH_LINES[Math.floor(Math.random()*WITCH_LINES.length)]
       : FAIL_LINES[Math.floor(Math.random()*FAIL_LINES.length)];
@@ -1179,31 +814,27 @@ function brew(){
     setTimeout(()=>cwEl.classList.remove('ctilt'),900);
     // Flash liquid
     try{
-      const liq=document.getElementById('brew-liquid');
-      liq.style.transition='fill .1s';
-      liq.setAttribute('fill', matched ? matched.col : '#330033');
-      setTimeout(()=>{liq.style.transition='fill 2s ease';},200);
+      document.getElementById('brew-liquid').style.setProperty('--brew', matched ? matched.col : '#8a5a9e');
     }catch(e){}
   }, 1500);
 
   // ── PHASE 4 (2.1s): witch flies out ─────────────────────────────────────
   setTimeout(()=>{
-    document.getElementById('witch-arm').classList.remove('stirring');
-    document.getElementById('witch-hat').classList.remove('bobbing');
+    document.getElementById('witch').classList.remove('stirring');
     ww.classList.add('fly-out');
     setTimeout(()=>{ ww.style.opacity='0'; ww.classList.remove('fly-out'); stopWitchScrollTracking(); },500);
   }, 2100);
 
   // ── PHASE 5 (2.5s): rarity glow reveal ──────────────────────────────────
   setTimeout(()=>{
-    const glowCol = matched ? rColors[matched.r] : '#220033';
+    const glowCol = matched ? rColors[matched.r] : '#b9a6c9';
     cauldronGlowReveal(cx, cy, glowCol, 300);
     if(matched){
       // Extra effects for rarer potions
       if(matched.r!=='common'){ doLightning(glowCol,cRect); setTimeout(()=>doLightning(matched.col,cRect),250); }
       if(matched.r==='legendary'){ setTimeout(()=>doLightning('#fff',cRect),500); }
       const rn={common:2,rare:4,epic:7,legendary:11}[matched.r];
-      spawnRunes(glowCol,rn);
+      spawnStars(rn);
       for(let k=0;k<4;k++) setTimeout(()=>spawnMist(glowCol),k*80);
     }
   }, 2500);
@@ -1227,11 +858,10 @@ function showResult(recipe,snap){
     streak=0; updateHud();
     const m=MYSTERIES[Math.floor(Math.random()*MYSTERIES.length)];
     document.getElementById('res-em').textContent=m.em;
-    document.getElementById('res-name').textContent='❓ Mystery Brew! (streak reset)';
-    document.getElementById('res-name').style.color='#ff3333';
-    document.getElementById('res-rar').innerHTML='<span style="color:#ff6666">💥 Wrong combo!</span>';
+    document.getElementById('res-name').textContent='Mystery Brew!';
+    document.getElementById('res-rar').innerHTML='Not a potion in your Spell Book';
     document.getElementById('res-fx').textContent=m.fx;
-    document.getElementById('res-sci').innerHTML='<strong>🔬 Tip:</strong> Mystery brews reset your streak — and this combo won\'t work again this game!';
+    document.getElementById('res-sci').innerHTML='<strong>Tip:</strong> A mystery brew ends your streak. Try a different mix next time!';
     document.getElementById('res-strip').style.background='linear-gradient(90deg,'+snap.map(id=>ING.find(x=>x.id===id).col).join(',')+')'
   } else {
     discovered.add(recipe.id);
@@ -1240,8 +870,7 @@ function showResult(recipe,snap){
     const cfg=RARITY[recipe.r];
     document.getElementById('res-em').textContent=recipe.em;
     document.getElementById('res-name').textContent=recipe.n;
-    document.getElementById('res-name').style.color=cfg.color;
-    document.getElementById('res-rar').innerHTML=`<span class="rtag ${recipe.r}" style="float:none;display:inline-block">${cfg.em} ${cfg.label}</span>`;
+    document.getElementById('res-rar').innerHTML=`<span class="rtag ${recipe.r}">${cfg.em} ${cfg.label}</span>`;
     document.getElementById('res-fx').textContent=recipe.fx;
     document.getElementById('res-sci').innerHTML=recipe.sci;
     document.getElementById('res-strip').style.background=`linear-gradient(90deg,${recipe.col},white,${recipe.col})`;
@@ -1267,13 +896,12 @@ function showResult(recipe,snap){
     }
   }
   renderBook();
-  // Green border for success, red border for failure
   const resCard = document.querySelector('#res-ovl .card');
-  resCard.style.borderColor = recipe ? '#00cc44' : '#ff3333';
-  resCard.style.boxShadow   = recipe ? '0 0 50px rgba(0,204,68,.4)' : '0 0 50px rgba(255,51,51,.5)';
+  resCard.classList.toggle('win', !!recipe);
+  resCard.classList.toggle('miss', !recipe);
   document.getElementById('res-ovl').classList.add('show');
   // Update button label for last brew
-  document.getElementById('close-btn').textContent = triesLeft <= 0 ? '📜 See Results!' : '🌟 Keep Brewing!';
+  document.getElementById('close-btn').textContent = triesLeft <= 0 ? 'See Results!' : 'Keep Brewing!';
   // Play sound
   if(recipe){ playSound(recipe.r==='legendary'?'legendary':'success'); } else { playSound('fail'); }
   // Auto-close: 8s for success, 5s for fail. If game just ended, close sooner and show game over.
@@ -1336,15 +964,15 @@ function resetGame(){
 // ═══════════════════════════════════════════════
 function updateLiquid(){
   const liq=document.getElementById('brew-liquid');
-  if(!sel.length){liq.setAttribute('fill','#1a4a1a');return;}
+  if(!sel.length){liq.style.setProperty('--brew','#7ed957');return;}
   let r=0,g=0,b=0;
   sel.forEach(id=>{const ing=ING.find(x=>x.id===id);const c=hexToRgb(ing.col);r+=c.r;g+=c.g;b+=c.b;});
-  liq.setAttribute('fill',`rgb(${r/sel.length|0},${g/sel.length|0},${b/sel.length|0})`);
+  liq.style.setProperty('--brew',`rgb(${r/sel.length|0},${g/sel.length|0},${b/sel.length|0})`);
 }
 function updateGlow(){
   const glow=document.getElementById('brew-glow');
   const n=sel.length;
-  if(!n){glow.style.background='rgba(57,255,20,.2)';glow.style.width='100px';glow.style.height='28px';return;}
+  if(!n){glow.style.background='rgba(126,217,87,.6)';glow.style.width='100px';glow.style.height='28px';return;}
   const ing=ING.find(x=>x.id===sel[sel.length-1]);
   const c=hexToRgb(ing.col);
   glow.style.background=`rgba(${c.r},${c.g},${c.b},.5)`;
@@ -1355,8 +983,8 @@ function addBub(col){
   const c=document.getElementById('bub-c');
   const b=document.createElement('div');
   b.className='bub';
-  const sz=6+Math.random()*10,left=25+Math.random()*120,dur=1.2+Math.random()*1.5;
-  b.style.cssText=`width:${sz}px;height:${sz}px;background:${col};left:${left}px;bottom:32px;animation-duration:${dur}s;box-shadow:0 0 4px ${col};`;
+  const sz=10+Math.random()*16,left=25+Math.random()*45,dur=1.2+Math.random()*1.5;
+  b.style.cssText=`width:${sz}px;height:${sz}px;background:${col};left:${left}%;top:20%;animation-duration:${dur}s;`;
   c.appendChild(b);
   setTimeout(()=>b.remove(),(dur+.1)*1000);
 }
@@ -1386,7 +1014,7 @@ function flyIng(btn,em){
     const {x,y}=cwCenter();
     const el=document.createElement('div');
     el.className='ing-fly';
-    el.textContent=em;
+    el.innerHTML=em;
     el.style.left=br.left+br.width/2+'px';
     el.style.top=br.top+br.height/2+'px';
     el.style.transform='translate(-50%,-50%)';
@@ -1409,36 +1037,23 @@ function spawnStir(col){
   const {x,y}=cwCenter();
   mkFx('fx-ring',`width:110px;height:38px;border:2px solid ${col};box-shadow:0 0 8px ${col};left:${x}px;top:${y}px;animation-duration:.75s;`,800);
 }
-function spawnSmoke(col,cx,cy){
-  for(let k=0;k<7;k++){
-    const sz=25+Math.random()*40,ox=(Math.random()-.5)*70,oy=(Math.random()-.5)*60;
-    mkFx('fx-smoke',`width:${sz}px;height:${sz}px;background:radial-gradient(circle,${col}55 0%,transparent 70%);left:${cx+ox}px;top:${cy+oy}px;animation-duration:${.7+Math.random()*.5}s;animation-delay:${Math.random()*.12}s;`,1400);
-  }
-}
-const RUNES='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
-function spawnRunes(col,n){
+function spawnStars(n){
   const {x,y}=cwCenter();
   for(let k=0;k<n;k++){
-    const rd=65+Math.random()*20;
-    const el=mkFx('fx-rune',`left:${x}px;top:${y}px;color:${col};text-shadow:0 0 8px ${col};--rd:${rd}px;animation-duration:${1.4+Math.random()*.4}s;`,2000);
-    el.textContent=RUNES[Math.floor(Math.random()*RUNES.length)];
-    el.style.animationDelay=(k*0.05)+'s';
+    const rd=95+Math.random()*50;
+    const el=mkFx('fx-star',`left:${x}px;top:${y}px;--rd:${rd}px;animation-duration:${1.4+Math.random()*.4}s;animation-delay:${k*.08}s;`,2400);
+    el.textContent=['⭐','✨','🌟'][k%3];
   }
 }
-function spawnBottle(col){
-  const {x,y}=cwCenter();
-  const bottles=['🧪','⚗️','🫙','🍶'];
-  mkFx('fx-bottle',`left:${x}px;top:${y}px;filter:drop-shadow(0 0 10px ${col});animation-duration:1s;`,1100).textContent=bottles[Math.floor(Math.random()*bottles.length)];
-}
 function spawnFpts(txt,x,y){
-  mkFx('fpts',`left:${x}px;top:${y}px;transform:translateX(-50%);`,1500).textContent=txt;
+  mkFx('fpts',`left:${x}px;top:${y}px;`,1500).textContent=txt;
 }
 function spawnConfetti(rar){
   const sets={common:['⭐','✨','⚪'],rare:['🔵','💙','⭐','✨'],epic:['🟣','💜','🌟','✨'],legendary:['🌟','🏆','💥','🔥','👑','🎉','⭐']};
   const ems=sets[rar]||sets.common;
   const n={common:10,rare:16,epic:24,legendary:40}[rar]||10;
   for(let k=0;k<n;k++){
-    const el=mkFx('cf-piece',`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.4}s;font-size:${1+Math.random()}rem;`,4500);
+    const el=mkFx('cf-piece',`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.4}s;font-size:${24+Math.random()*20}px;`,4500);
     el.textContent=ems[Math.floor(Math.random()*ems.length)];
   }
 }
@@ -1463,36 +1078,6 @@ function doLightning(col,cRect){
     }
     let f=0,fi=setInterval(()=>{cv.style.opacity=f%2?'1':'0';if(++f>5){clearInterval(fi);ctx.clearRect(0,0,cv.width,cv.height);cv.style.opacity='1';}},80);
   }catch(e){}
-}
-function doBrewEffect(recipe,cRect){
-  const rcols={common:'#aaa',rare:'#4488ff',epic:'#cc44ff',legendary:'#ff9900'};
-  const col=rcols[recipe.r];
-  const cx=cRect.left+cRect.width/2,cy=cRect.top+cRect.height/2;
-  // Tilt
-  const cw=document.getElementById('cw');
-  cw.classList.remove('ctilt');void cw.offsetWidth;cw.classList.add('ctilt');
-  setTimeout(()=>cw.classList.remove('ctilt'),950);
-  // Flash liquid
-  try{const liq=document.getElementById('brew-liquid');liq.style.transition='fill .1s';liq.setAttribute('fill',recipe.col);setTimeout(()=>{liq.style.transition='fill 1.5s ease';},200);}catch(e){}
-  // SVG glow
-  try{const svg=document.querySelector('.cw svg');svg.style.filter=`drop-shadow(0 0 30px ${col}) drop-shadow(0 0 60px ${col})`;setTimeout(()=>{svg.style.filter='none';},1200);}catch(e){}
-  // Rings
-  spawnStir(col);setTimeout(()=>spawnStir(recipe.col),200);
-  if(recipe.r==='epic'||recipe.r==='legendary')setTimeout(()=>spawnStir(col),400);
-  // Lightning
-  if(recipe.r!=='common'){doLightning(col,cRect);setTimeout(()=>doLightning(recipe.col,cRect),300);}
-  if(recipe.r==='legendary')setTimeout(()=>doLightning('#fff',cRect),600);
-  // Smoke
-  spawnSmoke(col,cx,cy);setTimeout(()=>spawnSmoke(recipe.col,cx,cy),200);
-  // Runes
-  const rn={common:3,rare:5,epic:8,legendary:12}[recipe.r];
-  setTimeout(()=>spawnRunes(col,rn),100);
-  if(recipe.r==='legendary')setTimeout(()=>spawnRunes('#fff',5),400);
-  // Bottle
-  setTimeout(()=>spawnBottle(col),450);
-  // Mist
-  for(let k=0;k<5;k++)setTimeout(()=>spawnMist(col),k*80);
-  for(let k=0;k<3;k++)setTimeout(()=>spawnMist(recipe.col),200+k*100);
 }
 
 // ═══════════════════════════════════════════════
@@ -1703,24 +1288,6 @@ function awardWitchBrewEndBadges() {
   _wbGameBadges = [];
 }
 
-// ── Feedback badge claim ──
-function showClaim(type) {
-  setTimeout(() => {
-    const el = document.getElementById('feedback-claim-' + type);
-    if (el) el.style.display = 'block';
-  }, 800);
-}
-function claimFeedbackBadge(type) {
-  const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-  const btn = document.querySelector(`#feedback-claim-${type} .feedback-claim-btn`);
-  if (_award(id)) {
-    _toast(id);
-    if (btn) { btn.textContent = '🏆 Badge earned!'; btn.disabled = true; }
-  } else {
-    if (btn) { btn.textContent = '✅ Already earned!'; btn.disabled = true; }
-  }
-}
-
 function init(){
   renderIng();
   renderBook();
@@ -1778,7 +1345,7 @@ function init(){
       const ing=ING.find(x=>x.id===id);
       if(ing)addBub(ing.col);
     } else {
-      addBub('#39ff14');
+      addBub('#7ed957');
     }
   },800);
 }
@@ -1794,7 +1361,8 @@ init();
     }
   </script>
 
-  <script src="/crabcake-avatar.js?v=8" defer></script>
+<script src="/js/clay-game.js?v=1"></script>
+  <script src="/crabcake-avatar.js?v=9" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var hudEl = document.getElementById('wb-avatar-hud');
