@@ -220,6 +220,7 @@ function ask(panel, text, opts = {}) {
   const t = {
     body,
     speak,
+    show,
     /* list: [{ node, text }] */
     choices(list) { choices = list; },
     tell(kind, word, msg) {
@@ -806,6 +807,7 @@ function whereAmI() {
     }
     at++;
     t.body.querySelector('.cq-kid').before(button(rounds[at] ? 'Next' : 'Finish', 'cq-next', () => { Crab.hush(); turn(); }));
+    t.show();
   }
 }
 
@@ -887,6 +889,7 @@ function regions() {
     }
     at++;
     t.body.querySelector('.cq-kid').before(button(order[at] ? 'Next' : 'Finish', 'cq-next', () => { Crab.hush(); turn(); }));
+    t.show();
   }
 }
 
