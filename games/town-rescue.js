@@ -153,22 +153,31 @@ function buildTown(){
     el.className='tr-lot';el.style.setProperty('--h',L.h);el.style.setProperty('--x',L.x+'%');
     el.setAttribute('aria-label',h.place+', '+h.name);
     const who=document.createElement('span');who.className='tr-who';
-    if(h.frame)who.style.cssText='--sheet:url('+TOWN+'helpers/'+L.k+'-idle.webp);--c:4;--r:4;--ar:'+h.frame[0]/h.frame[1];
-    else{who.classList.add('is-still');who.style.animationDelay=-n*.37+'s';who.append(img('',TOWN+'helpers/'+L.k+'.webp'))}
+    who.style.animationDelay=-n*.37+'s';who.append(img('',TOWN+'helpers/'+L.k+'.webp'),document.createElement('i'));
     const name=document.createElement('span');name.className='tr-name';name.textContent=h.place;
     el.append(img('bld',TOWN+'buildings/'+L.b+'.webp'),who,name);
     el.addEventListener('click',()=>{if(!dragged)tap(L.k)});
-    street.append(el);lots[L.k]={...L,el,who,seen:false,f:Math.floor(Math.random()*16)};
+    street.append(el);lots[L.k]={...L,el,who};
     if(DECO[n]&&n<LOTS.length-1){const d=img('tr-deco',TOWN+'props/'+DECO[n]+'.webp');d.style.setProperty('--h',DECO_H[DECO[n]]);street.append(d)}
   });
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const l=Object.values(lots).find(l=>l.el===e.target);if(l)l.seen=e.isIntersecting}),{root:$('town')});
-  Object.values(lots).forEach(l=>io.observe(l.el));
 }
-/* One slow clock moves every helper on screen, like stop motion. */
-setInterval(()=>{
-  if(calm||$('game').hidden||document.hidden)return;
-  for(const k in lots){const l=lots[k];if(!l.seen||!DATA.helpers[k].frame)continue;l.f=(l.f+1)%16;l.who.style.backgroundPosition=(l.f%4)*100/3+'% '+(l.f>>2)*100/3+'%'}
-},125);
+/* Swap a helper's still picture for a moving one (a sheet of frames), then back again. */
+const film={};
+async function act(k,move){
+  const l=lots[k],m=DATA.helpers[k][move];if(!l||!m||calm)return;
+  const src=TOWN+'helpers/'+k+'-'+move+'.webp',id=l.act=(l.act||0)+1;
+  if(!film[src]){const i=new Image();i.src=src;film[src]=i.decode()}
+  try{await film[src]}catch(e){delete film[src];return}
+  if(id!==l.act)return;
+  const [cols,frames,ar]=m,rows=Math.ceil(frames/cols),reel=l.who.querySelector('i');
+  reel.style.cssText='background-image:url('+src+');background-size:'+cols*100+'% '+rows*100+'%;aspect-ratio:'+ar;
+  l.who.classList.add('is-film');
+  for(let f=0;f<frames;f++){
+    reel.style.backgroundPosition=(f%cols)*100/(cols-1)+'% '+Math.floor(f/cols)*100/(rows-1)+'%';
+    await wait(88);if(id!==l.act)return;
+  }
+  l.who.classList.remove('is-film');
+}
 
 /* ── Moving around ── */
 const town=$('town');
@@ -283,7 +292,7 @@ async function tap(k){
     if(S.tries>=2){l.el.classList.remove('is-no');void l.el.offsetWidth;l.el.classList.add('is-no');lookAt(st.target);return}
     S.tries++;if(S.tries===1){record(false);S.steps++;S.clean=false}
     clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');kidDo('oops',1.6);
-    const b=document.createElement('span');b.className='tr-bubble';b.textContent=DATA.helpers[k].job;l.el.append(b);lookAt(k);
+    const b=document.createElement('span');b.className='tr-bubble';b.textContent=DATA.helpers[k].job;l.el.append(b);lookAt(k);act(k,'talk');
     if(S.tries===1)return hint();
     /* Second miss: one heart, then the crab shows the way. The rescue still happens. */
     S.hearts--;drawHud();$('hintBtn').hidden=true;
@@ -295,7 +304,7 @@ async function tap(k){
   }
   S.open=false;
   if(S.tries===0){record(true);S.first++;S.steps++}
-  clearMarks();l.el.classList.add('is-yes');lookAt(k);sfx('right',.6);crabFeel('is-happy');kidDo('cheer',2.5);
+  clearMarks();l.el.classList.add('is-yes');lookAt(k);act(k,'cheer');sfx('right',.6);crabFeel('is-happy');kidDo('cheer',2.5);
   $('hintBtn').hidden=$('hearBtn').hidden=true;
   say('<p><b>'+DATA.helpers[k].name+'</b> is on the way!</p>');
   const cheer=speak([line.praise()]);
