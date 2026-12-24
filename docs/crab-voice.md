@@ -37,6 +37,8 @@ Now and then, at most once a minute, the two have a word before a fact: the capt
    The game keeps its recordings in its own two folders, each with a `lines.json` (`{"text": "file name"}`)
    and the clips, so two games never change the same list. After changing a list, add `v: 2` and so on.
    Leave `seat` out when the page does not show the crab itself.
+   He looks for a free place himself, and his words stay hidden when they would cover a button. Put
+   `data-crab-clear` on anything else he must keep off, such as a pot or a play area.
 2. Call `Crab.hello()` at the start, `Crab.say(question)` for what is on the screen, `Crab.right()`,
    `Crab.wrong()` and `Crab.win()` for what happens, and `Crab.say([..., { fact: text }])` for
    explanations. The cheers and the silly talk of every game are already recorded.
