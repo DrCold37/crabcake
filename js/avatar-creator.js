@@ -172,6 +172,9 @@
   $('dance').addEventListener('click', function () { kid.play('dance', 4.8); });
   $('surprise').addEventListener('click', surprise);
   $('undo').addEventListener('click', function () { if (past.length) show(past.pop()); });
+  // Came here from a game's start screen: the button leads back to that game
+  const from = new URLSearchParams(location.search).get('from') || '';
+  if (/^\/games\/[a-z-]+(\.html)?$/.test(from)) { $('play').href = from; $('play').textContent = 'Back to the game'; }
   openTab(0);
   A.refreshHUD();
   kid.play('wave', 2.4);

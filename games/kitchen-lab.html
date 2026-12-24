@@ -57,6 +57,8 @@ body{background:#a9e2dc}
 
 .bench{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px)}
 .beaker-svg-wrap{width:clamp(110px,21vh,190px);aspect-ratio:130/160;filter:drop-shadow(0 9px 7px rgba(20,60,70,.28))}
+.buddy-spot{flex:none;height:clamp(140px,27vh,250px);aspect-ratio:.68}
+@media (max-width:600px){.bench{gap:8px}.buddy-spot{height:min(21vh,175px)}.beaker-svg-wrap{flex:none;width:min(15vh,116px)}.slot-row{flex-direction:column;flex-wrap:nowrap;gap:8px}.ing-slot{width:76px;height:min(76px,9.4vh)}.ing-slot img{width:42px;height:38px}}
 .beaker-svg{display:block;width:100%;height:100%}
 .beaker-svg-wrap.bubbling{animation:rumble .22s linear infinite}
 @keyframes rumble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
@@ -190,6 +192,7 @@ body{background:#a9e2dc}
 
   <!-- Beaker and ingredient slots -->
   <div class="bench">
+    <div class="buddy-spot" id="buddy"></div>
     <div class="beaker-svg-wrap" id="beakerWrap">
       <svg class="beaker-svg" viewBox="0 0 130 160" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -233,7 +236,10 @@ body{background:#a9e2dc}
 
 <!-- ══ RESULT OVERLAY ══ -->
 <div id="resultOverlay" class="hidden">
-  <div class="result-emoji" id="resultEmoji">🧊</div>
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyResult"></div>
+    <div class="result-emoji" id="resultEmoji">🧊</div>
+  </div>
   <div class="result-title" id="resultTitle">Ice!</div>
   <div class="result-subtitle" id="resultSubtitle">Correct!</div>
   <div class="fact-box" id="factBox">
@@ -277,7 +283,10 @@ body{background:#a9e2dc}
 </div>
 
 <div class="screen hidden" id="endScreen">
-  <div class="end-icon">🏆</div>
+  <div class="ck-buddy-row">
+    <div class="ck-buddy-end" id="buddyEnd"></div>
+    <div class="end-icon">🏆</div>
+  </div>
   <div class="end-title" id="endTitle">Lab Complete!</div>
   <div class="end-score" id="endScore"></div>
   <div class="end-stars" id="endStars">⭐⭐⭐</div>
@@ -305,7 +314,9 @@ body{background:#a9e2dc}
   </div>
 </div>
 
+<script src="/crabcake-avatar.js?v=12"></script>
 <script src="/js/crab.js?v=2"></script>
+<script src="/js/buddy.js?v=1"></script>
 <script>
 // ══════════════════════════════════════════════
 // EXPERIMENT DATA
@@ -583,6 +594,7 @@ let livesAtExpStart = 3;
 let pipResults   = {}; // expIndex -> lives lost
 let _soundOn     = true;
 Crab.setup({ game: 'kitchen', muted: () => !_soundOn });
+Buddy.setup({ at: '#buddy', gear: { hat: 'chefhat' }, start: '#startExpBtn' });
 let audioCtx     = null;
 
 const MAX_SLOTS = 3;
@@ -1514,6 +1526,7 @@ function selectIngredient(id,btn){
   selected.push(id);
   btn.classList.add('selected','used');
   playSound('tap');
+  Buddy.play('toss', .7);
   Crab.say(currentExp.ingredients.find(x=>x.id===id).n + '!');
 
   updateSlots();
@@ -1583,6 +1596,7 @@ function doMix(){
 
   // Play bubbling immediately on click — result hidden until it completes
   playBubbling(1.5);
+  Buddy.play('stir', 1.5);
   document.getElementById('beakerWrap').classList.add('bubbling');
 
   setTimeout(()=>{
@@ -1891,6 +1905,8 @@ function showResult(correct,outOfLives){
   }
 
   overlay.classList.remove('hidden');
+  Buddy.at('#buddyResult');
+  if(correct)Buddy.right();else Buddy.wrong();
   if(correct)Crab.visit('cheer',lines[0],{quick:true});
   Crab.say(correct?lines.slice(1):lines);
 }
@@ -1898,7 +1914,8 @@ function showResult(correct,outOfLives){
 function answerQuiz(btn, correct) {
   // Lock all options
   if (correct) Crab.right();
-  else Crab.say(['Not quite. The answer is this one!', document.querySelector('.qz-opt[onclick*="true"]').textContent]);
+  else Buddy.wrong();
+  if (!correct) Crab.say(['Not quite. The answer is this one!', document.querySelector('.qz-opt[onclick*="true"]').textContent]);
   document.querySelectorAll('.qz-opt').forEach(o => {
     o.classList.add(o === btn ? (correct ? 'qz-correct' : 'qz-wrong') : 'qz-muted');
   });
@@ -1923,6 +1940,7 @@ function answerQuiz(btn, correct) {
 
 function nextExperiment(){
   document.getElementById('resultOverlay').classList.add('hidden');
+  Buddy.at();
   Crab.hush();
   // Record result for this experiment if not already set
   if(pipResults[expIndex]===undefined){
@@ -1987,6 +2005,8 @@ function endGame(){
 
   setTimeout(()=>renderEndBadges(ne),400);
   document.getElementById('endScreen').classList.remove('hidden');
+  Buddy.at('#buddyEnd');
+  Buddy.win();
   document.querySelector('.start-home-btn').style.display='';
 }
 
@@ -2007,6 +2027,7 @@ function renderEndBadges(ne){
 
 function playAgain(){
   document.getElementById('endScreen').classList.add('hidden');
+  Buddy.at();
   document.getElementById('startScreen').classList.remove('hidden');
   document.querySelector('.start-home-btn').style.display='';
 }
@@ -2139,7 +2160,6 @@ function awardKitchenLabBadges(score,total,age,ne){
 </script>
 
 <script src="/js/clay-game.js?v=1"></script>
-<script src="/crabcake-avatar.js?v=11" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var hudEl = document.getElementById('kl-avatar-hud');
