@@ -174,6 +174,15 @@
       "bands": ["band_3"],
       "data_file": "bonjour.json",
       "extra_files": ["bonjour-crabcake.js"]
+    },
+    {
+      "game_id": "pizza-pier",
+      "display_name": { "en": "Pizza Pier", "fr": "La pizzeria du quai" },
+      "file": "pizza-pier.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["pizza-pier/game.js", "pizza-pier/pizza.js", "pizza-pier/tasks.js"]
     }
   ]
 }
