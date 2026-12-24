@@ -337,10 +337,10 @@ var CI={
 };
 /* Each helper's building: x is its middle on the street, w its width */
 var SL={
-  busdriver:{x:200,w:190},firefighter:{x:560,w:310},police:{x:925,w:270},
-  doctor:{x:1310,w:330},mailcarrier:{x:1680,w:250},librarian:{x:2025,w:270},
-  farmer:{x:2360,w:250},chef:{x:2680,w:230},teacher:{x:3080,w:380},
-  vet:{x:3480,w:260},mechanic:{x:3835,w:290},construction:{x:4230,w:320}
+  busdriver:{x:200,w:190},firefighter:{x:560,w:310},police:{x:925,w:250},
+  doctor:{x:1310,w:310},mailcarrier:{x:1680,w:250},librarian:{x:2025,w:270},
+  farmer:{x:2360,w:265},chef:{x:2680,w:230},teacher:{x:3080,w:350},
+  vet:{x:3480,w:260},mechanic:{x:3835,w:305},construction:{x:4230,w:285}
 };
 var VM={firefighter:'firetruck',doctor:'ambulance',police:'policecar',chef:'foodtruck',farmer:'tractor',teacher:'teachercar',librarian:'libraryvan',construction:'dumptruck',mailcarrier:'mailvan',busdriver:'bus',mechanic:'towtruck',vet:'animalvan'};
 /* Street props between the buildings: k picture, x middle, h height */
@@ -790,12 +790,7 @@ function bootPhaser(){
 function phaserPreload(){
   var self=this;
   self.load.on('progress',function(v){$('lBar').style.width=Math.round(20+v*80)+'%';$('lTxt').textContent='Setting out the clay\u2026 '+Math.round(v*100)+'%'});
-  /* Until every clay building and vehicle is made, the earlier picture stands in for it */
-  self.load.on('loaderror',function(f){
-    var m=/town\/(buildings|vehicles)\/([\w-]+)\.webp/.exec(f.url);
-    if(m)self.load.image(f.key,'/assets/community-builder/town/'+(m[1]==='buildings'?'Buildings/':'Vehicles/')+m[2]+'.png');
-    else console.warn('Skipped:',f.key);
-  });
+  self.load.on('loaderror',function(f){console.warn('Skipped:',f.key)});
   CHARS.forEach(function(c){
     self.load.image('h-'+c,TOWN+'helpers/'+c+'.webp');
     self.load.image('b-'+CI[c].b,TOWN+'buildings/'+CI[c].b+'.webp');
