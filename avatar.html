@@ -43,7 +43,7 @@
     .av-moves{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px 14px 18px}
     .av-moves .cc-btn{min-height:56px;padding:6px 20px;font-size:18px}
     /* the choices */
-    .av-tabs{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 12px}
+    .av-tabs{display:flex;gap:8px;margin:0 -10px 2px;overflow-x:auto;scrollbar-width:none;padding:6px 10px 28px}
     .av-tabs::-webkit-scrollbar{display:none}
     .av-tab{flex:1 0 auto;min-height:56px;padding:8px 18px;border:0;border-radius:99px;background:var(--clay-paper);color:var(--clay-ink);font:400 18px/1 var(--clay-display);box-shadow:var(--clay-press);cursor:pointer;touch-action:manipulation}
     .av-tab[aria-selected=true]{background:var(--clay-yellow)}
@@ -51,7 +51,7 @@
     .av-group h2{font:400 22px/1.1 var(--clay-display);margin:0 0 12px}
     .av-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
     .av-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border:0;border-radius:28px;background:var(--clay-paper);color:var(--clay-ink);font:600 15px/1.15 var(--clay-body);box-shadow:var(--clay-press);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .av-pic{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:22px;background:#d8effb;overflow:hidden}
+    .av-pic{display:grid;grid-template-rows:100%;width:100%;aspect-ratio:1;border-radius:22px;background:#d8effb;overflow:hidden}
     .av-pic canvas,.av-pic img{display:block;width:100%;height:100%;object-fit:contain}
     .av-tile[aria-pressed=true]{background:var(--clay-yellow)}
     .av-tile[aria-pressed=true] .av-pic,.av-dot[aria-pressed=true]{outline:5px solid var(--clay-ink);outline-offset:-5px}
@@ -148,8 +148,8 @@
   </main>
 
   <script src="/js/clay-nav.js?v=1" defer></script>
-  <script src="/crabcake-avatar.js?v=10" defer></script>
-  <script src="/js/avatar-creator.js?v=1" defer></script>
+  <script src="/crabcake-avatar.js?v=11" defer></script>
+  <script src="/js/avatar-creator.js?v=3" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

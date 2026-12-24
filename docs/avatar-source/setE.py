@@ -1,0 +1,35 @@
+from items import *
+def soft(m,s=.9): return cv2.GaussianBlur(m.astype(np.float32),(0,0),s)
+def braids(E,id,inner,colour):
+    r,g,b=[E[...,k].astype(np.float32)+1 for k in range(3)]
+    acc=colour(r,g,b)*(E[...,3]>128)
+    acc=cv2.morphologyEx(acc.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    acc=cv2.morphologyEx(acc,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))*(y>250)
+    n,l,st,_=cv2.connectedComponentsWithStats(acc);acc=np.isin(l,[i for i in range(1,n) if st[i,4]>150])
+    top=hair(E,262)*(y<262)
+    hang=(E[...,3]>128)&(skinness(E)<.5)&(b/r<1.15)&(b/r>.72)&(y>=200)&(y<575)&(np.abs(xx-388)>np.where(y>445,79,inner))&(np.abs(xx-388)<195)
+    hang|=(B[...,3]<128)&(E[...,3]>128)&(y>245)&(y<306)&(np.abs(xx-388)<124)&(b/r<1.1)
+    hang=(hang|(acc>0)).astype(np.uint8)
+    hang=cv2.morphologyEx(hang,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))
+    hang=cv2.morphologyEx(hang,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+    n,l,st,_=cv2.connectedComponentsWithStats(hang);hang=np.isin(l,[i for i in range(1,n) if st[i,4]>900])
+    hang=soft(cv2.medianBlur(hang.astype(np.uint8),7))
+    a=np.maximum(top,hang*(y>=255))*(E[...,3]/255.);save('hair-'+id,rgba(whiten(E,1.04),a));save('hair-'+id+'-c',rgba(E,soft(acc)*np.minimum(1,a*1.2)))
+def hood_cut(op,name):
+    op=cv2.dilate(op.astype(np.uint8),np.ones((9,9),np.uint8));c=np.where(op>0,0,255).astype(np.uint8)
+    Image.fromarray(np.dstack([c*0]*3+[c])).save(OUT+'cut-'+name+'.webp',quality=60,alpha_quality=60,method=5)
+if __name__=='__main__':
+    hr(G('B2b'),'curls',300)
+    braids(G('B3b'),'g2',68,lambda r,g,b:(g/r<.55)&(b/r>.45)&(r>90))
+    braids(G('B4a'),'boxbraids',90,lambda r,g,b:((g-b)/r>.27)&(g/r>.58)&(r>70)&(np.abs(xx-388)>90))
+    E=G('B5a')
+    s=((skinness(E)>.5)&(np.abs(xx-388)<118)&(y>70)&(y<285)).astype(np.uint8);s=cv2.morphologyEx(s,cv2.MORPH_OPEN,np.ones((7,7),np.uint8))
+    n,l,st,_=cv2.connectedComponentsWithStats(s);s=(l==l[OY+215,360]).astype(np.uint8)
+    c=max(cv2.findContours(s,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=cv2.contourArea);op=cv2.fillPoly(np.zeros_like(s),[cv2.convexHull(c)],1);print(cv2.boundingRect(c))
+    r,b=E[...,0].astype(np.float32)+1,E[...,2]+1.
+    m=((E[...,3]>128)&(op==0)&(b/r<1.12)&(y<345)&((skinness(E)<.5)|(y<285))).astype(np.uint8)
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))
+    n,l,st,_=cv2.connectedComponentsWithStats(m);m=(l==1+np.argmax(st[1:,4])).astype(np.uint8);m=cv2.medianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)),7)*(op==0)
+    save('hair-hijab',rgba(whiten(E,1.05),soft(m)*(E[...,3]/255.)));hood_cut(op,'hijab')
+    save('hairback-hijab',np.dstack([np.full((1024,768,3),165,np.uint8),(soft(cv2.dilate(op,np.ones((11,11),np.uint8)))*255).astype(np.uint8)]))
+    for n in('g2','boxbraids','curls'): crownfix(n)

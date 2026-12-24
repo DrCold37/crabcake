@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Town Mysteries - Free Detective Game for Kids Ages 8-10 | Crabcake Kids</title>
+<meta name="description" content="Town Mysteries is a free detective game for kids ages 8-10. Talk to the town, search for clues, solve the case and prove it! Play free on Crabcake Kids.">
+<link rel="canonical" href="https://crabcake.kids/games/town-mysteries.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/town-mysteries.html">
+<meta property="og:title" content="Town Mysteries – Free Detective Game for Kids Ages 8–10">
+<meta property="og:description" content="Talk to the town, search for clues, solve the case and prove it! Matches Ontario social studies and reading skills for Grades 3 and 4.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-town-mysteries.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#8fd0f2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crabcake">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=1">
+<style>
+html,body{height:100%}
+.tm{height:100dvh;overflow:hidden;background:var(--clay-sky);user-select:none;-webkit-user-select:none}
+.tm h1,.tm h2,.tm p{margin:0}
+.tm [hidden]{display:none!important}
+.app{height:100%;display:flex;flex-direction:column}
+
+/* top bar */
+.bar{position:relative;z-index:60;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px}
+.bar h2{flex:1;font:400 clamp(18px,2.6vw,26px)/1.1 var(--clay-display);text-align:center;text-wrap:balance}
+.bar .cc-btn svg{width:26px;height:26px}
+.hud{display:flex;min-width:0}
+.hud:empty{display:none}
+
+.screen{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.screen.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* crab helper with a speech bubble */
+.crab{display:flex;align-items:flex-end;gap:4px;width:min(720px,100%);margin-inline:auto}
+.crab .spr{flex:none;width:clamp(92px,17vmin,150px)}
+.bubble{position:relative;background:var(--clay-paper);border-radius:28px;padding:14px 20px;box-shadow:var(--clay-lift);font-size:clamp(17px,2.1vmin,20px);line-height:1.4;margin-bottom:18px;user-select:text;-webkit-user-select:text}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:20px;width:28px;height:22px;background:inherit;border-radius:50% 0 60% 50%/60% 0 80% 40%}
+.spr{position:relative;overflow:hidden}
+.spr>img{display:block;width:100%}
+.spr>i{position:absolute;inset:0;background-repeat:no-repeat}
+
+/* case board */
+body[data-screen=board]{background:#8fd0f2 url(/assets/clay/bg-town.webp) 50% 0/cover}
+body[data-screen=solve]{background:var(--clay-pink)}
+body[data-screen=prove]{background:var(--clay-mint)}
+body[data-screen=search]{background:var(--clay-plum)}
+body[data-screen=search] .bar h2{color:#fff}
+.board-in{width:min(1080px,100% - 32px);margin:auto;padding:4px 0 40px}
+.board-in h1{font:400 clamp(42px,8vw,84px)/1 var(--clay-display);text-align:center;margin:0 0 14px}
+.board-in .crab{margin-bottom:6px}
+.grades{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:4px 0 20px}
+@media (max-width:480px){.grades{gap:8px}.grades .cc-btn{padding:8px 16px;font-size:17px}}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.case{position:relative;border:0;padding:12px 12px 16px;text-align:center;font:inherit;cursor:pointer;color:var(--clay-ink)}
+.case b{display:block;font:400 20px/1.1 var(--clay-display);margin:12px 4px 8px;min-height:2.2em;display:grid;place-items:center;text-wrap:balance}
+.case .state{font-weight:600;color:var(--clay-ink-soft)}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars img{width:34px}
+.stars img.off{filter:grayscale(1) brightness(1.25);opacity:.45}
+@media (max-width:860px){.cases{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (max-width:430px){.case{padding:8px 8px 14px;--clay-radius:28px}.case>img{border-radius:22px!important}.case b{font-size:17px}.stars img{width:28px}}
+
+/* the opening scene and the ending */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;width:min(1120px,100% - 32px);margin:auto;padding:6px 0 26px}
+.story .pic{padding:12px}
+.story .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;display:block}
+.story .pic{position:relative}
+.story .kid{position:absolute;left:3%;bottom:7%;width:24%;height:46%}
+.story .side{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.story h1{font:400 clamp(30px,4.4vw,50px)/1.06 var(--clay-display);text-wrap:balance}
+.story .crab{text-align:left}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#end .stars img{width:clamp(54px,8vmin,78px)}
+#end .stars img:not(.off){animation:star-in .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*.22s + .3s)}
+@keyframes star-in{from{scale:0;rotate:-60deg}}
+.fact{background:var(--clay-butter);border-radius:24px;padding:14px 20px;font-size:18px;text-align:left}
+.fact b{font-family:var(--clay-display);font-weight:400}
+.earned{display:grid;gap:3px;text-align:center;font-weight:600}
+@media (max-width:760px),(max-aspect-ratio:1/1){.story{grid-template-columns:1fr;max-width:620px}}
+
+/* town map */
+#map{overflow:hidden;background:#a5d86c}
+.ground{position:absolute;inset:0;background:url(/assets/clay/mysteries/map-wide.webp) 50%/cover}
+@media (max-aspect-ratio:1/1){.ground{background-image:url(/assets/clay/mysteries/map-tall.webp)}}
+.town{position:relative;flex:1;min-height:0}
+.town svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bld{position:absolute;translate:-50% -100%;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bld img{display:block;max-width:100%;min-height:0;flex:1;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 6px rgba(64,38,79,.28));transition:scale .18s ease-out;transform-origin:50% 100%}
+.bld span{position:relative;z-index:1;margin-top:-10px;background:var(--clay-paper);border-radius:99px;padding:3px 11px;font-size:clamp(13px,1.9vmin,16px);font-weight:600;line-height:1.25;box-shadow:0 3px 6px rgba(64,38,79,.28);white-space:nowrap}
+.bld em{position:absolute;top:-6px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;background:var(--clay-yellow);box-shadow:var(--clay-press);font:400 27px/1 var(--clay-display);z-index:2}
+.bld.asked em{background:var(--clay-green);animation:none}
+.bld.asked em svg{width:24px;height:24px}
+.bld.nudge em{background:var(--clay-coral);animation-duration:1s}
+@media (hover:hover){.bld:hover img{scale:1.06}}
+.walker{position:absolute;width:var(--w);margin:calc(var(--w)*-.68) 0 0 calc(var(--w)*-.5);pointer-events:none}
+.walker .kid{position:absolute;left:calc(var(--w)*-.42);bottom:0;width:calc(var(--w)*.86);height:calc(var(--w)*1.3)}
+.walker .spr{width:calc(var(--w)*.8);margin-left:calc(var(--w)*.2)}
+.dock{position:relative;z-index:50;display:flex;justify-content:center;gap:12px;padding:10px 14px max(14px,env(safe-area-inset-bottom));background:var(--clay-sand)}
+.dock .cc-btn{gap:8px;padding:6px 22px 6px 10px;font-size:19px;min-height:64px}
+.dock .cc-btn img{width:46px;height:46px;object-fit:contain}
+.dock small{display:block;font:600 15px/1.2 var(--clay-body)}
+.dock .cc-btn.ready img{animation:cc-bob 1.6s ease-in-out infinite}
+@media (max-width:560px){.dock{gap:8px;padding-inline:8px}.dock .cc-btn{flex:1 1 0;flex-direction:column;gap:0;padding:6px 4px;font-size:16px;border-radius:26px;line-height:1.15}.dock .cc-btn img{width:36px;height:36px}.dock small{font-size:14px}.bld em{width:36px;height:36px;margin-left:-18px;font-size:22px}}
+
+/* overlays: talking, notebook, clue found */
+.over{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(64,38,79,.55);padding:16px;overflow-y:auto;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{translate:0 40px;opacity:0}}
+.talk{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,440px);align-items:end;gap:8px;animation:rise .3s cubic-bezier(.3,1.4,.5,1)}
+.talk .who{filter:drop-shadow(0 12px 14px rgba(40,20,50,.4))}
+.talk .spr{width:100%;overflow:visible}
+.talk .card{background:var(--clay-paper);border-radius:var(--clay-radius);box-shadow:var(--clay-lift);padding:22px 26px 24px;margin-bottom:30px;position:relative}
+.talk .card::before{content:"";position:absolute;left:-16px;bottom:56px;width:36px;height:28px;background:inherit;border-radius:50% 0 60% 50%/60% 0 80% 40%}
+.talk h2{font:400 24px/1.1 var(--clay-display);margin-bottom:2px}
+.talk .job{color:var(--clay-ink-soft);font-weight:600;margin-bottom:12px}
+.talk .line{font-size:clamp(19px,2.6vmin,23px);line-height:1.42;margin-bottom:18px;user-select:text;-webkit-user-select:text}
+.talk .row{justify-content:flex-start}
+@media (max-width:640px){.talk{grid-template-columns:1fr;gap:0;width:min(420px,100%)}.talk .who{width:min(56%,30vh);margin:0 auto -14px}.talk .card{margin:0}.talk .card::before{left:50%;top:-12px;bottom:auto;rotate:80deg;margin-left:-14px}}
+.found{max-width:420px;width:100%;text-align:center;background:var(--clay-paper);border-radius:var(--clay-radius);box-shadow:var(--clay-lift);padding:22px;animation:rise .3s cubic-bezier(.3,1.4,.5,1)}
+.found .big{height:min(200px,28vh);margin:0 auto 10px;display:block;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(64,38,79,.28))}
+.found h2{font:400 27px/1.1 var(--clay-display);margin-bottom:8px}
+.found p{font-size:19px;margin-bottom:18px}
+.book{width:min(760px,100%);max-height:100%;overflow-y:auto;background:var(--clay-butter);border-radius:var(--clay-radius);box-shadow:var(--clay-lift);padding:22px;animation:rise .3s}
+.book header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.book header img{width:58px}
+.book header h2{flex:1;font:400 28px/1.1 var(--clay-display)}
+
+/* clue cards */
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.clue{display:flex;gap:12px;align-items:center;text-align:left;background:var(--clay-paper);border:0;border-radius:24px;padding:10px 16px 10px 10px;font:500 17px/1.32 var(--clay-body);color:var(--clay-ink);box-shadow:0 4px 9px rgba(64,38,79,.16);position:relative}
+button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press)}
+.clue .face{flex:none;width:62px;height:62px;border-radius:50%;background:var(--clay-blue);overflow:hidden;display:grid;place-items:center}
+.clue .face img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.clue.item .face{background:var(--clay-mint)}
+.clue.item .face img{object-fit:contain;padding:7px}
+.clue b{display:block;font:400 17px/1.15 var(--clay-display);margin-bottom:2px}
+.clue[aria-pressed=true]{background:var(--clay-yellow)}
+.clue .pin{position:absolute;right:-4px;top:-8px;width:34px;height:34px;border-radius:50%;background:var(--clay-right);display:none;place-items:center;box-shadow:var(--clay-press)}
+.clue .pin svg{width:20px;height:20px}
+.clue[aria-pressed=true] .pin{display:grid}
+.clue.dim{opacity:.5}
+.empty{padding:18px;text-align:center;font-size:18px}
+
+/* searching the scene */
+#search{touch-action:none;align-items:center;justify-content:center;padding:0 14px 14px;gap:12px}
+.scene{position:relative;aspect-ratio:4/3;width:min(100%,calc((100dvh - 230px)*4/3));border-radius:28px;overflow:hidden;cursor:none;outline-offset:4px}
+.layer{position:absolute;inset:0}
+.layer>img{position:absolute;display:block}
+.layer>.bg{inset:0;width:100%;height:100%;object-fit:cover}
+.layer>.ev{translate:-50% -50%;filter:drop-shadow(0 3px 3px rgba(40,20,50,.35))}
+.layer>.ev.got{opacity:.45}
+#sceneLayer>.bg{filter:brightness(.5) saturate(.75)}
+#sceneLayer>.ev:not(.got){display:none}
+.glint{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(#fff,rgba(255,226,122,.8) 30%,transparent 68%);animation:glint 1.2s ease-in-out 2 both}
+@keyframes glint{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+.lens{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)*-.5) 0 0 calc(var(--d)*-.5);border-radius:50%;pointer-events:none}
+.lens .glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff}
+.lens .layer{inset:auto;left:0;top:0;transform-origin:0 0}
+.lens .rim{position:absolute;inset:-9px;border-radius:50%;border:13px solid var(--clay-yellow);box-shadow:inset 0 0 0 2px rgba(64,38,79,.12),inset 0 8px 16px rgba(255,255,255,.55),0 9px 16px rgba(40,20,50,.45)}
+.lens .rim::after{content:"";position:absolute;width:24px;height:calc(var(--d)*.55);left:88%;top:86%;background:var(--clay-coral);border-radius:14px;rotate:-45deg;transform-origin:50% 0;box-shadow:var(--clay-press)}
+.lens.hot .rim{border-color:var(--clay-right)}
+.slots{display:flex;gap:10px;justify-content:center;align-items:center;color:#fff;font-weight:600;flex-wrap:wrap}
+.slots i{width:62px;height:62px;border-radius:20px;background:#5f4570;display:grid;place-items:center;font:400 28px/1 var(--clay-display);color:#cdb4f5}
+.slots i.got{background:var(--clay-mint)}
+.slots i img{width:50px;height:50px;object-fit:contain}
+#search .tip{color:#fff;font-size:18px;text-align:center}
+
+/* solving and proving */
+.work{width:min(920px,100% - 32px);margin:auto;padding:0 0 26px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.answers{grid-template-columns:1fr}}
+.answer{border:0;text-align:left;cursor:pointer;min-height:92px;padding:16px 22px;border-radius:30px;background:var(--clay-paper);box-shadow:var(--clay-press);font:600 clamp(17px,2.2vmin,20px)/1.32 var(--clay-body);color:var(--clay-ink);touch-action:manipulation}
+.answer:disabled{cursor:default;background:#f1dfe4;box-shadow:none;color:var(--clay-ink-soft);text-decoration:line-through;text-decoration-thickness:3px}
+.answer.right{background:var(--clay-right)}
+.guesses{display:flex;gap:6px;justify-content:center;align-items:center;font-weight:600;margin-bottom:14px}
+.guesses i{width:22px;height:22px;border-radius:50%;background:var(--clay-coral);box-shadow:var(--clay-press)}
+.guesses i.off{background:#e0a9b6;box-shadow:none;scale:.7}
+.sticky{position:sticky;bottom:-26px;margin:0 -16px -26px;padding:26px 0 20px;background:linear-gradient(transparent,var(--clay-mint) 30%);display:flex;justify-content:center;pointer-events:none}
+.sticky .cc-btn{pointer-events:auto}
+.sticky .cc-btn:disabled{opacity:1;background:#d9ebe0;color:var(--clay-ink-soft)}
+
+.toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:120;translate:-50% 0;display:flex;align-items:center;gap:14px;background:var(--clay-yellow);border-radius:28px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);animation:rise .4s cubic-bezier(.3,1.5,.5,1);width:max-content;max-width:calc(100vw - 28px)}
+.toast img{width:54px}
+.toast b{display:block;font:400 20px/1.1 var(--clay-display)}
+.bits{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
+.bits i{position:absolute;top:-30px;width:18px;height:18px;border-radius:7px;background:var(--c);box-shadow:inset 0 -3px 4px rgba(64,38,79,.2),inset 0 3px 3px rgba(255,255,255,.5);animation:fall var(--t) linear var(--dl) forwards}
+@keyframes fall{to{translate:var(--dx) 110vh;rotate:640deg}}
+.fly{position:fixed;z-index:130;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--clay-paper);pointer-events:none;box-shadow:var(--clay-press)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.over,.talk,.found,.book,.toast,.bld em,.dock .cc-btn.ready img,#end .stars img:not(.off){animation:none}.bits{display:none}}
+</style>
+</head>
+<body class="cc tm">
+<div class="app">
+  <div class="bar" id="bar">
+    <button class="cc-btn is-plain is-round" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="barTitle"></h2>
+    <div class="hud" id="tm-avatar-hud" data-hud-link="/avatar.html" data-hud-size="56"></div>
+    <button class="cc-btn is-plain is-round" id="sound" aria-label="Sound" aria-pressed="true"></button>
+  </div>
+
+  <main class="screen scroll" id="board">
+    <div class="board-in">
+      <h1 class="cc-sign">Town Mysteries</h1>
+      <div class="crab"><div class="spr" data-crab="wave"></div><p class="bubble" id="boardSay"></p></div>
+      <div class="grades" id="grades"></div>
+      <div class="cases" id="cases"></div>
+    </div>
+  </main>
+
+  <main class="screen scroll" id="intro" hidden>
+    <div class="story">
+      <div class="cc-card pic"><img id="introPic" alt=""></div>
+      <div class="side">
+        <h1 id="introTitle"></h1>
+        <div class="crab"><div class="spr" data-crab="wave"></div><p class="bubble" id="introSay"></p></div>
+        <div class="row"><button class="cc-btn" id="takeCase">Take the case!</button></div>
+      </div>
+    </div>
+  </main>
+
+  <main class="screen" id="map" hidden>
+    <div class="ground"></div>
+    <div class="town" id="town"><svg id="roads" aria-hidden="true"></svg><div class="walker" id="walker"><div class="kid" id="mapKid"></div><div class="spr" data-crab="walk"></div></div></div>
+    <div class="dock">
+      <button class="cc-btn is-second" id="goSearch"><img src="/assets/clay/mysteries/magnifier.webp" alt=""><span>Search<small id="searchCount"></small></span></button>
+      <button class="cc-btn is-plain" id="goBook"><img src="/assets/clay/mysteries/notebook.webp" alt=""><span>Notebook<small id="bookCount"></small></span></button>
+      <button class="cc-btn" id="goSolve"><img src="/assets/clay/mysteries/star.webp" alt=""><span>Solve it!<small id="solveCount"></small></span></button>
+    </div>
+  </main>
+
+  <main class="screen" id="search" hidden>
+    <p class="tip" id="searchTip"></p>
+    <div class="scene" id="scene" tabindex="0" role="application" aria-label="Scene. Move the magnifying glass with the arrow keys.">
+      <div class="layer" id="sceneLayer"></div>
+      <div class="lens" id="lens"><div class="glass"><div class="layer" id="lensLayer"></div></div><div class="rim"></div></div>
+    </div>
+    <div class="slots" id="slots"></div>
+  </main>
+
+  <main class="screen scroll" id="solve" hidden>
+    <div class="work">
+      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="solveSay" aria-live="polite"></p></div>
+      <div class="guesses" id="guesses"></div>
+      <div class="answers" id="answers"></div>
+    </div>
+  </main>
+
+  <main class="screen scroll" id="prove" hidden>
+    <div class="work">
+      <div class="crab"><div class="spr" data-crab="think"></div><p class="bubble" id="proveSay" aria-live="polite"></p></div>
+      <div class="clues" id="proveClues"></div>
+      <div class="sticky"><button class="cc-btn" id="proveGo">That proves it!</button></div>
+    </div>
+  </main>
+
+  <main class="screen scroll" id="end" hidden>
+    <div class="story">
+      <div class="cc-card pic"><img id="endPic" alt=""><div class="kid" id="endKid"></div></div>
+      <div class="side">
+        <h1>Case closed!</h1>
+        <div class="stars" id="endStars"></div>
+        <div class="earned" id="endEarned"></div>
+        <div class="crab"><div class="spr" data-crab="happy"></div><p class="bubble" id="endSay"></p></div>
+        <p class="fact"><b>Did you know?</b> <span id="endFact"></span></p>
+        <div class="row"><button class="cc-btn" id="nextCase">Next mystery</button><button class="cc-btn is-second" id="toBoard">All mysteries</button></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="layer"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script src="/crabcake-avatar.js?v=11"></script>
+<script src="/games/town-mysteries.js?v=2"></script>
+</body>
+</html>

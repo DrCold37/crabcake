@@ -53,3 +53,9 @@ Ludo links expire after 7 days, so save files straight away. Web copies go in `a
 - Saved data lives in each child's browser. Don't rename or repurpose `crabcake_*_v1` or `ck_*` keys, or badge ids.
 - `crabcake_avatar_v1` holds a child's current avatar. A new creator must read it and carry the choices over.
 - Keep page addresses the same.
+
+## Games
+
+`css/clay-game.css` (load after `clay.css`) styles what the games share: `.scene` background (`--scene`, `--scene-phone`), `.screen`, `.game-title`, `.hud-btn`, age and grade pickers, progress ring, end screen, badges and the badge toast. `js/clay-game.js` runs the "Report a Bug" and "Suggest a Game" buttons; it needs `_award()` and `_toast()` from the game. See `games/kitchen-lab.html` for a full example.
+
+Raise `?v=` on a changed CSS, JS or JSON file, because the service worker keeps old copies.
