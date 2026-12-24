@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habitat Heroes – Free Food Chain Game for Kids Ages 6–10 | Crabcake Kids</title>
+<meta name="description" content="Habitat Heroes is a free science game for kids ages 6–10. Bring four Canadian habitats back to life, build food chains and explore food webs. Follows the Ontario Grade 1 to 4 science curriculum.">
+<link rel="canonical" href="https://crabcake.kids/games/habitat-heroes.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/habitat-heroes.html">
+<meta property="og:title" content="Habitat Heroes – Free Food Chain Game for Kids Ages 6–10">
+<meta property="og:description" content="Bring four Canadian habitats back to life, build food chains and explore food webs.">
+<meta property="og:image" content="https://crabcake.kids/images/og-image.png">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#8fd0f2">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/data/habitat-heroes.json?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=1">
+<link rel="stylesheet" href="/css/habitat-heroes.css?v=1">
+</head>
+<body class="cc hh">
+
+<header class="hh-bar">
+  <button class="cc-btn is-plain hh-small" id="backBtn" type="button">Home</button>
+  <div class="hh-stars" id="stepDots" hidden></div>
+  <div class="hh-bar-end">
+    <!-- The child's avatar. crabcake-avatar.js fills this in. -->
+    <div id="hh-avatar-hud" data-hud-link="/avatar.html" data-hud-size="48"></div>
+    <button class="cc-btn is-plain hh-small" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+  </div>
+</header>
+
+<main id="app">
+  <noscript><p class="hh-loading">Habitat Heroes needs JavaScript to play.</p></noscript>
+  <p class="hh-loading" id="loading">Waking up the animals…</p>
+</main>
+
+<div class="hh-live" id="live" aria-live="polite"></div>
+<div class="hh-toast" id="toast" role="status"></div>
+
+<script src="/crabcake-avatar.js?v=10" defer></script>
+<script src="/games/habitat-heroes.js?v=1" defer></script>
+</body>
+</html>

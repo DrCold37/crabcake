@@ -59,6 +59,35 @@
       "engine": "phaser3",
       "multi_file": true,
       "extra_files": []
+    },
+    {
+      "game_id": "shape-train",
+      "display_name": { "en": "Shape Train", "fr": "Train des formes" },
+      "file": "shape-train.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_1", "band_2"],
+      "data_type": "generated",
+      "multi_file": true,
+      "extra_files": ["shape-train/"]
+    },
+    {
+      "game_id": "habitat-heroes",
+      "display_name": { "en": "Habitat Heroes", "fr": "Héros des habitats" },
+      "file": "habitat-heroes.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "habitat-heroes.json",
+      "data_type": "question_sets"
+    },
+    {
+      "game_id": "town-mysteries",
+      "display_name": { "en": "Town Mysteries", "fr": "Mystères en ville" },
+      "file": "town-mysteries.html",
+      "subjects": ["social_studies", "literacy"],
+      "bands": ["band_3"],
+      "data_file": "community-builder-questions.json",
+      "data_type": "question_sets",
+      "extra_files": ["town-mysteries.js", "data/town-mysteries.json"]
     }
   ]
 }

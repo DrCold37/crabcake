@@ -1,438 +1,456 @@
-// crabcake-avatar.js — shared avatar rendering utility
+/* Crabcake avatars: one shared way to draw a child's clay avatar.
+   Guide for pages and games: docs/avatar-guide.md
 
-const CrabcakeAvatar = (function(){
+   The figure is a paper doll. Every picture in /assets/avatar is the same
+   768 x 1024 stage with the figure in the same place, so parts stack without
+   any measuring. Clothes, hair and skin are pale and get their colour here.
+   Arms, legs and head are cut out of the stack and moved to animate it. */
+const CrabcakeAvatar = (function () {
+  'use strict';
 
   const STORAGE_KEY = 'crabcake_avatar_v1';
-  const SKINS = [
-    ['#fde8cc','#f5c8a0'],
-    ['#f0c898','#e0a870'],
-    ['#f0b870','#c87840'],
-    ['#f5c88a','#d4935a'],
-    ['#d4935a','#b07030'],
-    ['#8B5E3C','#6B3A1F'],
-  ];
-  const TOP_COLOURS = {
-    teal:'#1abc9c',red:'#e74c3c',blue:'#2980b9',purple:'#8e44ad',
-    yellow:'#f1c40f',pink:'#f8b4c8',green:'#27ae60',orange:'#e67e22',
-    grey:'#95a5a6',white:'#ecf0f1'
+  const ART = '/assets/avatar/';
+  const ART_VERSION = '1';
+  const W = 768, H = 1024;
+
+  // ── What a child can choose ──────────────────────────────────────────────
+  // Ids that existed in the first avatar creator are marked (v1). Children have
+  // them saved, so they must keep working.
+  const SKINS = ['#ffe3cf', '#f7cfae', '#e9b283', '#dca06b', '#b5774a', '#80502f', '#5f3a25', '#c98d5e']; // 0-5 (v1)
+  const HAIR_COLOURS = {
+    blonde: '#f3cd5c', ginger: '#dd6a35', darkbrown: '#6b4028', black: '#383039', // (v1)
+    brown: '#9a6238', auburn: '#97402f', white: '#f4eeee',
+    pink: '#ff9cc4', purple: '#a883ea', blue: '#6bb6f2', teal: '#4fcbb8', rainbow: 'rainbow'
+  };
+  const CLOTH_COLOURS = {
+    teal: '#35cdb2', red: '#f0574c', blue: '#4a9fe0', purple: '#a267d6', yellow: '#ffd23f', // (v1)
+    pink: '#ffa9c6', green: '#55c077', orange: '#ff9a4a', grey: '#a9b4ba', white: '#ffffff', // (v1)
+    navy: '#45587f', denim: '#6496c6', black: '#544763', olive: '#93a452', brown: '#a2694a' // (v1 bottoms)
+  };
+  const EYE_COLOURS = { black: '#221a26', brown: '#7b4a26', blue: '#3b8fd6', green: '#3f9d63', hazel: '#a8792e', violet: '#8458cf' };
+  const LEGACY_SHOES = { // (v1) shoes were saved as a hex colour
+    '#222222': 'black', '#ffffff': 'white', '#c8a060': 'brown', '#e74c3c': 'red', '#2471a3': 'blue', '#27ae60': 'green',
+    '#8e44ad': 'purple', '#f1c40f': 'yellow', '#e67e22': 'orange', '#ff69b4': 'pink', '#95a5a6': 'grey', '#6e2f1a': 'brown'
   };
 
-  // Hair split into bg (behind face) and fg (in front of face)
-  // All coordinates match avatar.html exactly (88x88 head space, face at cy=44)
-  const HAIR = {
-    g1: {
-      bg: `<ellipse cx="44" cy="22" rx="22" ry="11" fill="#7b4a1e"/>
-           <rect x="22" y="19" width="44" height="17" rx="5" fill="#7b4a1e"/>
-           <rect x="18" y="25" width="8" height="20" rx="4" fill="#7b4a1e"/>
-           <rect x="62" y="25" width="8" height="14" rx="4" fill="#7b4a1e"/>
-           <path d="M 64 30 Q 78 34 82 50 Q 86 66 80 78 Q 77 85 73 81 Q 78 68 74 54 Q 70 40 62 34 Z" fill="#7b4a1e"/>`,
-      fg: `<ellipse cx="44" cy="23" rx="20" ry="8.5" fill="#7b4a1e"/>
-           <path d="M 24 27 Q 30 35 36 28" fill="#7b4a1e"/>
-           <path d="M 52 27 Q 56 33 62 28" fill="#7b4a1e"/>
-           <ellipse cx="66" cy="32" rx="3.5" ry="4.5" fill="#e74c3c"/>`
-    },
-    g2: {
-      bg: `<ellipse cx="44" cy="22" rx="22" ry="10" fill="#2a1a08"/>
-           <rect x="22" y="19" width="44" height="16" rx="5" fill="#2a1a08"/>
-           <ellipse cx="16" cy="37" rx="5.5" ry="3.5" fill="#2a1a08" transform="rotate(-8 16 37)"/>
-           <ellipse cx="15" cy="45" rx="5" ry="3.5" fill="#3a2810" transform="rotate(-8 15 45)"/>
-           <ellipse cx="14" cy="53" rx="4.5" ry="3.5" fill="#2a1a08" transform="rotate(-6 14 53)"/>
-           <ellipse cx="13.5" cy="61" rx="4" ry="3" fill="#2a1a08" transform="rotate(-4 13.5 61)"/>
-           <ellipse cx="16" cy="71" rx="4" ry="2.5" fill="#e91e8c"/>
-           <ellipse cx="72" cy="37" rx="5.5" ry="3.5" fill="#2a1a08" transform="rotate(8 72 37)"/>
-           <ellipse cx="73" cy="45" rx="5" ry="3.5" fill="#3a2810" transform="rotate(8 73 45)"/>
-           <ellipse cx="74" cy="53" rx="4.5" ry="3.5" fill="#2a1a08" transform="rotate(6 74 53)"/>
-           <ellipse cx="74.5" cy="61" rx="4" ry="3" fill="#2a1a08" transform="rotate(4 74.5 61)"/>
-           <ellipse cx="72" cy="71" rx="4" ry="2.5" fill="#e91e8c"/>`,
-      fg: `<ellipse cx="44" cy="24" rx="20" ry="8" fill="#2a1a08"/>
-           <rect x="20" y="30" width="6" height="15" rx="3" fill="#2a1a08"/>
-           <rect x="62" y="30" width="6" height="15" rx="3" fill="#2a1a08"/>`
-    },
-    g3: {
-      bg: `<circle cx="44" cy="14" r="14" fill="#1a0800"/>
-           <circle cx="32" cy="18" r="11" fill="#1a0800"/>
-           <circle cx="56" cy="18" r="11" fill="#1a0800"/>
-           <circle cx="27" cy="24" r="9" fill="#1a0800"/>
-           <circle cx="61" cy="24" r="9" fill="#1a0800"/>
-           <circle cx="36" cy="12" r="10" fill="#1a0800"/>
-           <circle cx="52" cy="12" r="10" fill="#1a0800"/>
-           <circle cx="44" cy="11" r="3.5" fill="#2d1200" opacity=".45"/>
-           <rect x="30" y="27" width="28" height="5" rx="2.5" fill="#1a0800"/>
-           <ellipse cx="44" cy="29" rx="6" ry="2.5" fill="#c0392b"/>`,
-      fg: `<rect x="20" y="31" width="6" height="14" rx="3" fill="#1a0800"/>
-           <rect x="62" y="31" width="6" height="14" rx="3" fill="#1a0800"/>`
-    },
-    b1: {
-      bg: `<ellipse cx="44" cy="22" rx="22" ry="12" fill="#f0c040"/>
-           <rect x="22" y="22" width="44" height="18" rx="5" fill="#f0c040"/>
-           <rect x="20" y="26" width="8" height="16" rx="4" fill="#f0c040"/>
-           <rect x="60" y="26" width="8" height="16" rx="4" fill="#f0c040"/>`,
-      fg: `<path d="M 24 24 Q 30 16 36 24 Q 40 30 46 22 Q 52 14 58 22 Q 64 30 70 24" stroke="#f0c040" stroke-width="8" fill="none" stroke-linecap="round"/>
-           <ellipse cx="44" cy="18" rx="12" ry="5" fill="#fdd060" opacity=".55"/>`
-    },
-    b2: {
-      bg: `<circle cx="44" cy="18" r="16" fill="#1a0800"/>
-           <circle cx="30" cy="22" r="13" fill="#1a0800"/>
-           <circle cx="58" cy="22" r="13" fill="#1a0800"/>
-           <circle cx="24" cy="30" r="11" fill="#1a0800"/>
-           <circle cx="64" cy="30" r="11" fill="#1a0800"/>
-           <circle cx="36" cy="14" r="12" fill="#1a0800"/>
-           <circle cx="52" cy="14" r="12" fill="#1a0800"/>
-           <circle cx="44" cy="12" r="11" fill="#1a0800"/>
-           <ellipse cx="40" cy="8" rx="8" ry="4" fill="#3d2000" opacity=".45"/>
-           <rect x="20" y="30" width="7" height="14" rx="3.5" fill="#1a0800"/>
-           <rect x="61" y="30" width="7" height="14" rx="3.5" fill="#1a0800"/>`,
-      fg: ``
-    },
-    b3: {
-      bg: `<ellipse cx="44" cy="21" rx="22" ry="12" fill="#c0392b"/>
-           <rect x="22" y="21" width="44" height="18" rx="5" fill="#c0392b"/>
-           <rect x="20" y="25" width="8" height="14" rx="4" fill="#c0392b"/>
-           <rect x="60" y="25" width="8" height="14" rx="4" fill="#c0392b"/>`,
-      fg: `<path d="M 28 19 Q 32 11 38 18" fill="#c0392b"/>
-           <path d="M 36 15 Q 42 7 48 15" fill="#c0392b"/>
-           <path d="M 48 17 Q 54 10 60 17" fill="#c0392b"/>
-           <ellipse cx="42" cy="16" rx="10" ry="4" fill="#e05050" opacity=".5"/>
-           <path d="M 20 28 Q 18 36 22 42" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/>
-           <path d="M 68 28 Q 70 36 66 42" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    },
+  const CATALOG = /*CATALOG*/{
+    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 } },
+    tops: { plain: { label: 'Long sleeves', long: 1 }, tee: { label: 'T-shirt' }, polo: { label: 'Polo' }, star: { label: 'Star', c: 1 }, raglan: { label: 'Baseball', c: 1 }, hoodie: { label: 'Hoodie', long: 1 }, stripe: { label: 'Stripes', c: 1 }, sweater: { label: 'Sweater', long: 1 }, puffer: { label: 'Puffy coat', long: 1 }, shirt: { label: 'Bow tie', long: 1, c: 1 } },
+    bottoms: { leggings: { label: 'Leggings', long: 1 }, shorts: { label: 'Shorts' }, denim: { label: 'Denim shorts' }, oliveshorts: { label: 'Cargo shorts' }, jeans: { label: 'Jeans', long: 1 }, joggers: { label: 'Joggers', long: 1 }, trousers: { label: 'Trousers', long: 1 }, skirt: { label: 'Skirt', hem: 612 }, tutu: { label: 'Tutu', hem: 590 }, longskirt: { label: 'Long skirt', hem: 664, long: 1 } },
+    shoes: { plain: { label: 'Slip-ons' }, hightops: { label: 'High-tops' }, boots: { label: 'Boots' }, maryjanes: { label: 'Party shoes' } },
+    costumes: { pirate: { label: 'Pirate', hem: 615 }, astronaut: { label: 'Astronaut', hat: 'helmet' }, dino: { label: 'Dinosaur', hat: 'dinohood' }, wizard: { label: 'Wizard', hem: 664, hat: 'witch' }, superhero: { label: 'Superhero', back: 1, glasses: 'mask' }, crab: { label: 'Crab', hat: 'crabhood' }, detective: { label: 'Detective', hem: 616, hat: 'detectivecap' }, royal: { label: 'Royal', hem: 700, hat: 'crown' }, chef: { label: 'Chef', hat: 'chefhat' }, firefighter: { label: 'Firefighter', hat: 'firehelmet' }, hockey: { label: 'Hockey', hat: 'hockeyhelmet' }, knight: { label: 'Knight', hat: 'knighthelm' }, scientist: { label: 'Scientist', hem: 604, glasses: 'goggles' } },
+    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' } }, backs: { cape: { label: 'Cape' } }, held: {},
+    pets: { golden: { label: 'Golden' }, husky: { label: 'Husky' }, beagle: { label: 'Beagle' }, tabby: { label: 'Tabby' }, greyfold: { label: 'Grey cat' }, blackcat: { label: 'Black cat' } }
+  }/*END*/;
+
+  const DEFAULTS = {
+    avatarId: 'g1', gender: 'girl', skin: 0, hairStyle: null, hairColour: 'darkbrown', hat: 'none',
+    topStyle: 'plain', top: 'teal', bottomStyle: 'leggings', bottom: 'navy', shoeColour: '#222222', shoeStyle: 'plain',
+    petId: 'none', petBg: 'auto', avatarBg: 'none',
+    costume: 'none', eyes: 'round', eyeColour: 'black', mouth: 'smile', glasses: 'none', back: 'none', held: 'none', freckles: false
   };
 
-  // Pet SVGs — each pet has UNIQUE gradient IDs baked in (no collisions)
-  const PET_SVG = {
-    none: '',
-    golden: `
-      
-      <ellipse cx="26" cy="58" rx="18" ry="30" fill="#a06020" transform="rotate(-12 26 58)"/>
-      <ellipse cx="104" cy="58" rx="18" ry="30" fill="#a06020" transform="rotate(12 104 58)"/>
-      <ellipse cx="65" cy="55" rx="40" ry="38" fill="#e8b060"/>
-      <ellipse cx="65" cy="72" rx="22" ry="16" fill="#f0d090"/>
-      <ellipse cx="65" cy="65" rx="10" ry="7" fill="#2c1810"/>
-      <ellipse cx="62" cy="63" rx="3.5" ry="2.5" fill="white" opacity=".4"/>
-      <path d="M 59 67 Q 65 70 71 67" stroke="#1a0a00" stroke-width="1.2" fill="none"/>
-      <circle cx="46" cy="48" r="11" fill="white"/><circle cx="84" cy="48" r="11" fill="white"/>
-      <circle cx="46" cy="49" r="7.5" fill="#6b3a00"/><circle cx="84" cy="49" r="7.5" fill="#6b3a00"/>
-      <circle cx="46" cy="49" r="4.5" fill="#1a1a2e"/><circle cx="84" cy="49" r="4.5" fill="#1a1a2e"/>
-      <circle cx="49" cy="46" r="3" fill="white"/><circle cx="87" cy="46" r="3" fill="white"/>
-      <path d="M 36 40 Q 46 34 56 39" stroke="#8a5020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M 74 39 Q 84 34 94 40" stroke="#8a5020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M 52 78 Q 65 88 78 78" stroke="#8a3010" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <ellipse cx="65" cy="86" rx="10" ry="8" fill="#ff6b8a"/>
-      <line x1="65" y1="80" x2="65" y2="92" stroke="#e05070" stroke-width="1.5"/>
-      <path d="M 28 85 Q 65 95 102 85" stroke="#e74c3c" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="92" r="6" fill="#f1c40f"/><circle cx="65" cy="92" r="3" fill="#d4a000"/>`,
-    husky: `
-      
-      <polygon points="28,38 18,8 46,28" fill="#3a4a5a"/><polygon points="102,38 112,8 84,28" fill="#3a4a5a"/>
-      <polygon points="30,34 22,12 44,28" fill="#ffbbcc"/><polygon points="100,34 108,12 86,28" fill="#ffbbcc"/>
-      <ellipse cx="65" cy="58" rx="42" ry="40" fill="#5a6a7a"/>
-      <ellipse cx="65" cy="65" rx="30" ry="32" fill="#e8e8e8"/>
-      <ellipse cx="50" cy="42" rx="14" ry="10" fill="#3a4a5a"/><ellipse cx="80" cy="42" rx="14" ry="10" fill="#3a4a5a"/>
-      <ellipse cx="65" cy="74" rx="18" ry="13" fill="#d8d8d8"/>
-      <ellipse cx="65" cy="67" rx="9" ry="6.5" fill="#1a1a2e"/>
-      <ellipse cx="62" cy="65" rx="3" ry="2" fill="white" opacity=".4"/>
-      <circle cx="46" cy="50" r="11" fill="white"/><circle cx="84" cy="50" r="11" fill="white"/>
-      <circle cx="46" cy="51" r="7.5" fill="#4ab8d8"/><circle cx="84" cy="51" r="7.5" fill="#4ab8d8"/>
-      <circle cx="46" cy="51" r="4.5" fill="#1a2a3a"/><circle cx="84" cy="51" r="4.5" fill="#1a2a3a"/>
-      <circle cx="49" cy="48" r="3" fill="white"/><circle cx="87" cy="48" r="3" fill="white"/>
-      <path d="M 54 80 Q 65 90 76 80" stroke="#888" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 26 88 Q 65 100 104 88" stroke="#1abc9c" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="95" r="6" fill="#f1c40f"/><circle cx="65" cy="95" r="3" fill="#d4a000"/>`,
-    beagle: `
-      
-      <ellipse cx="22" cy="68" rx="18" ry="36" fill="#8b4513" transform="rotate(-5 22 68)"/>
-      <ellipse cx="108" cy="68" rx="18" ry="36" fill="#8b4513" transform="rotate(5 108 68)"/>
-      <ellipse cx="65" cy="55" rx="38" ry="36" fill="#f5deb3"/>
-      <ellipse cx="65" cy="36" rx="26" ry="16" fill="#8b4513"/>
-      <ellipse cx="65" cy="55" rx="35" ry="32" fill="#f5deb3"/>
-      <ellipse cx="65" cy="42" rx="8" ry="14" fill="#fffaf0"/>
-      <ellipse cx="65" cy="71" rx="20" ry="14" fill="#f0e8d0"/>
-      <ellipse cx="65" cy="64" rx="11" ry="8" fill="#1a1a2e"/>
-      <ellipse cx="61" cy="62" rx="4" ry="2.5" fill="white" opacity=".4"/>
-      <ellipse cx="44" cy="49" rx="11" ry="9" fill="white"/><ellipse cx="86" cy="49" rx="11" ry="9" fill="white"/>
-      <circle cx="44" cy="51" r="7" fill="#6b3a00"/><circle cx="86" cy="51" r="7" fill="#6b3a00"/>
-      <circle cx="44" cy="51" r="4" fill="#1a1a2e"/><circle cx="86" cy="51" r="4" fill="#1a1a2e"/>
-      <circle cx="47" cy="48" r="2.8" fill="white"/><circle cx="89" cy="48" r="2.8" fill="white"/>
-      <path d="M 52 78 Q 65 85 78 78" stroke="#8a3010" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 30 84 Q 65 94 100 84" stroke="#27ae60" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="91" r="6" fill="#f1c40f"/><circle cx="65" cy="91" r="3" fill="#d4a000"/>`,
-    tabby: `
-      
-      <polygon points="28,36 14,6 48,26" fill="#c05010"/><polygon points="102,36 116,6 82,26" fill="#c05010"/>
-      <polygon points="30,32 18,10 46,26" fill="#ffbbcc"/><polygon points="100,32 112,10 84,26" fill="#ffbbcc"/>
-      <circle cx="65" cy="62" r="44" fill="#e88030"/>
-      <ellipse cx="65" cy="74" rx="22" ry="16" fill="#f4d0a0"/>
-      <polygon points="65,67 59,74 71,74" fill="#ffaacc"/>
-      <path d="M 58 76 Q 65 82 72 76" stroke="#c0694a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <line x1="16" y1="68" x2="44" y2="72" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-      <line x1="16" y1="74" x2="44" y2="74" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-      <line x1="86" y1="72" x2="114" y2="68" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-      <line x1="86" y1="74" x2="114" y2="74" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="46" cy="52" rx="12" ry="11" fill="white"/><ellipse cx="84" cy="52" rx="12" ry="11" fill="white"/>
-      <circle cx="46" cy="53" r="8" fill="#3498db"/><circle cx="84" cy="53" r="8" fill="#3498db"/>
-      <ellipse cx="46" cy="53" rx="3.5" ry="7" fill="#1a1a2e"/><ellipse cx="84" cy="53" rx="3.5" ry="7" fill="#1a1a2e"/>
-      <circle cx="49" cy="49" r="3.5" fill="white"/><circle cx="87" cy="49" r="3.5" fill="white"/>
-      <path d="M 24 92 Q 65 104 106 92" stroke="#e74c3c" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="100" r="6" fill="#f1c40f"/><circle cx="65" cy="100" r="3" fill="#d4a000"/>`,
-    greyfold: `
-      
-      <ellipse cx="36" cy="28" rx="16" ry="10" fill="#607080" transform="rotate(15 36 28)"/>
-      <ellipse cx="94" cy="28" rx="16" ry="10" fill="#607080" transform="rotate(-15 94 28)"/>
-      <ellipse cx="36" cy="28" rx="10" ry="6" fill="#ffbbcc" opacity=".8" transform="rotate(15 36 28)"/>
-      <ellipse cx="94" cy="28" rx="10" ry="6" fill="#ffbbcc" opacity=".8" transform="rotate(-15 94 28)"/>
-      <circle cx="65" cy="64" r="46" fill="#9ab0c0"/>
-      <ellipse cx="65" cy="76" rx="20" ry="14" fill="#d0dce8"/>
-      <polygon points="65,69 59,76 71,76" fill="#ffaacc"/>
-      <path d="M 58 78 Q 65 84 72 78" stroke="#8090a0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <line x1="16" y1="71" x2="46" y2="74" stroke="#c0d0e0" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="16" y1="77" x2="46" y2="76" stroke="#c0d0e0" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="84" y1="74" x2="114" y2="71" stroke="#c0d0e0" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="84" y1="76" x2="114" y2="77" stroke="#c0d0e0" stroke-width="1.5" stroke-linecap="round"/>
-      <ellipse cx="46" cy="54" rx="13" ry="12" fill="white"/><ellipse cx="84" cy="54" rx="13" ry="12" fill="white"/>
-      <circle cx="46" cy="55" r="9" fill="#4a90c8"/><circle cx="84" cy="55" r="9" fill="#4a90c8"/>
-      <ellipse cx="46" cy="55" rx="4" ry="8" fill="#1a1a2e"/><ellipse cx="84" cy="55" rx="4" ry="8" fill="#1a1a2e"/>
-      <circle cx="50" cy="50" r="4" fill="white"/><circle cx="88" cy="50" r="4" fill="white"/>
-      <path d="M 22 94 Q 65 106 108 94" stroke="#9b59b6" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="102" r="6" fill="#f1c40f"/><circle cx="65" cy="102" r="3" fill="#d4a000"/>`,
-    blackcat: `
-      
-      <polygon points="26,38 12,6 46,26" fill="#111120"/><polygon points="104,38 118,6 84,26" fill="#111120"/>
-      <polygon points="28,34 16,10 44,26" fill="#553366"/><polygon points="102,34 114,10 86,26" fill="#553366"/>
-      <circle cx="65" cy="62" r="44" fill="#2a2a3a"/>
-      <ellipse cx="55" cy="40" rx="20" ry="10" fill="#333344" opacity=".6"/>
-      <ellipse cx="65" cy="74" rx="20" ry="14" fill="#2a2a44"/>
-      <polygon points="65,66 59,73 71,73" fill="#ffaacc"/>
-      <path d="M 58 75 Q 65 81 72 75" stroke="#553366" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <line x1="16" y1="68" x2="46" y2="71" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-      <line x1="16" y1="74" x2="46" y2="73" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-      <line x1="84" y1="71" x2="114" y2="68" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-      <line x1="84" y1="73" x2="114" y2="74" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-      <ellipse cx="46" cy="52" rx="13" ry="12" fill="#111120"/><ellipse cx="84" cy="52" rx="13" ry="12" fill="#111120"/>
-      <circle cx="46" cy="53" r="9" fill="#a0d000"/><circle cx="84" cy="53" r="9" fill="#a0d000"/>
-      <ellipse cx="46" cy="53" rx="4" ry="8.5" fill="#1a1a2e"/><ellipse cx="84" cy="53" rx="4" ry="8.5" fill="#1a1a2e"/>
-      <circle cx="50" cy="48" r="3.5" fill="white" opacity=".9"/><circle cx="88" cy="48" r="3.5" fill="white" opacity=".9"/>
-      <path d="M 24 92 Q 65 104 106 92" stroke="#8b0000" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <circle cx="65" cy="100" r="6" fill="#f1c40f"/><circle cx="65" cy="100" r="3" fill="#d4a000"/>`,
-  };
+  function has(list, id) { return !!list && Object.prototype.hasOwnProperty.call(list, id); }
+
+  // Fill gaps and replace anything we can't draw, whatever version saved it.
+  function normalise(saved) {
+    const s = Object.assign({}, DEFAULTS, saved && typeof saved === 'object' ? saved : {});
+    if (!s.hairStyle) s.hairStyle = s.avatarId;
+    if (s.lashes === undefined) s.lashes = s.gender === 'girl';
+    if (!SKINS[s.skin]) s.skin = 0;
+    if (!has(HAIR_COLOURS, s.hairColour)) s.hairColour = 'darkbrown';
+    if (!has(CLOTH_COLOURS, s.top)) s.top = 'teal';
+    if (!has(CLOTH_COLOURS, s.bottom)) s.bottom = 'navy';
+    if (!has(EYE_COLOURS, s.eyeColour)) s.eyeColour = 'black';
+    [['hairStyle', 'hair', 'g1'], ['hat', 'hats', 'none'], ['topStyle', 'tops', 'plain'], ['bottomStyle', 'bottoms', 'leggings'],
+      ['shoeStyle', 'shoes', 'plain'], ['costume', 'costumes', 'none'], ['glasses', 'glasses', 'none'], ['back', 'backs', 'none'], ['held', 'held', 'none'], ['petId', 'pets', 'none']
+    ].forEach(function (r) { if (s[r[0]] !== 'none' && !has(CATALOG[r[1]], s[r[0]])) s[r[0]] = r[2]; });
+    return s;
+  }
+  function shoeHex(v) { return CLOTH_COLOURS[LEGACY_SHOES[v] || v] || CLOTH_COLOURS.black; }
 
   function load() {
-    try { return { avatarId:'g1', skin:0, top:'teal', bottom:'navy', hat:'none', petId:'none', petBg:'auto',
-                   ...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}') }; }
-    catch(e){ return { avatarId:'g1', skin:0, top:'teal', bottom:'navy', hat:'none', petId:'none' }; }
+    try { return normalise(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { return normalise({}); }
+  }
+  function save(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode: keep playing */ }
+    refreshHUD();
+  }
+  function isCustomised() { try { return !!localStorage.getItem(STORAGE_KEY); } catch (e) { return false; } }
+
+  // ── Pictures ─────────────────────────────────────────────────────────────
+  const images = {};
+  function image(name) {
+    if (!images[name]) {
+      images[name] = new Promise(function (done) {
+        const img = new Image();
+        img.onload = function () { done(img); };
+        img.onerror = function () { delete images[name]; done(null); }; // a missing part must never break a game
+        img.src = ART + name + '.webp?v=' + ART_VERSION;
+      });
+    }
+    return images[name];
+  }
+  function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  // Pale clay times a colour, with a little light put back so dark colours still look like clay.
+  function tint(ctx, colour) {
+    const w = ctx.canvas.width, h = ctx.canvas.height;
+    if (colour === '#ffffff') return;
+    let fill = colour;
+    if (colour === 'rainbow') {
+      fill = ctx.createLinearGradient(w * .3, h * .2, w * .7, h * .45);
+      ['#ff8fa3', '#ffb86b', '#ffe066', '#86dba0', '#74c0f5', '#b794f6'].forEach(function (c, i) { fill.addColorStop(i / 5, c); });
+    }
+    const shape = canvas(w, h), sc = shape.getContext('2d');
+    sc.drawImage(ctx.canvas, 0, 0);
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = fill; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(shape, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // One picture, tinted, at the working scale. `name + '-c'` holds the parts that keep their own colour.
+  async function part(name, colour, fixed, scale) {
+    const got = await Promise.all([image(name), fixed ? image(name + '-c') : null]);
+    if (!got[0]) return null;
+    const c = canvas(Math.round(W * scale), Math.round(H * scale)), x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(got[0], 0, 0, c.width, c.height);
+    if (colour) tint(x, colour);
+    if (got[1]) x.drawImage(got[1], 0, 0, c.width, c.height);
+    return c;
   }
 
 
-  // ── Hair colour system ──
-  const _HAIR_COLOURS = {
-    blonde:    { p:'#e8b820', s:'#c89808', h:'#f8d050' },
-    ginger:    { p:'#c0392b', s:'#952d22', h:'#e05050' },
-    darkbrown: { p:'#5c3317', s:'#3a1f0a', h:'#7a4828' },
-    black:     { p:'#1c1c1c', s:'#0d0d0d', h:'#2e2e2e' },
-  };
-  const _HAIR_COLOUR_MAP = {
-    g1: [ ['#7b4a1e','p'] ],
-    g2: [ ['#2a1a08','p'], ['#3a2810','s'] ],
-    g3: [ ['#1a0800','p'], ['#2d1200','s'] ],
-    b1: [ ['#f0c040','p'], ['#fdd060','h'] ],
-    b2: [ ['#1a0800','p'], ['#3d2000','s'] ],
-    b3: [ ['#c0392b','p'], ['#e05050','h'] ],
-  };
-  function _applyHairColour(svg, styleId, colourKey) {
-    const palette = _HAIR_COLOURS[colourKey];
-    if (!palette) return svg;
-    let out = svg;
-    (_HAIR_COLOUR_MAP[styleId] || []).forEach(([src, slot]) => {
-      out = out.replace(new RegExp(src, 'gi'), palette[slot]);
+  // ── The figure ───────────────────────────────────────────────────────────
+  // Stack the chosen parts into a few canvases that only change when the choices do.
+  const pick = function (list, id) { return has(CATALOG[list], id) ? CATALOG[list][id] : null; };
+
+  async function build(state, scale) {
+    const s = normalise(state), skin = SKINS[s.skin], hair = HAIR_COLOURS[s.hairColour];
+    const costume = s.costume !== 'none' ? pick('costumes', s.costume) : null;
+    const top = pick('tops', s.topStyle), bottom = pick('bottoms', s.bottomStyle), hat = s.hat !== 'none' ? pick('hats', s.hat) : null;
+    const hairItem = s.hairStyle !== 'none' ? pick('hair', s.hairStyle) : null;
+    const get = await Promise.all([
+      part('body', skin, false, scale), part('head', skin, false, scale),
+      costume ? part('costume-' + s.costume, null, false, scale) : null,
+      costume ? null : part('shoes-' + s.shoeStyle, shoeHex(s.shoeColour), false, scale),
+      costume ? null : part('bottom-' + s.bottomStyle, CLOTH_COLOURS[s.bottom], bottom && bottom.c, scale),
+      costume ? null : part('top-' + s.topStyle, CLOTH_COLOURS[s.top], top && top.c, scale),
+      hairItem ? part('hair-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, hairItem.c, scale) : null,
+      hat ? part('hat-' + s.hat, null, false, scale) : null,
+      hat && hat.cut ? image('cut-' + s.hat) : null,
+      s.glasses !== 'none' ? part('glasses-' + s.glasses, null, false, scale) : null,
+      s.back !== 'none' ? part('back-' + s.back, null, false, scale) : costume && costume.back ? part('costumeback-' + s.costume, null, false, scale) : null,
+      s.held !== 'none' ? part('held-' + s.held, null, false, scale) : null,
+      s.petId !== 'none' ? image('pet-' + s.petId) : null,
+      hairItem && hairItem.back && !(hat && hat.hood) ? part('hairback-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, false, scale) : null,
+      hairItem && hairItem.cut ? image('cut-' + s.hairStyle) : null
+    ]);
+    const w = Math.round(W * scale), h = Math.round(H * scale);
+    const body = canvas(w, h), b = body.getContext('2d');
+    const cover = costume || { sleeves: top && top.long, legs: bottom && bottom.long };
+    if (get[0]) b.drawImage(get[0], 0, 0);
+    // sleeves are sometimes slimmer than the bare arm, so take away skin that should be hidden
+    b.save(); b.scale(scale, scale); b.globalCompositeOperation = 'destination-out'; b.beginPath();
+    if (cover.sleeves !== false && (costume || cover.sleeves)) [0, 1].forEach(function (m) { trace(b, [[330, 520], [330, 660], [256, 727], [212, 668]], m); b.closePath(); });
+    if (cover.legs !== false && (costume || cover.legs)) { b.rect(290, 780, 196, 98); b.rect(290, 878, 38, 22); b.rect(448, 878, 38, 22); }
+    b.fill(); b.restore();
+    if (get[3]) b.drawImage(get[3], 0, 0);
+    if (get[4]) { // the waistband is tucked in under the top
+      b.save(); b.beginPath(); b.rect(316 * scale, 0, 144 * scale, h); b.rect(0, 706 * scale, w, h); b.clip('nonzero'); b.drawImage(get[4], 0, 0); b.restore();
+    }
+    if (get[5]) b.drawImage(get[5], 0, 0);
+    if (get[2]) b.drawImage(get[2], 0, 0);
+    // hoods, scarves and brims hide the ears and the top of the head
+    [get[8], get[14]].forEach(function (cut) {
+      if (!cut || !get[1]) return;
+      const k = get[1].getContext('2d'); k.globalCompositeOperation = 'destination-out'; k.drawImage(cut, 0, 0, w, h); k.globalCompositeOperation = 'source-over';
     });
-    return out;
+    const crown = canvas(w, h), c = crown.getContext('2d'); // everything in front of the face
+    if (get[6]) c.drawImage(get[6], 0, 0);
+    if (get[8]) { c.globalCompositeOperation = 'destination-out'; c.drawImage(get[8], 0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+    if (get[9]) c.drawImage(get[9], 0, 0);
+    if (get[7]) c.drawImage(get[7], 0, 0);
+    const hem = (costume || bottom || {}).hem || 540;
+    return { state: s, scale: scale, body: body, head: get[1], crown: crown, back: get[10], held: get[11], pet: get[12], tail: get[13], hem: hem + 236,
+      brow: hair === 'rainbow' || s.hairColour === 'white' ? '#7a5a52' : shade(hair, .62), line: shade(skin, .48) };
+  }
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function (v) { return Math.round(v * k); }).join(',') + ')';
   }
 
-  // ── Hat rendering (mirrors avatar.html buildHat) ──
-  function _buildHat(hatKey) {
-    if (!hatKey || hatKey === 'none') return '';
-    if (hatKey === 'cap') return `
-      <ellipse cx="44" cy="22" rx="22" ry="9" fill="#e74c3c"/>
-      <rect x="22" y="22" width="44" height="8" rx="2" fill="#c0392b"/>
-      <ellipse cx="20" cy="30" rx="10" ry="4" fill="#c0392b"/>
-      <path d="M 44 14 Q 54 14 62 22" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-    if (hatKey === 'witch') return `
-      <polygon points="44,2 24,28 64,28" fill="#1a1a2e"/>
-      <rect x="18" y="26" width="52" height="7" rx="3" fill="#6c3483"/>
-      <path d="M 36 28 Q 44 20 52 28" stroke="#9b59b6" stroke-width="2" fill="none"/>`;
-    if (hatKey === 'party') return `
-      <polygon points="44,4 26,30 62,30" fill="#f1c40f"/>
-      <line x1="40" y1="8" x2="38" y2="2" stroke="#e74c3c" stroke-width="1.5"/>
-      <line x1="48" y1="12" x2="50" y2="6" stroke="#1abc9c" stroke-width="1.5"/>
-      <circle cx="38" cy="2" r="2" fill="#e74c3c"/>
-      <circle cx="50" cy="6" r="2" fill="#1abc9c"/>
-      <rect x="26" y="28" width="36" height="5" rx="2" fill="#f39c12"/>`;
-    if (hatKey === 'crown') return `
-      <polygon points="24,28 24,14 32,20 44,10 56,20 64,14 64,28" fill="#f1c40f"/>
-      <circle cx="44" cy="12" r="4" fill="#e74c3c"/>
-      <circle cx="30" cy="20" r="3" fill="#9b59b6"/>
-      <circle cx="58" cy="20" r="3" fill="#9b59b6"/>
-      <rect x="24" y="26" width="40" height="4" rx="2" fill="#f39c12"/>`;
-    if (hatKey === 'beanie') return `
-      <ellipse cx="44" cy="20" rx="23" ry="10" fill="#2980b9"/>
-      <rect x="21" y="16" width="46" height="14" rx="3" fill="#2980b9"/>
-      <rect x="21" y="26" width="46" height="5" rx="2" fill="#1a6090"/>
-      <circle cx="44" cy="7" r="5" fill="#e74c3c"/>`;
-    return '';
+  // Eyes, brows and mouth are drawn, so they can blink, talk and change expression.
+  function drawFace(x, fig, pose) {
+    const s = fig.state, eyes = pose.eyes || s.eyes, mouth = pose.mouth || s.mouth, ink = '#1d1620';
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+    if (s.freckles) {
+      x.fillStyle = fig.line; x.globalAlpha = .38;
+      [[300, 462], [316, 456], [310, 472], [328, 468], [476, 462], [460, 456], [466, 472], [448, 468]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 3, 0, 7); x.fill(); });
+      x.globalAlpha = 1;
+    }
+    [[335, -1], [439, 1]].forEach(function (e) {
+      const cx = e[0], side = e[1], cy = 440, big = eyes === 'sparkle' ? 1.28 : 1;
+      const shut = eyes === 'happy' || pose.blink > .6 || (eyes === 'wink' && side > 0);
+      x.strokeStyle = fig.brow; x.lineWidth = 6.5; x.beginPath();
+      const by = cy - 34 - (big - 1) * 14 - (pose.brow || 0);
+      x.moveTo(cx + side * 17, by + 5 + (pose.worry ? 7 : 0)); x.quadraticCurveTo(cx + side * 4, by - 6, cx - side * 9, by - (pose.worry ? 6 : -1)); x.stroke();
+      if (shut) {
+        x.strokeStyle = ink; x.lineWidth = 6; x.beginPath();
+        if (pose.blink > .6 && eyes !== 'happy') { x.moveTo(cx - 13, cy + 2); x.quadraticCurveTo(cx, cy + 9, cx + 13, cy + 2); }
+        else { x.moveTo(cx - 14, cy + 6); x.quadraticCurveTo(cx, cy - 13, cx + 14, cy + 6); }
+        x.stroke(); return;
+      }
+      const rx = 13 * big, ry = 15.5 * big * (1 - (pose.blink || 0) * .8);
+      x.save(); x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.fillStyle = ink; x.fill(); x.clip();
+      if (s.eyeColour !== 'black') {
+        const g = x.createLinearGradient(0, cy - ry, 0, cy + ry); g.addColorStop(0, shade(EYE_COLOURS[s.eyeColour], .55)); g.addColorStop(1, EYE_COLOURS[s.eyeColour]);
+        x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy, rx * .88, ry * .88, 0, 0, 7); x.fill();
+        x.fillStyle = ink; x.beginPath(); x.ellipse(cx, cy, rx * .5, ry * .52, 0, 0, 7); x.fill();
+      }
+      x.fillStyle = 'rgba(255,255,255,.95)'; x.beginPath(); x.ellipse(cx - 4 * big, cy - 6 * big, 3.6 * big, 4.6 * big, .3, 0, 7); x.fill();
+      if (eyes === 'sparkle') { x.beginPath(); x.arc(cx + 5.5, cy + 7, 2.8, 0, 7); x.fill(); }
+      x.restore();
+      if (eyes === 'sleepy') {
+        x.save(); x.beginPath(); x.ellipse(cx, cy, rx + 2, ry + 2, 0, 0, 7); x.clip(); x.fillStyle = shade(SKINS[s.skin], .84); x.fillRect(cx - 20, cy - 20, 40, 17); x.restore();
+        x.strokeStyle = ink; x.lineWidth = 4; x.beginPath(); x.moveTo(cx - 14, cy - 2); x.lineTo(cx + 14, cy - 2); x.stroke();
+      }
+      if (s.lashes) {
+        x.strokeStyle = ink; x.lineWidth = 4;
+        [[.75, 9], [.25, 7]].forEach(function (l) {
+          const a = -Math.PI / 2 + side * (Math.PI / 2 - l[0]), px = cx + Math.cos(a) * rx, py = cy + Math.sin(a) * ry;
+          x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l[1], py + Math.sin(a) * l[1] - 2); x.stroke();
+        });
+      }
+    });
+    const mx = 388, my = 492;
+    x.strokeStyle = fig.line; x.lineWidth = 5;
+    if (mouth === 'smile') { x.beginPath(); x.moveTo(mx - 27, my - 3); x.quadraticCurveTo(mx, my + 14, mx + 27, my - 3); x.stroke(); }
+    else if (mouth === 'sad') { x.beginPath(); x.moveTo(mx - 18, my + 8); x.quadraticCurveTo(mx, my - 8, mx + 18, my + 8); x.stroke(); }
+    else if (mouth === 'oh') { x.fillStyle = '#6d2436'; x.beginPath(); x.ellipse(mx, my + 3, 10, 12, 0, 0, 7); x.fill(); }
+    else if (mouth === 'smirk') { x.beginPath(); x.moveTo(mx - 20, my + 3); x.quadraticCurveTo(mx + 8, my + 13, mx + 27, my - 7); x.stroke(); }
+    else {
+      const deep = mouth === 'grin' || mouth === 'braces' ? 21 : 32;
+      const shape = function () { x.beginPath(); x.moveTo(mx - 31, my - 7); x.quadraticCurveTo(mx, my + 1, mx + 31, my - 7); x.quadraticCurveTo(mx + 22, my + deep, mx, my + deep); x.quadraticCurveTo(mx - 22, my + deep, mx - 31, my - 7); x.closePath(); };
+      shape(); x.fillStyle = '#6d2436'; x.fill(); x.save(); x.clip();
+      if (mouth === 'grin' || mouth === 'braces') {
+        x.fillStyle = '#fffdf8'; x.fillRect(mx - 40, my - 12, 80, 40);
+        if (mouth === 'braces') { x.strokeStyle = '#8fa3b8'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(mx - 34, my + 3); x.quadraticCurveTo(mx, my + 10, mx + 34, my + 3); x.stroke(); ['#ff7f73', '#ffd23f', '#58c493', '#4a9fe0', '#a267d6'].forEach(function (c, i) { x.fillStyle = c; const q = (i - 2) / 2; x.fillRect(mx + q * 20 - 3.5, my + 3 - Math.abs(q) * 2, 7, 7); }); }
+      } else {
+        x.fillStyle = '#ff8b94'; x.beginPath(); x.ellipse(mx, my + deep, 17, 13, 0, 0, 7); x.fill();
+        x.fillStyle = '#fffdf8'; if (mouth === 'gap') { x.fillRect(mx - 14, my - 8, 12, 14); x.fillRect(mx + 3, my - 8, 12, 14); } else x.fillRect(mx - 40, my - 14, 80, 15);
+      }
+      x.restore(); shape(); x.lineWidth = 3.5; x.stroke();
+      if (mouth === 'cheeky') { x.fillStyle = '#ff8b94'; x.beginPath(); x.ellipse(mx + 7, my + 27, 12, 15, -.15, 0, 7); x.fill(); x.strokeStyle = '#e06a78'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(mx + 7, my + 20); x.lineTo(mx + 8, my + 31); x.stroke(); }
+    }
+    x.restore();
   }
 
-  function buildHeadSVG(state, size=52) {
-    const [sc,sh] = SKINS[state.skin] || SKINS[0];
-    const isGirl  = state.gender ? state.gender === 'girl' : !['b1','b2','b3'].includes(state.avatarId);
-    const tc      = TOP_COLOURS[state.top] || '#1abc9c';
-    const circleBg = (state.avatarBg && state.avatarBg !== 'none') ? state.avatarBg : tc;
-    const id      = 'hud_' + Math.random().toString(36).slice(2,8);
-    const eyeCol  = state.skin >= 4 ? '#4a2c00' : '#2eaa88';
-    const hairKey = state.hairStyle || state.avatarId || 'g1';
-    const hairRaw = HAIR[hairKey] || HAIR['g1'];
-    const _hc     = state.hairColour || 'darkbrown';
-    const hair    = {
-      bg: _applyHairColour(hairRaw.bg, hairKey, _hc),
-      fg: _applyHairColour(hairRaw.fg, hairKey, _hc),
+  // Cut lines for the moving parts, on the 768 x 1024 stage.
+  const SHOULDER = [[322, 588], [454, 588]];
+  const ARM = [[296, 552], [240, 556], [60, 600], [60, 790], [206, 790], [238, 742], [290, 688], [311, 655], [317, 608]];
+  const TORSO_EDGE = [[296, 480], [300, 562], [313, 606], [311, 655], [290, 688], [238, 742], [206, 790], [60, 790]];
+  function trace(x, pts, mirror) { pts.forEach(function (p, i) { const px = mirror ? 776 - p[0] : p[0]; if (i) x.lineTo(px, p[1]); else x.moveTo(px, p[1]); }); }
+
+  function drawArm(x, fig, side, angle) {
+    const p = SHOULDER[side];
+    x.save(); x.translate(p[0], p[1]); x.rotate(side ? -angle : angle); x.translate(-p[0], -p[1]);
+    x.save(); x.beginPath(); trace(x, ARM, side); x.closePath(); x.moveTo(p[0] + 30, p[1]); x.arc(p[0], p[1], 30, 0, Math.PI * 2, !side);
+    x.clip('nonzero'); x.drawImage(fig.body, 0, 0, W, H); x.restore();
+    if (side && fig.held) x.drawImage(fig.held, 0, 0, W, H);
+    x.restore();
+  }
+
+  // Draw one frame. The context must already be scaled so that one unit is one stage pixel.
+  function drawFigure(x, fig, pose) {
+    const p = pose || {};
+    x.save();
+    x.translate(388, 964 + (p.y || 0)); x.rotate(p.rot || 0); x.scale(p.sx || 1, p.sy || 1); x.translate(-388, -964);
+    const lift = p.bob || 0;
+    if (fig.back) { x.save(); x.translate(388, 640 + lift); x.scale(p.flap || 1, 1); x.translate(-388, -640); x.drawImage(fig.back, 0, 0, W, H); x.restore(); }
+    const nod = function () { x.translate(388, 532 + (p.headY || 0)); x.rotate(p.headRot || 0); x.translate(-388, -532); };
+    if (fig.tail) { x.save(); x.translate(0, lift); nod(); x.drawImage(fig.tail, 0, 0, W, H); x.restore(); }
+    [0, 1].forEach(function (side) { // legs
+      x.save(); x.translate(0, -((side ? p.legR : p.legL) || 0)); x.beginPath(); x.rect(side ? 388 : 0, fig.hem - 12, side ? 380 : 388, 1024);
+      x.clip(); x.drawImage(fig.body, 0, 0, W, H); x.restore();
+    });
+    x.translate(0, lift);
+    x.save(); x.beginPath(); trace(x, TORSO_EDGE); x.lineTo(60, fig.hem); x.lineTo(716, fig.hem); trace2(x); x.closePath(); x.clip(); x.drawImage(fig.body, 0, 0, W, H); x.restore();
+    const a = [p.armL || 0, p.armR || 0];
+    [0, 1].forEach(function (side) { if (a[side] < 1) drawArm(x, fig, side, a[side]); });
+    x.save(); nod();
+    x.drawImage(fig.head, 0, 0, W, H); drawFace(x, fig, p); x.drawImage(fig.crown, 0, 0, W, H);
+    x.restore();
+    [0, 1].forEach(function (side) { if (a[side] >= 1) drawArm(x, fig, side, a[side]); }); // raised hands go in front of hair
+    x.restore();
+  }
+  function trace2(x) { for (let i = TORSO_EDGE.length - 1; i >= 0; i--) x.lineTo(776 - TORSO_EDGE[i][0], TORSO_EDGE[i][1]); }
+
+  function drawPet(x, fig, t, action) {
+    if (!fig.pet) return;
+    const hop = action === 'cheer' || action === 'jump' || action === 'dance' ? Math.abs(Math.sin(t * 6 + .6)) * 46 : action === 'walk' ? Math.abs(Math.sin(t * 9)) * 16 : 0;
+    const breathe = hop ? 1 : 1 + Math.sin(t * 2.6) * .014, size = 290;
+    x.save(); x.translate(742, 972 - hop); x.rotate(Math.sin(t * 1.3) * .02); x.scale(2 - breathe, breathe);
+    x.drawImage(fig.pet, -size / 2, -size, size, size); x.restore();
+  }
+
+  // ── Movement ─────────────────────────────────────────────────────────────
+  const REST = -.42; // the art has its arms held out; at rest they hang lower
+  const TAU = Math.PI * 2, sin = Math.sin;
+  const ACTIONS = { // seconds per loop, and the pose at 0..1 of the loop
+    idle: [3, function (u) { const b = sin(u * TAU); return { bob: b * 2.5, headRot: sin(u * TAU + 1) * .018, armL: REST + b * .035, armR: REST - b * .035 }; }],
+    wave: [1.2, function (u) { return { bob: sin(u * TAU) * 2, headRot: .05, armL: REST, armR: 1.3 + sin(u * TAU * 2) * .24, mouth: 'laugh' }; }],
+    walk: [.7, function (u) { const s = sin(u * TAU); return { bob: -Math.abs(s) * 7, rot: s * .022, legL: Math.max(0, s) * 22, legR: Math.max(0, -s) * 22, armL: REST + s * .28, armR: REST - s * .28, headRot: -s * .02 }; }],
+    jump: [.9, function (u) { const crouch = u < .2 ? sin(u / .2 * Math.PI) : u > .85 ? sin((u - .85) / .15 * Math.PI) : 0, air = u > .2 && u < .85 ? sin((u - .2) / .65 * Math.PI) : 0; return { y: -air * 120, sy: 1 - crouch * .1 + air * .03, sx: 1 + crouch * .07 - air * .02, armL: REST + air * 1.5, armR: REST + air * 1.5, legL: air * 10, legR: air * 16, mouth: 'laugh' }; }],
+    cheer: [1, function (u) { const h = Math.abs(sin(u * TAU)); return { y: -h * 44, sy: 1 + h * .025, sx: 1 - h * .015, armL: 1.32 + sin(u * TAU * 2) * .16, armR: 1.32 - sin(u * TAU * 2) * .16, headRot: sin(u * TAU) * .05, eyes: 'happy', mouth: 'laugh' }; }],
+    dance: [1.6, function (u) { const s = sin(u * TAU), d = sin(u * TAU * 2); return { rot: s * .05, bob: Math.abs(d) * -10, legL: Math.max(0, d) * 18, legR: Math.max(0, -d) * 18, armL: .35 + s * .75, armR: .35 - s * .75, headRot: -s * .09, mouth: 'laugh' }; }],
+    think: [2.6, function (u) { return { bob: sin(u * TAU) * 2, headRot: -.07 + sin(u * TAU) * .02, armL: REST, armR: .12 + sin(u * TAU) * .05, brow: 5, mouth: 'smirk' }; }],
+    oops: [1.4, function (u) { const s = sin(u * TAU * 2) * (1 - u); return { headRot: s * .07, bob: 5, armL: -.1, armR: -.1, worry: true, mouth: 'sad' }; }],
+    talk: [.9, function (u) { const m = Math.floor(u * 6) % 3; return { bob: sin(u * TAU) * 2, headRot: sin(u * TAU) * .025, armL: REST, armR: REST + .25 + sin(u * TAU) * .12, mouth: ['smile', 'laugh', 'oh'][m] }; }]
+  };
+  function poseAt(action, seconds) {
+    const a = ACTIONS[action] || ACTIONS.idle, p = a[1]((seconds % a[0]) / a[0]);
+    if (action === 'idle' || action === 'think' || action === 'walk') { const k = seconds % 3.7; p.blink = k > 3.5 ? 1 : 0; }
+    p.flap = 1 - Math.abs(sin(seconds * 3.2)) * .07;
+    return p;
+  }
+
+  const VIEWS = { body: [54, 24, 668, 976], pet: [54, 24, 846, 976], head: [133, 66, 510, 510], face: [238, 318, 300, 226], top: [168, 512, 440, 330], bottom: [218, 680, 340, 306], stage: [0, 0, 768, 1024] };
+
+  function paint(cv, fig, view, pose, t, action, flip) {
+    const x = cv.getContext('2d'), v = VIEWS[view], k = Math.min(cv.width / v[2], cv.height / v[3]);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high';
+    x.setTransform(flip ? -k : k, 0, 0, k, cv.width / 2 + (flip ? 1 : -1) * (v[0] + v[2] / 2) * k, cv.height - (v[1] + v[3]) * k);
+    if (view === 'pet') drawPet(x, fig, t || 0, action);
+    drawFigure(x, fig, pose);
+  }
+
+  // ── What pages and games use ─────────────────────────────────────────────
+  const calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
+  // A still picture on a new canvas.
+  async function still(options) {
+    const o = options || {}, view = o.view || 'body', v = VIEWS[view], h = o.height || 256;
+    const fig = await build(o.state || load(), Math.min(1, h / v[3]));
+    const c = canvas(Math.round(h * v[2] / v[3]), h);
+    paint(c, fig, view, o.action ? poseAt(o.action, o.time || .3) : { armL: REST, armR: REST }, 0, o.action);
+    return c;
+  }
+
+  // A live, moving avatar inside an element.
+  function mount(el, options) {
+    const o = options || {}, cv = canvas(1, 1), x = o.pet === false ? 'body' : null;
+    let view = o.view || x || 'pet', fig = null, action = o.action || 'idle', began = performance.now(), then = null, frame = 0, dead = false, seen = true, turn = 0;
+    cv.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.label || 'Your avatar');
+    el.appendChild(cv);
+    function size() {
+      const r = el.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return true; }
+      return false;
+    }
+    function tick(now) {
+      frame = 0; if (dead) return;
+      let t = (now - began) / 1000;
+      if (then && t >= then.after) { action = then.next; began = now; t = 0; then = null; }
+      if (fig) paint(cv, fig, view, calm() ? Object.assign({}, poseAt(action, .3), { blink: 0 }) : poseAt(action, t), calm() ? 0 : t, action, o.flip);
+      if (seen && (!calm() || then)) frame = requestAnimationFrame(tick);
+    }
+    function wake() { if (!frame && !dead) frame = requestAnimationFrame(tick); }
+    async function setState(state) {
+      const mine = ++turn; size();
+      const v = VIEWS[view], made = await build(state || load(), Math.min(1, Math.max(.25, cv.height / v[3])));
+      if (mine === turn && !dead) { fig = made; wake(); }
+    }
+    const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(fig.state); wake(); } }) : null;
+    const io = window.IntersectionObserver ? new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) wake(); }) : null;
+    if (ro) ro.observe(el); if (io) io.observe(el);
+    const api = {
+      canvas: cv, setState: setState,
+      // play('cheer') loops; play('cheer', 2) runs it for 2 seconds, then goes back to idle
+      play: function (name, seconds, next) { action = ACTIONS[name] ? name : 'idle'; began = performance.now(); then = seconds ? { after: seconds, next: next || 'idle' } : null; wake(); return api; },
+      setView: function (name) { if (VIEWS[name]) { view = name; wake(); } return api; },
+      destroy: function () { dead = true; if (frame) cancelAnimationFrame(frame); if (ro) ro.disconnect(); if (io) io.disconnect(); cv.remove(); }
     };
-
-    const lashes = isGirl ? `
-      <line x1="32" y1="40.5" x2="31.4" y2="39" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="35" y1="40" x2="35" y2="38.5" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="38" y1="40.5" x2="38.6" y2="39" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="48" y1="40.5" x2="47.4" y2="39" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="51" y1="40" x2="51" y2="38.5" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="54" y1="40.5" x2="54.6" y2="39" stroke="#1a1a2e" stroke-width="1.1" stroke-linecap="round"/>
-    ` : `
-      <path d="M 31.5 36 Q 36 31.5 40.5 36" stroke="#8B6000" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <path d="M 47.5 36 Q 52 31.5 56.5 36" stroke="#8B6000" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    `;
-
-    return `<svg width="${size}" height="${size}" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="${id}_cl"><circle cx="44" cy="44" r="42"/></clipPath>
-      </defs>
-      <circle cx="44" cy="44" r="42" fill="rgba(0,0,0,.3)"/>
-      <circle cx="44" cy="44" r="40" fill="${circleBg}"/>
-      <g clip-path="url(#${id}_cl)"><g transform="translate(0,5)">
-        ${hair.bg}
-        <circle cx="44" cy="44" r="18" fill="${sc}"/>
-        <circle cx="22" cy="46" r="5" fill="${sc}"/>
-        <circle cx="66" cy="46" r="5" fill="${sc}"/>
-        ${hair.fg}
-        ${_buildHat(state.hat)}
-        <ellipse cx="35" cy="43" rx="3.8" ry="4" fill="white"/>
-        <ellipse cx="51" cy="43" rx="3.8" ry="4" fill="white"/>
-        <circle cx="35" cy="44" r="2.7" fill="${eyeCol}"/>
-        <circle cx="51" cy="44" r="2.7" fill="${eyeCol}"/>
-        <circle cx="35" cy="44" r="1.5" fill="#1a1a2e"/>
-        <circle cx="51" cy="44" r="1.5" fill="#1a1a2e"/>
-        <circle cx="36" cy="42.8" r="0.9" fill="white"/>
-        <circle cx="52" cy="42.8" r="0.9" fill="white"/>
-        ${lashes}
-        <path d="M 39 55 Q 44 59 49 55" stroke="#c0694a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <circle cx="28" cy="49" r="6" fill="#ff9090" opacity=".35"/>
-        <circle cx="60" cy="49" r="6" fill="#ff9090" opacity=".35"/>
-      </g></g>
-    </svg>`;
+    api.ready = setState(o.state);
+    return api;
   }
 
-  function buildPetSVG(state, size=40) {
-    const svg = PET_SVG[state.petId];
-    if(!svg) return '';
-    const petDefaultBg = {
-      golden:'#c88030', husky:'#3a4a5a', beagle:'#b07840',
-      tabby:'#c05010',  greyfold:'#607080', blackcat:'#111120'
-    }[state.petId] || '#333';
-    const bgCol = (state.petBg && state.petBg !== 'auto') ? state.petBg : petDefaultBg;
-    return `<svg width="${size}" height="${size}" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
-      <defs><clipPath id="pc"><circle cx="65" cy="65" r="63"/></clipPath></defs>
-      <circle cx="65" cy="65" r="63" fill="${bgCol}"/>
-      <g clip-path="url(#pc)">${svg}</g>
-      <circle cx="65" cy="65" r="62" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
-    </svg>`;
+  // Every frame of some actions on one canvas, for canvas and Phaser games.
+  async function sheet(options) {
+    const o = options || {}, h = o.height || 192, fps = o.fps || 12, names = o.actions || ['idle', 'walk', 'cheer', 'oops'];
+    const fig = await build(o.state || load(), Math.min(1, h / H)), fw = Math.round(h * W / H), anims = {};
+    let n = 0;
+    names.forEach(function (name) { const len = Math.max(4, Math.round((ACTIONS[name] || ACTIONS.idle)[0] * fps)); anims[name] = { start: n, end: n + len - 1, frames: len, fps: fps }; n += len; });
+    const cols = Math.max(1, Math.min(n, Math.floor(2048 / fw))), c = canvas(cols * fw, Math.ceil(n / cols) * h), one = canvas(fw, h), x = c.getContext('2d');
+    names.forEach(function (name) {
+      const a = anims[name], len = (ACTIONS[name] || ACTIONS.idle)[0];
+      for (let i = 0; i < a.frames; i++) { paint(one, fig, 'stage', poseAt(name, i / a.frames * len), 0, name); const f = a.start + i; x.drawImage(one, f % cols * fw, Math.floor(f / cols) * h); }
+    });
+    return { canvas: c, frameWidth: fw, frameHeight: h, columns: cols, count: n, animations: anims, originX: 388 / W, originY: 964 / H };
   }
 
-  function svgToImg(svgStr, size) {
-    const encoded = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-    return `<img src="${encoded}" width="${size}" height="${size}" style="display:block;" alt="">`;
+  // Phaser 3: adds the texture and one animation per action, named key + '-' + action.
+  async function addToPhaser(scene, key, options) {
+    const s = await sheet(options);
+    if (!scene.sys || !scene.sys.isActive()) return null; // the child left the scene while it loaded
+    if (scene.textures.exists(key)) { Object.keys(s.animations).forEach(function (a) { scene.anims.remove(key + '-' + a); }); scene.textures.remove(key); }
+    const tex = scene.textures.addCanvas(key, s.canvas);
+    for (let i = 0; i < s.count; i++) tex.add(i, 0, i % s.columns * s.frameWidth, Math.floor(i / s.columns) * s.frameHeight, s.frameWidth, s.frameHeight);
+    Object.keys(s.animations).forEach(function (a) {
+      const m = s.animations[a], frames = [];
+      for (let i = m.start; i <= m.end; i++) frames.push({ key: key, frame: i });
+      scene.anims.create({ key: key + '-' + a, frames: frames, frameRate: m.fps, repeat: -1 });
+    });
+    return s;
   }
 
-  // ── Inject CSS for placeholder (once per page) ──
-  function _ensurePlaceholderCSS() {
-    if (document.getElementById('ck-hud-ph-style')) return;
-    const s = document.createElement('style');
-    s.id = 'ck-hud-ph-style';
-    s.textContent = `
-      .ck-hud-ph {
-        border-radius: 50%;
-        background: rgba(255,255,255,0.08);
-        border: 2px dashed rgba(255,255,255,0.28);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        text-decoration: none;
-        flex-shrink: 0;
-        animation: ckHudPulse 2.5s ease-in-out infinite;
-        transition: transform 0.15s;
-      }
-      .ck-hud-ph:hover { transform: scale(1.08); }
-      @keyframes ckHudPulse {
-        0%,100% { border-color: rgba(255,255,255,0.2); box-shadow: none; }
-        50%      { border-color: rgba(0,201,177,0.65); box-shadow: 0 0 10px rgba(0,201,177,0.25); }
-      }
-    `;
+  // ── The small round avatar in page headers and game bars ─────────────────
+  const BADGE_KEY = 'crabcake_avatar_pic_v1'; // last drawn badge, so it shows at once and without loading any art
+  function css() {
+    if (document.getElementById('ck-hud-style')) return;
+    const s = document.createElement('style'); s.id = 'ck-hud-style';
+    s.textContent = '.ck-hud{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;border-radius:99px;pointer-events:auto}.ck-hud img{display:block;width:100%;height:100%}' +
+      '.ck-hud span{display:block;border-radius:50%;box-shadow:inset 0 -3px 5px rgba(64,38,79,.18),0 3px 6px rgba(64,38,79,.28);overflow:hidden;flex-shrink:0}.ck-hud span+span{margin-left:-6px}' +
+      '.ck-hud.is-new span{display:grid;place-items:center;background:#ffe27a;color:#40264f;font:700 1em/1 Fredoka,system-ui,sans-serif}';
     document.head.appendChild(s);
   }
-
-  function injectHUD(targetEl, options) {
-    if(!targetEl) return;
-    options = options || {};
-    const size    = options.size || 52;
-    const hudLink = targetEl.dataset.hudLink || 'avatar.html';
-
-    // Show palette placeholder if user hasn't customized yet
-    const hasCustomized = !!localStorage.getItem(STORAGE_KEY);
-    if (!hasCustomized) {
-      _ensurePlaceholderCSS();
-      targetEl.innerHTML =
-        `<a href="${hudLink}"
-            title="Create your Avatar &amp; Pet"
-            class="ck-hud-ph"
-            style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.44)}px;">🎨</a>`;
-      targetEl.style.display = 'inline-flex';
-      return;
-    }
-
-    const state   = load();
-    const petSize = Math.round(size * .75);
-    const headSVG = buildHeadSVG(state, size);
-    const headImg = svgToImg(headSVG, size);
-
-    let petImg = '';
-    if(options.showPet !== false && state.petId && state.petId !== 'none') {
-      const petSVG = buildPetSVG(state, petSize);
-      petImg = svgToImg(petSVG, petSize);
-    }
-
-    targetEl.innerHTML = hudLink
-      ? `<a href="${hudLink}" title="Customise your avatar"
-           style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;">
-           ${headImg}${petImg}
-         </a>`
-      : `<span style="display:inline-flex;align-items:center;gap:6px;">
-           ${headImg}${petImg}
-         </span>`;
+  function badgeColour(v, spare) { return v && v !== 'none' && v !== 'auto' ? v : spare; }
+  async function badge(state) {
+    const s = normalise(state), id = ART_VERSION + JSON.stringify(s);
+    try { const old = JSON.parse(localStorage.getItem(BADGE_KEY)); if (old && old.id === id) return old; } catch (e) { /* draw it again */ }
+    const head = await still({ state: s, view: 'head', height: 128 }), out = { id: id, head: head.toDataURL('image/webp', .9), pet: '' };
+    const pet = s.petId !== 'none' ? await image('pet-' + s.petId) : null;
+    if (pet) { const c = canvas(96, 96); c.getContext('2d').drawImage(pet, 4, 6, 88, 88); out.pet = c.toDataURL('image/webp', .9); }
+    try { localStorage.setItem(BADGE_KEY, JSON.stringify(out)); } catch (e) { /* storage full: draw each time */ }
+    return out;
   }
-
-  function refreshHUD() {
-    document.querySelectorAll('[id$="-avatar-hud"]').forEach(el => {
-      const size = parseInt(el.dataset.hudSize) || 52;
-      injectHUD(el, {size, showPet:true});
-      el.style.display = 'inline-flex';
-    });
+  async function injectHUD(el, options) {
+    if (!el) return;
+    css();
+    const o = options || {}, link = el.dataset.hudLink || '/avatar.html';
+    let size = o.size || parseInt(el.dataset.hudSize, 10) || 52;
+    if (size > 40 && window.matchMedia && matchMedia('(max-width:600px)').matches && !el.closest('header,nav')) size = 38; // game bars are tight on phones
+    const a = document.createElement('a'); a.href = link; a.className = 'ck-hud';
+    if (!isCustomised()) {
+      a.classList.add('is-new'); a.title = 'Create your avatar and pet'; a.setAttribute('aria-label', a.title);
+      a.innerHTML = '<span style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .5) + 'px">+</span>';
+    } else {
+      const s = load(), b = await badge(s), p = Math.round(size * .78);
+      a.title = 'Change your avatar'; a.setAttribute('aria-label', a.title);
+      a.innerHTML = '<span style="width:' + size + 'px;height:' + size + 'px;background:' + badgeColour(s.avatarBg, '#9ad8f7') + '"><img alt="" src="' + b.head + '"></span>' +
+        (b.pet && o.showPet !== false ? '<span style="width:' + p + 'px;height:' + p + 'px;background:' + badgeColour(s.petBg, '#ffe27a') + '"><img alt="" src="' + b.pet + '"></span>' : '');
+    }
+    el.replaceChildren(a); el.style.display = 'inline-flex';
   }
+  function refreshHUD() { document.querySelectorAll('[id$="-avatar-hud"]').forEach(function (el) { injectHUD(el); }); }
 
-  return { load, buildHeadSVG, buildPetSVG, injectHUD, refreshHUD };
-
+  return {
+    load: load, save: save, isCustomised: isCustomised, normalise: normalise,
+    mount: mount, still: still, sheet: sheet, addToPhaser: addToPhaser, injectHUD: injectHUD, refreshHUD: refreshHUD,
+    petImage: function (id) { return ART + 'pet-' + id + '.webp?v=' + ART_VERSION; },
+    actions: Object.keys(ACTIONS), catalog: CATALOG,
+    colours: { skin: SKINS, hair: HAIR_COLOURS, cloth: CLOTH_COLOURS, eyes: EYE_COLOURS, legacyShoes: LEGACY_SHOES }
+  };
 })();
