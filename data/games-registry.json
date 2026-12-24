@@ -88,6 +88,16 @@
       "data_file": "community-builder-questions.json",
       "data_type": "question_sets",
       "extra_files": ["town-mysteries.js", "data/town-mysteries.json"]
+    },
+    {
+      "game_id": "town-rescue",
+      "display_name": { "en": "Town Rescue", "fr": "Au secours de la ville" },
+      "file": "town-rescue.html",
+      "subjects": ["social_studies"],
+      "bands": ["band_1", "band_2"],
+      "data_file": "town-rescue.json",
+      "data_type": "question_sets",
+      "extra_files": ["town-rescue.js"]
     }
   ]
 }
