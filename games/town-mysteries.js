@@ -169,6 +169,7 @@ let screen = 'board';
 function show(id, title) {
   document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== id; });
   screen = id;
+  document.body.dataset.screen = id;
   $('barTitle').textContent = title || '';
   $(id).scrollTop = 0;
   sound.hush();
@@ -304,7 +305,7 @@ function drawTown() {
   const line = ys.map(y => `M-40 ${y}H${W + 40}`).join('') + xs.map(x => `M${x} ${ys[0]}V${ys[rows - 1]}`).join('');
   const s = (c, w, more = '') => `<path d="${line}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${more}/>`;
   $('roads').innerHTML = s('rgba(64,38,79,.18)', road + 10, 'transform="translate(0 5)"') + s('#f6ead2', road + 8) + s('#8f879d', road) + s('#a49cb1', road - 9, 'transform="translate(0 -2)"') + s('#fff3d6', 4, 'stroke-dasharray="16 20"');
-  spots.w = Math.min(cw * .62, ch * .62, 120);
+  spots.w = Math.min(cw * .5, ch * .56, 110);
   $('walker').style.setProperty('--w', spots.w + 'px');
   TOWN_ORDER.forEach((p, i) => {
     const id = PLACE_OF[p], c = i % cols, r = Math.floor(i / cols);
@@ -427,8 +428,9 @@ function openBook() {
   openOver(n);
 }
 
-/* ---------- search the scene ---------- */
-const lens = { x: 50, y: 50, zoom: 2.1, dwell: 0, over: null };
+/* ---------- search the scene ----------
+   The scene is dim, and hidden clues only show inside the magnifying glass. */
+const lens = { x: 50, y: 50, zoom: 1.8, over: null };
 function openSearch() {
   const c = S.c;
   show('search', c.place);
@@ -443,7 +445,7 @@ function openSearch() {
     });
   });
   lens.x = 50; lens.y = 45; lens.over = null;
-  drawSlots(); moveLens();
+  drawSlots(); moveLens(); hintLater();
   $('scene').focus({ preventScroll: true });
 }
 function drawSlots() {
@@ -452,6 +454,18 @@ function drawSlots() {
   c.evidence.forEach(e => $('slots').append(el('i', S.found.includes(e.id) ? 'got' : '', S.found.includes(e.id) ? `<img src="${itemArt(e.id)}" alt="${e.name}">` : '?')));
   if (!left) { const b = el('button', 'cc-btn is-second', 'Back to town'); b.onclick = () => { sound.play('tap'); openMap(); }; $('slots').append(b); }
   $('searchTip').textContent = left ? `Move the magnifying glass. ${left} ${left === 1 ? 'clue is' : 'clues are'} still hiding.` : 'You found everything here!';
+}
+function hintLater() {   // a glint shows where to look when a child has been stuck for a while
+  clearTimeout(lens.hint);
+  lens.hint = setTimeout(() => {
+    if (screen !== 'search') return;
+    const e = S.c.evidence.find(k => !S.found.includes(k.id));
+    if (!e) return;
+    const g = el('i', 'glint'); g.style.cssText = `left:${e.x}%;top:${e.y}%`;
+    $('sceneLayer').append(g);
+    setTimeout(() => g.remove(), 2400);
+    hintLater();
+  }, 11000);
 }
 function moveLens() {
   const box = $('scene').getBoundingClientRect(), d = Math.min(box.width * .36, 220), L = $('lens').style, l = $('lensLayer').style;
@@ -473,7 +487,7 @@ function foundItem(e) {
   document.querySelectorAll(`#search [data-id="${e.id}"]`).forEach(i => i.classList.add('got'));
   const n = el('div', 'found', `<img class="big" src="${itemArt(e.id)}" alt=""><h2>${e.name}</h2><p></p><button class="cc-btn" data-main>Write it down</button>`);
   n.querySelector('p').textContent = e.clue;
-  n.querySelector('button').onclick = () => { sound.play('page'); closeOver(); drawSlots(); lens.over = null; moveLens(); allFound(); };
+  n.querySelector('button').onclick = () => { sound.play('page'); closeOver(); drawSlots(); lens.over = null; moveLens(); hintLater(); allFound(); };
   openOver(n);
   sound.say(`${S.c.id}-${e.id}`);
 }
