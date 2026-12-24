@@ -601,9 +601,9 @@ const plays = {
     const SPOTS = [[.14, .28], [.4, .24], [.66, .28], [.88, .3], [.13, .72], [.38, .8], [.64, .78], [.88, .74]].sort(() => Math.random() - .5).slice(0, 3).map(([x, y]) => ({ x, y, got: 0 }));
     const glitter = sparkle(), marks = [];
     let x = .5, y = .52, tx = .5, ty = .52, left = false, next = 0, beep = 0, dug = 0, S0 = null;
-    const drive = (dx, dy) => dt => { tx = clamp(x + dx * .12, .06, .94); ty = clamp(y + dy * .12, .18, .92); if (dt > .1) { x = tx; y = ty; } };
+    const drive = (dx, dy) => dt => { tx = clamp(x + dx * .12, .12, .88); ty = clamp(y + dy * .12, .18, .92); if (dt > .1) { x = tx; y = ty; } };
     g.pads([['◀', 'Drive left', true, drive(-1, 0)], ['▲', 'Drive up', true, drive(0, -1)], ['▼', 'Drive down', true, drive(0, 1)], ['▶', 'Drive right', true, drive(1, 0)]]);
-    const aim = (px, py, S) => { tx = clamp(px / S.W, .06, .94); ty = clamp(py / S.H, .18, .92); };
+    const aim = (px, py, S) => { tx = clamp(px / S.W, .12, .88); ty = clamp(py / S.H, .18, .92); };
     return {
       start(S) { S0 = S; },
       down: (px, py) => aim(px, py, S0), move: (px, py) => aim(px, py, S0),

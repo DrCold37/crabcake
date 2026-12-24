@@ -459,7 +459,7 @@ function visit(id) {
         }
         pads.remove();
         if (s.count) return howMany();
-        t.good(s.done, s.play === 'clouds' || s.play === 'fit' ? 'Wow!' : 'Hooray!');
+        t.good(s.done, ['clouds', 'fit', 'rings'].includes(s.play) ? 'Wow!' : 'Hooray!');
         t.next('Next', quiz);
         return false;
       }
