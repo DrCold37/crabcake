@@ -58,7 +58,7 @@ body{background:#a9e2dc}
 .bench{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px)}
 .beaker-svg-wrap{width:clamp(110px,21vh,190px);aspect-ratio:130/160;filter:drop-shadow(0 9px 7px rgba(20,60,70,.28))}
 .buddy-spot{flex:none;height:clamp(140px,27vh,250px);aspect-ratio:.68}
-@media (max-width:600px){.bench{gap:8px}.buddy-spot{height:min(21vh,175px)}.beaker-svg-wrap{flex:none;width:min(15vh,116px)}.slot-row{flex-direction:column;flex-wrap:nowrap;gap:8px}.ing-slot{width:76px;height:min(76px,9.4vh)}.ing-slot img{width:42px;height:38px}}
+@media (max-width:600px){.bench{gap:8px}.buddy-spot{height:min(21vh,175px)}.beaker-svg-wrap{flex:none;width:min(15vh,116px)}.slot-row{flex-direction:column;flex-wrap:nowrap;gap:8px}.ing-slot{width:76px;height:min(76px,9.4vh)}.ing-slot img{width:42px;height:38px}.slot-row:has(:nth-child(3)) .ing-slot{height:min(62px,7.6vh)}.slot-row:has(:nth-child(3)) .ing-slot img{height:28px}}
 .beaker-svg{display:block;width:100%;height:100%}
 .beaker-svg-wrap.bubbling{animation:rumble .22s linear infinite}
 @keyframes rumble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
@@ -100,6 +100,8 @@ body{background:#a9e2dc}
 .hint-box{background:var(--clay-yellow)}
 .fact-label,.qz-badge{font:400 18px/1.2 var(--clay-display);margin-bottom:5px}
 .fact-text{font-size:18px;text-wrap:pretty}
+.qz-sign{font-size:64px;line-height:1.1}
+.qz-sign:empty{display:none}
 .qz-prompt{font-weight:600;font-size:20px;line-height:1.3;margin-bottom:12px;text-wrap:balance}
 .qz-options{display:grid;gap:10px}
 .qz-opt{min-height:54px;padding:8px 18px;border:0;border-radius:22px;background:var(--clay-tag);box-shadow:var(--clay-press);font:600 18px/1.25 var(--clay-body);cursor:pointer;touch-action:manipulation}
@@ -254,6 +256,7 @@ body{background:#a9e2dc}
   <!-- ── SCIENCE CHECK QUIZ CARD (from JSON) ── -->
   <div id="quizCard" style="display:none">
     <div class="qz-badge">Science Check</div>
+    <div class="qz-sign" id="qzSign"></div>
     <div class="qz-prompt" id="qzPrompt"></div>
     <div class="qz-options" id="qzOptions"></div>
   </div>
@@ -310,7 +313,7 @@ body{background:#a9e2dc}
 </div>
 
 <script src="/crabcake-avatar.js?v=13"></script>
-<script src="/js/crab.js?v=5"></script>
+<script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ══════════════════════════════════════════════
@@ -420,7 +423,7 @@ const EXPERIMENTS = {
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
-        {id:'lemon',e:'🍋',n:'Lemon',color:'#FFE066'},
+        {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
       ],
       fact:'Vinegar is an acid and baking soda is a base. Together they make a gas called carbon dioxide. That’s the fizzing! It’s a chemical change.',
       wrongFact:'No fizz! You need Vinegar + Baking Soda — an acid meets a base to create CO₂ bubbles!' },
@@ -470,7 +473,7 @@ const EXPERIMENTS = {
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'hotwater',e:'♨️',n:'Hot Water',color:'#FF9040'},
         {id:'cold',e:'❄️',n:'Cold',color:'#aef0ff'},
-        {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
+        {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
         {id:'lemon',e:'🍋',n:'Lemon',color:'#FFE066'},
       ],
@@ -483,7 +486,7 @@ const EXPERIMENTS = {
         {id:'cabbage',e:'🥬',n:'Red Cabbage',color:'#9B59B6'},
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
-        {id:'lemon',e:'🍋',n:'Lemon',color:'#FFE066'},
+        {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
@@ -496,7 +499,7 @@ const EXPERIMENTS = {
       correct:['iron','oxygen','water'],
       ingredients:[
         {id:'iron',e:'🔩',n:'Iron',color:'#aaa'},
-        {id:'oxygen',e:'💨',n:'Oxygen',color:'#B0E0FF'},
+        {id:'oxygen',e:'🫧',n:'Oxygen',color:'#B0E0FF'},
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
         {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
@@ -511,7 +514,7 @@ const EXPERIMENTS = {
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'co2',e:'☁️',n:'CO₂',color:'#ccc'},
         {id:'sunlight',e:'☀️',n:'Sunlight',color:'#FFD93D'},
-        {id:'oxygen',e:'💨',n:'Oxygen',color:'#B0E0FF'},
+        {id:'oxygen',e:'🫧',n:'Oxygen',color:'#B0E0FF'},
         {id:'nitrogen',e:'🌫️',n:'Nitrogen',color:'#B0E0FF'},
         {id:'soil',e:'🪨',n:'Soil',color:'#8B4513'},
       ],
@@ -538,7 +541,7 @@ const EXPERIMENTS = {
         {id:'base',e:'🧴',n:'Base (NaOH)',color:'#A66CFF'},
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
-        {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
+        {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
         {id:'sugar',e:'🍬',n:'Sugar',color:'#FFD93D'},
       ],
       fact:'An acid and a base cancel each other out. They turn into salt and water! It’s called neutralization.',
@@ -551,7 +554,7 @@ const EXPERIMENTS = {
         {id:'yeast',e:'🍞',n:'Yeast',color:'#F5E6C8'},
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
-        {id:'flour',e:'🌾',n:'Flour',color:'#F5E6C8'},
+        {id:'oil',e:'🫙',n:'Oil',color:'#E8C84A'},
         {id:'vinegar',e:'🍶',n:'Vinegar',color:'#E8F5A3'},
       ],
       fact:'Yeast is a tiny living thing that eats sugar and makes gas bubbles. That’s how bread gets puffy! It’s called fermentation.',
@@ -561,11 +564,11 @@ const EXPERIMENTS = {
       correct:['methane','oxygen'],
       ingredients:[
         {id:'methane',e:'💨',n:'Methane',color:'#ccc'},
-        {id:'oxygen',e:'💧',n:'Oxygen',color:'#B0E0FF'},
+        {id:'oxygen',e:'🫧',n:'Oxygen',color:'#B0E0FF'},
         {id:'water',e:'💧',n:'Water',color:'#6ECBF5'},
         {id:'co2',e:'☁️',n:'CO₂',color:'#ccc'},
         {id:'nitrogen',e:'🌫️',n:'Nitrogen',color:'#B0E0FF'},
-        {id:'hydrogen',e:'⚡',n:'Hydrogen',color:'#FFD93D'},
+        {id:'salt',e:'🧂',n:'Salt',color:'#fff'},
       ],
       fact:'Methane is the gas in many stoves. When it burns with plenty of oxygen, it makes a hot blue flame. Burning is called combustion!',
       wrongFact:'Try Methane + Oxygen! Combustion is a rapid chemical reaction that releases heat and light energy.' },
@@ -818,6 +821,7 @@ function shuffle(arr) {
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
+  return arr;
 }
 function shuffled(arr) { const a = [...arr]; shuffle(a); return a; }
 
@@ -835,7 +839,8 @@ function _saveHistories() {
   if (!resolvedBandG) return;
   try {
     const p = _loadProgress();
-    if (!p[resolvedBandG]) return;
+    if (!p[resolvedBandG]) p[resolvedBandG] = { mastered_grades: [] };
+    p[resolvedBandG].current_grade = currentGrade;
     p[resolvedBandG].answer_history = answerHistory;
     p[resolvedBandG].band_answer_history = bandAnswerHistory;
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
@@ -854,7 +859,7 @@ function _normSetKL(s) {
       const mech = q.mechanic || s.mechanic;
       return mech === 'tap_select' && q.answer && Array.isArray(q.distractors);
     })
-    .map(q => ({ prompt: q.prompt, answer: q.answer, distractors: q.distractors, setId: s.set_id }));
+    .map(q => ({ prompt: q.prompt, answer: q.answer, distractors: q.distractors, symbol: q.symbol, setId: s.set_id }));
 }
 
 // Build the active quizPool from quizByGrade + optional warm-up
@@ -897,6 +902,10 @@ function checkMastery() {
     if (_tgbId && _award(_tgbId)) _toast(_tgbId);
     if (!bandMastered) checkBandMastery();
     answerHistory = [];
+    const topDone = (_loadProgress()[resolvedBandG] || {}).mastered_grades || [];
+    if (!topDone.includes(currentGrade)) topDone.push(currentGrade);
+    _saveProgress(resolvedBandG, currentGrade, topDone);
+    renderGradeSelector();
     return;
   }
 
@@ -1132,6 +1141,7 @@ function renderGradeSelector() {
 
 function selectStartGrade(grade) {
   if (!playGrades.includes(grade)) return;
+  if (grade !== currentGrade) answerHistory = [];
   currentGrade = grade;
   buildActiveQuizPool();
   // Re-render to update current highlight
@@ -1190,7 +1200,7 @@ const GRADE_META = {
     const noteText = source === 'saved' ? '↩ continuing from last visit' : '';
 
     document.getElementById('bandDisplay').innerHTML =
-      `<div class="band-pill ${meta.cls}">${pillText}</div>` +
+      `<button type="button" class="band-pill ${meta.cls}" onclick="showBandPicker()">${pillText} <u>Change</u></button>` +
       (noteText ? `<div class="band-source-note">${noteText}</div>` : '');
 
     // ── FETCH AND BUILD GRADE-TIERED QUIZ POOLS ────────────────────────────
@@ -1238,15 +1248,13 @@ const GRADE_META = {
       } else {
         // Start at the first non-mastered grade in the chain
         currentGrade = playGrades.find(g => !mastered.includes(g)) || playGrades[playGrades.length - 1] || null;
-        bandMastered = !!(bandProgress && bandProgress.band_mastered);
-
-        // Restore mastery progress histories from localStorage
-        if (bandProgress && Array.isArray(bandProgress.answer_history)) {
-          answerHistory = bandProgress.answer_history;
-        }
-        if (bandProgress && Array.isArray(bandProgress.band_answer_history)) {
-          bandAnswerHistory = bandProgress.band_answer_history;
-        }
+      }
+      bandMastered = !!(bandProgress && bandProgress.band_mastered);
+      if (bandProgress && bandProgress.current_grade === currentGrade && Array.isArray(bandProgress.answer_history)) {
+        answerHistory = bandProgress.answer_history;
+      }
+      if (bandProgress && Array.isArray(bandProgress.band_answer_history)) {
+        bandAnswerHistory = bandProgress.band_answer_history;
       }
 
       // 4. Build initial active quiz pool
@@ -1260,15 +1268,23 @@ const GRADE_META = {
       console.warn('[KL] Quiz JSON fetch failed', e);
     }
   } else {
-    document.getElementById('bandDisplay').innerHTML =
-      `<div class="band-picker-label">Who's playing?</div>
-       <div class="band-picker-btns">
-         <button onclick="pickBand('band_1')"><span class="bp-em">🌱</span><span class="bp-age">Ages 4–6</span><span class="bp-lbl">JK / SK</span></button>
-         <button onclick="pickBand('band_2')"><span class="bp-em">🌿</span><span class="bp-age">Ages 6–8</span><span class="bp-lbl">Grade 1 &amp; 2</span></button>
-         <button onclick="pickBand('band_3')"><span class="bp-em">🌳</span><span class="bp-age">Ages 8–10</span><span class="bp-lbl">Grade 3 &amp; 4</span></button>
-       </div>`;
+    showBandPicker();
   }
 })();
+/* Which age? Shown on a first visit, and when a brother or sister wants to change it */
+function showBandPicker() {
+  selectedAge = null;
+  const btn = document.getElementById('startExpBtn');
+  if (btn) { btn.disabled = true; btn.classList.remove('active'); }
+  document.getElementById('gradeSelector').innerHTML = '';
+  document.getElementById('bandDisplay').innerHTML =
+    `<div class="band-picker-label">Who's playing?</div>
+     <div class="band-picker-btns">
+       <button onclick="pickBand('band_1')"><span class="bp-em">🌱</span><span class="bp-age">Ages 4–6</span><span class="bp-lbl">JK / SK</span></button>
+       <button onclick="pickBand('band_2')"><span class="bp-em">🌿</span><span class="bp-age">Ages 6–8</span><span class="bp-lbl">Grade 1 &amp; 2</span></button>
+       <button onclick="pickBand('band_3')"><span class="bp-em">🌳</span><span class="bp-age">Ages 8–10</span><span class="bp-lbl">Grade 3 &amp; 4</span></button>
+     </div>`;
+}
 function pickBand(b){try{localStorage.setItem('ck_band',b)}catch(e){}location.href=location.pathname+'?band='+b}
 
 function startGame(){
@@ -1344,6 +1360,7 @@ function updateHUD(){
 function loadExperiment(){
   if(expIndex>=experiments.length){endGame();return;}
   currentExp=experiments[expIndex];
+  mixing=false;
   selected=[];
   livesAtExpStart=lives;
 
@@ -1450,7 +1467,7 @@ function updateSlots(){
 }
 
 function removeFromSlot(i){
-  if(i<selected.length){
+  if(!mixing&&i<selected.length){
     const id=selected[i];
     selected.splice(i,1);
     // Re-enable shelf button
@@ -1503,6 +1520,7 @@ function buildShelf(){
 }
 
 function selectIngredient(id,btn){
+  if(mixing)return;
   if(btn.classList.contains('used')&&selected.includes(id)){
     // Deselect — remove from selected
     const i=selected.indexOf(id);
@@ -1563,7 +1581,7 @@ function _highlightHint(id,ing,prefix){
 }
 
 function showHint(){
-  if(!currentExp||_hintUsed)return;
+  if(!currentExp||_hintUsed||mixing)return;
   _hintUsed=true;
   document.getElementById('hintBtn').disabled=true;
   document.getElementById('hintBtn').textContent='💡 Used';
@@ -1579,8 +1597,11 @@ function showHint(){
 // ══════════════════════════════════════════════
 // MIX!
 // ══════════════════════════════════════════════
+let mixing=false; // from Mix until the next experiment, nothing can be changed
 function doMix(){
-  if(!currentExp)return;
+  if(!currentExp||mixing)return;
+  mixing=true;
+  document.getElementById('hintBtn').disabled=true;
   document.getElementById('mixBtn').disabled=true;
   document.getElementById('mixBtn').classList.remove('pulse');
 
@@ -1887,6 +1908,7 @@ function showResult(correct,outOfLives){
     }
 
     document.getElementById('qzPrompt').textContent = q.prompt;
+    document.getElementById('qzSign').textContent = SAFETY_SIGNS[q.symbol] || '';
     const opts = [q.answer, ...q.distractors].sort(() => Math.random() - 0.5);
     document.getElementById('qzOptions').innerHTML = opts.map(o =>
       `<button class="qz-opt" onclick="answerQuiz(this,${o===q.answer})">${o}</button>`
@@ -1907,6 +1929,8 @@ function showResult(correct,outOfLives){
   Crab.say(correct?lines.slice(1):lines);
 }
 
+// The signs that some questions ask about, shown above the question
+const SAFETY_SIGNS = { skull_and_crossbones: '☠️', flame: '🔥', lightning_bolt: '⚡', goggles: '🥽' };
 function answerQuiz(btn, correct) {
   // Lock all options
   if (correct) Crab.right();
@@ -1978,7 +2002,7 @@ function endGame(){
         ? Math.round((answerHistory.filter(Boolean).length / MASTERY_WINDOW) * 100) + '%'
         : '';
       const tierLabel = GRADE_META[currentGrade].label;
-      promoLine.textContent = accPct ? `📊 ${tierLabel} · ${accPct} quiz accuracy` : `📊 ${tierLabel}`;
+      promoLine.textContent = accPct ? `📊 ${tierLabel} · ${accPct} recent accuracy` : `📊 ${tierLabel}`;
       promoLine.style.display = '';
     } else {
       promoLine.style.display = 'none';
@@ -2073,7 +2097,7 @@ const BADGE_DEF={
   kl_juniorchef:{game:'kitchenlab',em:'🧑‍🍳',name:'Junior Chef',desc:'Play Kitchen Lab 5 times'},
   kl_kaboom:    {game:'kitchenlab',em:'💥',name:'Kaboom!',desc:'Make an experiment go wrong'},
   kl_masterchef:{game:'kitchenlab',em:'🌟',name:'Master Chef',desc:'Complete all 3 Kitchen Lab age levels'},
-  cg_fan:       {game:'crabcake', em:'🦀',name:'Crabcake Fan',desc:'Play all Crabcake games at least once'},
+  cg_fan:       {game:'crabcake', em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once'},
   cg_earlybird: {game:'crabcake', em:'🌅',name:'Early Bird',desc:'Play any game before 8am'},
   cg_returning: {game:'crabcake', em:'🔁',name:'Coming Back',desc:'Play on 3 different days'},
   cg_collector: {game:'crabcake', em:'🏅',name:'Badge Collector',desc:'Earn 10 badges across all games'},
@@ -2116,11 +2140,11 @@ function _nxt(){
 }
 function _crossCheck(ne){
   const p=_lp();
-  const games=['mathdive','junglewords','witchbrew','tubesort','kitchenlab'];
-  if(!_lb().cg_fan&&games.every(g=>(p[g]||0)>=1)){if(_award('cg_fan'))ne.push('cg_fan');}
+  const played=Object.keys(p).filter(g=>g!=='_total'&&p[g]>0);
+  if(!_lb().cg_fan&&played.length>=5){if(_award('cg_fan'))ne.push('cg_fan');}
   const h=new Date().getHours();
   if(h<8&&!_lb().cg_earlybird){if(_award('cg_earlybird'))ne.push('cg_earlybird');}
-  const totalPlays=Object.values(p).reduce((a,b)=>a+b,0);
+  const totalPlays=played.reduce((n,g)=>n+p[g],0);
   if(totalPlays>=10&&!_lb().cg_dedicated){if(_award('cg_dedicated'))ne.push('cg_dedicated');}
   const totalBadges=Object.keys(_lb()).length;
   if(totalBadges>=10&&!_lb().cg_collector){if(_award('cg_collector'))ne.push('cg_collector');}

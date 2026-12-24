@@ -2,12 +2,13 @@
 const CACHE_NAME = 'crabcake-v6';
 
 const PRECACHE_URLS = [
+  '/',
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ];
 
-// ── Install: pre-cache only non-HTML assets ──
+// ── Install: the home page and the app icons, so the app opens without internet ──
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -56,7 +57,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => offlinePage(event.request))
     );
   } else {
     // Cache-first for assets (icons, manifest, etc.)
@@ -73,3 +74,13 @@ self.addEventListener('fetch', event => {
     );
   }
 });
+
+// ── No internet: a page the child opened before, whichever way it was linked ──
+// (/games/x.html and /games/x?band=band_1 are both kept as /games/x). Otherwise the home page.
+async function offlinePage(request) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/(index)?\.html$/, '') || '/';
+  const page = await caches.match(request) || await caches.match(path, { ignoreSearch: true });
+  if (page) return page;
+  return path !== '/' && await caches.match('/') ? Response.redirect('/') : Response.error();
+}

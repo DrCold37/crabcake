@@ -698,6 +698,7 @@ function setRunning(on) {
   G.clear.disabled = on;
 }
 async function go() {
+  if (G.over) return;
   if (!size()) { speak(SAY.empty); replay(G.box, 'cc-squish'); return; }
   const g = G;
   Crab.hush();
@@ -846,6 +847,7 @@ function win(given) {
 
   const plays = store.get('crabcake_plays_v1', {});
   plays.treasurecode = (plays.treasurecode || 0) + 1;
+  plays._total = (plays._total || 0) + 1;
   store.set('crabcake_plays_v1', plays);
 
   const fresh = [], done = id => isDone(p, id);
@@ -858,7 +860,7 @@ function win(given) {
   if (done('steps') && done('twins')) award('tc_band_2', fresh);
   if (done('loops') && done('nest')) award('tc_band_3', fresh);
   if (new Date().getHours() < 8) award('cg_earlybird', fresh);
-  if (Object.values(plays).reduce((a, b) => a + b, 0) >= 10) award('cg_dedicated', fresh);
+  if (plays._total >= 10) award('cg_dedicated', fresh);
   if (Object.keys(store.get('crabcake_badges_v1', {})).length >= 10) award('cg_collector', fresh);
 
   G.over = true;

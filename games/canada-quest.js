@@ -63,10 +63,11 @@ function award(id, fresh) {
 function played(ids) {
   const fresh = [], plays = store.get('crabcake_plays_v1', {});
   plays.canadaquest = (plays.canadaquest || 0) + 1;
+  plays._total = (plays._total || 0) + 1;
   store.set('crabcake_plays_v1', plays);
   ids.forEach(id => award(id, fresh));
   if (new Date().getHours() < 8) award('cg_earlybird', fresh);
-  if (Object.values(plays).reduce((a, b) => a + b, 0) >= 10) award('cg_dedicated', fresh);
+  if (plays._total >= 10) award('cg_dedicated', fresh);
   if (Object.keys(store.get('crabcake_badges_v1', {})).length >= 10) award('cg_collector', fresh);
   if (fresh.length) setTimeout(() => toast(fresh), 1600);
 }
@@ -120,7 +121,7 @@ soundBtn.addEventListener('click', () => {
   else if (loop) loop.audio.play().catch(() => {});
 });
 Crab.setup({
-  game: 'canada', voice: 'canada', muted: () => !soundOn, seat: () => document.querySelector('.cq-say img'),
+  game: 'canada', voice: 'canada', v: 2, muted: () => !soundOn, seat: () => document.querySelector('.cq-say img'),
   lines: {
     hello: 'Goggles on! Let’s explore Canada!',
     silly: ['Do you like my pilot goggles?', 'Zoom! Look at me, I’m flying!', 'Are we there yet?']

@@ -154,15 +154,18 @@
   .is-book .cq-panel .cq-body{flex-direction:row}
 }
 @media (min-width:600px) and (orientation:portrait){.cq-panel{padding-inline:8vw}}
+/* a small map has no room for every name */
+@media (max-width:560px),(max-height:500px){
+  .is-map .cq-name:not(.is-shown,.cq-close-up *){display:none}
+  .is-map .cq-name[data-id]:not(.is-hidden){display:block}
+  .cq-close-up .cq-name{display:none}
+}
 @media (max-width:560px){
   .cq-bar{padding:6px 10px;gap:6px}
   .cq-bar .cc-btn{font-size:15px;padding:8px 13px}
   .cq-dots{gap:6px}.cq-dots i{width:15px;height:15px}
   .cq-panel{padding:12px 12px 18px;gap:10px}
-  .is-map .cq-name:not(.is-shown,.cq-close-up *){display:none}
-  .is-map .cq-name[data-id]:not(.is-hidden){display:block}
   .cq-close-up{width:27%}
-  .cq-close-up .cq-name{display:none}
   .cq-plane{width:17%}
   .cq-sticker{width:8%}
   .cq-kid{width:84px;height:112px}
