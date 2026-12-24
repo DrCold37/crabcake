@@ -56,7 +56,7 @@
     .ibtn .em{display:grid;place-items:center;height:50px;font-size:38px;line-height:1}
     .em img,.cslot-em img{display:block;object-fit:contain}
     .em img{width:58px;height:50px}
-    .ibtn .nm{font:600 15px/1.1 var(--clay-body)}
+    .ibtn .nm{font:600 clamp(13px,3.6vw,15px)/1.1 var(--clay-body)}
     .ibtn .tg{font:500 14px/1.1 var(--clay-body);color:var(--clay-ink-soft)}
     .ibtn.sel{--piece:#bdeea8;outline:4px solid #46a35c;outline-offset:-4px}
     .ibtn.disabled-ing{opacity:.5;pointer-events:none}
@@ -768,7 +768,7 @@ function brew(){
   const snap=[...sel];
   const comboKey='combo:'+sorted.join(','); // key for tracking brewed combos this game
   const cRect=document.getElementById('cw').getBoundingClientRect();
-  const cx=cRect.left+cRect.width/2, cy=cRect.top+cRect.height/2;
+  const cx=cRect.left+cRect.width/2, cy=cRect.top+cRect.height*.12;
 
   const rColors={common:'#ffe08a',rare:'#6cc3f5',epic:'#c79bf5',legendary:'#ffae4a'};
   const smokeCol = matched ? rColors[matched.r] : '#b9a6c9';
@@ -999,7 +999,7 @@ function shakeCauldron(){
 // ═══════════════════════════════════════════════
 function cwCenter(){
   const r=document.getElementById('cw').getBoundingClientRect();
-  return{x:r.left+r.width/2,y:r.top+r.height/2,r};
+  return{x:r.left+r.width/2,y:r.top+r.height*.12,r};
 }
 function mkFx(cls,css,life){
   const el=document.createElement('div');
