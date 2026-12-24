@@ -59,6 +59,16 @@
       "engine": "phaser3",
       "multi_file": true,
       "extra_files": []
+    },
+    {
+      "game_id": "town-mysteries",
+      "display_name": { "en": "Town Mysteries", "fr": "Mystères en ville" },
+      "file": "town-mysteries.html",
+      "subjects": ["social_studies", "literacy"],
+      "bands": ["band_3"],
+      "data_file": "community-builder-questions.json",
+      "data_type": "question_sets",
+      "extra_files": ["town-mysteries.js", "data/town-mysteries.json"]
     }
   ]
 }

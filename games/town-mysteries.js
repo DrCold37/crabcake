@@ -121,6 +121,8 @@ const SHEETS = {
   'crab-walk': {"src": "/assets/clay/mysteries/crab-walk.webp", "cols": 4, "rows": 4, "frames": 16, "fps": 20, "w": 200, "h": 170, "still": "/assets/clay/mysteries/crab-walk-still.webp"},
   'crab-wave': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"},
   'crab-happy': {"src": "/assets/clay/mysteries/crab-happy.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 12, "w": 300, "h": 379, "still": "/assets/clay/mysteries/crab-happy-still.webp"},
+  'talk-firefighter': {"src": "/assets/clay/mysteries/talk-firefighter.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 289, "h": 388},
+  'talk-chef': {"src": "/assets/clay/mysteries/talk-chef.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 269, "h": 389},
   'crab-think': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"}
 };
 class Sprite {
@@ -285,7 +287,7 @@ function saveCase() {
 }
 const clueInfo = id => {
   const w = S.c.clues.find(k => k.target === id);
-  if (w) return { id, person: true, name: CAST[id].name, text: w.clue, art: TOWN + id + '.webp' };
+  if (w) return { id, person: true, name: CAST[id].name, text: w.clue, art: TOWN + 'helpers/' + id + '.webp' };
   const e = S.c.evidence.find(k => k.id === id);
   return { id, name: e.name, text: e.clue, art: itemArt(id) };
 };
@@ -366,7 +368,7 @@ async function walkTo(id) {
 }
 function buildTown() {
   TOWN_ORDER.forEach(p => {
-    const id = PLACE_OF[p], b = el('button', 'bld', `<img src="${TOWN}${CAST[id].art}.webp" alt="" draggable="false"><span>${CAST[id].place}</span>`);
+    const id = PLACE_OF[p], b = el('button', 'bld', `<img src="${TOWN}buildings/${CAST[id].art}.webp" alt="" draggable="false"><span>${CAST[id].place}</span>`);
     b.id = 'b-' + id;
     b.onclick = async () => {
       if (walking) return;
@@ -411,7 +413,7 @@ function talk(id) {
   const line = w ? w.clue : 'Sorry, Detective. I didn’t see anything. Try somebody with a question mark!';
   const n = el('div', 'talk', `<div class="who"><div class="spr"></div></div><div class="card"><h2>${p.name}</h2><p class="job">${p.place}</p><p class="line"></p><div class="row"><button class="cc-btn" data-main>${isNew ? 'Write it down' : 'Thanks!'}</button><button class="cc-btn is-plain is-round" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 010 6"/></svg></button></div></div>`);
   n.querySelector('.line').textContent = line;
-  const spr = new Sprite(n.querySelector('.spr'), 'talk-' + id, TOWN + id + '.webp');
+  const spr = new Sprite(n.querySelector('.spr'), 'talk-' + id, TOWN + 'helpers/' + id + '.webp');
   const speak = () => { spr.play(); if (sound.on) sound.say(w ? `${S.c.id}-${id}` : `nothing-${id}`, () => spr.stop()); else setTimeout(() => spr.stop(), 2600); };
   const [ok, again] = n.querySelectorAll('button');
   ok.onclick = () => { closeOver(); if (isNew) { addClue(id); flyToBook(id); } openMap(); allFound(); };
