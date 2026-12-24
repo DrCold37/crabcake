@@ -86,10 +86,11 @@ function sfx(name) {
   a.volume = .45;
   a.play().catch(() => {});
 }
-const music = new Audio(ART + 'music.mp3');
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+const music = new Audio(ART + 'music-soft.mp3');
 music.loop = true;
 music.preload = 'none';
-const MUSIC = .14;
+const MUSIC = 1;
 function playMusic(on) {
   if (on && soundOn && !document.hidden) { music.volume = MUSIC; music.play().catch(() => {}); } else music.pause();
 }
@@ -111,7 +112,7 @@ const Fr = (() => {
   function face(talks) {
     on = talks;
     document.querySelectorAll('.bj-friend').forEach(n => { n.src = friendArt(talks ? 'talk' : 'still'); });
-    music.volume = talks ? .04 : MUSIC;
+    music.volume = talks ? .29 : MUSIC;
   }
   function stop() {
     player.pause();
@@ -179,7 +180,7 @@ soundBtn.addEventListener('click', () => {
 });
 // browsers only allow sound after a tap
 addEventListener('pointerup', () => { if (music.paused && wantMusic()) playMusic(true); });
-document.addEventListener('voicetalk', e => { music.volume = e.detail ? .04 : MUSIC; });
+document.addEventListener('voicetalk', e => { music.volume = e.detail ? .29 : MUSIC; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); music.pause(); } else playMusic(wantMusic()); });
 
 /* ---------- helpers ---------- */

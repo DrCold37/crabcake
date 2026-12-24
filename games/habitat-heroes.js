@@ -67,6 +67,7 @@ function sfx(name) {
   a.volume = 0.6;
   a.play().catch(() => {});
 }
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
 function playLoop(name, volume) {
   if (music && music.name === name) { if (soundOn) music.audio.play().catch(() => {}); return; }
   if (music) music.audio.pause();
@@ -196,7 +197,7 @@ function showMap() {
   showKid(home.querySelector('.hh-kid'), 'wave');
   Buddy.card(home.querySelector('.hh-grades'));
   scrollTo(0, 0);
-  playLoop('music', 0.22);
+  playLoop('music-soft', 1);
 }
 function starRow(n, cls) {
   return [0, 1, 2].map(i => '<i class="hh-star ' + (cls || '') + (i < n ? ' on' : '') + '" style="--d:' + (0.25 + i * 0.3) + 's"></i>').join('');
@@ -226,7 +227,7 @@ function startHabitat(h) {
   play.append(run.scene, run.task);
   app.replaceChildren(play);
   scrollTo(0, 0);
-  playLoop('amb-' + h.id, 0.5);
+  playLoop('amb-' + h.id + '-soft', 1);
   setQuiet();
   nextMission();
 }

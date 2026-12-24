@@ -91,6 +91,7 @@ function sfx(name) {
   a.volume = OWN[name] || .6;
   a.play().catch(() => {});
 }
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
 function playLoop(url, volume) {
   if (loop && loop.url === url) return;
   if (loop) loop.audio.pause();
@@ -294,7 +295,7 @@ let greeted = false;
 function showHome() {
   const { view, panel } = open('is-map', 'Home');
   const p = progress(), done = Object.keys(p.stickers).length;
-  playLoop(ART + 'audio/music.mp3', .22);
+  playLoop(ART + 'audio/music-soft.mp3', 1);
   const next = D.stops.find(s => !p.stickers[s.id]);
   let chosen = null, away = false;
   const map = el('div', 'sx-map'), nodes = {};
