@@ -34,12 +34,12 @@ const CrabcakeAvatar = (function () {
   };
 
   const CATALOG = /*CATALOG*/{
-    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 } },
+    hair: { b1: { label: 'Wavy' }, b3: { label: 'Spiky' }, b2: { label: 'Afro' }, g1: { label: 'Ponytail', c: 1 }, g3: { label: 'Puffs', c: 1 }, buns: { label: 'Buns' }, bob: { label: 'Bob' }, short: { label: 'Short' }, buzz: { label: 'Buzz cut' }, curlytop: { label: 'Loose curls' }, long: { label: 'Long', back: 1 }, curls: { label: 'Big curls' }, g2: { label: 'Braids', c: 1 }, boxbraids: { label: 'Box braids', c: 1 }, hijab: { label: 'Headscarf', cloth: 1, cut: 1, back: 1 } }, hats: { witch: { label: 'Witch hat', cut: 1 }, helmet: { label: 'Space helmet', cut: 1, hood: 1 }, dinohood: { label: 'Dino hood', cut: 1, hood: 1 }, crabhood: { label: 'Crab hood', cut: 1, hood: 1 }, detectivecap: { label: 'Detective cap', cut: 1 }, crown: { label: 'Crown' }, chefhat: { label: 'Chef hat', cut: 1 }, firehelmet: { label: 'Fire helmet', cut: 1 }, hockeyhelmet: { label: 'Hockey helmet', cut: 1 }, knighthelm: { label: 'Knight helmet', cut: 1, hood: 1 } },
     tops: { plain: { label: 'Long sleeves', long: 1 }, tee: { label: 'T-shirt' }, polo: { label: 'Polo' }, star: { label: 'Star', c: 1 }, raglan: { label: 'Baseball', c: 1 }, hoodie: { label: 'Hoodie', long: 1 }, stripe: { label: 'Stripes', c: 1 }, sweater: { label: 'Sweater', long: 1 }, puffer: { label: 'Puffy coat', long: 1 }, shirt: { label: 'Bow tie', long: 1, c: 1 } },
     bottoms: { leggings: { label: 'Leggings', long: 1 }, shorts: { label: 'Shorts' }, denim: { label: 'Denim shorts' }, oliveshorts: { label: 'Cargo shorts' }, jeans: { label: 'Jeans', long: 1 }, joggers: { label: 'Joggers', long: 1 }, trousers: { label: 'Trousers', long: 1 }, skirt: { label: 'Skirt', hem: 612 }, tutu: { label: 'Tutu', hem: 590 }, longskirt: { label: 'Long skirt', hem: 664, long: 1 } },
     shoes: { plain: { label: 'Slip-ons' }, hightops: { label: 'High-tops' }, boots: { label: 'Boots' }, maryjanes: { label: 'Party shoes' } },
-    costumes: { pirate: { label: 'Pirate', hem: 615 }, astronaut: { label: 'Astronaut', hat: 'helmet' }, dino: { label: 'Dinosaur', hat: 'dinohood' }, wizard: { label: 'Wizard', hem: 664, hat: 'witch' }, superhero: { label: 'Superhero', back: 1, glasses: 'mask' } },
-    glasses: { mask: { label: 'Hero mask' } }, backs: { cape: { label: 'Cape' } }, held: {},
+    costumes: { pirate: { label: 'Pirate', hem: 615 }, astronaut: { label: 'Astronaut', hat: 'helmet' }, dino: { label: 'Dinosaur', hat: 'dinohood' }, wizard: { label: 'Wizard', hem: 664, hat: 'witch' }, superhero: { label: 'Superhero', back: 1, glasses: 'mask' }, crab: { label: 'Crab', hat: 'crabhood' }, detective: { label: 'Detective', hem: 616, hat: 'detectivecap' }, royal: { label: 'Royal', hem: 700, hat: 'crown' }, chef: { label: 'Chef', hat: 'chefhat' }, firefighter: { label: 'Firefighter', hat: 'firehelmet' }, hockey: { label: 'Hockey', hat: 'hockeyhelmet' }, knight: { label: 'Knight', hat: 'knighthelm' }, scientist: { label: 'Scientist', hem: 604, glasses: 'goggles' } },
+    glasses: { mask: { label: 'Hero mask' }, goggles: { label: 'Goggles' } }, backs: { cape: { label: 'Cape' } }, held: {},
     pets: { golden: { label: 'Golden' }, husky: { label: 'Husky' }, beagle: { label: 'Beagle' }, tabby: { label: 'Tabby' }, greyfold: { label: 'Grey cat' }, blackcat: { label: 'Black cat' } }
   }/*END*/;
 
@@ -144,7 +144,7 @@ const CrabcakeAvatar = (function () {
       s.back !== 'none' ? part('back-' + s.back, null, false, scale) : costume && costume.back ? part('costumeback-' + s.costume, null, false, scale) : null,
       s.held !== 'none' ? part('held-' + s.held, null, false, scale) : null,
       s.petId !== 'none' ? image('pet-' + s.petId) : null,
-      hairItem && hairItem.back && !(hat && hat.hood) ? part('hairback-' + s.hairStyle, hair, false, scale) : null,
+      hairItem && hairItem.back && !(hat && hat.hood) ? part('hairback-' + s.hairStyle, hairItem.cloth ? CLOTH_COLOURS[s.top] : hair, false, scale) : null,
       hairItem && hairItem.cut ? image('cut-' + s.hairStyle) : null
     ]);
     const w = Math.round(W * scale), h = Math.round(H * scale);
@@ -154,7 +154,7 @@ const CrabcakeAvatar = (function () {
     // sleeves are sometimes slimmer than the bare arm, so take away skin that should be hidden
     b.save(); b.scale(scale, scale); b.globalCompositeOperation = 'destination-out'; b.beginPath();
     if (cover.sleeves !== false && (costume || cover.sleeves)) [0, 1].forEach(function (m) { trace(b, [[330, 520], [330, 660], [256, 727], [212, 668]], m); b.closePath(); });
-    if (cover.legs !== false && (costume || cover.legs)) { b.rect(290, 780, 196, 98); b.rect(290, 878, 30, 12); b.rect(456, 878, 30, 12); }
+    if (cover.legs !== false && (costume || cover.legs)) { b.rect(290, 780, 196, 98); b.rect(290, 878, 38, 22); b.rect(448, 878, 38, 22); }
     b.fill(); b.restore();
     if (get[3]) b.drawImage(get[3], 0, 0);
     if (get[4]) { // the waistband is tucked in under the top
