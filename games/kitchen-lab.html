@@ -1602,6 +1602,7 @@ function doMix(){
   setTimeout(()=>{
     document.getElementById('beakerWrap').classList.remove('bubbling');
     // Flash colour + visual FX + audio reveal after bubbling completes
+    if(isCorrect)Buddy.right();else Buddy.play('oops',1.5);
     flashBeaker(isCorrect?'#4ECB71':'#FF5C5C');
     if(isCorrect){ fxCorrect(); playSound('correct'); } else { fxWrong(); playSound('wrong'); }
 

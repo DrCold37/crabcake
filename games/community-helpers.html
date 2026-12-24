@@ -887,21 +887,27 @@ function phaserCreate(){
   }catch(err){console.error('CB: phaserCreate error',err);$('lTxt').textContent='Scene error: '+err.message}
 }
 
-/* A move for a few seconds. In between the avatar walks after the camera, or waits */
-function kidDo(move,secs,then){
-  var k=G.kid;if(!k||!k.active)return;
-  k.until=Date.now()+secs*1000;k.then=then;k.play('kid-'+move,true);
-}
+/* A move for a few seconds. Otherwise the avatar walks after the camera, or waits.
+   When the street has moved on, it catches up first and does the move there. */
+function kidDo(move,secs,then){if(G.kid)G.kid.wish={move:move,secs:secs,then:then}}
 function kidStep(delta){
   var k=G.kid;if(!k||!k.active)return;
-  if(Date.now()<k.until)return;
-  if(k.then){var f=k.then;k.then=null;return f()}
-  var cam=G.sc.cameras.main,to=Phaser.Math.Clamp(cam.midPoint.x-Math.min(90,cam.displayWidth*.12),40,WW-40),d=to-k.x;
-  if(Math.abs(d)>cam.displayWidth)k.x=to-Math.sign(d)*cam.displayWidth*.6; /* catch up out of sight */
+  var cam=G.sc.cameras.main,see=cam.displayWidth,to=Phaser.Math.Clamp(cam.midPoint.x-Math.min(90,see*.12),40,WW-40),d=to-k.x,far=Math.abs(d)>see*.3;
+  if(!far){
+    if(k.wish){
+      var w=k.wish;k.wish=null;k.walking=false;k.setFlipX(false);
+      k.until=Date.now()+w.secs*1000;k.then=w.then;
+      if(!_calm)k.play('kid-'+w.move,true);
+      return;
+    }
+    if(Date.now()<k.until)return;
+    if(k.then){var f=k.then;k.then=null;return f()}
+  }
+  if(Math.abs(d)>see*.62)k.x=to-Math.sign(d)*see*.62; /* never further behind than just out of sight */
   if(Math.abs(d)>(k.walking?6:50)){
-    k.walking=true;k.setFlipX(d<0);k.play('kid-walk',true);
-    k.x+=Math.sign(d)*Math.min(Math.abs(d),Math.max(170,Math.abs(d)*1.6)*delta/1000);
-  }else{k.walking=false;if(!_calm){k.play('kid-idle',true)}else k.stop();}
+    k.walking=true;k.setFlipX(d<0);if(!_calm)k.play('kid-walk',true);
+    k.x+=Math.sign(d)*Math.min(Math.abs(d),Math.max(170,Math.abs(d)*2.4)*delta/1000);
+  }else{k.walking=false;if(!_calm)k.play('kid-idle',true)}
 }
 var _calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 

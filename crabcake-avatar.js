@@ -375,11 +375,12 @@ const CrabcakeAvatar = (function () {
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return true; }
       return false;
     }
+    function draw(t) { if (fig) paint(cv, fig, view, calm() ? Object.assign({}, poseAt(action, .3), { blink: 0 }) : poseAt(action, t), calm() ? 0 : t, action, o.flip); }
     function tick(now) {
       frame = 0; if (dead) return;
       let t = (now - began) / 1000;
       if (then && t >= then.after) { action = then.next; began = now; t = 0; then = null; }
-      if (fig) paint(cv, fig, view, calm() ? Object.assign({}, poseAt(action, .3), { blink: 0 }) : poseAt(action, t), calm() ? 0 : t, action, o.flip);
+      draw(t);
       if (seen && (!calm() || then)) frame = requestAnimationFrame(tick);
     }
     function wake() { if (!frame && !dead) frame = requestAnimationFrame(tick); }
@@ -389,7 +390,8 @@ const CrabcakeAvatar = (function () {
       const v = VIEWS[view], made = await build(state || load(), Math.min(1, Math.max(.25, cv.height / v[3])), gear);
       if (mine === turn && !dead) { fig = made; wake(); }
     }
-    const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(own); wake(); } }) : null;
+    const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { draw((performance.now() - began) / 1000); // a new size empties the canvas, so fill it at once
+      if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(own); wake(); } }) : null;
     const io = window.IntersectionObserver ? new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) wake(); }) : null;
     if (ro) ro.observe(el); if (io) io.observe(el);
     const api = {
