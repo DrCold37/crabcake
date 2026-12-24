@@ -13,7 +13,7 @@ Each finished plant stands in the garden on the start screen and brings an anima
 | Grade 3, B2.2 | Parts of plants and what they do: root, stem, flower, stamen, pistil, leaf, seed, cone | Tap the part |
 | Grade 3, B2.3 | Changes in the life cycles of plants | Growing, life cycle order |
 | Grade 3, B2.4 | How plants react and adapt to their environment | Leaning to the light, milkweed's cold winter, how seeds travel |
-| Grade 3, B2.7 | Plants used for food, including those grown by First Nations | Harvest, Three Sisters |
+| Grade 3, B2.7 | How people, including Indigenous peoples, grow and use plants for food | Harvest, Three Sisters |
 | Grade 3, B2.8 | How plants and animals depend on each other | Bees, ladybugs, monarchs, garden friends |
 | Grade 3, E2.6 | Composting and its benefits | Compost for pale plants |
 
@@ -32,6 +32,7 @@ Plants are a Grade 3 topic. The Grade 1 and 2 plants practise the needs of livin
 - `games/sprout-garden/plants.js`: plants, the jobs of each plant and every sentence. Change content here.
 - `games/sprout-garden/game.js`: screens, the bending plant (one picture drawn in slices on a canvas), sounds, progress and badges.
 - `games/sprout-garden/art.js`: sizes of the plant pictures and the places of the parts on them, written by `docs/sprout-source/make-art.py`.
+- `docs/sprout-source/cut.py`, `art-config.json`, `art-spots.json`: used by `make-art.py`. The big Ludo sheets are in the project files under `sprout-garden/art`.
 - `docs/sprout-source/check.js`: checks every job, answer and picture. Run it after changing `plants.js`. With a file name after it, it also writes every line the game can say; this game uses that instead of `docs/crab-lines.js`.
 - `docs/sprout-source/play.js`: a bot grows all nine plants in a browser: `node docs/sprout-source/play.js http://localhost:8124 390 800`.
 - `assets/crab-voice/sprout/` and `assets/sidekick-voice/sprout/`: the recordings, looked up by their text. A changed or new sentence needs a new recording, see `docs/crab-voice.md`.
@@ -53,3 +54,9 @@ sg_friends:{game:'sproutgarden',em:'🐞',name:'Garden Friends',desc:'Bring 6 an
 sg_band_2:{game:'sproutgarden',em:'🥈',name:'Ages 6–8 Gardener',desc:'Grow every plant in Grade 1 and Grade 2',hint:'All Grade 1 and 2 plants'},
 sg_band_3:{game:'sproutgarden',em:'🥇',name:'Ages 8–9 Gardener',desc:'Grow every plant in Grade 3',hint:'All Grade 3 plants'},
 ```
+
+## The home page card
+
+- Address `/games/sprout-garden.html`, cover `/assets/clay/game-sprout-garden.webp`, plays key `sproutgarden`, category Science, ages 6 to 9.
+- Text: "Plant seeds, give them what they need and watch them grow."
+- CA curriculum logo: yes. Line for "What each game teaches": "Grade 3 Science (growth and changes in plants), with an early start for Grades 1 and 2: what plants need, their parts, life cycles, pollination and growing food."

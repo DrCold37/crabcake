@@ -1,5 +1,5 @@
 /* node play.js <address of the site> <width> <height> [plant] : a bot grows every plant by clicking, with a slip now and then.
-   SOUND=1 in front plays it with the voices on and lists lines that have no recording. SHOTS=folder saves a picture of every job.
+   SOUND=1 in front plays it with the voices on and lists lines that have no recording. SHOTS=folder saves a picture of every job. CLEAN=1 plays without slips.
    Fails on any page error, on a job that does not accept the right answer, or on a page that scrolls sideways. */
 const { chromium } = require('playwright');
 const [, , SITE, W, H, ONLY] = process.argv, SOUND = !!process.env.SOUND, SHOTS = process.env.SHOTS;
@@ -18,7 +18,7 @@ const P = require('../../games/sprout-garden/plants.js');
     await click('.sg-grades button', g);
     await click('.sg-packet', P.list(plant.grade).indexOf(key));
     for (let i = 0; i < plant.jobs.length; i++) {
-      const j = plant.jobs[i], slip = (i + g) % 3 === 1;
+      const j = plant.jobs[i], slip = !process.env.CLEAN && (i + g) % 3 === 1;
       await p.waitForFunction(n => SproutGame.run && SproutGame.run.step === n, i);
       if (SHOTS) { await p.waitForTimeout(2600); await p.screenshot({ path: SHOTS + '/' + key + '-' + i + '-' + (j.need || j.type) + '.png' }); }
       if (j.type === 'care') {

@@ -330,6 +330,7 @@ function start(key) {
   run.task = el('section', 'sg-task');
   play.append(run.task);
   app.replaceChildren(play);
+  document.querySelectorAll('.crab-pal').forEach(c => c.classList.remove('is-in', 'has-words')); // his hello belongs to the garden page
   scrollTo(0, 0);
   run.sun = run.stage.querySelector('.sg-sun');
   run.sun.append(img('sun'));
