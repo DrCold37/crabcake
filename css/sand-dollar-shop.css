@@ -55,6 +55,8 @@
 .sd-visitor{position:absolute;left:73%;bottom:calc(var(--h)*.12);translate:-50% 0;height:min(60cqh,88cqw,calc(var(--h)*.6));z-index:1}
 .sd-visitor img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(64,38,79,.2));animation:sd-breathe 3.4s ease-in-out infinite}
 .sd-visitor img.enter{animation:sd-walk .8s ease-out,sd-breathe 3.4s ease-in-out .8s infinite}
+/* the cheering pictures have 180px above and 40px below a 640px tall person */
+.sd-visitor img.cheer{position:absolute;left:50%;bottom:-6.25%;height:134.375%;translate:-50% 0;animation:none}
 .sd-visitor img.happy{animation:sd-happy .55s ease-in-out 3}
 @keyframes sd-breathe{50%{transform:scale(1.012,.985)}}
 @keyframes sd-walk{0%{transform:translateX(120%) rotate(5deg)}30%{transform:translateX(70%) translateY(-3%) rotate(-3deg)}60%{transform:translateX(30%) rotate(3deg)}80%{transform:translateX(8%) translateY(-2%) rotate(-2deg)}}

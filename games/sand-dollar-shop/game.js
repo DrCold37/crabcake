@@ -338,6 +338,13 @@ function visitor(who) {
   i.src = ART + 'who-' + who + '.webp' + V;
   i.alt = 'A customer';
   box.append(i);
+  // the cheering picture loads ahead, so it can take over at once
+  run.cheer = null;
+  if (calm.matches) return;
+  const c = new Image();
+  c.alt = i.alt; c.className = 'cheer';
+  c.onload = () => { if (run && run.who === who && i.isConnected) run.cheer = c; };
+  c.src = ART + 'who-' + who + '-cheer.webp' + V;
 }
 function goods(j) {
   const box = run.stage.querySelector('.sd-goodsout');
@@ -354,13 +361,9 @@ function goods(j) {
 function happy() {
   act('cheer', 2.2);
   const i = run.stage.querySelector('.sd-visitor img');
-  if (i) {
-    if (!calm.matches && MOVING) i.src = ART + 'who-' + run.who + '-cheer.webp' + V;
-    replay(i, 'happy');
-  }
+  if (i && run.cheer) { i.replaceWith(run.cheer); run.cheer = null; } else if (i) replay(i, 'happy');
   run.stage.querySelectorAll('.sd-ware').forEach(w => w.classList.add('sold'));
 }
-const MOVING = false;
 
 /* The Captain asks, the child answers, the note says how it went */
 function ask(say, hint) {
