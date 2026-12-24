@@ -68,9 +68,9 @@
     "my_g4_01": {
       "place": "Festival park",
       "evidence": [
-        { "id": "valve", "name": "Gas valve", "clue": "The gas valve is turned off. No gas can reach this block.", "x": 88, "y": 86, "w": 9 },
-        { "id": "keys", "name": "Digger keys", "clue": "The keys to the digger. So it can be moved!", "x": 34, "y": 90, "w": 7 },
-        { "id": "bunting", "name": "Box of decorations", "clue": "Flags, lanterns and balloons. The town is all set to party!", "x": 12, "y": 76, "w": 11 }
+        { "id": "valve", "name": "Gas valve", "clue": "The gas valve is turned off. No gas can reach this block.", "x": 12, "y": 62, "w": 8 },
+        { "id": "keys", "name": "Digger keys", "clue": "The keys to the digger. So it can be moved!", "x": 38, "y": 88, "w": 7 },
+        { "id": "bunting", "name": "Box of decorations", "clue": "Flags, lanterns and balloons. The town is all set to party!", "x": 66, "y": 84, "w": 11 }
       ],
       "proof": ["chef", "construction", "busdriver", "mechanic", "teacher", "valve", "keys"],
       "why_not": [
@@ -83,9 +83,9 @@
     "my_g4_02": {
       "place": "Maple Street",
       "evidence": [
-        { "id": "drain", "name": "Clogged drain", "clue": "The storm drain is packed with leaves. Water can't get out.", "x": 22, "y": 88, "w": 11 },
-        { "id": "depth", "name": "Water marker", "clue": "The marker shows the water is deep. Too deep to walk in!", "x": 60, "y": 60, "w": 7 },
-        { "id": "medicine", "name": "Medicine pouch", "clue": "A student's medicine pouch. Somebody needs this at home tonight.", "x": 84, "y": 86, "w": 7 }
+        { "id": "drain", "name": "Clogged drain", "clue": "The storm drain is packed with leaves. Water can't get out.", "x": 80, "y": 86, "w": 11 },
+        { "id": "depth", "name": "Water marker", "clue": "The marker shows the water is deep. Too deep to walk in!", "x": 62, "y": 56, "w": 7 },
+        { "id": "medicine", "name": "Medicine pouch", "clue": "A student's medicine pouch. Somebody needs this at home tonight.", "x": 33, "y": 66, "w": 7 }
       ],
       "proof": ["busdriver", "police", "construction", "firefighter", "drain", "depth"],
       "why_not": [
@@ -98,9 +98,9 @@
     "my_g4_03": {
       "place": "Inside the library",
       "evidence": [
-        { "id": "raccoon", "name": "Tiny prints", "clue": "Tiny muddy prints with long fingers. No person has feet like that!", "x": 48, "y": 82, "w": 10 },
-        { "id": "latch", "name": "Door latch", "clue": "The door latch. It never clicked shut!", "x": 26, "y": 70, "w": 6 },
-        { "id": "books", "name": "Row of books", "clue": "A neat row of books. Every one is in its place.", "x": 84, "y": 78, "w": 9 }
+        { "id": "raccoon", "name": "Tiny prints", "clue": "Tiny muddy prints with long fingers. No person has feet like that!", "x": 40, "y": 80, "w": 10 },
+        { "id": "latch", "name": "Door latch", "clue": "The door latch. It never clicked shut!", "x": 25.5, "y": 41, "w": 5 },
+        { "id": "books", "name": "Row of books", "clue": "A neat row of books. Every one is in its place.", "x": 80, "y": 82, "w": 10 }
       ],
       "proof": ["construction", "mechanic", "vet", "farmer", "raccoon", "latch"],
       "why_not": [
@@ -113,9 +113,9 @@
     "my_g4_04": {
       "place": "Hospital street",
       "evidence": [
-        { "id": "crackpipe", "name": "Cracked pipe", "clue": "A rusty pipe with a big crack. Dirt could get in there!", "x": 72, "y": 82, "w": 10 },
-        { "id": "glass", "name": "Cloudy water", "clue": "A glass of cloudy water. I see tiny bits of rust and dirt.", "x": 30, "y": 82, "w": 5 },
-        { "id": "newpipe", "name": "New pipes", "clue": "Shiny new pipes. So some of the pipes in town aren't old.", "x": 88, "y": 70, "w": 9 }
+        { "id": "crackpipe", "name": "Cracked pipe", "clue": "A rusty pipe with a big crack. Dirt could get in there!", "x": 18, "y": 73, "w": 10 },
+        { "id": "glass", "name": "Cloudy water", "clue": "A glass of cloudy water. I see tiny bits of rust and dirt.", "x": 64, "y": 71, "w": 4.5 },
+        { "id": "newpipe", "name": "New pipes", "clue": "Shiny new pipes. So some of the pipes in town aren't old.", "x": 45, "y": 88, "w": 10 }
       ],
       "proof": ["construction", "mailcarrier", "farmer", "crackpipe", "glass"],
       "why_not": [

@@ -74,6 +74,8 @@ body[data-screen=search] .bar h2{color:#fff}
 .story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;width:min(1120px,100% - 32px);margin:auto;padding:6px 0 26px}
 .story .pic{padding:12px}
 .story .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;display:block}
+.story .pic{position:relative}
+.story .kid{position:absolute;left:14px;bottom:20px;width:36%;height:52%}
 .story .side{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
 .story h1{font:400 clamp(30px,4.4vw,50px)/1.06 var(--clay-display);text-wrap:balance}
 .story .crab{text-align:left}
@@ -101,7 +103,8 @@ body[data-screen=search] .bar h2{color:#fff}
 .bld.nudge em{background:var(--clay-coral);animation-duration:1s}
 @media (hover:hover){.bld:hover img{scale:1.06}}
 .walker{position:absolute;width:var(--w);margin:calc(var(--w)*-.68) 0 0 calc(var(--w)*-.5);pointer-events:none}
-.walker.flip .spr{scale:-1 1}
+.walker .kid{position:absolute;left:calc(var(--w)*-.42);bottom:0;width:calc(var(--w)*.86);height:calc(var(--w)*1.3)}
+.walker .spr{width:calc(var(--w)*.8);margin-left:calc(var(--w)*.2)}
 .dock{position:relative;z-index:50;display:flex;justify-content:center;gap:12px;padding:10px 14px max(14px,env(safe-area-inset-bottom));background:var(--clay-sand)}
 .dock .cc-btn{gap:8px;padding:6px 22px 6px 10px;font-size:19px;min-height:64px}
 .dock .cc-btn img{width:46px;height:46px;object-fit:contain}
@@ -202,7 +205,6 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
   <div class="bar" id="bar">
     <button class="cc-btn is-plain is-round" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2 id="barTitle"></h2>
-    <!-- The child's avatar goes here. crabcake-avatar.js fills it in. -->
     <div class="hud" id="tm-avatar-hud" data-hud-link="/avatar.html" data-hud-size="56"></div>
     <button class="cc-btn is-plain is-round" id="sound" aria-label="Sound" aria-pressed="true"></button>
   </div>
@@ -229,7 +231,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 
   <main class="screen" id="map" hidden>
     <div class="ground"></div>
-    <div class="town" id="town"><svg id="roads" aria-hidden="true"></svg><div class="walker" id="walker"><div class="spr" data-crab="walk"></div></div></div>
+    <div class="town" id="town"><svg id="roads" aria-hidden="true"></svg><div class="walker" id="walker"><div class="kid" id="mapKid"></div><div class="spr" data-crab="walk"></div></div></div>
     <div class="dock">
       <button class="cc-btn is-second" id="goSearch"><img src="/assets/clay/mysteries/magnifier.webp" alt=""><span>Search<small id="searchCount"></small></span></button>
       <button class="cc-btn is-plain" id="goBook"><img src="/assets/clay/mysteries/notebook.webp" alt=""><span>Notebook<small id="bookCount"></small></span></button>
@@ -264,7 +266,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 
   <main class="screen scroll" id="end" hidden>
     <div class="story">
-      <div class="cc-card pic"><img id="endPic" alt=""></div>
+      <div class="cc-card pic"><img id="endPic" alt=""><div class="kid" id="endKid"></div></div>
       <div class="side">
         <h1>Case closed!</h1>
         <div class="stars" id="endStars"></div>
@@ -279,7 +281,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 <div id="layer"></div>
 <div class="sr" id="live" aria-live="polite"></div>
 
-<script src="/crabcake-avatar.js"></script>
+<script src="/crabcake-avatar.js?v=10"></script>
 <script src="/games/town-mysteries.js?v=1"></script>
 </body>
 </html>

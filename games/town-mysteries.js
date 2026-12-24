@@ -117,7 +117,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- sprite sheets: a still picture that swaps to moving frames ---------- */
-const SHEETS = /*SHEETS*/{}/*END*/;
+const SHEETS = {
+  'crab-walk': {"src": "/assets/clay/mysteries/crab-walk.webp", "cols": 4, "rows": 4, "frames": 16, "fps": 20, "w": 200, "h": 170, "still": "/assets/clay/mysteries/crab-walk-still.webp"},
+  'crab-wave': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"},
+  'crab-happy': {"src": "/assets/clay/mysteries/crab-happy.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 12, "w": 300, "h": 379, "still": "/assets/clay/mysteries/crab-happy-still.webp"},
+  'crab-think': {"src": "/assets/clay/mysteries/crab-wave.webp", "cols": 5, "rows": 5, "frames": 25, "fps": 11, "w": 300, "h": 227, "still": "/assets/clay/mysteries/crab-wave-still.webp"}
+};
 class Sprite {
   constructor(box, key, still) {
     this.box = box; this.sheet = SHEETS[key]; this.playing = false;
@@ -165,6 +170,13 @@ function setUpCrabs() {
 }
 
 /* ---------- screens ---------- */
+const kids = {};
+function setUpKids() {
+  if (typeof CrabcakeAvatar === 'undefined') return;
+  CrabcakeAvatar.injectHUD($('tm-avatar-hud'));
+  kids.map = CrabcakeAvatar.mount($('mapKid'), { pet: false });
+  kids.end = CrabcakeAvatar.mount($('endKid'), { action: 'cheer' });
+}
 let screen = 'board';
 function show(id, title) {
   document.querySelectorAll('.screen').forEach(s => { s.hidden = s.id !== id; });
@@ -338,16 +350,17 @@ async function walkTo(id) {
   if (calm.matches) return placeWalker(id);
   w.style.zIndex = Math.max(from.r, to.r) * 10 + 5;
   crabs.walk.play();
+  if (kids.map) kids.map.play('walk');
   sound.play('steps', .35);
   const speed = Math.max(420, innerWidth * .55);
   for (let i = 1; i < path.length; i++) {
     const p = path[i - 1], q = path[i], d = Math.hypot(q.x - p.x, q.y - p.y);
     if (d < 2) continue;
-    if (Math.abs(q.x - p.x) > 2) w.classList.toggle('flip', q.x < p.x);
     await w.animate([{ left: p.x + 'px', top: p.y + 'px' }, { left: q.x + 'px', top: q.y + 'px' }], { duration: d / speed * 1000, fill: 'none' }).finished;
     w.style.left = q.x + 'px'; w.style.top = q.y + 'px';
   }
   crabs.walk.stop();
+  if (kids.map) kids.map.play('idle');
   if (sound.sfx.steps) sound.sfx.steps.pause();
   placeWalker(id);
 }
@@ -407,10 +420,7 @@ function talk(id) {
   speak();
 }
 function allFound() {
-  const c = S.c, total = c.clues.length + c.evidence.length;
-  if (c.evidence.every(e => S.found.includes(e.id))) award('tm_eyes');
-  if (c.clues.every(k => S.found.includes(k.target))) award('tm_town');
-  if (S.found.length === total) $('live').textContent = 'You have every clue. Time to solve it!';
+  if (S.found.length === S.c.clues.length + S.c.evidence.length) $('live').textContent = 'You have every clue. Time to solve it!';
 }
 
 /* ---------- notebook ---------- */
@@ -620,6 +630,8 @@ function finish() {
   const done = store.get(PROGRESS).cases, inGrade = cases.filter(k => k.grade === c.grade);
   award('tm_first');
   if (stars === 3) award('tm_proof');
+  if (c.evidence.every(e => S.found.includes(e.id))) award('tm_eyes');
+  if (c.clues.every(k => S.found.includes(k.target))) award('tm_town');
   if (inGrade.every(k => done[k.id])) award(c.grade === 'grade_3' ? 'tm_g_gr3' : 'tm_g_gr4');
   if (cases.every(k => (done[k.id] || {}).stars === 3)) award('tm_band_3');
   const order = [...cases.slice(cases.indexOf(c) + 1), ...cases], next = order.find(k => !done[k.id]);
@@ -643,7 +655,7 @@ function confetti() {
 sound.draw();
 setUpCrabs();
 buildTown();
-if (window.CrabcakeAvatar) CrabcakeAvatar.injectHUD($('tm-avatar-hud'), { size: 56, showPet: false });
+setUpKids();
 load().then(() => {
   grade = store.get(PROGRESS).grade || 'grade_3';
   const direct = cases.find(c => c.id === new URLSearchParams(location.search).get('case'));
