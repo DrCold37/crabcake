@@ -1,5 +1,5 @@
-/* Crabcake the crab: the voice of every game, and the friend who pops up while you play.
-   His small, brainy sidekick swims in to read the fun facts, in a voice of its own.
+/* Captain Crabcake the crab: the voice of every game, and the friend who pops up while you play.
+   His small, brainy sidekick Finley the fish swims in to read the fun facts and calls him Captain.
 
    Crab.setup({ game, muted, playing, seat })   once per page, before anything else.
                                        seat: where the page shows him already: his <img>, a function
@@ -28,8 +28,12 @@ const Crab = (() => {
     right: ['Great job!', 'You got it!', 'Awesome!', 'That’s right!', 'Way to go!', 'Super!', 'Claw-some!', 'High claw!', 'Woo-hoo!', 'Great thinking!', 'Clever claws!', 'Snip snap, perfect!'],
     wrong: ['Nice try! Have another go.', 'Oops! That’s okay.', 'So close! Try again.', 'Hmm, not that one.', 'Even crabs make mistakes.', 'Keep going, you can do it!'],
     win: ['You did it! Happy crab dance!', 'Hooray! You are a superstar!', 'Wow! That was amazing!', 'High claws all around!'],
-    idle: ['Psst! I’m right here if you need me.', 'Take your time. No rush!', 'Hmm, what should we do next?', 'I believe in you!', 'You’ve got this, friend!', 'Tickle tickle! Oh, that’s just my own claw.']
+    idle: ['Psst! I’m right here if you need me.', 'Take your time. No rush!', 'Hmm, what should we do next?', 'I believe in you!', 'You’ve got this, friend!', 'Tickle tickle! Oh, that’s just my own claw.', 'Captain Crabcake, at your service!', 'Captain’s orders: have fun!', 'I’m the captain. I’m in charge. I think!'],
+    ahoy: ['Ahoy! I’m Captain Crabcake!', 'Ahoy there! Captain Crabcake here!'],
+    over: ['Over to you, Finley!', 'What do you think, Finley?', 'Finley knows all about this one!']
   };
+  /* What Finley says before a fact, and when the captain hands over */
+  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!'], aye: 'Aye aye, Captain!' };
   /* And what he says in each game: hello when it starts, silly when he drops by */
   const GAMES = {
     math: { hello: 'Snorkel on! Let’s dive for numbers!', silly: ['Glub glub! Numbers are fun!', 'I can count to ten. I have ten legs!', 'Did a fish just wink at me?'] },
@@ -40,7 +44,7 @@ const Crab = (() => {
     town: { hello: 'Hello, neighbour! Let’s explore the town!', silly: ['What a lovely day in town!', 'Everybody here has a job. Mine is being a crab!', 'Do you like my mayor hat?'] },
     train: { hello: 'All aboard the Shape Train!', silly: ['Choo choo! I love trains!', 'Tickets, please! Just kidding.', 'What shape am I? Crab shape!'] },
     habitat: { hello: 'Hello, explorer! Let’s help some animals!', silly: ['Shh! I think I heard something.', 'Every animal needs a home. Mine is right here with you!', 'I look very wild in this hat.'] },
-    mystery: { hello: 'Detective Crabcake here. Let’s crack this case!', silly: ['I smell a clue. Or is that cheese?', 'Hmm, very suspicious!', 'Nothing gets past these claws.'] },
+    mystery: { hello: 'Detective Captain Crabcake here. Let’s crack this case!', silly: ['I smell a clue. Or is that cheese?', 'Hmm, very suspicious!', 'Nothing gets past these claws.'] },
     rescue: { hello: 'Rescue team, ready! Let’s help the town!', silly: ['Crab to base! All clear!', 'Heroes help each other.', 'I’m listening for the next call.'] }
   };
 
@@ -113,7 +117,7 @@ const Crab = (() => {
     }
     if (!clips || !facts) await load();
     if (me !== turn) return false;
-    const files = texts.flatMap(find);
+    const files = chat(texts).flatMap(find);
     if (!files.length) { setTalking(false); palTalks(false); return true; }
     if (opts.start) opts.start();
     let who = null;
@@ -142,6 +146,15 @@ const Crab = (() => {
     setTalking(false);
     palTalks(false);
     return true;
+  }
+  /* Now and then the two of them have a word before the fact */
+  let nextChat = 0;
+  function chat(texts) {
+    const at = texts.findIndex(t => t.fact), now = Date.now();
+    if (at < 0 || now < nextChat) return texts;
+    nextChat = now + 60000 + Math.random() * 60000;
+    const words = Math.random() < .5 ? [pick('over'), { fact: FINLEY.aye }] : [{ fact: pick('lead', FINLEY.lead) }];
+    return [...texts.slice(0, at), ...words, ...texts.slice(at)];
   }
   const list = t => (Array.isArray(t) ? t : [t]).filter(Boolean);
   function say(text, opts = {}) {
@@ -316,7 +329,7 @@ const Crab = (() => {
     if (seat() === true) return text ? (opts.quick ? quick : say)(text) : Promise.resolve(true);
     const me = busyMove = {};
     const least = new Promise(r => setTimeout(r, calm.matches ? 1800 : 2600));
-    const words = list(text)[0];
+    const words = list(text).join(' ');
     come(move, words);
     const spoken = text ? (opts.quick ? quick : say)(text, { move, words }) : Promise.resolve(true);
     return Promise.all([spoken, least]).then(() => {
@@ -346,7 +359,13 @@ const Crab = (() => {
     return quick(text || pick('wrong'), ++wrongs % 2 ? { words: null } : {});
   }
   const win = text => visit('cheer', text || pick('win'));
-  const hello = () => visit('cheer', GAMES[game].hello, { quick: true });
+  /* He gives his name in the first game of a visit. In the detective game it is part of the hello. */
+  function hello() {
+    let met = game === 'mystery';
+    try { met = met || !!sessionStorage.crab_met; sessionStorage.crab_met = 1; } catch (e) { /* private mode */ }
+    const hi = GAMES[game].hello;
+    return visit('cheer', met ? hi : [pick('ahoy'), hi], { quick: true });
+  }
 
   /* Now and then: a nudge when nothing happens, or a silly visit between things */
   let playing = () => true;
@@ -378,6 +397,6 @@ const Crab = (() => {
     if (document.body) ready(); else addEventListener('DOMContentLoaded', ready);
   }
 
-  return { art, setup, say, quick, hush, visit, right, wrong, win, hello, key, missing, TALK, GAMES, SPOTS, get talking() { return talking || mateTalking; } };
+  return { art, setup, say, quick, hush, visit, right, wrong, win, hello, key, missing, TALK, GAMES, FINLEY, SPOTS, get talking() { return talking || mateTalking; } };
 })();
 window.Crab = Crab;
