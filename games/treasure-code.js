@@ -48,7 +48,6 @@ const SAY = {
   notHere: 'Let’s run the code and watch!',
   tryRead: 'Read it one more time, then tap again.',
   pick: 'Pick an island to start coding!',
-  level: 'Pick a level!',
   isle: 'You finished the whole island! You’re a real coder!'
 };
 const HELLO = 'Beep boop! I’m Robo-Captain! Let’s write some code!';
@@ -118,9 +117,9 @@ function sfx(name, volume) {
 const playMusic = () => { if (soundOn && !document.hidden) music.play().catch(() => {}); };
 addEventListener('pointerup', playMusic, { once: true });
 
-Crab.GAMES.code = { hello: HELLO, silly: SILLY };
 Crab.setup({
   game: 'code', muted: () => !soundOn,
+  lines: { hello: HELLO, silly: SILLY }, voice: 'code',
   playing: () => !(G && G.running),
   seat: () => document.querySelector('.tc-say img, .tc-hero img')
 });
