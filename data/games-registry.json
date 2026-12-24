@@ -183,6 +183,15 @@
       "bands": ["band_2", "band_3"],
       "data_file": null,
       "extra_files": ["pizza-pier/game.js", "pizza-pier/pizza.js", "pizza-pier/tasks.js"]
+    },
+    {
+      "game_id": "snow-day",
+      "display_name": { "en": "Snow Day", "fr": "Jour de neige" },
+      "file": "snow-day.html",
+      "subjects": ["science"],
+      "bands": ["band_1", "band_2"],
+      "data_file": null,
+      "extra_files": ["snow-day/game.js", "snow-day/levels.js", "snow-day/progress.js", "snow-day/scene.js", "snow-day/sound.js", "snow-day/words.js"]
     }
   ]
 }
