@@ -15,7 +15,7 @@
 .pp-pier{position:relative;height:min(66dvh,57.5vw,680px);min-height:250px;overflow:hidden;container-type:size;background:#7fd0d2}
 .pp-view{--h:max(100cqh,57.5cqw);position:absolute;left:50%;bottom:0;translate:-50% 0;height:var(--h);aspect-ratio:1800/1035;background:url(/assets/clay/pizza/bg-pier.webp?v=1) center/100% 100%}
 .pp-pier h1{position:absolute;left:0;right:0;top:4cqh;margin:0;text-align:center;font:400 clamp(44px,9cqw,92px)/1 var(--clay-display);color:#fff;text-shadow:0 3px 0 #b3402f,0 6px 0 #b3402f,2px 0 0 #b3402f,-2px 0 0 #b3402f,0 -2px 0 #b3402f,0 12px 18px rgba(20,60,90,.35);z-index:2}
-.pp-view .pp-kid{position:absolute;left:47%;bottom:4%;width:30%;height:62%;translate:-50% 0}
+.pp-view .pp-kid{position:absolute;left:44%;bottom:4%;width:30%;height:54%;translate:-50% 0}
 .pp-home .cc-wrap{padding:20px 0 60px;display:grid;gap:22px}
 .pp-lead{margin:0;text-align:center;font-size:clamp(18px,2vw,21px);font-weight:600;text-wrap:balance}
 .pp-grades{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0;padding:0;border:0;min-width:0}
