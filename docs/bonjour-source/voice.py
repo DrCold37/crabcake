@@ -2,7 +2,7 @@
 
   python3 voice.py pack jobs.json                 every French line of data/bonjour.json that has no recording yet,
                                                   packed into texts for Ludo createSpeech (one recording per job)
-  python3 voice.py cut jobs.json rec_dir out_dir  cuts rec_dir/<n>.mp3 at the pauses into one clip per line, listens to
+  python3 voice.py cut jobs.json rec_dir out_dir  cuts rec_dir/<n>.mp3 into one clip per line, listens to
                                                   every clip with two speech recognizers and writes out_dir/report.json
 
 Needs numpy, sherpa-onnx, ffmpeg, and in $ASR two models from the sherpa-onnx GitHub releases:
@@ -87,6 +87,34 @@ def hear(x, which):
     return s.result.text.strip()
 
 
+def by_words(x, job, runs, n):
+    """Where the pauses inside a line are as long as those between lines: find each line in what was heard."""
+    hear(x[:1600], 'parakeet')   # loads the recognizer
+    s = _models['parakeet'].create_stream()
+    s.accept_waveform(16000, x)
+    _models['parakeet'].decode_stream(s)
+    heard, times = '', []
+    for tok, t in zip(s.result.tokens, s.result.timestamps):
+        c = flat(tok)
+        heard += c
+        times += [t] * len(c)
+    want = [flat(l['s']) for l in job['lines']]
+    whole = ''.join(want)
+    pos = [None] * len(whole)
+    for m in difflib.SequenceMatcher(None, whole, heard, autojunk=False).get_matching_blocks():
+        for i in range(m.size):
+            pos[m.a + i] = times[m.b + i]
+    cuts, c = [0], 0
+    for w in want[:-1]:
+        c += len(w)
+        left = next((pos[i] for i in range(c - 1, -1, -1) if pos[i] is not None), 0) * 100
+        right = next((pos[i] for i in range(c, len(whole)) if pos[i] is not None), n / 100) * 100
+        near = [(j - i, i, j) for _, i, j in runs if j > left - 10 and i < right + 35 and (i + j) / 2 > cuts[-1] + 10]
+        _, i, j = max(near) if near else (0, int(left), int(right))
+        cuts.append((i + j) // 2)
+    return [*cuts, n]
+
+
 def cut_one(args):
     job, rec, out = args
     x = pcm(f'{rec}/{job["n"]}.mp3')
@@ -106,6 +134,8 @@ def cut_one(args):
     pauses = sorted(runs, reverse=True)
     cuts = [0, *sorted((a + b) // 2 for _, a, b in pauses[:need]), n]
     clear = need < 1 or len(pauses) == need or pauses[need - 1][0] > 1.25 * pauses[need][0]
+    if not clear:
+        cuts = by_words(x, job, runs, n)
     found = []
     for line, a, b in zip(job['lines'], cuts, cuts[1:]):
         loud = np.where(~quiet[a:b])[0]

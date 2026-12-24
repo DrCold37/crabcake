@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonjour, Crabcake! – Free French Game for Kids Ages 8–10 | Crabcake Kids</title>
+<meta name="description" content="Bonjour, Crabcake! is a free first French game for kids ages 8–10. Visit a French village, hear real words and phrases, build sentences and have your first conversations. Fits Ontario Grade 4 Core French.">
+<link rel="canonical" href="https://crabcake.kids/games/bonjour-crabcake.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/bonjour-crabcake.html">
+<meta property="og:title" content="Bonjour, Crabcake! – Free French Game for Kids Ages 8–10">
+<meta property="og:description" content="Visit a French village, learn your first words, build sentences and talk with a French-speaking friend.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-bonjour-crabcake.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#fffdf8">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/data/bonjour.json?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=5">
+<link rel="stylesheet" href="/css/bonjour.css?v=1">
+</head>
+<body class="cc bj">
+
+<header class="bj-bar">
+  <button class="cc-btn is-plain" id="backBtn" type="button">Home</button>
+  <div class="bj-dots" id="dots" role="img" hidden></div>
+  <button class="cc-btn is-plain" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<main id="app">
+  <noscript><p class="bj-loading">Bonjour, Crabcake! needs JavaScript to play.</p></noscript>
+  <p class="bj-loading" id="loading">Opening the village…</p>
+</main>
+
+<div class="bj-live" id="live" aria-live="polite"></div>
+<div class="bj-toast" id="toast" role="status"></div>
+
+<script src="/crabcake-avatar.js?v=13" defer></script>
+<script src="/js/crab.js?v=6" defer></script>
+<script src="/games/bonjour-crabcake.js?v=1" defer></script>
+</body>
+</html>

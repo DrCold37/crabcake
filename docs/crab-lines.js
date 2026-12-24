@@ -118,11 +118,17 @@ const GAMES = {
     const out = [...Object.values(WHY), LOOK, MORE, ...Object.values(SAY)];
     D.islands.forEach(isle => { out.push(isle.intro); isle.levels.forEach(l => out.push(l.say, l.hint, l.fact && { fact: l.fact })); });
     return out;
+  }],
+  bonjour: ['bonjour-crabcake.html', () => {   // Margot's French is not in here: see docs/bonjour.md
+    const out = Object.values(D.talk).filter(t => typeof t === 'string');
+    D.stops.forEach(s => out.push(s.intro, ...s.build.map(b => b[1]), ...s.talk.map(t => t.en), { fact: s.fact }));
+    out.push({ fact: D.cafe.fact });
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/, bonjour: /games\/bonjour-crabcake\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};
