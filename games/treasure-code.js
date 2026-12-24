@@ -194,7 +194,7 @@ function showMap() {
   const p = loadProgress(), mine = startIsle(p);
   const home = el('div', 'tc-home'), wrap = el('div', 'cc-wrap');
   wrap.innerHTML = '<div class="tc-hero"><img src="' + Crab.art('silly') + '" alt="Captain Crabcake in a robot suit">' +
-    '<div><h1 class="cc-sign">Treasure Code</h1><p>Write code to lead your explorer to the treasure!</p></div><div class="tc-kid" aria-hidden="true"></div></div>';
+    '<div><h1 class="cc-sign">Treasure Code</h1><p>Write code to lead your explorer to the treasure!</p></div><a class="tc-kid" href="/avatar.html"><span></span><b></b></a></div>';
   const map = el('div', 'tc-map');
   D.islands.forEach(isle => {
     const got = starsOf(p, isle), all = got.reduce((a, b) => a + b, 0);
@@ -208,7 +208,9 @@ function showMap() {
   wrap.append(map);
   home.append(wrap);
   app.replaceChildren(home);
-  putKid(home.querySelector('.tc-kid'), 'wave');
+  const made = typeof CrabcakeAvatar !== 'undefined' && CrabcakeAvatar.isCustomised();
+  home.querySelector('.tc-kid b').textContent = made ? 'Change me' : 'Make your own!';
+  putKid(home.querySelector('.tc-kid span'), 'wave');
 }
 /* The island to point at: the grade the child came from, or the first one that isn't finished */
 function startIsle(p) {

@@ -15,7 +15,9 @@
 .tc-hero>img{width:clamp(120px,19vw,210px);flex:none}
 .tc-hero h1{font:400 clamp(38px,7vw,76px)/1 var(--clay-display);margin:0 0 16px}
 .tc-hero p{margin:0;width:fit-content;max-width:30ch;padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.9);font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.35}
-.tc-kid{width:130px;height:173px;flex:none}
+.tc-kid{width:130px;flex:none;text-align:center;text-decoration:none}
+.tc-kid span{display:block;height:173px}
+.tc-kid b{display:inline-block;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.9);font:600 15px/1.2 var(--clay-body)}
 .tc-kid img{width:100%}
 .tc-map{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px)}
 .tc-isle{border:0;width:100%;text-align:left;font:500 17px/1.3 var(--clay-body);cursor:pointer;display:flex;flex-direction:column}
@@ -181,7 +183,7 @@ div.tc-cell.is-yes::before,div.tc-cell.is-no::before{animation:tc-ask 1s both}
   .tc .tc-small{padding:8px 13px;font-size:15px}
   .tc-map{grid-template-columns:repeat(2,1fr)}
   .tc-hero{gap:4px}.tc-hero>img{width:92px}.tc-hero h1{font-size:34px}.tc-hero p{font-size:16px;padding:7px 12px}
-  .tc-kid{width:68px;height:91px}
+  .tc-kid{width:74px}.tc-kid span{height:91px}.tc-kid b{font-size:14px;padding:3px 5px}
   #tc-avatar-hud{display:none!important}
   .tc-levels{grid-template-columns:repeat(2,1fr)}
   .tc-level{min-height:116px}
