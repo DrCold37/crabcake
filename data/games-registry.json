@@ -138,6 +138,15 @@
       "data_file": "canada-quest.json",
       "data_type": "question_sets",
       "extra_files": ["canada-quest.js", "data/canada-map.json"]
+    },
+    {
+      "game_id": "build-it-bay",
+      "display_name": { "en": "Build-It Bay", "fr": "La baie des bâtisseurs" },
+      "file": "build-it-bay.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["build-it-bay.js", "build-it-bay-engine.js", "build-it-bay-levels.js", "build-it-bay-scene.js"]
     }
   ]
 }

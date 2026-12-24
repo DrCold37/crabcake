@@ -383,6 +383,15 @@
     <p class="band-note" id="bandNote" role="status"></p>
 
     <div class="cc-grid" style="--min:250px">
+      <article class="game-card cc-card cc-pop" id="card-build-it-bay" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/build-it-bay.html" data-grades="grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-build-it-bay.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/build-it-bay.html">Build-It Bay</a></h3>
+          <p>Build bridges and use ramps, levers and pulleys to move big things!</p>
+          <div class="tags"><span class="cc-tag">Ages 7–10</span><span class="cc-tag">Science</span></div>
+          <div class="grade-links" id="links-build-it-bay"></div>
+        </div>
+      </article>
       <article class="game-card cc-card cc-pop" id="card-treasure-code" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/treasure-code.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-treasure-code.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
@@ -521,6 +530,7 @@
         <div><dt>Jungle Words</dt><dd>Kindergarten to Grade 4 Language: letter sounds, reading and spelling words, building sentences and punctuation.</dd></div>
         <div><dt>Town Mysteries</dt><dd>Grade 3 and 4 Language: reading for clues, working out what is not said, and backing up an answer with evidence.</dd></div>
         <div><dt>Kitchen Lab</dt><dd>Kindergarten to Grade 4 Science: predicting and observing, solids and liquids, states of water, forces, soil, food webs, light and sound.</dd></div>
+        <div><dt>Build-It Bay</dt><dd>Grade 2 and 3 Science: simple machines (ramps, levers and pulleys), and strong, stable structures.</dd></div>
         <div><dt>Habitat Heroes</dt><dd>Grade 1 to 4 Science: what living things need, animals, plants, habitats and food chains.</dd></div>
         <div><dt>Community Helpers</dt><dd>Kindergarten: people in the community and what they do, and what places and buildings are for.</dd></div>
         <div><dt>Town Rescue</dt><dd>Kindergarten: people in the community and what they do. Grade 1 Social Studies: how local services meet people's needs.</dd></div>
@@ -802,8 +812,16 @@
   cq_puzzle:{game:'canadaquest',em:'🧩',name:'Map Maker',desc:'Put the whole map of Canada together',hint:'Finish the map puzzle'},
   cq_regions:{game:'canadaquest',em:'⛰️',name:'Land Expert',desc:'Find all seven land regions of Canada',hint:'Find all seven land regions'},
   cq_where:{game:'canadaquest',em:'🧭',name:'Clue Finder',desc:'Get three stars in Where Am I?',hint:'3 stars in Where Am I?'},
+  build_first:{game:'builditbay',em:'🌉',name:'Bridge Builder',desc:'Build a bridge that holds',hint:'Finish any bridge'},
+  build_truss:{game:'builditbay',em:'🔺',name:'Triangle Power',desc:'Build the great truss',hint:'Finish the last bridge'},
+  build_fix:{game:'builditbay',em:'🔧',name:'Try, Try Again',desc:'Fix 5 builds that didn\'t work the first time',hint:'Keep trying until it works'},
+  build_machines:{game:'builditbay',em:'⚙️',name:'Machine Master',desc:'Finish every ramp, lever and pulley level',hint:'All ramps, levers and pulleys'},
+  build_perfect:{game:'builditbay',em:'💎',name:'Smart Builder',desc:'Get 3 stars on every level in one place',hint:'3 stars all over one place'},
+  build_boss:{game:'builditbay',em:'👷',name:'Harbour Boss',desc:'Finish every big job',hint:'All the big jobs'},
+  build_band_2:{game:'builditbay',em:'🥈',name:'Ages 7–8 Builder',desc:'Finish Ramp Rock and Lever Landing',hint:'All ramps and levers'},
+  build_band_3:{game:'builditbay',em:'🥇',name:'Ages 8–10 Builder',desc:'Finish Bridge Bay and Big Jobs Harbour',hint:'All bridges and big jobs'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -811,7 +829,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -934,7 +952,7 @@
     })();
 
   </script>
-  <script src="crabcake-avatar.js?v=13" defer></script>
+  <script src="crabcake-avatar.js?v=14" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function(){
       CrabcakeAvatar.injectHUD(document.getElementById("nav-avatar-hud"), {size:48, showPet:true});
@@ -1090,6 +1108,7 @@
       'crabcake_sd_progress_v1',
       'ck_bandstandbop_progress',
       'crabcake_cq_progress_v1',
+      'crabcake_bb_progress_v1',
     ];
 
     function exportBadges() {
