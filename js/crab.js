@@ -33,7 +33,7 @@ const Crab = (() => {
     over: ['Over to you, Finley!', 'What do you think, Finley?', 'Finley knows all about this one!']
   };
   /* What Finley says before a fact, and when the captain hands over */
-  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!'], aye: 'Aye aye, Captain!' };
+  const FINLEY = { lead: ['Listen to this, Captain!', 'Here’s something neat, Captain!', 'Guess what, Captain!', 'I read about this one, Captain!', 'This is my favourite part, Captain!'], aye: 'Aye aye, Captain!' };
   /* And what he says in each game: hello when it starts, silly when he drops by */
   const GAMES = {
     math: { hello: 'Snorkel on! Let’s dive for numbers!', silly: ['Glub glub! Numbers are fun!', 'I can count to ten. I have ten legs!', 'Did a fish just wink at me?'] },
