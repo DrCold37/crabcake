@@ -34,6 +34,7 @@ const Buddy = (() => {
 .ck-buddy.is-br{right:max(var(--buddy-side,8px),env(safe-area-inset-right));transform-origin:100% 100%}
 @media (max-width:600px){.ck-buddy.is-shy{transform:scale(.72)}}
 .ck-buddy-end{flex:none;height:clamp(130px,25vh,240px);aspect-ratio:.68}
+@media (max-width:600px){.ck-buddy-end{height:min(18vh,140px)}}
 .ck-buddy-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,22px)}
 .ck-me{display:inline-flex;align-items:center;gap:10px;margin:14px auto 0;padding:5px 20px 5px 6px;border-radius:99px;background:var(--clay-paper,#fffdf7);color:var(--clay-ink,#40264f);font:600 17px/1.2 var(--clay-body,inherit);text-decoration:none;text-align:left;box-shadow:var(--clay-press,0 4px 10px rgba(74,45,86,.25));transition:translate .16s ease-out}
 .ck-me i{display:block;flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#9ad8f7}
