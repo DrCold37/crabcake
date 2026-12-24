@@ -1,198 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Made by docs/learn-source/build.py -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Homepage -->
-  <url>
-    <loc>https://crabcake.kids/</loc>
-    <lastmod>2026-03-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Avatar -->
-  <url>
-    <loc>https://crabcake.kids/avatar.html</loc>
-    <lastmod>2026-03-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Privacy Policy -->
-  <url>
-    <loc>https://crabcake.kids/privacy.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-
-  <!-- About -->
-  <url>
-    <loc>https://crabcake.kids/about.html</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Blog -->
-  <url>
-    <loc>https://crabcake.kids/blog/community-helpers-activities-for-kindergarten.html</loc>
-    <lastmod>2026-03-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Community Helpers -->
-  <url>
-    <loc>https://crabcake.kids/games/community-helpers.html</loc>
-    <lastmod>2026-03-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Shape Train -->
-  <url>
-    <loc>https://crabcake.kids/games/shape-train.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Sand Dollar Shop -->
-  <url>
-    <loc>https://crabcake.kids/games/sand-dollar-shop.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Bandstand Bop -->
-  <url>
-    <loc>https://crabcake.kids/games/bandstand-bop.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Math Dive -->
-  <url>
-    <loc>https://crabcake.kids/games/maths-dive.html</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Jungle Words -->
-  <url>
-    <loc>https://crabcake.kids/games/jungle-words.html</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Witch's Brew -->
-  <url>
-    <loc>https://crabcake.kids/games/potion-game.html</loc>
-    <lastmod>2026-03-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Colour Sort -->
-  <url>
-    <loc>https://crabcake.kids/games/color-sort-game.html</loc>
-    <lastmod>2026-03-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Kitchen Lab -->
-  <url>
-    <loc>https://crabcake.kids/games/kitchen-lab.html</loc>
-    <lastmod>2026-03-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Habitat Heroes -->
-  <url>
-    <loc>https://crabcake.kids/games/habitat-heroes.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Treasure Code -->
-  <url>
-    <loc>https://crabcake.kids/games/treasure-code.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Town Rescue -->
-  <url>
-    <loc>https://crabcake.kids/games/town-rescue.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Town Mysteries -->
-  <url>
-    <loc>https://crabcake.kids/games/town-mysteries.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Canada Quest -->
-  <url>
-    <loc>https://crabcake.kids/games/canada-quest.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/story-shell.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/snow-day.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/pizza-pier.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/bonjour-crabcake.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/sprout-garden.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/space-crab.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://crabcake.kids/games/build-it-bay.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
+  <url><loc>https://crabcake.kids/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/kindergarten</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/grade-1</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/grade-2</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/grade-3</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/grade-4</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/maths-dive</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/math-dive</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/pizza-pier</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/pizza-pier</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/sand-dollar-shop</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/sand-dollar-shop</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/shape-train</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/shape-train</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/treasure-code</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/treasure-code</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/jungle-words</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/jungle-words</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/story-shell</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/story-shell</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/town-mysteries</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/town-mysteries</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/bonjour-crabcake</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/bonjour-crabcake</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/kitchen-lab</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/kitchen-lab</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/build-it-bay</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/build-it-bay</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/sprout-garden</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/sprout-garden</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/habitat-heroes</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/habitat-heroes</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/snow-day</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/snow-day</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/canada-quest</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/canada-quest</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/community-helpers</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/community-helpers</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/town-rescue</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/town-rescue</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/bandstand-bop</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/bandstand-bop</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/space-crab</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/space-crab</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/potion-game</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/witchs-brew</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/games/color-sort-game</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/tube-sort</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/avatar</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/about</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/privacy</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://crabcake.kids/blog/community-helpers-activities-for-kindergarten</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
