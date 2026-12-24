@@ -59,7 +59,7 @@
         {
           "id": "jk_sp003",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/sun.webp",
+          "image": "/assets/clay/words/sun.webp",
           "tiles": [
             "N",
             "S",
@@ -269,7 +269,7 @@
         {
           "id": "jk_sp017",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/van.webp",
+          "image": "/assets/clay/words/van.webp",
           "tiles": [
             "N",
             "V",
@@ -392,7 +392,7 @@
         {
           "id": "sk_sp004",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/tree.webp",
+          "image": "/assets/clay/words/tree.webp",
           "tiles": [
             "E",
             "T",
@@ -426,7 +426,7 @@
         {
           "id": "sk_sp006",
           "prompt": "Spell the word!",
-          "image": "/images/jungle-words/star.webp",
+          "image": "/assets/clay/words/star.webp",
           "tiles": [
             "T",
             "S",
