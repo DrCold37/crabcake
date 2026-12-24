@@ -1,5 +1,5 @@
 /* Every line Crabcake can say, collected from the games themselves.
-   Run from the repository root:  python3 -m http.server 8124 &  node docs/crab-lines.js > lines.txt
+   Run from the repository root:  python3 -m http.server 8124 &  node docs/crab-lines.js > lines.txt   (ONLY=canada for one game)
    Prints one JSON object: { game: [texts], 'facts-<game>': [fun facts and explanations] }. Texts are written exactly as the games pass them to
    Crab.say(), because that is how the recordings are looked up. See docs/crab-voice.md. */
 const { chromium } = require('playwright');
@@ -104,15 +104,23 @@ const GAMES = {
     Object.values(DATA.helpers).forEach(h => out.push(h.hint, h.job, h.name + ' is on the way!', `Let me help you with this one! It’s the ${h.place}!`));
     Object.values(DATA.levels).forEach(l => l.crises.forEach(c => out.push(c.text, c.hint, { fact: c.done }, ...c.steps.map(s => s.prompt))));
     return out;
+  }],
+  canada: ['canada-quest.html', () => {
+    const { regions, regions2, more, answer, ...talk } = D.talk, out = [...Object.values(talk), regions, regions2, more, answer];
+    out.push(...Object.values(D.symbols).map(n => n + '.'), ...Object.values(M.places).flatMap(p => p.cities.map(c => c[0] + '.')));
+    D.places.forEach(x => out.push(x.hello, x.name + '!', 'What is the capital city of ' + (x.the || x.name) + '?', 'You got ' + x.souvenir.text + '!', ...x.clues, { fact: x.story }, { fact: x.capital },
+      ...[x.symbol, x.land, x.known].flatMap(q => [q.q, { fact: q.why }]), ...[x.land, x.known].flatMap(q => q.options.map(o => o + '.'))));
+    D.regions.forEach(r => out.push(r.name + '!', r.find, r.clue, { fact: r.fact }));
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};
-  await Promise.all(Object.entries(GAMES).map(async ([game, [url, read]]) => {
+  await Promise.all(Object.entries(GAMES).filter(([g]) => !process.env.ONLY || process.env.ONLY === g).map(async ([game, [url, read]]) => {
     const p = await (await b.newContext({ serviceWorkers: 'block' })).newPage();
     if (CLOSED[game]) await p.route(CLOSED[game], async r => {
       const res = await r.fetch(), text = await res.text(), end = text.lastIndexOf('})();');

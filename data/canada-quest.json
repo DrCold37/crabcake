@@ -65,7 +65,7 @@
      "The Appalachian Mountains",
      "The Laurentian Mountains"
     ],
-    "why": "Banff, in the Rockies, was Canada’s very first national park. It began in 1885."
+    "why": "Banff, in the Rockies, was Canada’s very first national park. It began with some hot springs that people loved to soak in."
    },
    "known": {
     "q": "What do scientists dig up in Alberta’s Badlands?",
@@ -610,7 +610,7 @@
    "name": "St. Lawrence Lowlands",
    "find": "Find the Great Lakes and St. Lawrence Lowlands. It’s the smallest region, but it has the most people.",
    "clue": "I’m small, but I’m packed with big cities, factories and farms. Which region am I?",
-   "fact": "More than half of all Canadians live in this small region. Toronto and Montréal are both here!"
+   "fact": "About half of all Canadians live in this small region. Toronto and Montréal are both here!"
   },
   {
    "id": "appalachian",
