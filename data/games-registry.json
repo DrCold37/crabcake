@@ -192,6 +192,15 @@
       "bands": ["band_1", "band_2"],
       "data_file": null,
       "extra_files": ["snow-day/game.js", "snow-day/levels.js", "snow-day/progress.js", "snow-day/scene.js", "snow-day/sound.js", "snow-day/words.js"]
+    },
+    {
+      "game_id": "story-shell",
+      "display_name": { "en": "Story Shell", "fr": "Le coquillage aux histoires" },
+      "file": "story-shell.html",
+      "subjects": ["literacy"],
+      "bands": ["band_1", "band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["story-shell/game.js", "story-shell/progress.js", "story-shell/scene.js", "story-shell/sound.js", "story-shell/words.js"]
     }
   ]
 }

@@ -130,7 +130,8 @@ const GAMES = {
     D.stops.forEach(s => out.push(s.intro, ...s.build.map(b => b[1]), ...s.talk.map(t => t.en), { fact: s.fact }));
     out.push({ fact: D.cafe.fact });
     return out;
-  }]
+  }],
+  story: ['story-shell.html', () => { const { crab, finley } = ShellWords.all(); return [...crab, ...finley.map(fact => ({ fact }))]; }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
