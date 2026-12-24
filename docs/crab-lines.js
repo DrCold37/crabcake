@@ -118,11 +118,17 @@ const GAMES = {
     const out = [...Object.values(WHY), LOOK, MORE, ...Object.values(SAY)];
     D.islands.forEach(isle => { out.push(isle.intro); isle.levels.forEach(l => out.push(l.say, l.hint, l.fact && { fact: l.fact })); });
     return out;
+  }],
+  space: ['space-crab.html', () => {
+    const out = [...Object.values(D.talk), ...NUMBERS, ...Object.values(D.mystery).flat()];
+    D.stops.forEach(s => out.push(s.name + '!', s.kind + '!', s.hello, ...s.tasks, s.count, s.q, ...s.options.map(o => o + (s.pictures ? '!' : '.')),
+      'You got the ' + s.name.replace(/^The /, '') + ' sticker!', ...[s.story, s.done, s.why, s.extra].map(fact => ({ fact }))));
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/, space: /games\/space-crab\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};
