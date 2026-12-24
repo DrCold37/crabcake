@@ -103,9 +103,9 @@ function award(id, list) {
 /* ---------- sound ---------- */
 let soundOn = store.get('crabcake_tc_sound_v1', true) !== false;
 const clips = {};
-const music = new Audio(ART + 'audio/music.mp3');
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+const music = new Audio(ART + 'audio/music-soft.mp3');
 music.loop = true;
-music.volume = 0.2;
 music.preload = 'none';
 const clip = name => clips[name] || (clips[name] = new Audio(ART + 'audio/' + name + '.mp3'));
 function sfx(name, volume) {
@@ -123,7 +123,7 @@ Crab.setup({
   playing: () => !(G && G.running),
   seat: () => document.querySelector('.tc-say img, .tc-hero img')
 });
-document.addEventListener('voicetalk', e => { music.volume = e.detail ? 0.08 : 0.2; });
+document.addEventListener('voicetalk', e => { music.volume = e.detail ? 0.4 : 1; });
 function showSound() {
   soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
   soundBtn.setAttribute('aria-pressed', soundOn);

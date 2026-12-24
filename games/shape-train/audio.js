@@ -21,8 +21,9 @@ const ShapeTrainAudio = (() => {
   ['circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'hexagon', 'rhombus', 'trapezoid', 'semicircle', 'oval', 'pentagon',
     'red', 'yellow', 'blue', 'green', 'purple', 'orange'].forEach(w => { LINES[w] = w[0].toUpperCase() + w.slice(1) + '!'; });
   let ctx, buffer, muted = false, musicOn = true;
-  const music = new Audio('/assets/shape-train/music.mp3');
-  music.loop = true; music.volume = .22; music.preload = 'none';
+  /* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+  const music = new Audio('/assets/shape-train/music-soft.mp3');
+  music.loop = true; music.preload = 'none';
 
   function unlock() { // must run inside a tap
     if (!ctx) {
@@ -51,7 +52,7 @@ const ShapeTrainAudio = (() => {
     if (muted) return new Promise(done => setTimeout(() => done(true), 700)); // time to look instead of listen
     return Crab.say(LINES[name]);
   }
-  document.addEventListener('crabtalk', e => { music.volume = e.detail ? .1 : .22; });
+  document.addEventListener('crabtalk', e => { music.volume = e.detail ? .45 : 1; });
   document.addEventListener('visibilitychange', () => { if (ctx) { document.hidden ? ctx.suspend() : ctx.resume(); syncMusic(); } });
   return {
     unlock, say, sfx, stop, LINES,

@@ -87,12 +87,13 @@ function sfx(name,vol=.6){
   if(muted)return;
   const a=(sfxCache[name]=sfxCache[name]||new Audio(SFX+name+'.mp3')).cloneNode();a.volume=vol;a.play().catch(()=>{});
 }
-const music=new Audio(SFX+'music.mp3');music.loop=true;music.volume=.16;
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+const music=new Audio(SFX+'music-soft.mp3');music.loop=true;
 const hush=()=>Crab.hush();
 /* He sits on the emergency card and reads it. lastSaid is for the Hear it button. */
 function speak(parts){lastSaid=parts;return Crab.say(parts)}
 Crab.setup({game:'rescue',muted:()=>muted,seat:()=>$('game').hidden?null:$('crab'),playing:()=>$('game').hidden?$('end').hidden:S.open});
-document.addEventListener('voicetalk',e=>{music.volume=e.detail?.07:.16});
+document.addEventListener('voicetalk',e=>{music.volume=e.detail?.44:1});
 function crabFeel(c){const el=$('crab');el.classList.remove('is-happy','is-sad');void el.offsetWidth;el.classList.add(c)}
 const line={
   ask(){const c=S.list[S.i],st=c.steps[S.step];return[S.step===0&&c.text,st.prompt||(S.step>0&&c.text)]},

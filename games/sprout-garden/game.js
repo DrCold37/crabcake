@@ -73,7 +73,7 @@ function toast(ids) {
 
 /* ---------- sound ---------- */
 let soundOn = store.get('crabcake_sg_sound_v1', true) !== false;
-const OWN = ['music', 'pour', 'rain', 'grow', 'dig'];
+const OWN = ['music-soft', 'pour-soft', 'rain-soft', 'grow', 'dig'];
 const clips = {};
 const clip = n => clips[n] || (clips[n] = new Audio(OWN.includes(n) ? ART + 'audio/' + n + '.mp3' + V : '/assets/clay/habitat/audio/' + n + '.mp3'));
 function sfx(n) {
@@ -85,18 +85,19 @@ function sfx(n) {
 /* a sound that goes on until it is stopped: pouring, rain */
 function loop(n, on, loud) {
   const a = clip(n);
-  a.loop = true; a.volume = loud || .4;
+  a.loop = true; a.volume = loud || 1;
   if (on && soundOn && !document.hidden) a.play().catch(() => {}); else a.pause();
 }
-const LOUD = .18;
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+const LOUD = 1;
 function music() {
-  const m = clip('music');
+  const m = clip('music-soft');
   m.loop = true; m.volume = LOUD;
   if (soundOn && !document.hidden) m.play().catch(() => {}); else m.pause();
 }
-document.addEventListener('voicetalk', e => { clip('music').volume = e.detail ? LOUD * .4 : LOUD; });
-document.addEventListener('visibilitychange', () => { music(); loop('pour', false); loop('rain', raining()); });
-addEventListener('pointerup', () => { if (clip('music').paused) music(); });
+document.addEventListener('voicetalk', e => { clip('music-soft').volume = e.detail ? LOUD * .4 : LOUD; });
+document.addEventListener('visibilitychange', () => { music(); loop('pour-soft', false); loop('rain-soft', raining()); });
+addEventListener('pointerup', () => { if (clip('music-soft').paused) music(); });
 function showSound() {
   soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
   soundBtn.setAttribute('aria-pressed', soundOn);
@@ -104,7 +105,7 @@ function showSound() {
 soundBtn.addEventListener('click', () => {
   soundOn = !soundOn;
   store.set('crabcake_sg_sound_v1', soundOn);
-  showSound(); music(); loop('rain', raining());
+  showSound(); music(); loop('rain-soft', raining());
   if (!soundOn) Crab.hush();
 });
 Crab.setup({ game: 'sprout', muted: () => !soundOn, seat: () => document.querySelector('.sg-say img'), lines: CAPTAIN, voice: 'sprout' });
@@ -232,7 +233,7 @@ function plantView(canvas, key) {
 function showHome(first) {
   screen++;
   run = null;
-  Crab.hush(); loop('rain', false); loop('pour', false);
+  Crab.hush(); loop('rain-soft', false); loop('pour-soft', false);
   dots.hidden = true;
   backBtn.textContent = 'Home';
   const page = el('div', 'sg-home');
@@ -386,7 +387,7 @@ function weather(need) {
   s.style.setProperty('--dry', need === 'dry' ? 1 : 0);
   s.style.setProperty('--wet', need === 'rain' ? 1 : need === 'dry' ? 0 : .35);
   run.view.feel(need);
-  loop('rain', raining(), .25);
+  loop('rain-soft', raining(), .6);
   const prop = (name, cls, alt) => { const i = img(name, alt, cls); run.props.append(i); return i; };
   if (need === 'shade') prop('umbrella', 'sg-umbrella', 'A beach umbrella over the plant');
   if (need === 'weeds') [16, 34, 66, 84].forEach((x, i) => { const w = prop('weed', 'sg-weed', 'A weed'); w.style.left = x + '%'; w.style.setProperty('--d', i * -.4 + 's'); });
@@ -830,11 +831,11 @@ const HELP = {
       if (level >= 97) { flood(); return; }
       requestAnimationFrame(tick);
     }
-    const go = () => { if (closed || pouring) return; pouring = true; last = performance.now(); tapped = last; can.classList.add('is-on'); drops.classList.add('is-on'); loop('pour', true); requestAnimationFrame(tick); };
+    const go = () => { if (closed || pouring) return; pouring = true; last = performance.now(); tapped = last; can.classList.add('is-on'); drops.classList.add('is-on'); loop('pour-soft', true); requestAnimationFrame(tick); };
     function stop(quiet) {
       if (!pouring) return;
       pouring = false;
-      can.classList.remove('is-on'); drops.classList.remove('is-on'); loop('pour', false);
+      can.classList.remove('is-on'); drops.classList.remove('is-on'); loop('pour-soft', false);
       if (quiet || closed) return;
       if (performance.now() - tapped < 200) { level += 7; show(); } // a tap pours a splash
       if (level > HIGH) flood();
