@@ -90,7 +90,7 @@ button.wagon{cursor:pointer}
 .end{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(64,38,79,.5);padding:14px}
 .end[hidden]{display:none}
 .end-card{background:var(--clay-paper);border-radius:44px;box-shadow:var(--clay-lift);padding:20px clamp(18px,4vw,44px) 26px;text-align:center;max-width:560px;max-height:100%;overflow:auto}
-.party{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-top:min(9vh,70px)}
+.party{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-top:min(5vh,40px)}
 .kid{width:126px;height:168px}
 .kid[hidden]{display:none}
 .stars{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0 12px;min-height:92px}
@@ -111,8 +111,10 @@ button.wagon{cursor:pointer}
   .talk .crab{display:none}
   .say{padding:8px 18px;min-height:48px;max-width:100%}
   .tray{min-height:88px;padding:6px 14px}
-  .end-card{padding:10px 30px 14px;display:grid;grid-template-columns:auto auto;gap:0 24px;align-items:center}
-  .party{grid-row:1/5;padding-top:56px}.stars{min-height:60px;margin:0}
+  .end-card{padding:12px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;max-width:min(760px,100%);border-radius:34px}
+  .party{grid-row:1/5;padding-top:36px;gap:0}.kid{width:96px;height:128px}.stars{min-height:52px;margin:0}
+  .end h2{font-size:24px;margin:0}.won{margin:0;gap:4px 14px;font-size:14px}.won .cc-coin{--coin:34px}.won span{gap:6px}
+  .end-go{gap:10px;flex-wrap:nowrap}.end-go .cc-btn{min-height:54px;min-width:76px}.end-go .cc-btn.is-main{min-width:120px}
 }
 @media (orientation:portrait) and (min-height:760px){.talk{--cw:min(38vw,230px);margin-top:14px}}
 /* wide screens: board on the left, pieces on the right */
