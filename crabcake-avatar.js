@@ -111,10 +111,28 @@ const CrabcakeAvatar = (function () {
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = fill; ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(shape, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
+    free([shape]);
   }
+  // Phones give a page little canvas memory, so hand it back at once instead of waiting for the browser to tidy up.
+  function free(list) { list.forEach(function (c) { c.width = c.height = 0; }); }
 
+  // The latest tinted parts are kept, so changing one thing redraws only that thing. They are shared: never draw on one.
+  const kept = new Map(), ROOM = 12e6; // pixels, about 48 MB
+  let used = 0;
+  function part(name, colour, fixed, scale) {
+    const id = [name, colour, scale].join('|'), size = Math.round(W * scale) * Math.round(H * scale);
+    let p = kept.get(id);
+    if (p) kept.delete(id);
+    else {
+      p = makePart(name, colour, fixed, scale); used += size;
+      p.then(function (c) { if (!c && kept.get(id) === p) { kept.delete(id); used -= size; } }); // it didn't load: try again next time
+    }
+    p.size = size; kept.set(id, p); // newest last
+    for (const old of kept) { if (used <= ROOM || old[1] === p) break; kept.delete(old[0]); used -= old[1].size; }
+    return p;
+  }
   // One picture, tinted, at the working scale. `name + '-c'` holds the parts that keep their own colour.
-  async function part(name, colour, fixed, scale) {
+  async function makePart(name, colour, fixed, scale) {
     const got = await Promise.all([image(name), fixed ? image(name + '-c') : null]);
     if (!got[0]) return null;
     const c = canvas(Math.round(W * scale), Math.round(H * scale)), x = c.getContext('2d');
@@ -182,9 +200,11 @@ const CrabcakeAvatar = (function () {
     if (get[2]) b.drawImage(get[2], 0, 0);
     if (get[16]) { b.clearRect(0, 890 * scale, w, h); b.drawImage(get[16], 0, 0); }
     // hoods, scarves and brims hide the ears and the top of the head
+    let head = get[1];
+    if (head && (get[8] || get[14])) { head = canvas(w, h); head.getContext('2d').drawImage(get[1], 0, 0); }
     [get[8], get[14]].forEach(function (cut) {
-      if (!cut || !get[1]) return;
-      const k = get[1].getContext('2d'); k.globalCompositeOperation = 'destination-out'; k.drawImage(cut, 0, 0, w, h); k.globalCompositeOperation = 'source-over';
+      if (!cut || !head) return;
+      const k = head.getContext('2d'); k.globalCompositeOperation = 'destination-out'; k.drawImage(cut, 0, 0, w, h); k.globalCompositeOperation = 'source-over';
     });
     const crown = canvas(w, h), c = crown.getContext('2d'); // everything in front of the face
     if (get[6]) c.drawImage(get[6], 0, 0);
@@ -194,13 +214,14 @@ const CrabcakeAvatar = (function () {
     if (get[9]) c.drawImage(get[9], 0, 0);
     if (get[7]) c.drawImage(get[7], 0, 0);
     const hem = (costume || bottom || {}).hem || 540;
-    return { state: s, scale: scale, body: body, head: get[1], crown: crown, back: get[10], held: get[11], pet: get[12], tail: get[13], hem: hem + 236,
+    return { state: s, scale: scale, body: body, head: head, crown: crown, back: get[10], held: get[11], pet: get[12], tail: get[13], hem: hem + 236, own: head === get[1] ? [body, crown] : [body, crown, head],
       brow: hair === 'rainbow' || s.hairColour === 'white' ? '#7a5a52' : shade(hair, .62), line: shade(skin, .48) };
   }
-  function shade(hex, k) {
+  function mix(hex, k) {
     const n = parseInt(hex.slice(1), 16);
-    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function (v) { return Math.round(v * k); }).join(',') + ')';
+    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(function (v, i) { return Math.round(v * k[i]); }).join(',') + ')';
   }
+  function shade(hex, k) { return mix(hex, [k, k, k]); }
 
   // Eyes, brows and mouth are drawn, so they can blink, talk and change expression.
   function drawFace(x, fig, pose) {
@@ -360,6 +381,7 @@ const CrabcakeAvatar = (function () {
     const fig = await build(o.state || load(), Math.min(1, h / v[3]), o.gear);
     const c = canvas(Math.round(h * v[2] / v[3]), h);
     paint(c, fig, view, o.action ? poseAt(o.action, o.time || .3) : { armL: REST, armR: REST }, 0, o.action);
+    free(fig.own);
     return c;
   }
 
@@ -388,7 +410,7 @@ const CrabcakeAvatar = (function () {
     async function setState(state) {
       const mine = ++turn; own = state; size();
       const v = VIEWS[view], made = await build(state || load(), Math.min(1, Math.max(.25, cv.height / v[3])), gear);
-      if (mine === turn && !dead) { fig = made; wake(); }
+      if (mine === turn && !dead) { const old = fig; fig = made; if (old) free(old.own); draw((performance.now() - began) / 1000); wake(); } else free(made.own);
     }
     const ro = window.ResizeObserver ? new ResizeObserver(function () { if (size()) { draw((performance.now() - began) / 1000); // a new size empties the canvas, so fill it at once
       if (fig && cv.height / VIEWS[view][3] > fig.scale * 1.3) setState(own); wake(); } }) : null;
@@ -418,6 +440,7 @@ const CrabcakeAvatar = (function () {
       const a = anims[name], len = (ACTIONS[name] || ACTIONS.idle)[0];
       for (let i = 0; i < a.frames; i++) { paint(one, fig, 'stage', poseAt(name, i / a.frames * len), 0, name); const f = a.start + i; x.drawImage(one, f % cols * fw, Math.floor(f / cols) * h); }
     });
+    free(fig.own);
     return { canvas: c, frameWidth: fw, frameHeight: h, columns: cols, count: n, animations: anims, originX: 388 / W, originY: 964 / H };
   }
 
@@ -481,6 +504,7 @@ const CrabcakeAvatar = (function () {
     mount: mount, still: still, sheet: sheet, addToPhaser: addToPhaser, injectHUD: injectHUD, refreshHUD: refreshHUD,
     petImage: function (id) { return ART + 'pet-' + id + '.webp?v=' + ART_VERSION; },
     actions: Object.keys(ACTIONS), catalog: CATALOG,
-    colours: { skin: SKINS, hair: HAIR_COLOURS, cloth: CLOTH_COLOURS, eyes: EYE_COLOURS, legacyShoes: LEGACY_SHOES }
+    // skinSeen: the skin as it looks on the clay, which is a little darker than the tint. For buttons.
+    colours: { skin: SKINS, skinSeen: SKINS.map(function (c) { return mix(c, [.94, .89, .86]); }), hair: HAIR_COLOURS, cloth: CLOTH_COLOURS, eyes: EYE_COLOURS, legacyShoes: LEGACY_SHOES }
   };
 })();

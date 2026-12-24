@@ -6,6 +6,7 @@
   const items = function (list, first) { return (first || []).concat(Object.keys(C[list]).map(function (id) { return [id, C[list][id].label]; })); };
   const names = {
     skin: ['Light', 'Medium light', 'Medium', 'Medium tan', 'Tan', 'Dark', 'Deep', 'Golden brown'],
+    skinOrder: [0, 1, 2, 3, 7, 4, 5, 6], // light to dark; the numbers are what gets saved, so they never change
     title: function (id) { return id.charAt(0).toUpperCase() + id.slice(1); }
   };
   const cloth = Object.keys(A.colours.cloth).map(function (id) { return [id, names.title(id), A.colours.cloth[id]]; });
@@ -14,19 +15,24 @@
     .map(function (b) { return [b[0], b[1], b[0]]; });
 
   // key: which saved choice it changes. view: how the little picture is framed. badge: what the change counts as.
+  const SKIN = { title: 'Skin', key: 'skin', dots: names.skinOrder.map(function (i) { return [i, names.skin[i], A.colours.skinSeen[i]]; }) };
   const TABS = [
+    { name: 'Boy or girl', groups: [
+      { title: 'Boy or girl?', key: 'look', view: 'body', list: [['boy', 'Boy'], ['girl', 'Girl']], big: true },
+      SKIN,
+      { title: 'Ready-made looks', key: 'ready', view: 'body', looks: true, badge: 'outfit' }] },
     { name: 'Costumes', groups: [{ title: 'Costumes', key: 'costume', view: 'body', list: items('costumes', none('My clothes')), with: { back: 'none', held: 'none' }, badge: 'outfit' }] },
     { name: 'Hair', groups: [
       { title: 'Hair', key: 'hairStyle', view: 'head', list: items('hair', none('No hair')), with: { hat: 'none', back: 'none', held: 'none' } },
       { title: 'Hair colour', key: 'hairColour', dots: Object.keys(A.colours.hair).map(function (id) { return [id, id === 'darkbrown' ? 'Dark brown' : names.title(id), id === 'rainbow' ? 'linear-gradient(120deg,#ff8fa3,#ffe066,#86dba0,#74c0f5,#b794f6)' : A.colours.hair[id]]; }) }] },
     { name: 'Face', groups: [
-      { title: 'Skin', key: 'skin', dots: A.colours.skin.map(function (c, i) { return [i, names.skin[i], c]; }) },
+      SKIN,
       { title: 'Eyes', key: 'eyes', view: 'face', list: [['round', 'Round'], ['sparkle', 'Sparkly'], ['happy', 'Happy'], ['sleepy', 'Sleepy'], ['wink', 'Wink']], with: { glasses: 'none' } },
+      { title: 'Eyelashes', key: 'lashes', view: 'face', list: [[false, 'Short'], [true, 'Long']], with: { glasses: 'none', eyes: 'round' } },
       { title: 'Eye colour', key: 'eyeColour', dots: Object.keys(A.colours.eyes).map(function (id) { return [id, names.title(id), A.colours.eyes[id]]; }) },
       { title: 'Mouth', key: 'mouth', view: 'face', list: [['smile', 'Smile'], ['grin', 'Grin'], ['laugh', 'Laugh'], ['cheeky', 'Cheeky'], ['smirk', 'Smirk'], ['gap', 'Gap teeth'], ['braces', 'Braces']] },
       { title: 'Freckles', key: 'freckles', view: 'face', list: [[false, 'No freckles'], [true, 'Freckles']] },
-      { title: 'Hearing aids', key: 'aids', view: 'head', list: [[false, 'None'], [true, 'Hearing aids']], with: { hat: 'none' } },
-      { title: 'Eyelashes', key: 'lashes', view: 'face', list: [[false, 'Short'], [true, 'Long']] }] },
+      { title: 'Hearing aids', key: 'aids', view: 'head', list: [[false, 'None'], [true, 'Hearing aids']], with: { hat: 'none' } }] },
     { name: 'Clothes', groups: [
       { title: 'Tops', key: 'topStyle', view: 'top', list: items('tops'), off: true, badge: 'outfit' },
       { title: 'Top colour', key: 'top', dots: cloth, off: true, badge: 'outfit' },
@@ -84,8 +90,9 @@
   }
   function show(next, move) {
     state = next; A.save(state); $('undo').disabled = !past.length;
-    kid.setState(state).then(function () { if (move) kid.play(move, 1.8); });
-    refresh();
+    const ready = kid.setState(state).then(function () { if (move) kid.play(move, 1.8); });
+    if (TABS[tab].groups.some(function (g) { return g.looks; }) && lookOf(state) !== listed) openTab(tab, false, ready); // the looks follow the boy or girl choice
+    else refresh(ready);
   }
   // Costumes come with their own hat or mask, which leaves again with the costume.
   function wear(from, costume) {
@@ -96,20 +103,58 @@
     });
     return next;
   }
+
+  // Boy or girl changes the eyelashes, and the hair, bottoms and shoes when they are typical of the other one.
+  // It only sets a start: everything in the other tabs stays open to everyone.
+  const SWAP = {
+    boy: { hairStyle: { g1: 'b1', g2: 'short', g3: 'b2', buns: 'b3', bob: 'short', long: 'b1', curls: 'curlytop', hijab: 'short' }, bottomStyle: { skirt: 'shorts', tutu: 'denim', longskirt: 'trousers' }, shoeStyle: { maryjanes: 'hightops' } },
+    girl: { hairStyle: { b1: 'long', b2: 'g3', b3: 'g1', short: 'bob', buzz: 'buns', curlytop: 'curls' } }
+  };
+  const sides = {}; // what each side looked like, so tapping back and forth loses nothing
+  function lookOf(s) { return s.look || (s.gender === 'boy' ? 'boy' : s.lashes ? 'girl' : ''); }
+  function become(from, who) {
+    const next = Object.assign({}, from, { look: who, gender: who, lashes: who === 'girl' }), back = sides[who];
+    Object.keys(SWAP.boy).forEach(function (k) { const to = (SWAP[who][k] || {})[from[k]]; if (to) next[k] = back && !(SWAP[who][k] || {})[back[k]] ? back[k] : to; });
+    return next;
+  }
+  // name, hair, top and its colour, bottoms and their colour, shoes and their colour, then anything extra
+  const READY = {
+    boy: [['Sunny', 'curlytop', 'star', 'yellow', 'denim', 'denim', 'hightops', 'red'], ['Sporty', 'short', 'raglan', 'red', 'joggers', 'navy', 'hightops', 'white', { hat: 'cap' }], ['Cosy', 'b3', 'hoodie', 'green', 'jeans', 'denim', 'hightops', 'black'],
+      ['Beach', 'b1', 'stripe', 'blue', 'shorts', 'orange', 'plain', 'teal'], ['Smart', 'buzz', 'shirt', 'white', 'trousers', 'navy', 'plain', 'brown', { glasses: 'round' }], ['Adventure', 'b2', 'tee', 'orange', 'oliveshorts', 'olive', 'boots', 'brown', { back: 'cape' }]],
+    girl: [['Sunny', 'long', 'star', 'yellow', 'skirt', 'denim', 'hightops', 'pink'], ['Sporty', 'g1', 'raglan', 'purple', 'joggers', 'navy', 'hightops', 'white'], ['Cosy', 'g2', 'hoodie', 'pink', 'jeans', 'denim', 'boots', 'brown'],
+      ['Dancer', 'buns', 'plain', 'teal', 'tutu', 'pink', 'maryjanes', 'white'], ['Smart', 'bob', 'sweater', 'red', 'longskirt', 'navy', 'maryjanes', 'black', { glasses: 'round' }], ['Adventure', 'curls', 'tee', 'green', 'oliveshorts', 'olive', 'boots', 'brown', { back: 'fairywings' }]]
+  };
+  function readyList(s) {
+    const who = lookOf(s), some = who ? READY[who].map(function (r, i) { return [who + i, r[0]]; }) : [];
+    return who ? some : [0, 1, 2].reduce(function (all, i) { return all.concat([['boy' + i, READY.boy[i][0]], ['girl' + i, READY.girl[i][0]]]); }, []);
+  }
+  function dress(from, id) {
+    const who = id.replace(/\d/, ''), r = READY[who][+id.slice(-1)];
+    return Object.assign({}, from, { look: who, gender: who, lashes: who === 'girl', costume: 'none', hat: 'none', glasses: 'none', back: 'none', held: 'none',
+      hairStyle: r[1], topStyle: r[2], top: r[3], bottomStyle: r[4], bottom: r[5], shoeStyle: r[6], shoeColour: legacyShoe[r[7]] || r[7] }, r[8]);
+  }
+  function same(a, b) { return Object.keys(b).every(function (k) { return a[k] === b[k]; }); }
+
   function change(from, group, value) {
+    if (group.key === 'look') return become(from, value);
+    if (group.key === 'ready') return dress(from, value);
     const next = group.key === 'costume' ? wear(from, value) : group.off ? wear(from, 'none') : Object.assign({}, from);
     next[group.key] = value; return next;
   }
   function choose(group, value) {
+    if (isOn(group, value)) return;
+    if (group.key === 'look') { const was = lookOf(state); if (was) sides[was] = state; }
     if (state[group.key] === value && !(group.off && state.costume !== 'none')) return;
-    apply(change(state, group, value), group.badge, { costume: 'cheer', petId: 'wave', back: 'jump' }[group.key]);
+    apply(change(state, group, value), group.badge, { look: 'wave', ready: 'cheer', costume: 'cheer', petId: 'wave', back: 'jump' }[group.key]);
   }
   function surprise() {
     const any = function (list) { return list[Math.floor(Math.random() * list.length)]; }, ids = function (l) { return Object.keys(C[l]); };
     const maybe = function (list, odds) { return Math.random() < odds ? any(ids(list)) : 'none'; };
-    const next = Object.assign({}, state, { // skin stays: it is who they are
-      hairStyle: any(ids('hair')), hairColour: any(Object.keys(A.colours.hair)), costume: maybe('costumes', .45), hat: maybe('hats', .5),
-      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: any(ids('bottoms')), bottom: any(cloth)[0], shoeStyle: any(ids('shoes')), shoeColour: any(cloth)[0],
+    const who = lookOf(state), not = who ? SWAP[who] : {}; // what is typical of the other one is left to the child to pick
+    const mine = function (list, key) { return any(ids(list).filter(function (id) { return !(not[key] || {})[id]; })); };
+    const next = Object.assign({}, state, { // skin, boy or girl and eyelashes stay: they are who they are
+      hairStyle: mine('hair', 'hairStyle'), hairColour: any(Object.keys(A.colours.hair)), costume: maybe('costumes', .45), hat: maybe('hats', .5),
+      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: mine('bottoms', 'bottomStyle'), bottom: any(cloth)[0], shoeStyle: mine('shoes', 'shoeStyle'), shoeColour: any(cloth)[0],
       eyes: any(['round', 'round', 'sparkle', 'happy']), mouth: any(['smile', 'grin', 'laugh', 'cheeky']), glasses: maybe('glasses', .25), back: maybe('backs', .3), held: maybe('held', .3), petId: maybe('pets', .9)
     });
     apply(wear(next, next.costume), 'outfit', 'cheer');
@@ -121,19 +166,22 @@
     b.addEventListener('click', click); if (label) b.setAttribute('aria-label', label); return b;
   }
   function isOn(group, value) {
+    if (group.key === 'look') return lookOf(state) === value;
+    if (group.key === 'ready') return same(state, dress(state, value)) && lookOf(state) === value.replace(/\d/, '');
     if (group.off && state.costume !== 'none') return false;
     return state[group.key] === value;
   }
-  let shown = [];
-  function openTab(i, focus) {
-    tab = i; shown = [];
+  let shown = [], listed = '';
+  function openTab(i, focus, ready) {
+    const here = document.activeElement && $('panel').contains(document.activeElement) ? shown.findIndex(function (s) { return s.button === document.activeElement; }) : -1;
+    tab = i; shown = []; listed = lookOf(state);
     Array.prototype.forEach.call($('tabs').children, function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; if (k === i) { t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (focus) t.focus(); $('panel').setAttribute('aria-labelledby', t.id); } });
     const panel = $('panel'); panel.replaceChildren();
     TABS[i].groups.forEach(function (g) {
       const box = document.createElement('div'); box.className = 'av-group';
       const h = document.createElement('h2'); h.textContent = g.title; box.appendChild(h);
-      const row = document.createElement('div'); row.className = g.dots ? 'av-dots' : 'av-tiles'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.title);
-      (g.dots || g.list).forEach(function (o) {
+      const row = document.createElement('div'); row.className = g.dots ? 'av-dots' : g.big ? 'av-tiles is-big' : 'av-tiles'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.title);
+      (g.dots || (g.looks ? readyList(state) : g.list)).forEach(function (o) {
         const b = button(g.dots ? 'av-dot' : 'av-tile', g.dots ? o[1] : '', isOn(g, o[0]), function () { choose(g, o[0]); });
         if (g.dots) { b.style.setProperty('--dot', o[2]); b.title = o[1]; }
         else { const pic = document.createElement('span'); pic.className = 'av-pic'; b.append(pic, o[1]); }
@@ -141,13 +189,18 @@
       });
       box.appendChild(row); panel.appendChild(box);
     });
-    refresh();
+    if (ready && shown[here]) shown[here].button.focus({ preventScroll: true });
+    refresh(ready);
   }
-  // Each tile shows this child wearing that thing. Tiles are redrawn one at a time so taps stay quick.
-  async function refresh() {
+  // Each tile shows this child wearing that thing. The big kid always changes first. Then the tiles are
+  // redrawn one per frame, so on a slow phone the next tap never has to wait for them.
+  function breathe() { return new Promise(function (done) { requestAnimationFrame(function () { setTimeout(done, 0); }); }); }
+  async function refresh(ready) {
     const mine = ++drawing;
     shown.forEach(function (s) { s.button.setAttribute('aria-pressed', isOn(s.group, s.value)); });
+    await ready; await breathe();
     for (const s of shown) {
+      if (mine !== drawing) return;
       const pic = s.button.querySelector('.av-pic'); if (!pic) continue;
       const g = s.group;
       if (g.pets) { if (!pic.firstChild && s.value !== 'none') { const im = new Image(); im.alt = ''; im.src = A.petImage(s.value); pic.appendChild(im); } continue; }
@@ -156,6 +209,7 @@
       const c = await A.still({ state: look, view: g.view, height: 240 });
       if (mine !== drawing) return;
       c.setAttribute('aria-hidden', 'true'); pic.replaceChildren(c); s.key = key;
+      await breathe();
     }
   }
 
