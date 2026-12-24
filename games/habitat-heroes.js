@@ -127,6 +127,8 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const MANY = ['algae', 'icealgae', 'berries', 'plankton', 'krill', 'bacteria'];
 const isMany = id => MANY.includes(id);
 const the = id => 'the ' + org(id).name;
+/* nobody eats a whole oak tree, so a food can have its own wording for the question and for each eater */
+const foodName = (id, eater) => (org(id).food || {})[eater || 'ask'] || the(id);
 const still = id => ART + (org(id).art || id) + '.webp';
 const moving = id => {
   const art = org(id).art || id;
@@ -423,7 +425,7 @@ function chain(m) {
     const tray = el('div', 'hh-tray');
     let at = 0;
 
-    const question = () => links[at - 1] === 'sun' ? 'Who uses sunlight to make food?' : 'Who eats ' + the(links[at - 1]) + '?';
+    const question = () => links[at - 1] === 'sun' ? 'Who uses sunlight to make food?' : 'Who eats ' + foodName(links[at - 1]) + '?';
 
     function place(id, card) {
       if (id !== links[at]) {
@@ -489,7 +491,7 @@ function tellChain(links) {
   for (let k = links.length - 1; k > 0; k--) {
     const eater = the(links[k]), food = links[k - 1];
     parts.push(food === 'sun' ? eater + (isMany(links[k]) ? ' use' : ' uses') + ' sunlight'
-      : eater + (isMany(links[k]) ? ' eat ' : ' eats ') + the(food));
+      : eater + (isMany(links[k]) ? ' eat ' : ' eats ') + foodName(food, links[k]));
   }
   const last = parts.pop();
   return cap(parts.length ? parts.join(', ') + ' and ' + last : last) + '.';
@@ -551,7 +553,7 @@ function web(m) {
     const foods = m.edges.filter(e => e[1] === id).map(e => e[0]);
     const answers = kind === 'fewer' ? foods : eaters;
     const verb = isMany(id) ? ' are' : ' is';
-    const text = kind === 'eats' ? 'Arrows point from food to eater. Who eats ' + the(id) + '?'
+    const text = kind === 'eats' ? 'Arrows point from food to eater. Who eats ' + foodName(id) + '?'
       : kind === 'gone' ? 'Oh no, ' + the(id) + verb + ' gone! Who lost a food?'
       : 'What if ' + the(id) + ' left? Who would be safer?';
     const why = kind === 'eats' ? 'The arrows from ' + the(id) + ' go to ' + listNames(answers) + '.'

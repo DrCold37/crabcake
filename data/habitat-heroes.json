@@ -9,7 +9,7 @@
     "icealgae":   {"name": "ice algae", "art": "algae", "job": "producer", "plant": true, "fact": "Ice algae grow on the bottom of sea ice. They make food from sunlight."},
     "cattail":    {"name": "cattail", "job": "producer", "plant": true, "fact": "Cattails grow with their roots in the mud. Birds and frogs hide in them."},
     "clover":     {"name": "clover", "job": "producer", "plant": true, "fact": "Clover makes its own food from sunlight. Lots of animals like to munch it."},
-    "oak":        {"name": "oak tree", "job": "producer", "plant": true, "fact": "One oak tree feeds caterpillars, squirrels, deer and many more."},
+    "oak":        {"name": "oak tree", "food": {"ask": "parts of the oak tree", "squirrel": "acorns", "caterpillar": "oak leaves"}, "job": "producer", "plant": true, "fact": "One oak tree feeds caterpillars, squirrels, deer and many more."},
     "berries":    {"name": "blueberries", "job": "producer", "plant": true, "fact": "Animals eat blueberries, then drop the seeds in new places."},
     "grass":      {"name": "grass", "job": "producer", "plant": true, "fact": "Grass makes its own food from sunlight, right in its leaves."},
     "kelp":       {"name": "kelp", "job": "producer", "plant": true, "fact": "Kelp makes food from sunlight. It grows into tall underwater forests."},
@@ -175,7 +175,7 @@
     },
     {
       "id": "arctic", "name": "Snowy Arctic", "place": "the Arctic", "intro": "Brrr! It's cold and empty here. Who can we find?",
-      "spots": {"lichen": [33, 98, 13], "grass": [63, 98, 12], "icealgae": [57, 70, 9], "krill": [71, 70, 10], "lemming": [48, 97, 12], "caribou": [16, 74, 23], "snowyowl": [35, 38, 14], "arcticfox": [27, 88, 19], "cod": [43, 70, 15], "seal": [60, 56, 18], "walrus": [84, 60, 22], "polarbear": [83, 94, 28], "wolf": [54, 86, 19], "bacteria": [95, 98, 8]},
+      "spots": {"lichen": [33, 98, 13], "grass": [63, 98, 12], "icealgae": [53, 38, 8], "krill": [61, 49, 9], "lemming": [48, 97, 12], "caribou": [16, 74, 23], "snowyowl": [34, 67, 12], "arcticfox": [29, 90, 18], "cod": [42, 52, 14], "seal": [66, 68, 17], "walrus": [86, 62, 21], "polarbear": [83, 94, 28], "wolf": [52, 86, 18], "bacteria": [95, 98, 8]},
       "grades": {
         "grade_1": [
           {"type": "home", "items": [["polarbear", "yes", "Thick fur keeps polar bears warm here."], ["frog", "no", "Frogs would be much too cold."], ["walrus", "yes", "Walruses rest on the sea ice."], ["snowyowl", "yes", "Snowy owls nest on the open Arctic ground."], ["beaver", "no", "Beavers need ponds and lots of trees."], ["arcticfox", "yes", "Arctic foxes have warm, thick fur."]]},

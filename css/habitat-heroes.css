@@ -51,7 +51,7 @@
 .hh-task{background:var(--clay-butter);display:flex;flex-direction:column;gap:14px;padding:18px clamp(14px,2vw,28px) max(18px,env(safe-area-inset-bottom));overflow-y:auto;min-height:0}
 .hh-say{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
 .hh-say>img{width:clamp(56px,7vw,84px)}
-.hh-say h2{font:400 clamp(20px,2.1vw,27px)/1.18 var(--clay-display);margin:0;text-wrap:balance}
+.hh-say h2{font:400 clamp(20px,2.1vw,27px)/1.18 var(--clay-display);margin:0;text-wrap:pretty}
 .hh-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
 .hh-note{min-height:58px;border-radius:var(--clay-radius-sm);padding:12px 16px;background:var(--clay-paper);font-size:18px;line-height:1.35;display:flex;align-items:center;gap:10px}
 .hh-note:empty{visibility:hidden}
@@ -137,13 +137,15 @@
   .hh-choices .cc-btn{font-size:18px;padding:10px 8px}
   .hh-choices.cols .cc-btn{font-size:16px;min-height:64px}
   .hh-choices.cols small{font-size:14px}
-  .hh-visitor img{height:112px}
+  .hh-visitor img{height:100px}
   .hh-arrow{flex-basis:14px;height:16px}.hh-slots{gap:2px}
   .hh-slot{border-radius:16px}.hh-slot .hh-card{border-radius:16px;padding:4px 1px}
   .hh-slot .hh-card span{font-size:12px}
   .hh-card{width:92px}
   .hh-node{width:62px}
   .hh-hero .hh-kid{display:none}
+  .hh-done .hh-kid{width:12vh;height:16vh}
+  .hh-done{gap:12px}
   .hh-node span{font-size:12px}
 }
 @media (max-height:480px) and (orientation:landscape){
