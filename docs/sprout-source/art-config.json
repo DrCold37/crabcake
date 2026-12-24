@@ -1,0 +1,315 @@
+{
+ "plants": {
+  "sunflower": [
+   "sunU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   9,
+   null
+  ],
+  "bean": [
+   "beanU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   9,
+   [
+    null,
+    null,
+    null,
+    0.515
+   ]
+  ],
+  "pumpkin": [
+   "pumU",
+   [
+    0,
+    2,
+    3,
+    4
+   ],
+   9,
+   [
+    null,
+    null,
+    null,
+    0.42
+   ]
+  ],
+  "tomato": [
+   "tomU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   9,
+   null
+  ],
+  "strawberry": [
+   "strU",
+   [
+    0,
+    1,
+    3,
+    4
+   ],
+   9,
+   null
+  ],
+  "carrot": [
+   "carU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   5,
+   null
+  ],
+  "milkweed": [
+   "milkU",
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   5,
+   null
+  ],
+  "pine": [
+   "pineU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   5,
+   null
+  ],
+  "sisters": [
+   "sisU",
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   9,
+   [
+    null,
+    null,
+    0.5,
+    0.42
+   ]
+  ]
+ },
+ "items": {
+  "tool1": [
+   9,
+   2,
+   [
+    "tool-water",
+    "tool-compost",
+    "tool-weed",
+    "tool-blanket",
+    "tool-ladybug+friend-ladybug",
+    "tool-stake+stake"
+   ],
+   300
+  ],
+  "seed2": [
+   5,
+   3,
+   [
+    "seed-bean",
+    "seed-sunflower",
+    "seed-pumpkin",
+    "seed-carrot",
+    "seed-tomato",
+    "seed-strawberry",
+    "roots-1",
+    "roots-2",
+    "roots-3"
+   ],
+   320
+  ],
+  "pro2": [
+   4,
+   2,
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "tool-wait"
+   ],
+   300
+  ],
+  "blo1": [
+   4,
+   2,
+   [
+    "bloom-sunflower",
+    "bloom-pumpkin",
+    "bloom-milkweed",
+    "bloom-pine",
+    "bee",
+    "bloom-strawberry"
+   ],
+   300
+  ],
+  "lab1": [
+   4,
+   1,
+   [
+    "flower-lab"
+   ],
+   700
+  ],
+  "friU": [
+   4,
+   2,
+   [
+    "friend-worm",
+    "friend-goldfinch",
+    "friend-toad",
+    "friend-rabbit",
+    "friend-bumblebee",
+    "friend-robin",
+    "friend-monarch",
+    "friend-squirrel",
+    "friend-caterpillar",
+    ""
+   ],
+   260
+  ],
+  "proU": [
+   4,
+   2,
+   [
+    "sun+tool-light",
+    "cloud",
+    "weed",
+    "umbrella",
+    "sign",
+    "blanket",
+    "gust",
+    ""
+   ],
+   300
+  ],
+  "fruU": [
+   5,
+   3,
+   [
+    "fruit-tomato",
+    "fruit-tomato-green",
+    "fruit-strawberry",
+    "fruit-strawberry-green",
+    "fruit-pumpkin",
+    "fruit-pumpkin-green",
+    "fruit-corn+pick-corn",
+    "fruit-beans+pick-beans",
+    "fruit-squash+pick-squash",
+    "basket",
+    "bloom-tomato",
+    ""
+   ],
+   300
+  ]
+ },
+ "crown": [
+  0.41,
+  0.452,
+  0.478,
+  0.503
+ ],
+ "grow": {
+  "milkweed-1": 1
+ },
+ "copy": {
+  "pick-spring": "season-spring",
+  "pick-summer": "season-summer",
+  "pick-autumn": "season-autumn"
+ },
+ "crops": {
+  "pick-spot-sun": [
+   "pic1",
+   [
+    40,
+    100,
+    210,
+    340
+   ]
+  ],
+  "pick-spot-tree": [
+   "pic1",
+   [
+    255,
+    100,
+    440,
+    340
+   ]
+  ],
+  "pick-spot-shed": [
+   "pic1",
+   [
+    470,
+    155,
+    635,
+    336
+   ]
+  ],
+  "pick-way-animal": [
+   "pic1",
+   [
+    684,
+    232,
+    824,
+    332
+   ]
+  ],
+  "pick-way-wind": [
+   "pic1",
+   [
+    87,
+    365,
+    300,
+    536
+   ]
+  ],
+  "pick-way-water": [
+   "pic1",
+   [
+    350,
+    386,
+    520,
+    540
+   ]
+  ],
+  "pick-way-bee": [
+   "pic1",
+   [
+    592,
+    362,
+    720,
+    536
+   ]
+  ]
+ }
+}
