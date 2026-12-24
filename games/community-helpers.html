@@ -880,7 +880,7 @@ function phaserCreate(){
 
 function phaserUpdate(time,delta){
   walkers.forEach(function(w){
-    if(!w.spr||!w.spr.active)return;
+    if(!w.spr||!w.spr.active||w.cheering)return;
     w.spr.x+=w.dir*w.sp*(delta/1000);
     if(w.spr.x>w.mx)w.dir=-1;if(w.spr.x<w.mn)w.dir=1;
     /* a little waddle, as if someone is moving the clay figure along */
@@ -1248,6 +1248,7 @@ function nextFC(){
   if(!G.fcIsJK&&G.lives<=0)return;
   var q=G.fcQuestions[G.fcIdx];
   G.fcCurrent=q;
+  loadCheer(q.target);
   G.fcTries=0;
   G.fcConsecWrong=0;
   G.fcAnswered=false;
@@ -1311,6 +1312,32 @@ function disableFCTaps(){
   });
 }
 
+/* The cheer film of each helper: 5 by 5 pictures. Numbers are its height next to the standing picture, and how far it reaches below the feet */
+var CHEER={busdriver:[1.020,.008],firefighter:[1.031,.016],police:[1.051,.027],doctor:[1.016,.008],mailcarrier:[1.027,.012],librarian:[1.161,.078],farmer:[1.023,.012],chef:[1.035,.016],teacher:[1.016,.008],vet:[1.020,.008],mechanic:[1.070,.035],construction:[1.020,.012]};
+function loadCheer(ck){
+  var sc=G.sc,k='cheer-'+ck;
+  if(!CHEER[ck]||!sc||sc.textures.exists(k)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  sc.load.image(k,TOWN+'helpers/'+ck+'-cheer.webp');sc.load.start();
+}
+/* Plays the cheer in place of the standing picture. False if it is not loaded, so the caller can bounce instead */
+function cheer(w){
+  var ck=w.spr._charKey,k='cheer-'+ck,sc=G.sc;
+  if(w.cheering||!sc.textures.exists(k))return !!w.cheering;
+  var tx=sc.textures.get(k),im=tx.getSourceImage(),fw=im.width/5,fh=im.height/5;
+  if(!sc.anims.exists(k)){
+    var fr=[];
+    for(var i=0;i<25;i++){tx.add(i,0,(i%5)*fw,Math.floor(i/5)*fh,fw,fh);fr.push({key:k,frame:i})}
+    sc.anims.create({key:k,frames:fr,frameRate:12,repeat:1});
+  }
+  var m=CHEER[ck];
+  w.cheering=true;w.spr.setVisible(false);
+  var a=sc.add.sprite(w.spr.x,WALKY+HELPER_H*m[1],k,0).setOrigin(.5,1).setDepth(w.spr.depth);
+  a.setScale(HELPER_H*m[0]/fh);
+  a.once('animationcomplete',function(){a.destroy();w.cheering=false;w.spr.setVisible(true)});
+  a.play(k);
+  return true;
+}
+
 function handleFCTap(tapped){
   if(G.fcAnswered)return;
   if(Date.now()-_navTapBlock<300)return; /* Suppress nav button bleed-through */
@@ -1341,6 +1368,7 @@ function handleFCTap(tapped){
     /* Bounce the walker character */
     walkers.forEach(function(w){
       if(w.spr&&w.spr.active&&w.spr._charKey===tapped){
+        if(cheer(w))return;
         G.sc.tweens.add({targets:w.spr,scaleX:w.spr._scale*1.15,scaleY:w.spr._scale*.88,yoyo:true,duration:300,ease:'Bounce.easeOut',onComplete:function(){w.spr.setScale(w.spr._scale)}});
       }
     });
@@ -1568,7 +1596,10 @@ function spFCVehicle(ck){
   var sc=G.sc;if(!sc)return;
   var vn=VM[ck];if(!vn)return;
   if(vehSpr[ck])return; /* already on the road */
-  var v=sc.add.image(-140,LANE_BOTTOM_Y,'v-'+vn).setOrigin(.5,1).setDepth(D.vehicle);
+  /* Starts just out of view, so it drives past the cheering helper */
+  var cam=sc.cameras.main,half=cam.width/cam.zoom/2,buildingX=(SL[ck]||{x:600}).x;
+  var midX=Phaser.Math.Clamp(buildingX,half,WW-half);
+  var v=sc.add.image(midX-half-VEH_W[vn]/2,LANE_BOTTOM_Y,'v-'+vn).setOrigin(.5,1).setDepth(D.vehicle);
   v._baseS=VEH_W[vn]/v.width;v._lane=1;v.setScale(v._baseS);
 
   /* Set up traffic properties — vehicle joins normal flow immediately */
@@ -1578,22 +1609,10 @@ function spFCVehicle(ck){
   v.setFlipX(false);
   vehSpr[ck]=v;
 
-  /* Camera follows vehicle for 2.5 seconds, then returns to building */
-  var buildingX=(SL[ck]||{x:600}).x;
-  sc.tweens.add({targets:G.camTarget,x:200,duration:600,ease:'Sine.easeOut',
-    onComplete:function(){
-      /* Track the vehicle by updating camTarget each frame */
-      var trackTimer=sc.time.addEvent({
-        delay:16,repeat:140,
-        callback:function(){if(v&&v.active)G.camTarget.x+=(v.x-G.camTarget.x)*0.12}
-      });
-      /* After 2.5s, pan camera back to building */
-      sc.time.delayedCall(2500,function(){
-        trackTimer.remove(false);
-        sc.tweens.add({targets:G.camTarget,x:buildingX,duration:800,ease:'Sine.easeInOut'});
-      });
-    }
-  });
+  /* Arrives quickly, then slows down to normal traffic */
+  v._sp=(buildingX-v.x)/2+80;
+  sc.tweens.add({targets:v,_sp:v._baseSp,duration:3600,ease:'Quad.easeIn'});
+  sc.tweens.add({targets:G.camTarget,x:buildingX,duration:600,ease:'Sine.easeOut'});
 }
 
 
