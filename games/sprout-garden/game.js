@@ -18,10 +18,10 @@ const BADGES = {
   sg_friends: { em: '🐞', name: 'Garden Friends', desc: 'Bring 6 animal friends to your garden' },
   sg_band_2:  { em: '🥈', name: 'Ages 6–8 Gardener', desc: 'Grow every plant in Grade 1 and Grade 2' },
   sg_band_3:  { em: '🥇', name: 'Ages 8–9 Gardener', desc: 'Grow every plant in Grade 3' },
-  cg_fan: { em: '⭐', name: 'Crabcake Fan', desc: 'Play 5 different games' },
+  cg_fan: { em: '🦀', name: 'Crabcake Fan', desc: 'Play 5 different games' },
   cg_earlybird: { em: '🌅', name: 'Early Bird', desc: 'Play any game before 8am' },
   cg_dedicated: { em: '🎮', name: 'Dedicated', desc: 'Play 10 games in total' },
-  cg_returning: { em: '🔄', name: 'Comeback Kid', desc: 'Play on 3 different days' },
+  cg_returning: { em: '🔁', name: 'Coming Back', desc: 'Play on 3 different days' },
   cg_collector: { em: '🏅', name: 'Badge Collector', desc: 'Earn 10 badges' }
 };
 /* What the game itself says; the rest is in plants.js */

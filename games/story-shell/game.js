@@ -16,7 +16,7 @@
   const seatOf = id => { const i = el('img', '', $(id)); i.alt = ''; i.src = Crab.art('still'); return i; };
   let trip = 0, busy = false, again = null; // trip: goes up whenever the child leaves something, so old talk stops
   Crab.setup({
-    game: 'story', voice: 'story', lines: W.CAPTAIN, muted: () => !P.state.sound,
+    game: 'story', voice: 'story', v: 2, lines: W.CAPTAIN, muted: () => !P.state.sound,
     seat: () => !$('end').hidden ? $('endCrab').firstChild : !$('play').hidden ? $('crab').firstChild : null,
     playing: () => !$('home').hidden || (!$('play').hidden && $('end').hidden && !busy)
   });

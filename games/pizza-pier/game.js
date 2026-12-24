@@ -18,10 +18,10 @@ const BADGES = {
   pp_maker:   { em: '👩‍🍳', name: 'Pizza Artist', desc: 'Bake 3 pizzas of your own' },
   pp_band_2:  { em: '🥈', name: 'Ages 6–8 Pizza Star', desc: 'Finish every pizza shift in Grade 1 and Grade 2' },
   pp_band_3:  { em: '🥇', name: 'Ages 8–9 Pizza Star', desc: 'Finish every pizza shift in Grade 3' },
-  cg_fan: { em: '⭐', name: 'Crabcake Fan', desc: 'Play 5 different games' },
+  cg_fan: { em: '🦀', name: 'Crabcake Fan', desc: 'Play 5 different games' },
   cg_earlybird: { em: '🌅', name: 'Early Bird', desc: 'Play any game before 8am' },
   cg_dedicated: { em: '🎮', name: 'Dedicated', desc: 'Play 10 games in total' },
-  cg_returning: { em: '🔄', name: 'Comeback Kid', desc: 'Play on 3 different days' },
+  cg_returning: { em: '🔁', name: 'Coming Back', desc: 'Play on 3 different days' },
   cg_collector: { em: '🏅', name: 'Badge Collector', desc: 'Earn 10 badges' }
 };
 const SPEAKER = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';

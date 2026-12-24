@@ -14,7 +14,7 @@
 /* start: the pier with the stand */
 .pp-pier{position:relative;height:min(66dvh,57.5vw,680px);min-height:250px;overflow:hidden;container-type:size;background:#7fd0d2}
 .pp-view{--h:max(100cqh,57.5cqw);position:absolute;left:50%;bottom:0;translate:-50% 0;height:var(--h);aspect-ratio:1800/1035;background:url(/assets/clay/pizza/bg-pier.webp?v=1) center/100% 100%}
-.pp-pier h1{position:absolute;left:0;right:0;top:4cqh;margin:0;text-align:center;font:400 clamp(44px,9cqw,92px)/1 var(--clay-display);color:#fff;text-shadow:0 3px 0 #b3402f,0 6px 0 #b3402f,2px 0 0 #b3402f,-2px 0 0 #b3402f,0 -2px 0 #b3402f,0 12px 18px rgba(20,60,90,.35);z-index:2}
+.pp-pier h1{position:absolute;left:0;right:0;top:2cqh;margin:0;text-align:center;font:400 clamp(44px,9cqw,92px)/1 var(--clay-display);color:#fff;text-shadow:0 3px 0 #b3402f,0 6px 0 #b3402f,2px 0 0 #b3402f,-2px 0 0 #b3402f,0 -2px 0 #b3402f,0 12px 18px rgba(20,60,90,.35);z-index:2}
 .pp-view .pp-kid{position:absolute;left:44%;bottom:4%;width:30%;height:54%;translate:-50% 0}
 .pp-home .cc-wrap{padding:20px 0 60px;display:grid;gap:22px}
 .pp-lead{margin:0;text-align:center;font-size:clamp(18px,2vw,21px);font-weight:600;text-wrap:balance}
@@ -170,7 +170,7 @@
 .pp-fact{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;max-width:520px;padding:12px 18px;border-radius:26px;background:var(--clay-blue);text-align:left;font-size:18px;line-height:1.35;font-weight:600}
 .pp-fact img{width:76px}
 .pp-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.pp-toast{position:fixed;left:50%;top:84px;translate:-50% -260%;display:flex;align-items:center;gap:14px;background:var(--clay-paper);border-radius:32px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);font-size:16px;line-height:1.3;z-index:80;transition:translate .45s cubic-bezier(.2,1.3,.5,1);width:max-content;max-width:min(380px,100% - 28px);visibility:hidden}
+.pp-toast{position:fixed;pointer-events:none;left:50%;top:84px;translate:-50% -260%;display:flex;align-items:center;gap:14px;background:var(--clay-paper);border-radius:32px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);font-size:16px;line-height:1.3;z-index:80;transition:translate .45s cubic-bezier(.2,1.3,.5,1);width:max-content;max-width:min(380px,100% - 28px);visibility:hidden}
 .pp-toast.show{translate:-50% 0;visibility:visible}
 .pp-toast i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--clay-yellow);box-shadow:var(--clay-press);font-size:28px;font-style:normal}
 .pp-toast b{display:block;font:400 20px/1.15 var(--clay-display)}
@@ -218,12 +218,15 @@
 }
 @media (max-height:480px) and (orientation:landscape){
   .pp-bar{height:60px}
-  .pp-play{height:auto;min-height:calc(100dvh - 60px);grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .pp-play{height:auto;min-height:calc(100dvh - 60px);grid-template:auto/minmax(0,1fr) minmax(0,1.35fr)}
   .pp-stage{position:sticky;top:0;height:calc(100dvh - 60px)}
   .pp-task{overflow:visible;overflow-x:clip;gap:8px;padding-block:8px}
   .pp-body{gap:8px}
-  .pp-board{width:min(100%,64dvh)}
+  .pp-board{width:min(100%,48dvh)}
+  .pp-say>img{--w:100px}
   .pp-pier{height:62dvh;min-height:190px}
+  .pp-pier h1{font-size:36px}
+  .pp-view .pp-kid{height:48%}
 }
 @media (prefers-reduced-motion:reduce){
   .pp-visitor img,.pp-visitor img.enter,.pp-visitor img.happy,.pz-tops image,.pp-star.on,.pp-counter svg,.pp-plate.land>div,.glow,.is-baking svg{animation:none!important}

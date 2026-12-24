@@ -26,6 +26,7 @@ const SnowLevels = (() => {
   const OTHERS = { wear: ['ice', 'summer'], ice: ['wear', 'summer'], play: ['summer'], summer: ['wear', 'ice', 'play'] }; // only things that clearly don't belong
   function sled(band, level) {
     const older = band === 'band_2', out = [];
+    const clash = { play: ['ball', 'bucket'], summer: ['cube'] }; // could be right too: a bucket for snow, ice in a cold drink
     const kinds = older ? ['play', 'cold', 'ice', 'cold', 'summer', 'warm'] : ['wear', 'ice', 'play', 'wear', level > 2 ? 'summer' : 'ice', 'play'];
     let before = null;
     kinds.forEach(k => {
@@ -34,7 +35,7 @@ const SnowLevels = (() => {
         out.push({ say: k === 'cold' ? 'd_coldest' : 'd_warmest', items: set.map(t => ({ temp: t, ok: t === right })) });
         return;
       }
-      const right = pick(THINGS[k].filter(x => x !== before)), pool = OTHERS[k].flatMap(o => THINGS[o]);
+      const right = pick(THINGS[k].filter(x => x !== before)), pool = OTHERS[k].flatMap(o => THINGS[o]).filter(x => !(clash[k] || []).includes(x));
       before = right;
       out.push({ say: 'd_' + k, items: shuffle([{ pic: right, ok: true }, ...some(pool, 2).map(pic => ({ pic, ok: false }))]) });
     });
@@ -60,12 +61,14 @@ const SnowLevels = (() => {
   }
 
   /* ---------- Winter Animals ---------- */
+  // riddles that would fit these animals too
+  const ALIKE = { hummingbird: ['chickadee'], chickadee: ['hummingbird'], bear: ['groundhog', 'bat'], groundhog: ['bear'], squirrel: ['chickadee'], loon: ['goose'], fox: ['hare'] };
   function animals(band, level) {
     const all = Object.keys(W.ANIMALS), of = p => all.filter(a => W.ANIMALS[a][1] === p), easy = ['bear', 'groundhog', 'goose', 'monarch', 'hare', 'squirrel', 'fox', 'turtle', 'hummingbird'];
     const pool = p => of(p).filter(a => band === 'band_2' || level > 2 || easy.includes(a));
     const set = [...some(pool('sleep'), 2), ...some(pool('fly'), 2), ...some(pool('stay'), 2)], five = shuffle(set).slice(0, 5);
     return five.map((a, i) => {
-      if (band === 'band_2' && i % 2) return { kind: 'who', say: 'r_' + a, a, options: shuffle([a, ...some(all.filter(x => x !== a), level > 2 ? 3 : 2)]) };
+      if (band === 'band_2' && i % 2) return { kind: 'who', say: 'r_' + a, a, options: shuffle([a, ...some(all.filter(x => x !== a && !(ALIKE[a] || []).includes(x)), level > 2 ? 3 : 2)]) };
       return { kind: 'where', say: 'q_' + a, a, place: W.ANIMALS[a][1] };
     });
   }

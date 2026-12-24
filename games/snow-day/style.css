@@ -233,3 +233,4 @@ button.friend-spot{cursor:pointer}
   .dress-card .friend-spot{height:62vh}.closet{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.closet .gift{width:52px}
 }
 @media (prefers-reduced-motion:reduce){.glow::after,.show.freezing,.show.warming,.tools .is-ready{animation:none}.scene,.show .half,.thermo .line,.sled{transition:none}}
+@media (max-width:360px){.ages{gap:6px}.ages .cc-btn{min-width:0;padding-inline:14px;font-size:16px;white-space:nowrap}}

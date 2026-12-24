@@ -193,7 +193,7 @@ button{font-family:inherit;color:inherit}
   .v-next>.art{width:min(100%,46cqh*4/3)}
   .three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .v-read{justify-content:center;padding-bottom:0}
-  .v-read .book{--text:clamp(120px,24cqh,190px);width:min(100cqw - 14px,(100cqh - var(--text) - 210px)*4/3)}
+  .v-read .book{--text:clamp(120px,24cqh,190px);width:min(100cqw - 14px,max(236px,(100cqh - var(--text) - 210px)*4/3))}
   [data-view=read] .stage{padding-bottom:min(17vh,130px)}
   .n3{flex-direction:row;flex-wrap:wrap;--w:min((100cqw - 60px)/2,(100cqh - 160px)/3*4/3)}.n3 .row{grid-template-columns:var(--w)}.n3 .go{flex-basis:100%}
   .n6 .is-low .held{scale:1.4}
@@ -256,3 +256,9 @@ button{font-family:inherit;color:inherit}
 /* One or two stories sit in the middle of the shelf */
 .shelf:not(:has(>:nth-child(3))){display:flex;justify-content:center}
 .shelf:not(:has(>:nth-child(3)))>*{width:min(280px,46%)}
+/* The smallest phones */
+@media (max-width:360px){
+  .pips{padding:7px 9px;gap:5px}.pips i{width:12px;height:12px}
+  .v-make .book{width:min(100cqw - 14px,(36cqh - 24px)*4/3)}
+  .piece b{font-size:12.5px;line-height:1.05}.piece img{max-height:8.5cqh}
+}

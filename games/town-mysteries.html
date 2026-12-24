@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/clay.css?v=5">
+<link rel="stylesheet" href="/css/clay.css?v=6">
 <style>
 html,body{height:100%}
 .tm{height:100dvh;overflow:hidden;background:var(--clay-sky);user-select:none;-webkit-user-select:none}
@@ -194,7 +194,7 @@ button.clue{cursor:pointer;touch-action:manipulation;box-shadow:var(--clay-press
 .sticky .cc-btn{pointer-events:auto}
 .sticky .cc-btn:disabled{opacity:1;background:#d9ebe0;color:var(--clay-ink-soft)}
 
-.toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:120;translate:-50% 0;display:flex;align-items:center;gap:14px;background:var(--clay-yellow);border-radius:28px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);animation:rise .4s cubic-bezier(.3,1.5,.5,1);width:max-content;max-width:calc(100vw - 28px)}
+.toast{position:fixed;pointer-events:none;left:50%;top:max(12px,env(safe-area-inset-top));z-index:120;translate:-50% 0;display:flex;align-items:center;gap:14px;background:var(--clay-yellow);border-radius:28px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);animation:rise .4s cubic-bezier(.3,1.5,.5,1);width:max-content;max-width:calc(100vw - 28px)}
 .toast img{width:54px}
 .toast b{display:block;font:400 20px/1.1 var(--clay-display)}
 .bits{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}

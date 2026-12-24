@@ -19,7 +19,7 @@ const BADGES = {
 const PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 /* Where each stop is on the map, in % of the view, and how big: [x, y, size]. Not to scale. */
 const WIDE = { sun: [4, 50, 44], mercury: [20, 30, 8], venus: [27, 66, 12], earth: [38, 34, 13], moon: [46.5, 15, 6.5], mars: [46, 70, 10], jupiter: [59, 42, 25], saturn: [73, 74, 19], uranus: [83, 30, 14], neptune: [93.5, 60, 13.5] };
-const TALL = { sun: [10, 11, 44], mercury: [45, 11, 10], venus: [71, 12, 15], earth: [77, 45, 16], moon: [86, 30, 8.5], mars: [52, 35, 12], jupiter: [23, 48, 29], saturn: [62, 65, 24], uranus: [20, 85, 17], neptune: [80, 87, 17] };
+const TALL = { sun: [10, 11, 44], mercury: [45, 11, 10], venus: [71, 12, 15], earth: [77, 45, 16], moon: [83, 30, 8.5], mars: [52, 35, 12], jupiter: [23, 51.5, 29], saturn: [62, 65, 24], uranus: [20, 84, 17], neptune: [80, 85, 17] };
 const TRAILS = [
   { id: 'fire', name: 'Fire', need: 0 }, { id: 'bubbles', name: 'Bubbles', need: 40 },
   { id: 'hearts', name: 'Hearts', need: 100 }, { id: 'rainbow', name: 'Rainbow', need: 200 }
@@ -226,6 +226,7 @@ function ask(panel, text, opts = {}) {
     tell(kind, word, msg) {
       round++;
       note.className = 'sx-note ' + kind;
+      note.dataset.crabClear = '';   // the Captain and Finley don't stand on it
       note.innerHTML = '<b>' + word + '</b>';
       note.append(el('span', '', msg));
       live.textContent = word + ' ' + msg;
@@ -249,7 +250,7 @@ function ask(panel, text, opts = {}) {
       if (more) Crab.say(more);
     },
     change(words) { h.textContent = asked = words; h.className = words.length > 70 ? 'is-long' : ''; live.textContent = words; },
-    clear() { note.className = 'sx-note'; note.textContent = ''; },
+    clear() { note.className = 'sx-note'; note.textContent = ''; delete note.dataset.crabClear; },
     next(label, fn) {
       const b = button(label, 'sx-next', () => { Crab.hush(); fn(); });
       body.append(b);
