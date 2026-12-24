@@ -92,6 +92,7 @@ function sfx(name) {
   a.volume = name === 'plane' ? 0.35 : 0.6;
   a.play().catch(() => {});
 }
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
 function playLoop(url, volume) {
   if (loop && loop.url === url) return;
   if (loop) loop.audio.pause();
@@ -101,7 +102,7 @@ function playLoop(url, volume) {
   loop = { url, audio, volume };
   if (soundOn && !document.hidden) audio.play().catch(() => {});
 }
-const mapMusic = () => playLoop(ART + 'audio/music.mp3', 0.2);
+const mapMusic = () => playLoop(ART + 'audio/music-soft.mp3', 1);
 // browsers only allow sound after a tap
 addEventListener('pointerup', () => { if (soundOn && loop && loop.audio.paused) loop.audio.play().catch(() => {}); });
 document.addEventListener('voicetalk', e => { if (loop) loop.audio.volume = loop.volume * (e.detail ? 0.4 : 1); });
@@ -478,7 +479,7 @@ function visit(id) {
   view.style.backgroundImage = 'url(' + ART + 'place-' + id.toLowerCase() + '.webp)';
   view.append(el('div', 'cq-sign', x.name), el('div', 'cq-kid', ''));
   showKid(view.querySelector('.cq-kid'));
-  playLoop(SOUNDS + 'amb-' + (COLD.includes(id) ? 'arctic' : COASTS.includes(id) ? 'ocean' : 'forest') + '.mp3', 0.45);
+  playLoop(SOUNDS + 'amb-' + (COLD.includes(id) ? 'arctic' : COASTS.includes(id) ? 'ocean' : 'forest') + '-soft.mp3', 0.9);
   const parts = [hello, capital, () => choice(x.symbol, true), () => choice(x.land), () => choice(x.known)];
   let at = -1;
   next();

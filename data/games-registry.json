@@ -138,6 +138,69 @@
       "data_file": "canada-quest.json",
       "data_type": "question_sets",
       "extra_files": ["canada-quest.js", "data/canada-map.json"]
+    },
+    {
+      "game_id": "build-it-bay",
+      "display_name": { "en": "Build-It Bay", "fr": "La baie des bâtisseurs" },
+      "file": "build-it-bay.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["build-it-bay.js", "build-it-bay-engine.js", "build-it-bay-levels.js", "build-it-bay-scene.js"]
+    },
+    {
+      "game_id": "space-crab",
+      "display_name": { "en": "Space Crab", "fr": "Le crabe de l'espace" },
+      "file": "space-crab.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "space-crab.json",
+      "extra_files": ["space-crab.js", "space-crab-play.js"]
+    },
+    {
+      "game_id": "sprout-garden",
+      "display_name": { "en": "Sprout Garden", "fr": "Le jardin des pousses" },
+      "file": "sprout-garden.html",
+      "subjects": ["science"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["sprout-garden/game.js", "sprout-garden/plants.js", "sprout-garden/art.js"]
+    },
+    {
+      "game_id": "bonjour-crabcake",
+      "display_name": { "en": "Bonjour, Crabcake!", "fr": "Bonjour, Crabcake !" },
+      "file": "bonjour-crabcake.html",
+      "subjects": ["literacy"],
+      "bands": ["band_3"],
+      "data_file": "bonjour.json",
+      "extra_files": ["bonjour-crabcake.js"]
+    },
+    {
+      "game_id": "pizza-pier",
+      "display_name": { "en": "Pizza Pier", "fr": "La pizzeria du quai" },
+      "file": "pizza-pier.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["pizza-pier/game.js", "pizza-pier/pizza.js", "pizza-pier/tasks.js"]
+    },
+    {
+      "game_id": "snow-day",
+      "display_name": { "en": "Snow Day", "fr": "Jour de neige" },
+      "file": "snow-day.html",
+      "subjects": ["science"],
+      "bands": ["band_1", "band_2"],
+      "data_file": null,
+      "extra_files": ["snow-day/game.js", "snow-day/levels.js", "snow-day/progress.js", "snow-day/scene.js", "snow-day/sound.js", "snow-day/words.js"]
+    },
+    {
+      "game_id": "story-shell",
+      "display_name": { "en": "Story Shell", "fr": "Le coquillage aux histoires" },
+      "file": "story-shell.html",
+      "subjects": ["literacy"],
+      "bands": ["band_1", "band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["story-shell/game.js", "story-shell/progress.js", "story-shell/scene.js", "story-shell/sound.js", "story-shell/words.js"]
     }
   ]
 }

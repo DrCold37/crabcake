@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snow Day – Free Winter Science Game for Kids Ages 4–8 | Crabcake Kids</title>
+<meta name="description" content="Dress for the weather, ride a sled, freeze a pond, find out where animals go in winter, read a thermometer and make your own snowflakes. Snow Day is a free winter science game for kids ages 4–8, with every instruction spoken aloud.">
+<link rel="canonical" href="https://crabcake.kids/games/snow-day.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/snow-day.html">
+<meta property="og:title" content="Snow Day – Free Winter Science Game for Kids Ages 4–8">
+<meta property="og:description" content="Dress for the weather, ride a sled, freeze a pond, help winter animals and make your own snowflakes.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-snow-day.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#5cb8dc">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=6">
+<link rel="stylesheet" href="/games/snow-day/style.css?v=2">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 18 19.5 6.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6 4.5 10.5 9 15M5 10.5h9a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.5 12H22M4.9 4.900l1.8 1.800M17.3 17.300l1.8 1.800M19.1 4.900l-1.8 1.800M6.7 17.300l-1.8 1.8"/></symbol>
+</svg>
+<div class="scenes" id="scenes" aria-hidden="true"><div class="scene s-winter on"></div><div class="scene s-spring"></div><div class="scene s-beach"></div></div>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">Snow Day</h1>
+    <div class="ages" id="ages" role="group" aria-label="Age">
+      <button class="cc-btn is-plain" data-band="band_1">Ages 4–6</button>
+      <button class="cc-btn is-plain" data-band="band_2">Ages 6–8</button>
+    </div>
+    <div class="stations" id="stations"></div>
+  </div>
+  <div class="home-band"><div class="kid-spot" id="homeKid" aria-hidden="true"></div><button class="friend-spot" id="homeFriend" type="button" aria-label="Dress up your snow friend" hidden></button></div>
+</main>
+
+<main class="screen play-screen" id="play" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to the start"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span class="gap"></span>
+    <div class="pips" id="pips" role="img"></div>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="talk">
+    <div class="crab" id="crab" aria-hidden="true"></div>
+    <button class="say" id="say" aria-live="polite" title="Hear it again"></button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="tray" id="tray"></div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party" aria-hidden="true"><div class="crab" id="endCrab"></div><div class="kid" id="endKid"></div><div class="friend-spot" id="endFriend"></div></div>
+    <div class="end-words">
+      <div class="stars" id="stars" role="img"></div>
+      <h2 id="endTitle"></h2>
+      <div class="won" id="won"></div>
+      <div class="gifts" id="gifts" role="group" aria-label="Something new for your snow friend"></div>
+      <div class="end-go">
+        <button class="cc-btn is-plain" id="endHome" aria-label="All activities"><svg class="ico"><use href="#i-home"/></svg></button>
+        <button class="cc-btn is-second" id="endAgain" aria-label="Play again"><svg class="ico"><use href="#i-again"/></svg></button>
+        <button class="cc-btn is-main" id="endNext" aria-label="Next activity"><svg class="ico"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="end" id="dress" hidden role="dialog" aria-modal="true" aria-label="Dress up your snow friend">
+  <div class="end-card dress-card">
+    <div class="friend-spot" id="dressFriend"></div>
+    <div class="closet" id="closet"></div>
+    <button class="cc-btn is-main" id="dressDone" aria-label="Done"><svg class="ico"><use href="#i-check"/></svg></button>
+  </div>
+</div>
+
+<script src="/crabcake-avatar.js?v=15"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/snow-day/words.js?v=1"></script>
+<script src="/games/snow-day/levels.js?v=2"></script>
+<script src="/games/snow-day/progress.js?v=1"></script>
+<script src="/games/snow-day/sound.js?v=1"></script>
+<script src="/games/snow-day/scene.js?v=1"></script>
+<script src="/games/snow-day/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+</body>
+</html>

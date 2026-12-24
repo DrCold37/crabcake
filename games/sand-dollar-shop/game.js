@@ -81,7 +81,7 @@ function toast(ids) {
 
 /* ---------- sound ---------- */
 let soundOn = store.get('crabcake_sd_sound_v1', true) !== false;
-const SOUNDS = { coin: ART + 'audio/coin.mp3', till: ART + 'audio/till.mp3', music: ART + 'audio/music.mp3' };
+const SOUNDS = { coin: ART + 'audio/coin.mp3', till: ART + 'audio/till.mp3', music: ART + 'audio/music-soft.mp3' };
 const clips = {};
 const clip = n => clips[n] || (clips[n] = new Audio(SOUNDS[n] || '/assets/clay/habitat/audio/' + n + '.mp3'));
 function sfx(n) {
@@ -90,7 +90,8 @@ function sfx(n) {
   a.volume = .55;
   a.play().catch(() => {});
 }
-const LOUD = .2;
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+const LOUD = 1;
 function music() {
   const m = clip('music');
   m.loop = true; m.volume = LOUD;

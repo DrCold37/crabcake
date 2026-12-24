@@ -42,7 +42,7 @@
   <meta name="twitter:title" content="Crabcake – Fun Educational Games for Kids Ages 4–10"/>
   <meta name="twitter:description" content="Free educational browser games for kids ages 4–10. Math, reading, science, puzzles and more — safe, fun, and always free!"/>
   <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
-  <link rel="stylesheet" href="/css/clay.css?v=5">
+  <link rel="stylesheet" href="/css/clay.css?v=6">
   <style>
     html{scroll-behavior:smooth;scroll-padding-top:84px}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -164,7 +164,9 @@
     #pwa-banner .is-round{width:48px;padding:0}
     #pwa-ios-tip p{flex:1;margin:0;font-size:16px;line-height:1.4}
     @media (prefers-reduced-motion:reduce){#pwa-banner,#pwa-ios-tip,.game-thumb img.cover{transition:none}}
-  </style>
+  /* the smallest phones: the logo makes room for the avatar button */
+@media (max-width:340px){.cc-nav .cc-logo,header .cc-logo{font-size:22px;gap:4px}header .cc-logo img{width:36px;height:36px}}
+</style>
 
   <script type="application/ld+json">
 {
@@ -222,84 +224,126 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Snow Day",
+          "url": "https://crabcake.kids/games/snow-day.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Build-It Bay",
+          "url": "https://crabcake.kids/games/build-it-bay.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Space Crab",
+          "url": "https://crabcake.kids/games/space-crab.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sprout Garden",
+          "url": "https://crabcake.kids/games/sprout-garden.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Bonjour, Crabcake!",
+          "url": "https://crabcake.kids/games/bonjour-crabcake.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Pizza Pier",
+          "url": "https://crabcake.kids/games/pizza-pier.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Story Shell",
+          "url": "https://crabcake.kids/games/story-shell.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
           "name": "Treasure Code",
           "url": "https://crabcake.kids/games/treasure-code.html"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 9,
           "name": "Bandstand Bop",
           "url": "https://crabcake.kids/games/bandstand-bop.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 10,
           "name": "Sand Dollar Shop",
           "url": "https://crabcake.kids/games/sand-dollar-shop.html"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 11,
           "name": "Canada Quest",
           "url": "https://crabcake.kids/games/canada-quest.html"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 12,
           "name": "Shape Train",
           "url": "https://crabcake.kids/games/shape-train.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 13,
           "name": "Habitat Heroes",
           "url": "https://crabcake.kids/games/habitat-heroes.html"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 14,
           "name": "Town Mysteries",
           "url": "https://crabcake.kids/games/town-mysteries.html"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 15,
           "name": "Town Rescue",
           "url": "https://crabcake.kids/games/town-rescue.html"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 16,
           "name": "Community Helpers",
           "url": "https://crabcake.kids/games/community-helpers.html"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 17,
           "name": "Math Dive",
           "url": "https://crabcake.kids/games/maths-dive.html"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 18,
           "name": "Jungle Words",
           "url": "https://crabcake.kids/games/jungle-words.html"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 19,
           "name": "Witch's Brew Workshop",
           "url": "https://crabcake.kids/games/potion-game.html"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 20,
           "name": "Tube Sort",
           "url": "https://crabcake.kids/games/color-sort-game.html"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 21,
           "name": "Kitchen Lab",
           "url": "https://crabcake.kids/games/kitchen-lab.html"
         }
@@ -383,8 +427,71 @@
     <p class="band-note" id="bandNote" role="status"></p>
 
     <div class="cc-grid" style="--min:250px">
+      <article class="game-card cc-card cc-pop" id="card-snow-day" data-bands='["band_1","band_2"]' data-subject="science" data-category="Science" data-file="/games/snow-day.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-snow-day.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/snow-day.html">Snow Day</a></h3>
+          <p>Bundle up, ride the sled and find out what freezes, what melts and where animals go in winter!</p>
+          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Science</span></div>
+          <div class="grade-links" id="links-snow-day"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-build-it-bay" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/build-it-bay.html" data-grades="grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-build-it-bay.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/build-it-bay.html">Build-It Bay</a></h3>
+          <p>Build bridges and use ramps, levers and pulleys to move big things!</p>
+          <div class="tags"><span class="cc-tag">Ages 7–10</span><span class="cc-tag">Science</span></div>
+          <div class="grade-links" id="links-build-it-bay"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-space-crab" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/space-crab.html" data-grades="none">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-space-crab.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/space-crab.html">Space Crab</a></h3>
+          <p>Fly a rocket through the solar system! Make day and night, jump on the Moon and drive a Mars rover.</p>
+          <div class="tags"><span class="cc-tag">Ages 6–10</span><span class="cc-tag">Science</span></div>
+          <div class="grade-links" id="links-space-crab"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-sprout-garden" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/sprout-garden.html" data-grades="grade_1 grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-sprout-garden.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/sprout-garden.html">Sprout Garden</a></h3>
+          <p>Plant seeds, give them what they need and watch them grow.</p>
+          <div class="tags"><span class="cc-tag">Ages 6–9</span><span class="cc-tag">Science</span></div>
+          <div class="grade-links" id="links-sprout-garden"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-bonjour-crabcake" data-bands='["band_3"]' data-subject="literacy" data-category="Language" data-file="/games/bonjour-crabcake.html" data-grades="grade_4">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-bonjour-crabcake.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/bonjour-crabcake.html">Bonjour, Crabcake!</a></h3>
+          <p>Visit a French village with Margot the puffin! Hear your first French words, build sentences, and take orders at the café.</p>
+          <div class="tags"><span class="cc-tag">Ages 8–10</span><span class="cc-tag">Language</span></div>
+          <div class="grade-links" id="links-bonjour-crabcake"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-pizza-pier" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/pizza-pier.html" data-grades="grade_1 grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-pizza-pier.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/pizza-pier.html">Pizza Pier</a></h3>
+          <p>Be the chef! Cut pizzas into equal slices, fill the orders and share them fairly.</p>
+          <div class="tags"><span class="cc-tag">Ages 6–9</span><span class="cc-tag">Math</span></div>
+          <div class="grade-links" id="links-pizza-pier"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-story-shell" data-bands='["band_1","band_2","band_3"]' data-subject="literacy" data-category="Language" data-file="/games/story-shell.html" data-grades="grade_1 grade_2 grade_3">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-story-shell.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/story-shell.html">Story Shell</a></h3>
+          <p>Make your own picture book with your avatar in it, put mixed-up stories back in order and guess what comes next!</p>
+          <div class="tags"><span class="cc-tag">Ages 5–9</span><span class="cc-tag">Storytelling</span></div>
+          <div class="grade-links" id="links-story-shell"></div>
+        </div>
+      </article>
       <article class="game-card cc-card cc-pop" id="card-treasure-code" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/treasure-code.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-treasure-code.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-treasure-code.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/treasure-code.html">Treasure Code</a></h3>
           <p>Learn to code! Line up blocks to lead your avatar to the treasure, use repeats and ifs, and fix the bugs.</p>
@@ -393,7 +500,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-bandstand-bop" data-bands='["band_1","band_2"]' data-subject="arts" data-category="Music" data-file="/games/bandstand-bop.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-bandstand-bop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-bandstand-bop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/bandstand-bop.html">Bandstand Bop</a></h3>
           <p>Copy the drum beat, guess the hidden instrument, play famous songs and make your own tunes!</p>
@@ -402,7 +509,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-sand-dollar-shop" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/sand-dollar-shop.html" data-grades="grade_1 grade_2 grade_3">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-sand-dollar-shop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-sand-dollar-shop.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/sand-dollar-shop.html">Sand Dollar Shop</a></h3>
           <p>Run your own beach shop! Count Canadian coins and bills, give change and read the clock.</p>
@@ -411,7 +518,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-canada-quest" data-bands='["band_3"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/canada-quest.html" data-grades="grade_4">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-canada-quest.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-canada-quest.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/canada-quest.html">Canada Quest</a></h3>
           <p>Fly to every province and territory with your avatar, collect passport stamps and put the map of Canada together!</p>
@@ -420,7 +527,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/shape-train.html">Shape Train</a></h3>
           <p>Finish patterns, sort shapes, build pictures and match mirror halves with Captain Crabcake!</p>
@@ -429,7 +536,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-habitat-heroes" data-bands='["band_2","band_3"]' data-subject="science" data-category="Science" data-file="/games/habitat-heroes.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-habitat-heroes.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-habitat-heroes.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/habitat-heroes.html">Habitat Heroes</a></h3>
           <p>Bring ponds, forests, oceans and the Arctic back to life. Find homes for animals and build food chains!</p>
@@ -438,7 +545,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-town-mysteries" data-bands='["band_3"]' data-subject="literacy" data-category="Language" data-file="/games/town-mysteries.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-mysteries.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-mysteries.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/town-mysteries.html">Town Mysteries</a></h3>
           <p>Something strange is going on in town. Talk to the helpers, hunt for clues with your magnifying glass, and prove what really happened!</p>
@@ -447,7 +554,7 @@
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-town-rescue" data-bands='["band_1","band_2"]' data-subject="social_studies" data-category="Social Studies" data-file="/games/town-rescue.html">
-        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-rescue.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-town-rescue.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
           <h3><a href="/games/town-rescue.html">Town Rescue</a></h3>
           <p>Uh oh, an emergency! Find the right helper in town and send them to the rescue.</p>
@@ -515,19 +622,25 @@
       <summary>What each game teaches</summary>
       <dl>
         <div><dt>Treasure Code</dt><dd>Grade 1 to 4 Math, the coding part: putting steps in order, steps at the same time, repeats, and repeats inside repeats.</dd></div>
+        <div><dt>Pizza Pier</dt><dd>Grade 1 to 3 Math (fractions): equal shares, comparing fractions, and different fractions that show the same amount.</dd></div>
         <div><dt>Shape Train</dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
         <div><dt>Math Dive</dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
         <div><dt>Sand Dollar Shop</dt><dd>Grade 1 to 3 Math: Canadian coins and bills, paying in different ways, making change, how long things take, and reading clocks in Grade 3.</dd></div>
+        <div><dt>Bonjour, Crabcake!</dt><dd>Grade 4 Core French: listening to, saying and reading first words and phrases about greetings, numbers, colours, animals, food, school, weather and family.</dd></div>
+        <div><dt>Story Shell</dt><dd>Kindergarten to Grade 3 Language: coming up with and organizing story ideas, putting events in order, and making predictions.</dd></div>
         <div><dt>Jungle Words</dt><dd>Kindergarten to Grade 4 Language: letter sounds, reading and spelling words, building sentences and punctuation.</dd></div>
         <div><dt>Town Mysteries</dt><dd>Grade 3 and 4 Language: reading for clues, working out what is not said, and backing up an answer with evidence.</dd></div>
         <div><dt>Kitchen Lab</dt><dd>Kindergarten to Grade 4 Science: predicting and observing, solids and liquids, states of water, forces, soil, food webs, light and sound.</dd></div>
+        <div><dt>Build-It Bay</dt><dd>Grade 2 and 3 Science: simple machines (ramps, levers and pulleys), and strong, stable structures.</dd></div>
+        <div><dt>Sprout Garden</dt><dd>Grade 3 Science (growth and changes in plants), with an early start for Grades 1 and 2: what plants need, their parts, life cycles, pollination and growing food.</dd></div>
         <div><dt>Habitat Heroes</dt><dd>Grade 1 to 4 Science: what living things need, animals, plants, habitats and food chains.</dd></div>
+        <div><dt>Snow Day</dt><dd>Grade 1 and 2 Science: how the seasons change what we wear and what animals do, reading how cold it is, and solids, liquids, freezing and melting.</dd></div>
         <div><dt>Community Helpers</dt><dd>Kindergarten: people in the community and what they do, and what places and buildings are for.</dd></div>
         <div><dt>Town Rescue</dt><dd>Kindergarten: people in the community and what they do. Grade 1 Social Studies: how local services meet people's needs.</dd></div>
         <div><dt>Canada Quest</dt><dd>Grade 4 Social Studies: provinces, territories and their capitals, reading a map of Canada, and the seven land regions.</dd></div>
         <div><dt>Bandstand Bop</dt><dd>Kindergarten to Grade 2 Music: rhythm and beat, high and low, fast and slow, instruments, playing songs and making tunes.</dd></div>
       </dl>
-      <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark.</p>
+      <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark. Space Crab teaches the Sun, the planets and the Moon, which Ontario covers mostly in Grade 6, so it does not have the mark either.</p>
     </details>
 
     <div class="feedback">
@@ -556,10 +669,10 @@
     <h2 class="cc-title">Seasonal adventures</h2>
     <p class="cc-lead">Brand new games arriving with every season.</p>
     <div class="cc-grid seasons" style="--min:230px">
+      <div class="cc-card season" style="--piece:#e6f4ff"><img src="/assets/clay/season-winter.webp" width="600" height="450" alt="" loading="lazy"><div><h3>Snow Day</h3><p>Bundle up, ride the sled and find out what freezes and what melts!</p><a class="cc-btn is-second cc-pop" href="/games/snow-day.html" aria-label="Play Snow Day">Play</a></div></div>
       <div class="cc-card season" style="--piece:#ffe1ec"><img src="/assets/clay/season-spring.webp" width="600" height="450" alt="" loading="lazy"><div><h3>Petal Pals</h3><p>Help flowers bloom by solving nature puzzles!</p><span class="cc-tag">Spring</span> <span class="cc-tag">Coming soon</span></div></div>
       <div class="cc-card season" style="--piece:#fff0a8"><img src="/assets/clay/season-summer.webp" width="600" height="450" alt="" loading="lazy"><div><h3>Sunshine Splash</h3><p>Race to catch the waves in this sun-soaked adventure!</p><span class="cc-tag">Summer</span> <span class="cc-tag">Coming soon</span></div></div>
       <div class="cc-card season" style="--piece:#ffd3ad"><img src="/assets/clay/season-autumn.webp" width="600" height="450" alt="" loading="lazy"><div><h3>Harvest Hunt</h3><p>Collect falling leaves and hidden acorns before winter!</p><span class="cc-tag">Autumn</span> <span class="cc-tag">Coming soon</span></div></div>
-      <div class="cc-card season" style="--piece:#e6f4ff"><img src="/assets/clay/season-winter.webp" width="600" height="450" alt="" loading="lazy"><div><h3>Frostbite Puzzles</h3><p>Crack icy brain teasers in a magical snowy world!</p><span class="cc-tag">Winter</span> <span class="cc-tag">Coming soon</span></div></div>
     </div>
     </div>
   </section>
@@ -802,8 +915,61 @@
   cq_puzzle:{game:'canadaquest',em:'🧩',name:'Map Maker',desc:'Put the whole map of Canada together',hint:'Finish the map puzzle'},
   cq_regions:{game:'canadaquest',em:'⛰️',name:'Land Expert',desc:'Find all seven land regions of Canada',hint:'Find all seven land regions'},
   cq_where:{game:'canadaquest',em:'🧭',name:'Clue Finder',desc:'Get three stars in Where Am I?',hint:'3 stars in Where Am I?'},
+  build_first:{game:'builditbay',em:'🌉',name:'Bridge Builder',desc:'Build a bridge that holds',hint:'Finish any bridge'},
+  build_truss:{game:'builditbay',em:'🔺',name:'Triangle Power',desc:'Build the great truss',hint:'Finish the last bridge'},
+  build_fix:{game:'builditbay',em:'🔧',name:'Try, Try Again',desc:'Fix 5 builds that didn\'t work the first time',hint:'Keep trying until it works'},
+  build_machines:{game:'builditbay',em:'⚙️',name:'Machine Master',desc:'Finish every ramp, lever and pulley level',hint:'All ramps, levers and pulleys'},
+  build_perfect:{game:'builditbay',em:'💎',name:'Smart Builder',desc:'Get 3 stars on every level in one place',hint:'3 stars all over one place'},
+  build_boss:{game:'builditbay',em:'👷',name:'Harbour Boss',desc:'Finish every big job',hint:'All the big jobs'},
+  build_band_2:{game:'builditbay',em:'🥈',name:'Ages 7–8 Builder',desc:'Finish Ramp Rock and Lever Landing',hint:'All ramps and levers'},
+  build_band_3:{game:'builditbay',em:'🥇',name:'Ages 8–10 Builder',desc:'Finish Bridge Bay and Big Jobs Harbour',hint:'All bridges and big jobs'},
+  sx_first:{game:'spacecrab',em:'🚀',name:'Blast Off',desc:'Get your first space sticker',hint:'Finish any space visit'},
+  sx_moon:{game:'spacecrab',em:'🌙',name:'Moon Jumper',desc:'Jump for stars on the Moon',hint:'Visit the Moon'},
+  sx_order:{game:'spacecrab',em:'☀️',name:'Planet Parade',desc:'Put all 8 planets in order with no wrong answers',hint:'Learn the planet order'},
+  sx_mystery:{game:'spacecrab',em:'🔭',name:'Planet Detective',desc:'Get three stars in Mystery Planet',hint:'Guess the mystery planets'},
+  sx_dust:{game:'spacecrab',em:'🌟',name:'Star Catcher',desc:'Catch 200 stars with your rocket',hint:'Fly through the stars'},
+  sx_all:{game:'spacecrab',em:'🪐',name:'Solar System Star',desc:'Get all 10 space stickers',hint:'Visit every place on the map'},
+  sg_first:{game:'sproutgarden',em:'🌱',name:'First Sprout',desc:'Grow your first plant in Sprout Garden',hint:'Grow any plant'},
+  sg_perfect:{game:'sproutgarden',em:'👍',name:'Green Thumb',desc:'Grow a plant with no mistakes',hint:'A plant with no mistakes'},
+  sg_water:{game:'sproutgarden',em:'💧',name:'Water Wizard',desc:'Pour just the right amount of water 10 times',hint:'Water just right 10 times'},
+  sg_bee:{game:'sproutgarden',em:'🐝',name:'Busy Bee',desc:'Help 5 plants get their pollen',hint:'Pollen for 5 plants'},
+  sg_friends:{game:'sproutgarden',em:'🐞',name:'Garden Friends',desc:'Bring 6 animal friends to your garden',hint:'6 garden friends'},
+  sg_band_2:{game:'sproutgarden',em:'🥈',name:'Ages 6–8 Gardener',desc:'Grow every plant in Grade 1 and Grade 2',hint:'All Grade 1 and 2 plants'},
+  sg_band_3:{game:'sproutgarden',em:'🥇',name:'Ages 8–9 Gardener',desc:'Grow every plant in Grade 3',hint:'All Grade 3 plants'},
+  bj_first:{game:'bonjour',em:'👋',name:'Bonjour!',desc:'Finish your first French place',hint:'Finish any place'},
+  bj_perfect:{game:'bonjour',em:'👂',name:'Sharp Listener',desc:'Finish a French place with no mistakes',hint:'No mistakes in one place'},
+  bj_cafe:{game:'bonjour',em:'🍪',name:'Café Star',desc:'Get three stars in the French café',hint:'3 stars at the café'},
+  bj_all:{game:'bonjour',em:'⚜️',name:'French Explorer',desc:'Visit all eight places in the French village',hint:'Visit all 8 places'},
+  pp_first:{game:'pizzapier',em:'🍕',name:'Pizza Chef',desc:'Finish your first shift at Pizza Pier',hint:'Finish any shift'},
+  pp_perfect:{game:'pizzapier',em:'🌟',name:'Perfect Shift',desc:'Finish a shift with no mistakes',hint:'A shift with no mistakes'},
+  pp_cut:{game:'pizzapier',em:'📐',name:'Equal Pieces',desc:'Cut 10 pizzas into equal pieces',hint:'Cut 10 pizzas equally'},
+  pp_share:{game:'pizzapier',em:'🤝',name:'Fair Share',desc:'Share pizzas fairly 10 times',hint:'10 fair shares'},
+  pp_maker:{game:'pizzapier',em:'👩‍🍳',name:'Pizza Artist',desc:'Bake 3 pizzas of your own',hint:'Bake 3 of your own pizzas'},
+  pp_band_2:{game:'pizzapier',em:'🥈',name:'Ages 6–8 Pizza Star',desc:'Finish every shift in Grade 1 and Grade 2',hint:'All Grade 1 and 2 shifts'},
+  pp_band_3:{game:'pizzapier',em:'🥇',name:'Ages 8–9 Pizza Star',desc:'Finish every shift in Grade 3',hint:'All Grade 3 shifts'},
+  snow_first:{game:'snowday',em:'❄️',name:'First Snow',desc:'Finish your first activity on a Snow Day',hint:'Finish an activity in Snow Day'},
+  snow_bundle:{game:'snowday',em:'🧤',name:'Snug as a Bug',desc:'Get 3 stars at Bundle Up',hint:'Get 3 stars at Bundle Up in Snow Day'},
+  snow_sled:{game:'snowday',em:'🛷',name:'Super Sledder',desc:'Get 3 stars at Sled Run',hint:'Get 3 stars at Sled Run in Snow Day'},
+  snow_melt:{game:'snowday',em:'🧊',name:'Ice Expert',desc:'Get 3 stars at Freeze or Melt',hint:'Get 3 stars at Freeze or Melt in Snow Day'},
+  snow_animals:{game:'snowday',em:'🐾',name:'Winter Wildlife Pal',desc:'Get 3 stars at Winter Animals',hint:'Get 3 stars at Winter Animals in Snow Day'},
+  snow_thermo:{game:'snowday',em:'🌡️',name:'Weather Watcher',desc:'Get 3 stars at How Cold Is It?',hint:'Get 3 stars at How Cold Is It? in Snow Day'},
+  snow_flake:{game:'snowday',em:'✨',name:'Snowflake Artist',desc:'Get 3 stars at Snowflake Maker',hint:'Get 3 stars at Snowflake Maker in Snow Day'},
+  snow_friend:{game:'snowday',em:'⛄',name:'Snow Friend',desc:'Finish building your snow friend',hint:'Finish your snow friend in Snow Day'},
+  snow_perfect:{game:'snowday',em:'💎',name:'Perfect Snow Day',desc:'Finish an activity with no mistakes',hint:'Finish a Snow Day activity with no mistakes'},
+  snow_band_1:{game:'snowday',em:'🥉',name:'Ages 4–6 Snow Star',desc:'Finish every level for Ages 4–6 in Snow Day',hint:'Finish all Ages 4–6 levels in Snow Day'},
+  snow_band_2:{game:'snowday',em:'🥈',name:'Ages 6–8 Snow Star',desc:'Finish every level for Ages 6–8 in Snow Day',hint:'Finish all Ages 6–8 levels in Snow Day'},
+  ss_first:{game:'storyshell',em:'📖',name:'First Story',desc:'Make your first story in the Story Shell',hint:'Make a story'},
+  ss_author:{game:'storyshell',em:'✍️',name:'Author',desc:'Make 5 stories',hint:'Make 5 stories'},
+  ss_cast:{game:'storyshell',em:'🐾',name:'Friends of the Shell',desc:'Tell a story with each of the 8 friends',hint:'Use all 8 friends'},
+  ss_places:{game:'storyshell',em:'🗺️',name:'Story Traveller',desc:'Set a story in each of the 8 places',hint:'Visit all 8 places'},
+  ss_order:{game:'storyshell',em:'🧩',name:'Story Fixer',desc:'Put 4 mixed-up stories in order',hint:'Fix 4 stories'},
+  ss_perfect:{game:'storyshell',em:'💎',name:'Perfect Pages',desc:'Put a story in order on the first try',hint:'No mistakes in a mixed-up story'},
+  ss_next:{game:'storyshell',em:'🔮',name:'Good Guesser',desc:'Get 3 stars at What Comes Next?',hint:'3 stars at What Comes Next?'},
+  ss_band_1:{game:'storyshell',em:'🥉',name:'Ages 5–6 Storyteller',desc:'Finish everything for Ages 5–6 in the Story Shell',hint:'A story, all 4 mixed-up stories and 3 stars'},
+  ss_band_2:{game:'storyshell',em:'🥈',name:'Ages 6–8 Storyteller',desc:'Finish everything for Ages 6–8 in the Story Shell',hint:'A story, all 4 mixed-up stories and 3 stars'},
+  ss_band_3:{game:'storyshell',em:'🥇',name:'Ages 8–9 Storyteller',desc:'Finish everything for Ages 8–9 in the Story Shell',hint:'A story, all 4 mixed-up stories and 3 stars'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -811,7 +977,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -934,7 +1100,7 @@
     })();
 
   </script>
-  <script src="crabcake-avatar.js?v=13" defer></script>
+  <script src="crabcake-avatar.js?v=15" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function(){
       CrabcakeAvatar.injectHUD(document.getElementById("nav-avatar-hud"), {size:48, showPet:true});
@@ -1090,6 +1256,13 @@
       'crabcake_sd_progress_v1',
       'ck_bandstandbop_progress',
       'crabcake_cq_progress_v1',
+      'ck_storyshell_progress',
+      'ck_snowday_progress',
+      'crabcake_pp_progress_v1',
+      'crabcake_bj_progress_v1',
+      'crabcake_sg_progress_v1',
+      'crabcake_sx_progress_v1',
+      'crabcake_bb_progress_v1',
     ];
 
     function exportBadges() {

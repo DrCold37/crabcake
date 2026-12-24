@@ -3,7 +3,7 @@
 One file draws every avatar: `/crabcake-avatar.js`. Children make theirs on `/avatar.html`. It is saved on their device as `crabcake_avatar_v1`, and avatars from the old creator are carried over when they are read.
 
 ```html
-<script src="/crabcake-avatar.js?v=12" defer></script>
+<script src="/crabcake-avatar.js?v=15" defer></script>
 ```
 
 Use the same `?v=` as `avatar.html`, because the service worker keeps old copies. Everything works before a child has made an avatar: they get the starter kid.
@@ -19,7 +19,7 @@ Jim's rule: children bring their avatar with them into every game. The avatar **
 5. **No avatar yet?** A friendly guest plays, and the start screen invites the child to make their own.
 
 ```html
-<script src="/crabcake-avatar.js?v=12"></script>
+<script src="/crabcake-avatar.js?v=15"></script>
 <script src="/js/crab.js?v=4"></script>
 <script src="/js/buddy.js?v=1"></script>
 ```
@@ -36,7 +36,7 @@ If the game calls `Crab.right()`, `Crab.wrong()`, `Crab.win()` and `Crab.hello()
 
 For results and end screens, put `<div class="ck-buddy-end" id="buddyEnd"></div>` in the screen, call `Buddy.at('#buddyEnd')` when it opens and `Buddy.at()` when play goes on. `.ck-buddy-row` around it and a picture stands them side by side.
 
-Things to lend that fit every child: hats `chefhat`, `witch`, `traincap`, `detectivecap`, `firehelmet`, `helmet`, `piratehat` and the rest of the creator's hats; face `goggles`, `snorkel`; feet `flippers`; held `wand`, `paintbrush`, `magnifier`, `icecream`, `balloon`.
+Things to lend that fit every child: hats `chefhat`, `witch`, `traincap`, `detectivecap`, `firehelmet`, `helmet`, `hardhat`, `piratehat` and the rest of the creator's hats; face `goggles`, `snorkel`; feet `flippers`; held `wand`, `paintbrush`, `magnifier`, `icecream`, `balloon`.
 
 `Buddy.play('stir', 3)` plays any move below, then goes back to idle. `Buddy.gear({ held: 'wand' })` changes the loan during play. `Buddy.show(false)` hides it, for example on menus (or pass `hidden: true` to start hidden). `Buddy.card('#startBtn')` adds only the card. With `place`, set `--buddy-h`, `--buddy-bottom`, `--buddy-side` and `--buddy-z` in CSS. Tapping the avatar makes it do a trick.
 
@@ -99,3 +99,9 @@ This is the call the games already use. It draws once and keeps a small copy, so
 ## Adding art
 
 Each part is a WebP in `assets/avatar/` on the same 768 x 1024 stage, named `hair-`, `top-`, `bottom-`, `costume-`, `hat-`, `glasses-`, `back-`, `held-` or `pet-` plus its id, and listed in `CATALOG`. Make new parts in Ludo with `editImage` on `docs/avatar-source/base.webp` ("Give the child ... Keep everything else exactly the same: same size, same position, same pose"), then cut them out with the scripts in `docs/avatar-source` (`items.py` has a helper for each kind of part, `set*.py` show every part made so far). Clothes and hair that change colour are made in white. Raise `ART_VERSION` when a picture changes, and never rename an id: children have them saved.
+
+## Boy or girl, and skin tones
+
+- The maker's first tab sets `look` (`boy` or `girl`), `gender` and `lashes`, and swaps hair, bottoms and shoes that are typical of the other one. Nothing is locked: every item stays open to every child. The ready-made looks are in `READY` in `js/avatar-creator.js`.
+- `skin` is saved as a number, so never reorder or remove a tone in `SKINS`. The order of the buttons is `skinOrder` in the maker (light to dark), and their colour is `colours.skinSeen`, the tone as it looks on the clay.
+- Tinted parts are kept and shared between avatars. Never draw on what `part()` returns; copy it first.

@@ -1,0 +1,234 @@
+/* Pizza Pier. Builds on css/clay.css */
+.pp{min-height:100dvh;display:flex;flex-direction:column;background:var(--clay-butter)}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:72px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:var(--clay-paper);position:relative;z-index:5}
+.pp-bar-end{display:flex;align-items:center;gap:10px}
+.pp .pp-small{font:400 17px/1.1 var(--clay-display);padding:8px 18px;white-space:nowrap}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+.pp-loading{margin:auto;font:400 24px var(--clay-display)}
+.pp-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pp-dots{display:flex;gap:8px}
+.pp-dot{width:22px;height:22px;border-radius:50%;background:var(--clay-tag);box-shadow:inset 0 -3px 5px rgba(64,38,79,.2)}
+.pp-dot.now{background:var(--clay-yellow);outline:3px solid var(--clay-ink);outline-offset:2px}
+.pp-dot.done{background:var(--clay-right)}
+
+/* start: the pier with the stand */
+.pp-pier{position:relative;height:min(66dvh,57.5vw,680px);min-height:250px;overflow:hidden;container-type:size;background:#7fd0d2}
+.pp-view{--h:max(100cqh,57.5cqw);position:absolute;left:50%;bottom:0;translate:-50% 0;height:var(--h);aspect-ratio:1800/1035;background:url(/assets/clay/pizza/bg-pier.webp?v=1) center/100% 100%}
+.pp-pier h1{position:absolute;left:0;right:0;top:2cqh;margin:0;text-align:center;font:400 clamp(44px,9cqw,92px)/1 var(--clay-display);color:#fff;text-shadow:0 3px 0 #b3402f,0 6px 0 #b3402f,2px 0 0 #b3402f,-2px 0 0 #b3402f,0 -2px 0 #b3402f,0 12px 18px rgba(20,60,90,.35);z-index:2}
+.pp-view .pp-kid{position:absolute;left:44%;bottom:4%;width:30%;height:54%;translate:-50% 0}
+.pp-home .cc-wrap{padding:20px 0 60px;display:grid;gap:22px}
+.pp-lead{margin:0;text-align:center;font-size:clamp(18px,2vw,21px);font-weight:600;text-wrap:balance}
+.pp-grades{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0;padding:0;border:0;min-width:0}
+.pp-grades legend{width:100%;text-align:center;font:400 20px var(--clay-display);margin-bottom:10px;padding:0}
+.pp-week{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,20px)}
+.pp .pp-shift{border:0;cursor:pointer;padding:18px 10px;text-align:center;font:500 16px/1.3 var(--clay-body);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pp-shift b{font:400 clamp(18px,1.9vw,24px)/1.1 var(--clay-display)}
+.pp-shift.is-next{--piece:var(--clay-yellow)}
+.pp-row{display:flex;gap:3px;margin-top:auto;padding-top:4px}
+.pp-star{width:60px;height:60px;background:rgba(64,38,79,.16);clip-path:polygon(50% 2%,63% 34%,98% 37%,71% 59%,80% 94%,50% 75%,20% 94%,29% 59%,2% 37%,37% 34%)}
+.pp-star.on{background:linear-gradient(#ffc93a,#f59b1c);animation:cc-squish .5s ease-out backwards;animation-delay:var(--d)}
+.pp-star.mini{width:26px;height:26px;animation:none}
+.pp-mine{background:var(--clay-green);border-radius:var(--clay-radius);padding:22px clamp(16px,3vw,36px);box-shadow:var(--clay-lift);display:grid;grid-template-columns:minmax(150px,260px) 1fr;align-items:center;gap:clamp(16px,3vw,36px)}
+.pp-mine p{margin:0 0 12px}
+.pp-minepic svg{display:block;width:100%}
+.pp-unlocks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pp-unlocks span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--clay-paper)}
+.pp-unlocks img{width:32px;height:32px;object-fit:contain}
+.pp-unlocks .is-far{background:rgba(255,253,248,.45)}
+.pp-unlocks .is-far img{filter:brightness(0);opacity:.16}
+
+/* the pizza */
+.pz{display:block;width:100%;overflow:visible}
+.pz-slice{transition:transform .28s cubic-bezier(.3,1.5,.5,1),opacity .3s;transform-box:view-box;transform-origin:0 0}
+.pz-slice.is-live{cursor:pointer;outline:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pz-slice.is-out{transform:translate(calc(var(--x)*13px),calc(var(--y)*13px - 4px)) scale(1.02)}
+.pz-slice.is-gone{opacity:0;visibility:hidden}
+.pz-slice.is-live:focus-visible path:last-child{stroke:#6a2bd9;stroke-width:6}
+@media (hover:hover){.pp-board:not(.is-locked) .pz-slice.is-live:hover{filter:brightness(1.07)}}
+.pz-tops image{animation:pp-drop .3s ease-out backwards;animation-delay:calc(var(--i)*25ms)}
+.is-small .pz-tops image{animation:none}
+@keyframes pp-drop{0%{opacity:0;translate:0 -26px}75%{opacity:1;translate:0 2px}}
+.pz-onecut{fill:none;stroke:#fff3cf;stroke-width:4;stroke-linecap:round}
+
+/* play: the shop and the job */
+.pp-play{flex:1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.1fr) minmax(430px,1fr);min-height:0;height:calc(100dvh - 72px)}
+.pp-stage{position:relative;overflow:hidden;container-type:size;background:#d9c79a;--h:max(100cqh,57.48cqw)}
+/* the counter in front is the same picture, cut off at the counter's edge, so people stand behind it */
+.pp-back,.pp-front{position:absolute;left:50%;bottom:0;translate:-50% 0;height:var(--h);aspect-ratio:1800/1035;background:url(/assets/clay/pizza/bg-stand.webp?v=1) center/100% 100%}
+.pp-front{clip-path:inset(75.6% 0 0 0);z-index:3}
+.pp-stage .pp-kid{position:absolute;left:27%;bottom:calc(var(--h)*.17);translate:-50% 0;width:48cqw;height:min(64cqh,90cqw,calc(var(--h)*.64));z-index:2}
+.pp-visitor{position:absolute;left:73%;bottom:calc(var(--h)*.12);translate:-50% 0;height:min(60cqh,88cqw,calc(var(--h)*.6));z-index:1}
+.pp-visitor img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(64,38,79,.2));animation:pp-breathe 3.4s ease-in-out infinite}
+.pp-visitor img.enter{animation:pp-walk .8s ease-out,pp-breathe 3.4s ease-in-out .8s infinite}
+/* the cheering pictures have 180px above and 40px below a 640px tall person */
+.pp-visitor img.cheer{position:absolute;left:50%;bottom:-6.25%;height:134.375%;translate:-50% 0;animation:none}
+.pp-visitor img.happy{animation:pp-happy .55s ease-in-out 3}
+@keyframes pp-breathe{50%{transform:scale(1.012,.985)}}
+@keyframes pp-walk{0%{transform:translateX(120%) rotate(5deg)}30%{transform:translateX(70%) translateY(-3%) rotate(-3deg)}60%{transform:translateX(30%) rotate(3deg)}80%{transform:translateX(8%) translateY(-2%) rotate(-2deg)}}
+@keyframes pp-happy{30%{transform:translateY(-7%) scale(.97,1.04)}75%{transform:scale(1.05,.95)}}
+.pp-counter{position:absolute;left:0;right:0;bottom:calc(var(--h)*.1);z-index:4;display:flex;justify-content:center;perspective:700px}
+.pp-counter svg{width:min(44cqw,34cqh);height:auto;transform:rotateX(52deg);transform-origin:50% 100%;filter:drop-shadow(0 7px 3px rgba(64,38,79,.35));animation:cc-squish .45s ease-out}
+
+.pp-task{background:var(--clay-butter);display:flex;flex-direction:column;gap:12px;padding:16px clamp(12px,2vw,28px) max(16px,env(safe-area-inset-bottom));overflow-y:auto;min-height:0}
+.pp-say{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.pp-say>img{--w:clamp(136px,13vw,180px);width:var(--w);max-width:none;margin:calc(var(--w)*-.38) calc(var(--w)*-.17) calc(var(--w)*-.1)}
+.pp-say h2{font:400 clamp(19px,1.9vw,25px)/1.2 var(--clay-display);margin:0;text-wrap:pretty}
+.pp-say h2:focus{outline:0}
+.pp-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:0}
+.pp-note{min-height:56px;border-radius:var(--clay-radius-sm);padding:10px 16px;background:var(--clay-paper);font-size:18px;line-height:1.35;display:flex;align-items:center;gap:10px}
+.pp-note:empty{visibility:hidden}
+.pp-note.good{background:var(--clay-green)}
+.pp-note.oops{background:var(--clay-orange)}
+.pp-note b{font:400 19px var(--clay-display);flex:none}
+.pp-note.tip{background:var(--clay-blue)}
+.pp-next{min-width:200px}
+.pp .is-no{opacity:.4}
+.pp .is-yes{--piece:var(--clay-green)}
+
+/* the pizza on its board */
+.pp-board{position:relative;width:min(100%,46dvh,440px);flex:none;touch-action:manipulation}
+.pp-board.is-locked{pointer-events:none}
+.pp-board.is-cutting{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.pp-pie{width:92%;margin:4%}
+.pp-pie svg{pointer-events:none}
+.pp-ring{position:absolute;inset:0;pointer-events:none}
+.pp-tick{position:absolute;width:20px;height:20px;padding:0;border:0;border-radius:50%;translate:-50% -50%;background:var(--clay-paper);box-shadow:0 2px 4px rgba(64,38,79,.45)}
+.pp-tick.on{background:var(--clay-coral)}
+.pp-tick.glow:not(.on){background:var(--clay-yellow);outline:4px solid var(--clay-coral);animation:cc-bob 1s ease-in-out infinite}
+.is-locked .pp-ring{visibility:hidden}
+.pp-wheel{position:absolute;width:62px;translate:-50% -88%;rotate:18deg;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 5px rgba(64,38,79,.35));transition:opacity .15s}
+.pp-wheel.is-on{opacity:1}
+.pp-how{margin:0;font-weight:600;text-align:center}
+.pp-foot{display:flex;align-items:center;justify-content:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.pp-give{min-width:160px}
+.pp-count{font:400 21px/1.1 var(--clay-display);padding:10px 18px;border-radius:18px;background:var(--clay-tag)}
+.pp-ticket{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pp-topping{border:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 8px;border-radius:24px;background:var(--clay-paper);color:var(--clay-ink);box-shadow:var(--clay-press);font:600 17px/1.2 var(--clay-body);text-align:left;cursor:pointer;touch-action:manipulation}
+.pp-topping[aria-pressed=true]{background:var(--clay-yellow);outline:4px solid var(--clay-coral);outline-offset:1px}
+.pp-topping img{width:42px;height:42px;object-fit:contain}
+.pp-topping b{display:block;font:400 18px/1.1 var(--clay-display)}
+
+/* answers */
+.pp-choices{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;width:min(100%,640px)}
+.pp-choices .cc-btn{border-radius:28px;padding:12px 10px;min-height:72px}
+.pp-choices .is-pic{--piece:var(--clay-paper);flex-direction:column;gap:8px;padding:12px}
+.pp-choices .is-pic svg{max-width:210px}
+.pp-choices .is-pic span{font:400 clamp(16px,1.6vw,20px)/1.1 var(--clay-display)}
+.pp-choices .is-yes,.pp-choices .is-pic.is-yes{--piece:var(--clay-green);opacity:1}
+.pp-choices.is-two{max-width:480px}
+.pp-choices.is-line .cc-btn{position:relative}
+.pp-choices.is-line [data-at]::after{content:attr(data-at);position:absolute;top:-8px;right:-4px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--clay-coral);font:400 20px var(--clay-display);box-shadow:var(--clay-press)}
+.pp-target{display:flex;align-items:center;gap:16px;padding:10px 24px 10px 12px;border-radius:30px;background:var(--clay-pink)}
+.pp-target svg{width:min(150px,20dvh)}
+.pp-target b{font:400 clamp(21px,2.2vw,28px)/1.1 var(--clay-display)}
+.pp-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 8px;padding:2px 9px;border-radius:10px;background:var(--clay-paper);font:400 18px/1.15 var(--clay-display)}
+.pp-frac i{font-style:normal}.pp-frac i+i{border-top:3px solid var(--clay-ink);padding:0 3px}
+
+/* sharing */
+.pp-shelf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:104px;width:100%;padding:12px;border-radius:28px;background:#c98a5b;box-shadow:inset 0 5px 10px rgba(64,38,79,.35)}
+.pp-shelf svg{width:80px;flex:none}
+.pp-shelf.is-many svg{width:54px}.pp-shelf.is-crowd svg{width:42px}
+.pp-plates{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px;width:100%;max-width:620px}
+.pp-plate{display:flex;flex-direction:column;align-items:center;padding:8px 6px 10px;border-radius:26px;background:var(--clay-paper);box-shadow:var(--clay-press)}
+.pp-plate>img{width:72px;height:72px;object-fit:cover;object-position:50% 0;border-radius:50%;background:var(--clay-blue)}
+.pp-plate>div{display:flex;justify-content:center;align-items:center;gap:4px;min-height:68px;width:100%}
+.pp-plate>div>*{flex:0 1 66px;min-width:0;display:block;position:relative}
+.pp-plate.land>div{animation:cc-squish .4s ease-out backwards;animation-delay:calc(var(--i)*50ms)}
+.pp-whole b{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--clay-paper);font:400 20px/1 var(--clay-display)}
+.is-many .pp-plate{padding:5px 4px 6px;border-radius:20px}
+.is-many .pp-plate>img{width:46px;height:46px}
+.is-many .pp-plate>div{min-height:50px}
+.is-many .pp-plate>div>*{flex-basis:50px}
+.pp-knives{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pp-knives span{font-weight:600;margin-right:4px}
+.pp-knives .cc-btn{width:56px;padding:0}
+.pp-knives .glow{outline:5px solid var(--clay-coral);animation:cc-bob 1s ease-in-out infinite}
+
+/* the child's own pizza */
+.pp-pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pp-pick>span{font:400 18px var(--clay-display)}
+.pp-pick button{display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--clay-paper);color:var(--clay-ink);box-shadow:var(--clay-press);font:400 20px/1 var(--clay-display);cursor:pointer;touch-action:manipulation}
+.pp-pick button[aria-pressed=true]{background:var(--clay-yellow);outline:4px solid var(--clay-coral);outline-offset:1px}
+.pp-pick img{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.pp-label{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;min-height:38px;margin:0;font-weight:600}
+.pp-label span{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:99px;background:var(--clay-paper)}
+.pp-label img{width:28px;height:28px;object-fit:contain}
+.is-maker .pp-body{justify-content:flex-start}
+.is-maker .pp-board{width:min(100%,32dvh,400px)}
+.is-maker .pp-pick button{width:50px;height:50px}
+.is-baking svg{animation:pp-bake 2.2s ease-in-out}
+@keyframes pp-bake{35%,75%{filter:brightness(1.12) saturate(1.4) sepia(.25) drop-shadow(0 0 22px #ff8b3d);scale:.96}}
+
+/* closing time */
+.pp-done{text-align:center}
+.pp-done h2{font:400 clamp(27px,3vw,42px)/1.08 var(--clay-display);margin:0;text-wrap:balance}
+.pp-done h2:focus{outline:0}
+.pp-done p{margin:0}
+.pp-stars{display:flex;gap:8px}
+.pp-prize{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 12px;border-radius:99px;background:var(--clay-paper);font-weight:600;text-align:left}
+.pp-prize img{width:46px;height:46px;object-fit:contain}
+.pp-fact{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;max-width:520px;padding:12px 18px;border-radius:26px;background:var(--clay-blue);text-align:left;font-size:18px;line-height:1.35;font-weight:600}
+.pp-fact img{width:76px}
+.pp-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pp-toast{position:fixed;pointer-events:none;left:50%;top:84px;translate:-50% -260%;display:flex;align-items:center;gap:14px;background:var(--clay-paper);border-radius:32px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);font-size:16px;line-height:1.3;z-index:80;transition:translate .45s cubic-bezier(.2,1.3,.5,1);width:max-content;max-width:min(380px,100% - 28px);visibility:hidden}
+.pp-toast.show{translate:-50% 0;visibility:visible}
+.pp-toast i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--clay-yellow);box-shadow:var(--clay-press);font-size:28px;font-style:normal}
+.pp-toast b{display:block;font:400 20px/1.15 var(--clay-display)}
+
+@media (orientation:portrait) and (max-width:1100px),(max-width:700px){
+  .pp-play{grid-template:minmax(210px,34dvh) minmax(0,1fr)/minmax(0,1fr);height:auto;min-height:calc(100dvh - 72px)}
+  .pp-task{overflow:visible;overflow-x:clip}
+  .pp-week{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media (min-width:600px) and (orientation:portrait){
+  .pp-task{padding-inline:7vw}.pp-body{gap:22px}
+  .pp-say h2{font-size:27px}
+}
+@media (max-width:480px){
+  .pp-play.is-maker{grid-template-rows:21dvh minmax(0,1fr)}
+  .is-maker .pp-board{width:35dvh}
+  .pp-bar{padding:0 10px;gap:6px;height:64px}
+  .pp .pp-small{padding:8px 13px;font-size:15px}
+  .pp-bar-end{gap:6px}
+  .pp-dot{width:14px;height:14px}.pp-dots{gap:5px}
+  .pp-play{min-height:calc(100dvh - 64px)}
+  .pp-task{padding:10px 10px 16px;gap:8px}
+  .pp-say>img{--w:128px}
+  .pp-note{font-size:17px}
+  .pp-choices{gap:8px}
+  .pp-choices .cc-btn{font-size:18px;padding:10px 6px}
+  .pp-choices .is-pic{padding:8px}
+  .pp-choices.is-words{grid-template-columns:1fr}
+  .pp-choices.is-words .cc-btn{min-height:58px}
+  .pp-choices.is-words.is-two{grid-template-columns:1fr 1fr}
+  .pp-choices.is-line{grid-template-columns:1fr 1fr}
+  .pp-body{gap:10px}
+  .pp-mine{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .pp-minepic{width:190px}.pp-unlocks{justify-content:center}
+  .pp-week{grid-template-columns:1fr 1fr}.pp-week .pp-shift:last-child{grid-column:1/-1}
+  .pp-pier{height:42dvh}
+  .pp-shelf{min-height:80px;padding:9px;gap:6px}.pp-shelf svg{width:62px}.pp-shelf.is-many svg{width:44px}.pp-shelf.is-crowd svg{width:33px}
+  .pp-plates{gap:7px}.pp-plate>img{width:56px;height:56px}
+  .is-many .pp-plate>img{width:38px;height:38px}
+  .pp-plate>div>*,.is-many .pp-plate>div>*{flex-basis:44px}.pp-plate>div{min-height:48px}
+  .pp-whole b{width:24px;height:24px;font-size:16px}
+  .pp-pick button{width:52px;height:52px}
+  .pp-knives .cc-btn{width:48px;min-height:48px}
+  .pp-star{width:50px;height:50px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .pp-bar{height:60px}
+  .pp-play{height:auto;min-height:calc(100dvh - 60px);grid-template:auto/minmax(0,1fr) minmax(0,1.35fr)}
+  .pp-stage{position:sticky;top:0;height:calc(100dvh - 60px)}
+  .pp-task{overflow:visible;overflow-x:clip;gap:8px;padding-block:8px}
+  .pp-body{gap:8px}
+  .pp-board{width:min(100%,48dvh)}
+  .pp-say>img{--w:100px}
+  .pp-pier{height:62dvh;min-height:190px}
+  .pp-pier h1{font-size:36px}
+  .pp-view .pp-kid{height:48%}
+}
+@media (prefers-reduced-motion:reduce){
+  .pp-visitor img,.pp-visitor img.enter,.pp-visitor img.happy,.pz-tops image,.pp-star.on,.pp-counter svg,.pp-plate.land>div,.glow,.is-baking svg{animation:none!important}
+  .pz-slice,.pp-toast{transition:none}
+}

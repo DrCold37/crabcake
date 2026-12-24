@@ -1,0 +1,1062 @@
+{
+ "friend": {
+  "name": "Margot",
+  "hello": "Bonjour! Je m’appelle Margot.",
+  "come": "Viens avec moi!",
+  "cheers": [
+   "Bravo!",
+   "Super!",
+   "Excellent!",
+   "Très bien!",
+   "Oui, c’est ça!"
+  ],
+  "oops": [
+   "Écoute encore.",
+   "Essaie encore!"
+  ],
+  "yum": "Miam! Merci!"
+ },
+ "talk": {
+  "hello": "Let’s visit a French village!",
+  "meet": "This is Margot. She speaks French, and she’ll teach us!",
+  "pick": "Where should we go next?",
+  "all": "You visited the whole village! You can play any place again.",
+  "learn": "Tap a card to hear it. Then say it out loud!",
+  "learned": "Great listening! Ready to play?",
+  "listen": "Listen to Margot. Which one is it?",
+  "listenMuted": "Read the word. Which one is it?",
+  "again": "Listen one more time.",
+  "match": "Match each word to its picture.",
+  "matchText": "Match the French to the English.",
+  "build": "Build this sentence in French.",
+  "buildNo": "Not that piece yet. What comes next?",
+  "talk": "Margot is talking to you! Pick the answer that fits.",
+  "talkNo": "That answer doesn’t fit. Try another one.",
+  "stamp": "You earned a sticker!",
+  "cafe": "Margot is hungry! Put what she asks for on the plate.",
+  "cafeNo": "Hmm, that’s not the order. Listen again.",
+  "cafeDone": "Order up! You ran the whole café in French!",
+  "book": "These are your French words. Tap one to hear it.",
+  "bookEmpty": "Visit a place first. Your new words will be in here!",
+  "silly": [
+   "I packed my phrase book. And a snack!",
+   "Travelling is fun when you know the words!",
+   "I can say hello in two languages now!"
+  ]
+ },
+ "stops": [
+  {
+   "id": "quai",
+   "name": "Le quai",
+   "en": "Say hello",
+   "icon": "salut",
+   "intro": "Let’s learn to say hello and goodbye!",
+   "words": [
+    {
+     "fr": "Bonjour!",
+     "en": "Hello!",
+     "sign": "bonjour"
+    },
+    {
+     "fr": "Salut!",
+     "en": "Hi!",
+     "sign": "salut"
+    },
+    {
+     "fr": "Comment ça va?",
+     "en": "How are you?",
+     "sign": "question"
+    },
+    {
+     "fr": "Ça va bien!",
+     "en": "I’m doing well!",
+     "sign": "content"
+    },
+    {
+     "fr": "Merci!",
+     "en": "Thank you!",
+     "sign": "merci"
+    },
+    {
+     "fr": "S’il te plaît.",
+     "en": "Please.",
+     "sign": "mains"
+    },
+    {
+     "fr": "Au revoir!",
+     "en": "Goodbye!",
+     "sign": "aurevoir"
+    },
+    {
+     "fr": "À demain!",
+     "en": "See you tomorrow!",
+     "sign": "demain"
+    }
+   ],
+   "build": [
+    [
+     [
+      "Bonjour,",
+      "comment",
+      "ça",
+      "va?"
+     ],
+     "Hello, how are you?"
+    ],
+    [
+     [
+      "Merci",
+      "beaucoup",
+      "et",
+      "au revoir!"
+     ],
+     "Thank you very much, and goodbye!"
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Bonjour! Comment ça va?",
+     "en": "Hello! How are you?",
+     "a": [
+      [
+       "Ça va bien, merci!",
+       "I’m doing well, thank you!"
+      ],
+      [
+       "Au revoir!",
+       "Goodbye!"
+      ],
+      [
+       "S’il te plaît.",
+       "Please."
+      ]
+     ]
+    },
+    {
+     "fr": "Je rentre à la maison. Au revoir!",
+     "en": "I’m going home. Goodbye!",
+     "a": [
+      [
+       "Au revoir! À demain!",
+       "Goodbye! See you tomorrow!"
+      ],
+      [
+       "Comment ça va?",
+       "How are you?"
+      ],
+      [
+       "Bonjour!",
+       "Hello!"
+      ]
+     ]
+    }
+   ],
+   "fact": "English and French are Canada’s two official languages. Millions of people in Canada can speak French!"
+  },
+  {
+   "id": "nombres",
+   "name": "Les bateaux",
+   "en": "Numbers to 20",
+   "icon": "bateau",
+   "intro": "Let’s count the boats, all the way up to twenty!",
+   "words": [
+    {
+     "fr": "un",
+     "en": "1",
+     "num": 1
+    },
+    {
+     "fr": "deux",
+     "en": "2",
+     "num": 2
+    },
+    {
+     "fr": "trois",
+     "en": "3",
+     "num": 3
+    },
+    {
+     "fr": "quatre",
+     "en": "4",
+     "num": 4
+    },
+    {
+     "fr": "cinq",
+     "en": "5",
+     "num": 5
+    },
+    {
+     "fr": "six",
+     "en": "6",
+     "num": 6
+    },
+    {
+     "fr": "sept",
+     "en": "7",
+     "num": 7
+    },
+    {
+     "fr": "huit",
+     "en": "8",
+     "num": 8
+    },
+    {
+     "fr": "neuf",
+     "en": "9",
+     "num": 9
+    },
+    {
+     "fr": "dix",
+     "en": "10",
+     "num": 10
+    },
+    {
+     "fr": "onze",
+     "en": "11",
+     "num": 11
+    },
+    {
+     "fr": "douze",
+     "en": "12",
+     "num": 12
+    },
+    {
+     "fr": "treize",
+     "en": "13",
+     "num": 13
+    },
+    {
+     "fr": "quatorze",
+     "en": "14",
+     "num": 14
+    },
+    {
+     "fr": "quinze",
+     "en": "15",
+     "num": 15
+    },
+    {
+     "fr": "seize",
+     "en": "16",
+     "num": 16
+    },
+    {
+     "fr": "dix-sept",
+     "en": "17",
+     "num": 17
+    },
+    {
+     "fr": "dix-huit",
+     "en": "18",
+     "num": 18
+    },
+    {
+     "fr": "dix-neuf",
+     "en": "19",
+     "num": 19
+    },
+    {
+     "fr": "vingt",
+     "en": "20",
+     "num": 20
+    }
+   ],
+   "build": [
+    [
+     [
+      "J’ai",
+      "dix",
+      "ans."
+     ],
+     "I am ten years old."
+    ],
+    [
+     [
+      "Il y a",
+      "trois",
+      "bateaux."
+     ],
+     "There are three boats."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Quel âge as-tu?",
+     "en": "How old are you?",
+     "a": [
+      [
+       "J’ai neuf ans.",
+       "I’m nine years old."
+      ],
+      [
+       "Ça va bien, merci!",
+       "I’m doing well, thank you!"
+      ],
+      [
+       "À demain!",
+       "See you tomorrow!"
+      ]
+     ]
+    },
+    {
+     "fr": "Combien de bateaux vois-tu?",
+     "en": "How many boats do you see?",
+     "pic": "bateau",
+     "count": 4,
+     "a": [
+      [
+       "Quatre bateaux.",
+       "Four boats."
+      ],
+      [
+       "Sept bateaux.",
+       "Seven boats."
+      ],
+      [
+       "Douze bateaux.",
+       "Twelve boats."
+      ]
+     ]
+    }
+   ],
+   "fact": "Here’s a tricky one! In French, you don’t say that you are ten years old. You say that you have ten years!"
+  },
+  {
+   "id": "couleurs",
+   "name": "L’atelier",
+   "en": "Colours",
+   "icon": "peinture",
+   "intro": "Let’s paint with French colours!",
+   "words": [
+    {
+     "fr": "rouge",
+     "en": "red",
+     "color": "#e8473d"
+    },
+    {
+     "fr": "bleu",
+     "en": "blue",
+     "color": "#3f8fe0"
+    },
+    {
+     "fr": "jaune",
+     "en": "yellow",
+     "color": "#ffd23c"
+    },
+    {
+     "fr": "vert",
+     "en": "green",
+     "color": "#45b36b"
+    },
+    {
+     "fr": "orange",
+     "en": "orange",
+     "color": "#ff9330"
+    },
+    {
+     "fr": "violet",
+     "en": "purple",
+     "color": "#8a5bd6"
+    },
+    {
+     "fr": "rose",
+     "en": "pink",
+     "color": "#ff8fb8"
+    },
+    {
+     "fr": "brun",
+     "en": "brown",
+     "color": "#8d5a3a"
+    },
+    {
+     "fr": "noir",
+     "en": "black",
+     "color": "#2b2430"
+    },
+    {
+     "fr": "blanc",
+     "en": "white",
+     "color": "#ffffff"
+    }
+   ],
+   "build": [
+    [
+     [
+      "J’aime",
+      "le",
+      "bleu."
+     ],
+     "I like blue."
+    ],
+    [
+     [
+      "Le",
+      "ballon",
+      "est",
+      "rouge."
+     ],
+     "The ball is red."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Quelle est ta couleur préférée?",
+     "en": "What is your favourite colour?",
+     "a": [
+      [
+       "J’aime le vert!",
+       "I like green!"
+      ],
+      [
+       "J’ai dix ans.",
+       "I’m ten years old."
+      ],
+      [
+       "Il y a trois bateaux.",
+       "There are three boats."
+      ]
+     ]
+    },
+    {
+     "fr": "De quelle couleur est la pomme?",
+     "en": "What colour is the apple?",
+     "pic": "pomme",
+     "a": [
+      [
+       "La pomme est rouge.",
+       "The apple is red."
+      ],
+      [
+       "La pomme est bleue.",
+       "The apple is blue."
+      ],
+      [
+       "La pomme est noire.",
+       "The apple is black."
+      ]
+     ]
+    }
+   ],
+   "fact": "The word orange is spelled exactly the same way in English and in French. It just sounds different!"
+  },
+  {
+   "id": "animaux",
+   "name": "La ferme",
+   "en": "Animals",
+   "icon": "chat",
+   "intro": "Let’s meet the animals!",
+   "words": [
+    {
+     "fr": "le chat",
+     "en": "cat",
+     "pic": "chat"
+    },
+    {
+     "fr": "le chien",
+     "en": "dog",
+     "pic": "chien"
+    },
+    {
+     "fr": "le lapin",
+     "en": "rabbit",
+     "pic": "lapin"
+    },
+    {
+     "fr": "le poisson",
+     "en": "fish",
+     "pic": "poisson"
+    },
+    {
+     "fr": "l’oiseau",
+     "en": "bird",
+     "pic": "oiseau"
+    },
+    {
+     "fr": "la tortue",
+     "en": "turtle",
+     "pic": "tortue"
+    },
+    {
+     "fr": "le cheval",
+     "en": "horse",
+     "pic": "cheval"
+    },
+    {
+     "fr": "la vache",
+     "en": "cow",
+     "pic": "vache"
+    }
+   ],
+   "build": [
+    [
+     [
+      "J’ai",
+      "un",
+      "chat",
+      "noir."
+     ],
+     "I have a black cat."
+    ],
+    [
+     [
+      "La",
+      "vache",
+      "est",
+      "blanche."
+     ],
+     "The cow is white."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "As-tu un animal?",
+     "en": "Do you have a pet?",
+     "a": [
+      [
+       "Oui, j’ai un chien.",
+       "Yes, I have a dog."
+      ],
+      [
+       "Oui, j’aime le rouge.",
+       "Yes, I like red."
+      ],
+      [
+       "J’ai neuf ans.",
+       "I’m nine years old."
+      ]
+     ]
+    },
+    {
+     "fr": "Qu’est-ce que c’est?",
+     "en": "What is it?",
+     "pic": "tortue",
+     "a": [
+      [
+       "C’est une tortue.",
+       "It’s a turtle."
+      ],
+      [
+       "C’est un lapin.",
+       "It’s a rabbit."
+      ],
+      [
+       "C’est un cheval.",
+       "It’s a horse."
+      ]
+     ]
+    }
+   ],
+   "fact": "Look at the little word in front! Blue ones are masculine and pink ones are feminine. Every French naming word is one or the other, even a chair."
+  },
+  {
+   "id": "nourriture",
+   "name": "Le marché",
+   "en": "Food",
+   "icon": "fraise",
+   "intro": "I’m hungry! Let’s go to the market!",
+   "words": [
+    {
+     "fr": "la pomme",
+     "en": "apple",
+     "pic": "pomme"
+    },
+    {
+     "fr": "la banane",
+     "en": "banana",
+     "pic": "banane"
+    },
+    {
+     "fr": "la fraise",
+     "en": "strawberry",
+     "pic": "fraise"
+    },
+    {
+     "fr": "le bleuet",
+     "en": "blueberry",
+     "pic": "bleuet"
+    },
+    {
+     "fr": "le pain",
+     "en": "bread",
+     "pic": "pain"
+    },
+    {
+     "fr": "le fromage",
+     "en": "cheese",
+     "pic": "fromage"
+    },
+    {
+     "fr": "le lait",
+     "en": "milk",
+     "pic": "lait"
+    },
+    {
+     "fr": "le biscuit",
+     "en": "cookie",
+     "pic": "biscuit"
+    }
+   ],
+   "build": [
+    [
+     [
+      "J’aime",
+      "les",
+      "fraises."
+     ],
+     "I like strawberries."
+    ],
+    [
+     [
+      "Je",
+      "n’aime",
+      "pas",
+      "le",
+      "fromage."
+     ],
+     "I don’t like cheese."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Aimes-tu les fraises?",
+     "en": "Do you like strawberries?",
+     "a": [
+      [
+       "Oui, j’aime les fraises!",
+       "Yes, I like strawberries!"
+      ],
+      [
+       "Oui, j’ai un chat.",
+       "Yes, I have a cat."
+      ],
+      [
+       "Au revoir!",
+       "Goodbye!"
+      ]
+     ]
+    },
+    {
+     "fr": "Qu’est-ce que tu veux?",
+     "en": "What would you like?",
+     "pic": "lait",
+     "a": [
+      [
+       "Je voudrais du lait, s’il te plaît.",
+       "I would like some milk, please."
+      ],
+      [
+       "Je voudrais du pain, s’il te plaît.",
+       "I would like some bread, please."
+      ],
+      [
+       "C’est un cheval.",
+       "It’s a horse."
+      ]
+     ]
+    }
+   ],
+   "fact": "Dessert is a French word! It comes from a word that means clearing the table, because it’s what you eat at the very end."
+  },
+  {
+   "id": "ecole",
+   "name": "L’école",
+   "en": "School things",
+   "icon": "crayon",
+   "intro": "Let’s pack a school bag in French!",
+   "words": [
+    {
+     "fr": "le crayon",
+     "en": "pencil",
+     "pic": "crayon"
+    },
+    {
+     "fr": "le livre",
+     "en": "book",
+     "pic": "livre"
+    },
+    {
+     "fr": "le sac à dos",
+     "en": "backpack",
+     "pic": "sac"
+    },
+    {
+     "fr": "la règle",
+     "en": "ruler",
+     "pic": "regle"
+    },
+    {
+     "fr": "la gomme à effacer",
+     "en": "eraser",
+     "pic": "gomme"
+    },
+    {
+     "fr": "les ciseaux",
+     "en": "scissors",
+     "pic": "ciseaux"
+    },
+    {
+     "fr": "la colle",
+     "en": "glue",
+     "pic": "colle"
+    },
+    {
+     "fr": "la chaise",
+     "en": "chair",
+     "pic": "chaise"
+    }
+   ],
+   "build": [
+    [
+     [
+      "Voici",
+      "mon",
+      "sac à dos."
+     ],
+     "Here is my backpack."
+    ],
+    [
+     [
+      "Où",
+      "est",
+      "ma",
+      "règle?"
+     ],
+     "Where is my ruler?"
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "As-tu un crayon?",
+     "en": "Do you have a pencil?",
+     "a": [
+      [
+       "Oui, voici un crayon.",
+       "Yes, here is a pencil."
+      ],
+      [
+       "Oui, j’aime le lait.",
+       "Yes, I like milk."
+      ],
+      [
+       "Ça va bien, merci!",
+       "I’m doing well, thank you!"
+      ]
+     ]
+    },
+    {
+     "fr": "Où est ton livre?",
+     "en": "Where is your book?",
+     "a": [
+      [
+       "Il est dans mon sac à dos.",
+       "It’s in my backpack."
+      ],
+      [
+       "J’ai un chien.",
+       "I have a dog."
+      ],
+      [
+       "Il y a trois bateaux.",
+       "There are three boats."
+      ]
+     ]
+    }
+   ],
+   "fact": "Careful, crayon is a trick! The French word is spelled the same as the English one, but in French it means a pencil."
+  },
+  {
+   "id": "hiver",
+   "name": "La colline",
+   "en": "Winter and weather",
+   "icon": "tuque",
+   "intro": "Brrr! Let’s get ready for the snow!",
+   "words": [
+    {
+     "fr": "la tuque",
+     "en": "winter hat",
+     "pic": "tuque"
+    },
+    {
+     "fr": "le manteau",
+     "en": "coat",
+     "pic": "manteau"
+    },
+    {
+     "fr": "les bottes",
+     "en": "boots",
+     "pic": "bottes"
+    },
+    {
+     "fr": "les mitaines",
+     "en": "mittens",
+     "pic": "mitaines"
+    },
+    {
+     "fr": "le foulard",
+     "en": "scarf",
+     "pic": "foulard"
+    },
+    {
+     "fr": "la neige",
+     "en": "snow",
+     "pic": "neige"
+    },
+    {
+     "fr": "le soleil",
+     "en": "sun",
+     "pic": "soleil"
+    },
+    {
+     "fr": "la pluie",
+     "en": "rain",
+     "pic": "pluie"
+    }
+   ],
+   "build": [
+    [
+     [
+      "Je",
+      "mets",
+      "ma",
+      "tuque."
+     ],
+     "I put on my winter hat."
+    ],
+    [
+     [
+      "Il",
+      "fait",
+      "froid",
+      "aujourd’hui."
+     ],
+     "It’s cold today."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Quel temps fait-il?",
+     "en": "What is the weather like?",
+     "pic": "neige",
+     "a": [
+      [
+       "Il neige.",
+       "It’s snowing."
+      ],
+      [
+       "Il pleut.",
+       "It’s raining."
+      ],
+      [
+       "Il fait chaud.",
+       "It’s hot."
+      ]
+     ]
+    },
+    {
+     "fr": "As-tu froid?",
+     "en": "Are you cold?",
+     "a": [
+      [
+       "Oui, je mets mon manteau.",
+       "Yes, I’m putting on my coat."
+      ],
+      [
+       "Oui, j’aime les bananes.",
+       "Yes, I like bananas."
+      ],
+      [
+       "Oui, voici un crayon.",
+       "Yes, here is a pencil."
+      ]
+     ]
+    }
+   ],
+   "fact": "Do you wear a toque in winter? That Canadian word came into English from French. In Quebec it’s spelled T, U, Q, U, E."
+  },
+  {
+   "id": "famille",
+   "name": "La maison",
+   "en": "Family",
+   "icon": "famille",
+   "intro": "Come on in and meet the family!",
+   "words": [
+    {
+     "fr": "la mère",
+     "en": "mother",
+     "pic": "mere"
+    },
+    {
+     "fr": "le père",
+     "en": "father",
+     "pic": "pere"
+    },
+    {
+     "fr": "la sœur",
+     "en": "sister",
+     "pic": "soeur"
+    },
+    {
+     "fr": "le frère",
+     "en": "brother",
+     "pic": "frere"
+    },
+    {
+     "fr": "la grand-mère",
+     "en": "grandmother",
+     "pic": "grandmere"
+    },
+    {
+     "fr": "le grand-père",
+     "en": "grandfather",
+     "pic": "grandpere"
+    },
+    {
+     "fr": "le bébé",
+     "en": "baby",
+     "pic": "bebe"
+    },
+    {
+     "fr": "la famille",
+     "en": "family",
+     "pic": "famille"
+    }
+   ],
+   "build": [
+    [
+     [
+      "C’est",
+      "ma",
+      "petite",
+      "sœur."
+     ],
+     "This is my little sister."
+    ],
+    [
+     [
+      "Mon",
+      "grand-père",
+      "aime",
+      "le",
+      "pain."
+     ],
+     "My grandfather likes bread."
+    ]
+   ],
+   "talk": [
+    {
+     "fr": "Qui est-ce?",
+     "en": "Who is this?",
+     "pic": "grandmere",
+     "a": [
+      [
+       "C’est ma grand-mère.",
+       "This is my grandmother."
+      ],
+      [
+       "C’est mon frère.",
+       "This is my brother."
+      ],
+      [
+       "C’est mon père.",
+       "This is my father."
+      ]
+     ]
+    },
+    {
+     "fr": "As-tu un frère ou une sœur?",
+     "en": "Do you have a brother or a sister?",
+     "a": [
+      [
+       "Oui, j’ai une sœur.",
+       "Yes, I have a sister."
+      ],
+      [
+       "Oui, j’ai une règle.",
+       "Yes, I have a ruler."
+      ],
+      [
+       "Oui, j’ai une banane.",
+       "Yes, I have a banana."
+      ]
+     ]
+    }
+   ],
+   "fact": "More than six hundred thousand people in Ontario are Francophones. Their flag is green and white, with a trillium and a lily on it."
+  }
+ ],
+ "cafe": {
+  "id": "cafe",
+  "name": "Le café",
+  "en": "Take orders",
+  "icon": "biscuit",
+  "orders": [
+   [
+    "Deux pommes, s’il te plaît.",
+    {
+     "pomme": 2
+    }
+   ],
+   [
+    "Trois fraises, s’il te plaît.",
+    {
+     "fraise": 3
+    }
+   ],
+   [
+    "Quatre biscuits, s’il te plaît.",
+    {
+     "biscuit": 4
+    }
+   ],
+   [
+    "Cinq bleuets, s’il te plaît.",
+    {
+     "bleuet": 5
+    }
+   ],
+   [
+    "Une banane et deux pommes, s’il te plaît.",
+    {
+     "banane": 1,
+     "pomme": 2
+    }
+   ],
+   [
+    "Trois biscuits et une fraise, s’il te plaît.",
+    {
+     "biscuit": 3,
+     "fraise": 1
+    }
+   ],
+   [
+    "Deux fraises et quatre bleuets, s’il te plaît.",
+    {
+     "fraise": 2,
+     "bleuet": 4
+    }
+   ],
+   [
+    "Un pain et trois pommes, s’il te plaît.",
+    {
+     "pain": 1,
+     "pomme": 3
+    }
+   ],
+   [
+    "Deux pains et un fromage, s’il te plaît.",
+    {
+     "pain": 2,
+     "fromage": 1
+    }
+   ],
+   [
+    "Quatre bananes et deux biscuits, s’il te plaît.",
+    {
+     "banane": 4,
+     "biscuit": 2
+    }
+   ]
+  ],
+  "fact": "Did you know that restaurant is a French word? So are menu and café. You already speak a little French!"
+ }
+}

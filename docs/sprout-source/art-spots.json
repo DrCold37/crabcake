@@ -1,0 +1,1 @@
+{"bean": {"ratio": 0.597, "at": {"root": [52, 80], "stem": [52, 43], "leaf": [22, 31], "pod": [75, 51]}}, "carrot": {"ratio": 0.324, "at": {"leaf": [60, 12], "carrot": [49, 64]}}, "pine": {"ratio": 0.33, "at": {"trunk": [50, 66], "needle": [22, 46], "cone": [79, 52]}}, "lab": {"ratio": 1.476, "at": {"petal": [31, 78], "stamen": [69, 30], "pistil": [50, 8]}}}

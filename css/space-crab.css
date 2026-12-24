@@ -1,0 +1,217 @@
+/* Space Crab. Builds on css/clay.css */
+.sx{height:100dvh;display:flex;flex-direction:column;background:var(--clay-tag);overflow:hidden}
+.sx-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:var(--clay-paper);position:relative;z-index:5}
+.sx-bar .cc-btn{font:400 17px/1.1 var(--clay-display);padding:8px 18px;min-height:56px;white-space:nowrap}
+.sx-dots{display:flex;gap:8px}
+.sx-dots i{width:20px;height:20px;border-radius:50%;background:var(--clay-tag);box-shadow:inset 0 -3px 5px rgba(64,38,79,.2)}
+.sx-dots .now{background:var(--clay-yellow);outline:3px solid var(--clay-ink);outline-offset:2px}
+.sx-dots .done{background:var(--clay-right)}
+/* grow in place: a button that lifts away from the pointer flickers at its lower edge */
+@media (hover:hover){.sx .cc-pop:hover:not(:active){translate:none;scale:1.04}}
+#app{flex:1;min-height:0;display:flex;flex-direction:column}
+.sx-loading{margin:auto;font:400 24px var(--clay-display)}
+.sx-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* the picture to play in, and the panel */
+.sx-play{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1.6fr) minmax(370px,1fr)}
+.is-visit{grid-template-columns:minmax(0,1.35fr) minmax(390px,1fr)}
+.sx-view{position:relative;min-width:0;min-height:0;overflow:hidden;background:#3a2358 url(/assets/clay/space/bg-space.webp) center/cover;container-type:size}
+.is-moon .sx-view{background-image:url(/assets/clay/space/bg-moon.webp);background-position:center bottom}
+.is-mars .sx-view{background-image:url(/assets/clay/space/bg-mars.webp)}
+.sx-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sx-panel{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto;padding:18px clamp(14px,2vw,28px) max(18px,env(safe-area-inset-bottom));background:var(--clay-tag)}
+.sx-say{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.sx-say>img{width:clamp(150px,13vw,180px);margin:-46px -26px -16px -28px}
+.sx-say h2{font:400 clamp(20px,2vw,26px)/1.2 var(--clay-display);margin:0;text-wrap:pretty}
+.sx-say h2.is-long{font-size:clamp(18px,1.6vw,22px)}
+.sx-say h2:focus{outline:none}
+.sx-body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.sx-note{min-height:58px;border-radius:var(--clay-radius-sm);padding:12px 16px;background:var(--clay-paper);font-size:18px;line-height:1.35}
+.sx-note:empty{visibility:hidden}
+.sx-note.good{background:var(--clay-green)}
+.sx-note.oops{background:var(--clay-orange)}
+.sx-note b{font:400 19px var(--clay-display);margin-right:8px}
+.sx-next{min-width:200px}
+.sx-kid{width:min(210px,24vh);height:min(280px,32vh);flex:none}
+.sx-sign{position:absolute;top:16px;left:50%;translate:-50% 0;width:max-content;max-width:90%;padding:8px 26px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-lift);font:400 clamp(19px,3.2cqw,30px)/1.1 var(--clay-display);pointer-events:none}
+
+.is-mercury .sx-sign{left:14px;translate:none}
+
+/* ---- the solar system ---- */
+.sx-map{position:absolute;inset:0;container-type:size}
+.sx-stop{position:absolute;translate:-50% -50%;width:var(--size);height:var(--size);min-width:58px;min-height:58px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.sx-stop img{display:block;width:var(--size);height:var(--size);max-width:none!important;object-fit:contain;filter:drop-shadow(0 .8cqmin .8cqmin rgba(20,8,35,.45));transition:scale .25s cubic-bezier(.3,1.6,.5,1);animation:sx-float 5s ease-in-out infinite}
+.sx-stop:nth-of-type(2n) img{animation-delay:-2s}.sx-stop:nth-of-type(3n) img{animation-delay:-3.4s}
+.sx-stop:hover img,.sx-stop.is-up img{scale:1.12}
+.sx-stop.is-up img{filter:drop-shadow(0 0 1cqmin #fff) drop-shadow(0 0 2cqmin #ffe27a)}
+.sx-stop span{position:absolute;top:calc(50% + var(--size)*.5 + 2px);left:50%;translate:-50% 0;white-space:nowrap;font:600 clamp(15px,2.9cqmin,22px)/1 var(--clay-body);text-shadow:0 0 5px #2a1540,0 0 5px #2a1540,0 2px 3px #2a1540;pointer-events:none}
+.sx-stop.is-sun span{left:62%}
+.sx-map:not(.is-tall) .sx-stop.is-neptune span{left:auto;right:4px;translate:none}
+.sx-stop.is-saturn span{top:calc(50% + var(--size)*.3 + 2px)}
+.sx-stop.is-moon span{top:auto;bottom:calc(50% + var(--size)*.5 + 3px)}
+.is-tall .sx-stop.is-moon span{top:calc(50% + var(--size)*.5 + 2px);bottom:auto}
+.sx-stop.is-done span::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin:0 .25em -.17em 0;background:url(/assets/clay/space/star.webp) center/contain no-repeat}
+.sx-stop.is-next::after{content:"";position:absolute;width:calc(var(--size) + 2.6cqmin);height:calc(var(--size) + 2.6cqmin);border-radius:50%;border:.7cqmin dotted #ffe27a;animation:sx-spin 14s linear infinite}
+@keyframes sx-float{50%{translate:0 -.9cqmin}}
+@keyframes sx-spin{to{rotate:1turn}}
+.sx-ship{position:absolute;width:max(17cqmin,64px);translate:-50% -50%;pointer-events:none;z-index:3;transition:left .6s,top .6s;filter:drop-shadow(0 1cqmin .8cqmin rgba(20,8,35,.5));animation:sx-float 3s ease-in-out infinite}
+.sx-ship>img{display:block;width:100%}
+.sx-ship i{position:absolute;left:37.1%;top:28%;width:29.2%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:end center}
+.sx-ship canvas{width:104%;height:auto}
+
+.sx-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;width:100%;padding:12px;border-radius:var(--clay-radius-sm);background:rgba(255,255,255,.55);text-align:center}
+.sx-go:empty{display:none}
+.sx-go strong{font:400 clamp(24px,2.6vw,32px)/1.1 var(--clay-display)}
+.sx-go em{font:600 18px/1.2 var(--clay-body);color:var(--clay-ink-soft)}
+.sx-top{display:flex;align-items:center;justify-content:center;gap:16px}
+.sx-logbook{border:0;cursor:pointer;color:#fff;background:#4b2f86;border-radius:14px 24px 24px 14px;padding:14px 22px 14px 28px;min-height:92px;text-align:left;box-shadow:var(--clay-press),inset 12px 0 0 rgba(30,14,60,.4);transition:scale .16s}
+.sx-logbook:hover{scale:1.03}
+.sx-logbook:active{scale:.97}
+.sx-logbook b{display:block;font:400 21px/1.25 var(--clay-display);color:var(--clay-yellow)}
+.sx-logbook span{display:block;font:600 17px/1.3 var(--clay-body)}
+.sx-games{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sx-games .cc-btn{font-size:18px;padding:8px 18px}
+
+/* ---- flight ---- */
+.sx-play.is-flight{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.sx-count{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;padding:6px 20px 6px 10px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press);font:400 28px/1 var(--clay-display);pointer-events:none}
+.sx-count img{width:42px;height:42px;object-fit:contain}
+.sx-land.cc-btn{position:absolute;right:14px;top:14px;font-size:17px;padding:8px 18px;min-height:56px}
+
+/* ---- visiting ---- */
+.sx-pads{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.sx-pad.cc-btn{width:78px;min-height:72px;padding:0;font:600 30px/1 system-ui,sans-serif}
+.sx-wide.cc-btn{min-width:150px;min-height:72px;font-size:23px}
+.is-hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.is-hold:active{--piece:var(--clay-coral)}
+/* the child at home in Canada, by day and by night */
+.sx-kid[data-when]{position:relative;width:min(190px,24vh);height:min(190px,24vh);border-radius:44px;overflow:hidden;padding:18px 0 0;border:7px solid var(--clay-paper);box-shadow:var(--clay-lift);transition:background .5s;background:#8fd0f2 radial-gradient(circle at 82% 20%,#ffe27a 0 13%,transparent 14%)}
+.sx-kid[data-when=night]{background:#2c2362 radial-gradient(circle at 80% 24%,#fff6cf 0 10%,transparent 11%)}
+.sx-kid[data-when=night] canvas{filter:brightness(.62) saturate(.8)}
+.sx-kid[data-when]::after{content:"Day in Canada";position:absolute;left:0;right:0;bottom:0;padding:6px 0 8px;background:var(--clay-paper);font:600 14px/1 var(--clay-body);text-align:center}
+.sx-kid[data-when=night]::after{content:"Night in Canada"}
+.sx-choices{display:grid;gap:12px;width:100%}
+.sx-choices .cc-btn{border-radius:28px;min-height:66px;padding:10px 16px;flex-direction:column;gap:4px;font-size:20px}
+.sx-choices .cc-btn:disabled{opacity:.45}
+.sx-choices .is-read{outline:5px solid var(--clay-ink);outline-offset:-5px}
+.sx-choices .is-right{--piece:var(--clay-green)}
+.sx-choices.has-pictures{grid-template-columns:repeat(3,1fr)}
+.sx-choices.has-pictures img{width:100%;height:clamp(76px,15vh,130px);object-fit:contain}
+.sx-choices.has-pictures .cc-btn{padding:12px 6px 14px;font-size:18px}
+
+/* ---- stickers and trails ---- */
+.is-book .sx-view{overflow-y:auto;padding:24px;container-type:inline-size}
+.sx-book{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;width:min(100%,860px);margin:auto;padding:22px;border-radius:26px;background:var(--clay-paper);box-shadow:var(--clay-lift)}
+.sx-sticker{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;min-height:168px;padding:12px 8px;border:4px dotted #a98be8;border-radius:20px;text-align:center}
+.sx-sticker img{width:88px;height:88px;object-fit:contain}
+.sx-sticker b{font:400 17px/1.12 var(--clay-display)}
+.sx-sticker.is-empty{border-color:#d8d0de;justify-content:center;gap:12px}
+.sx-sticker.is-empty img{filter:brightness(0);opacity:.16}
+.sx-sticker.is-new{padding:16px 22px;background:var(--clay-paper);box-shadow:var(--clay-lift);rotate:-3deg;animation:sx-stamp .5s cubic-bezier(.4,1.5,.5,1)}
+.sx-sticker.is-new img{width:min(140px,19vh);height:min(140px,19vh)}
+.sx-sticker.is-new b{font-size:24px}
+@keyframes sx-stamp{0%{scale:2;opacity:0}55%{scale:.92;opacity:1}}
+.sx-stars{display:inline-flex;gap:3px}
+.sx-stars i{width:22px;height:22px;background:rgba(64,38,79,.16);clip-path:polygon(50% 2%,63% 34%,98% 37%,71% 59%,80% 94%,50% 75%,20% 94%,29% 59%,2% 37%,37% 34%)}
+.sx-stars .on{background:linear-gradient(#ffd84a,#ff9f1a)}
+.sx-stars.big{gap:8px}
+.sx-stars.big i{width:44px;height:44px}
+.sx-stars.big .on{animation:cc-squish .5s ease-out backwards;animation-delay:var(--d)}
+.sx-trails{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.sx-trails h3{grid-column:1/-1;margin:0;text-align:center;font:400 21px var(--clay-display)}
+.sx-trail{display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:center;min-height:72px;padding:8px 12px;border:0;border-radius:22px;background:var(--clay-paper);color:var(--clay-ink);box-shadow:var(--clay-press);text-align:left;cursor:pointer}
+.sx-trail i{grid-row:1/3;width:44px;height:44px;border-radius:50%}
+.sx-trail b{font:400 18px/1.1 var(--clay-display)}
+.sx-trail span{font:600 15px/1.1 var(--clay-body)}
+.sx-trail.is-on{background:var(--clay-green)}
+.sx-trail:disabled{opacity:.62;cursor:default}
+.is-fire i{background:radial-gradient(#fff0a8 25%,#ffb347 45%,#ff7f5c 70%)}
+.is-bubbles i{background:radial-gradient(circle at 35% 30%,#fff 12%,transparent 14%),#9ad8f7}
+.is-hearts i{background:#ff8fb0;clip-path:path('M22 40C-6 20 6 2 22 14 38 2 50 20 22 40Z')}
+.is-rainbow i{background:linear-gradient(#ff7f73 0 17%,#ffb35c 0 33%,#ffe27a 0 50%,#8fdca8 0 67%,#7cc8f5 0 83%,#b794f6 0)}
+
+/* ---- planet order ---- */
+.sx-lane{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;gap:4cqh 2cqw;padding:3cqh 3cqw 3cqh 21cqw}
+.sx-lane-sun{position:absolute;left:-20cqmin;top:50%;translate:0 -50%;width:40cqmin}
+.sx-slot{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;height:min(36cqh,24cqw);border-radius:28px;border:5px dotted rgba(255,255,255,.55);color:#fff}
+.sx-slot b{font:400 clamp(26px,7cqmin,48px)/1 var(--clay-display);opacity:.65}
+.sx-slot.is-now{border-color:var(--clay-yellow);background:rgba(255,226,122,.2)}
+.sx-slot.is-now b{opacity:1;color:var(--clay-yellow)}
+.sx-slot.is-full{border-color:transparent;animation:cc-squish .5s}
+.sx-slot.is-full b{position:absolute;left:2px;top:0;text-shadow:0 0 5px #2a1540,0 2px 3px #2a1540;font-size:clamp(17px,4cqmin,26px);opacity:1}
+.sx-slot img{width:min(25cqh,17cqw);height:min(25cqh,17cqw);object-fit:contain}
+.sx-slot span{font:600 clamp(14px,3.4cqmin,21px)/1 var(--clay-body);text-shadow:0 0 5px #2a1540,0 2px 3px #2a1540}
+.sx-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.sx-chip,.sx-guess{border:0;cursor:pointer;border-radius:22px;background:var(--clay-paper);box-shadow:var(--clay-press);color:var(--clay-ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:10px 4px;min-width:0;transition:scale .16s;-webkit-tap-highlight-color:transparent}
+.sx-chip:hover,.sx-guess:hover:enabled{scale:1.04}
+.sx-chip img{width:100%;height:clamp(50px,10vh,78px);object-fit:contain}
+.sx-chip span{font:600 16px/1 var(--clay-body)}
+.sx-chip.is-hint{background:var(--clay-yellow);outline:4px solid var(--clay-ink)}
+
+/* ---- mystery planet ---- */
+.sx-board{position:absolute;inset:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,1fr);gap:2.4cqmin;padding:4cqmin}
+.sx-guess{background:rgba(255,253,248,.16);color:#fff;box-shadow:none;justify-content:center}
+.sx-guess img{width:88%;height:62%;object-fit:contain}
+.sx-guess span{font:600 clamp(16px,4cqmin,24px)/1 var(--clay-body);text-shadow:0 0 5px #2a1540,0 2px 3px #2a1540}
+.sx-guess:disabled{opacity:.3;cursor:default}
+.sx-guess.is-right{background:var(--clay-green);opacity:1}
+.sx-clues{margin:0;padding:0;list-style:none;width:100%;display:grid;gap:8px}
+.sx-clues li{padding:12px 16px;border-radius:20px;background:var(--clay-paper);font:600 18px/1.3 var(--clay-body);animation:cc-squish .4s}
+
+.sx-toast{position:fixed;pointer-events:none;left:50%;top:84px;translate:-50% -260%;display:flex;align-items:center;gap:14px;background:var(--clay-paper);border-radius:32px;padding:12px 24px 12px 14px;box-shadow:var(--clay-lift);font-size:16px;line-height:1.3;z-index:80;transition:translate .45s cubic-bezier(.2,1.3,.5,1);width:max-content;max-width:min(380px,100% - 28px);visibility:hidden}
+.sx-toast.show{translate:-50% 0;visibility:visible}
+.sx-toast i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--clay-yellow);box-shadow:var(--clay-press);font-size:28px;font-style:normal}
+.sx-toast b{display:block;font:400 20px/1.15 var(--clay-display)}
+
+@media (orientation:portrait) and (max-width:1100px),(max-width:760px) and (min-height:521px){
+  .sx{height:auto;min-height:100dvh;overflow:visible;overflow-x:clip}
+  .sx-play{grid-template:auto 1fr/minmax(0,1fr)}
+  .sx-play.is-flight{grid-template:minmax(calc(100dvh - 72px),1fr)/minmax(0,1fr)}
+  .is-map .sx-view{height:min(118vw,58dvh)}
+  /* the picture stays in sight while the child reads or uses the buttons */
+  .is-visit .sx-view,.is-order .sx-view,.is-mystery .sx-view{height:44dvh;position:sticky;top:0;z-index:4}
+  .sx-panel{overflow:visible;overflow-x:clip}
+  .is-book .sx-view{order:2;padding:14px}
+}
+@media (min-width:600px) and (orientation:portrait){.sx-panel{padding-inline:8vw}}
+@media (max-width:560px){
+  .sx-bar{padding:6px 10px;gap:6px}
+  .sx-bar .cc-btn{font-size:15px;padding:8px 13px}
+  .sx-dots{gap:6px}.sx-dots i{width:15px;height:15px}
+  .sx-panel{padding:12px 12px 18px;gap:10px}
+  .sx-kid{width:84px;height:112px}
+  .sx-kid[data-when]{width:128px;height:128px;border-width:5px}
+  .sx-kid[data-when]::after{font-size:13px;padding:4px 0 6px}
+  .sx-games .cc-btn{font-size:16px;padding:8px 14px}
+  .sx-choices{gap:9px}
+  .sx-choices .cc-btn{font-size:18px;min-height:60px}
+  .sx-choices.has-pictures .cc-btn{font-size:16px}
+  .sx-choices.has-pictures img{height:70px}
+  .sx-go{min-height:0}
+  .sx-pad.cc-btn{width:68px;min-height:62px}
+  .sx-wide.cc-btn{min-height:62px}
+  .sx-book{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;padding:12px}
+  .sx-chip span{font-size:14px}
+  .sx-sign{top:8px;padding:6px 18px}
+  .is-mars .sx-sign{left:auto;right:10px;translate:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .sx-bar{padding-block:4px}
+  .sx-panel{gap:8px;padding-block:10px}
+  .sx-play{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr)}
+  .sx-play.is-flight{grid-template-columns:minmax(0,1fr)}
+  .sx-pad.cc-btn{width:58px;min-height:58px}
+  .sx-pads{gap:8px}
+  .is-visit .sx-body>.sx-kid:not([data-when]){display:none}
+  .sx-sign{top:8px;left:auto;right:10px;translate:none;padding:5px 14px;font-size:17px}
+  .is-mercury .sx-sign{left:10px;right:auto}
+  .sx-kid[data-when]{width:112px;height:112px;border-width:4px;border-radius:26px;padding-top:6px}
+  .sx-kid[data-when]::after{font-size:13px;padding:3px 0 5px}
+  .sx-say>img{width:96px;margin:-20px -14px -10px -16px}
+  .sx-say h2{font-size:18px}.sx-say h2.is-long{font-size:16px}
+  .sx-choices{gap:8px}.sx-choices .cc-btn{min-height:52px;font-size:17px;padding:6px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sx-stop img,.sx-stop.is-next::after,.sx-ship,.sx-sticker.is-new,.sx-stars.big .on,.sx-clues li{animation:none!important;transition:none}
+  .sx-toast{transition:none}
+}

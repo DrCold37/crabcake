@@ -77,11 +77,11 @@ function countPlay() {
 /* ---------- sound ---------- */
 const sound = {
   on: localStorage.getItem('ck_mysteries_sound') !== 'off',
-  sfx: {}, music: new Audio(ART + 'audio/music.mp3'), started: false,
+  sfx: {}, music: new Audio(ART + 'audio/music-soft.mp3'), started: false,
   start() {
     if (this.started || !this.on) return;
     this.started = true;
-    this.music.loop = true; this.music.volume = .22;
+    this.music.loop = true;
     this.music.play().catch(() => { this.started = false; });
   },
   play(name, volume = .6) {
@@ -113,7 +113,8 @@ Crab.setup({
   seat: () => [...document.querySelectorAll('.screen:not([hidden]) [data-crab] img')].find(i => i.src.endsWith('.webp') && i.dataset.seat && !$('layer').firstChild),
   playing: () => screen !== 'end'
 });
-document.addEventListener('voicetalk', e => { sound.music.volume = e.detail ? .07 : .22; });
+/* The music file itself is quiet: iPhones and iPads ignore audio.volume, so it must sound right at full volume. */
+document.addEventListener('voicetalk', e => { sound.music.volume = e.detail ? .32 : 1; });
 
 /* ---------- sprite sheets: a still picture that swaps to moving frames ---------- */
 const SHEETS = {
