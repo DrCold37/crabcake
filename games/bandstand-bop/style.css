@@ -233,3 +233,6 @@ button{font-family:inherit;color:inherit}
   .pips{gap:5px;padding:7px 10px}.pips i{width:16px;height:16px}.pips.is-many{gap:3px;padding:7px 8px}.pips.is-many i{width:13px;height:13px}
 }
 @media (orientation:portrait) and (max-height:739px){.home-band{display:none}.home-main{padding-bottom:12px}}
+#home .ck-me{margin:0}
+@media (orientation:portrait) and (max-height:739px){.home-main{gap:10px}.logo{font-size:38px}#home .ck-me{padding:3px 16px 3px 4px;font-size:15px}#home .ck-me i{width:42px;height:42px}.station .pic{height:72px}}
+@media (max-height:480px){#home .ck-me{padding:2px 14px 2px 3px;font-size:14px}#home .ck-me i{width:36px;height:36px}}
