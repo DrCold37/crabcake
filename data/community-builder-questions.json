@@ -513,7 +513,7 @@
           "clues": [
             {
               "target": "mailcarrier",
-              "clue": "I loaded the van this morning but it won't start! Something is wrong with it."
+              "clue": "I loaded the van this morning but it won't go! Something is wrong with it."
             },
             {
               "target": "mechanic",
