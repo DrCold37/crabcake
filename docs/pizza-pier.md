@@ -33,6 +33,7 @@ Fractions are said and shown in words, because writing them as numbers (B1.4) is
 - `docs/pizza-pier-source/play.js`: plays all 15 shifts in a browser. Run `node docs/pizza-pier-source/play.js http://localhost:8124 390 800`. With `SOUND=1` in front, it lists lines that have no recording.
 - The `.py` files there cut the art. `people/` and `pizza-crab.png` are the pictures the animations were made from.
 - `assets/crab-voice/pizza/` and `assets/sidekick-voice/pizza/`: the recordings, looked up by their text. A changed or new sentence needs a new recording, see `docs/crab-voice.md`.
+- `assets/clay/pizza/audio/music-quiet.mp3` is quiet in the file itself (-34 LUFS), because iPhones ignore the volume a page sets. Don't replace it with a louder one, and give a new version a new name.
 - Raise the `?v=` numbers when a file changes, because the service worker keeps old copies.
 
 ## Saved on the device

@@ -82,7 +82,7 @@ function toast(ids) {
 
 /* ---------- sound ---------- */
 let soundOn = store.get('crabcake_pp_sound_v1', true) !== false;
-const SOUNDS = { cut: ART + 'audio/cut.mp3', oven: ART + 'audio/oven.mp3', music: ART + 'audio/music.mp3' };
+const SOUNDS = { cut: ART + 'audio/cut.mp3', oven: ART + 'audio/oven.mp3', music: ART + 'audio/music-quiet.mp3' };
 const clips = {};
 const clip = n => clips[n] || (clips[n] = new Audio(SOUNDS[n] || '/assets/clay/habitat/audio/' + n + '.mp3'));
 function sfx(n) {
@@ -91,13 +91,13 @@ function sfx(n) {
   a.volume = .55;
   a.play().catch(() => {});
 }
-const LOUD = .2;
+// iPhones ignore volume, so the music file itself is quiet (-34 LUFS, the voices are at -18)
 function music() {
   const m = clip('music');
-  m.loop = true; m.volume = LOUD;
+  m.loop = true;
   if (soundOn && !document.hidden) m.play().catch(() => {}); else m.pause();
 }
-document.addEventListener('voicetalk', e => { clip('music').volume = e.detail ? LOUD * .4 : LOUD; });
+document.addEventListener('voicetalk', e => { clip('music').volume = e.detail ? .5 : 1; });
 document.addEventListener('visibilitychange', music);
 addEventListener('pointerup', () => { if (clip('music').paused) music(); });
 function showSound() {
