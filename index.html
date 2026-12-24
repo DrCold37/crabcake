@@ -595,6 +595,13 @@
   hh_all:{game:'habitatheroes',em:'🌎',name:'Habitat Hero',desc:'Bring all four habitats back to life',hint:'Bring all four habitats back to life'},
   hh_band_2:{game:'habitatheroes',em:'🥈',name:'Ages 6–8 Champion',desc:'Finish every habitat in Grade 1 and Grade 2',hint:'Finish every habitat in Grade 1 and Grade 2'},
   hh_band_3:{game:'habitatheroes',em:'🥇',name:'Ages 8–10 Champion',desc:'Finish every habitat in Grade 3 and Grade 4',hint:'Finish every habitat in Grade 3 and Grade 4'},
+  tm_first:{game:'townmysteries',em:'🔎',name:'First Case',desc:'Solved your first mystery',hint:'Solve your first mystery in Town Mysteries'},
+  tm_proof:{game:'townmysteries',em:'⭐',name:'Rock-Solid Proof',desc:'Got all 3 stars on a case',hint:'Get all 3 stars on a Town Mysteries case'},
+  tm_eyes:{game:'townmysteries',em:'🦅',name:'Eagle Eyes',desc:'Found every hidden clue in a case',hint:'Find every hidden clue in a Town Mysteries case'},
+  tm_town:{game:'townmysteries',em:'👂',name:'Good Listener',desc:'Talked to every witness in a case',hint:'Talk to every witness in a Town Mysteries case'},
+  tm_g_gr3:{game:'townmysteries',em:'🕵️',name:'Grade 3 Detective',desc:'Solved every Grade 3 mystery',hint:'Solve every Grade 3 mystery'},
+  tm_g_gr4:{game:'townmysteries',em:'🔍',name:'Grade 4 Detective',desc:'Solved every Grade 4 mystery',hint:'Solve every Grade 4 mystery'},
+  tm_band_3:{game:'townmysteries',em:'🥇',name:'Master Detective',desc:'Got every star in Town Mysteries',hint:'Get every star in Town Mysteries'},
   st_first:{game:'shapetrain',em:'🚂',name:'All Aboard',desc:'Finish your first station on the Shape Train',hint:'Finish any station'},
   st_pattern:{game:'shapetrain',em:'🔁',name:'Pattern Pro',desc:'Get 3 stars at Pattern Train',hint:'3 stars at Pattern Train'},
   st_sort:{game:'shapetrain',em:'📦',name:'Super Sorter',desc:'Get 3 stars at Cargo Sort',hint:'3 stars at Cargo Sort'},
@@ -605,7 +612,7 @@
   st_band_1:{game:'shapetrain',em:'🥉',name:'Ages 4–6 Conductor',desc:'Finish every level for Ages 4–6 on the Shape Train',hint:'All 4–6 levels'},
   st_band_2:{game:'shapetrain',em:'🥈',name:'Ages 6–8 Conductor',desc:'Finish every level for Ages 6–8 on the Shape Train',hint:'All 6–8 levels'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',habitatheroes:'🦫 Habitat Heroes',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -613,7 +620,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -896,7 +903,7 @@
       'crabcake_jw_streak_v1',
       'crabcake_wb_legends_v1',
       'ck_helpers_found',
-      ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain'].map(g => `ck_${g}_progress`),
+      ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain','mysteries'].map(g => `ck_${g}_progress`),
       'crabcake_hh_progress_v1',
     ];
 
