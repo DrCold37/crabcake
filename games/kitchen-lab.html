@@ -305,6 +305,7 @@ body{background:#a9e2dc}
   </div>
 </div>
 
+<script src="/js/crab.js?v=1"></script>
 <script>
 // ══════════════════════════════════════════════
 // EXPERIMENT DATA
@@ -581,6 +582,7 @@ let gameRunning  = false;
 let livesAtExpStart = 3;
 let pipResults   = {}; // expIndex -> lives lost
 let _soundOn     = true;
+Crab.setup({ game: 'kitchen', muted: () => !_soundOn });
 let audioCtx     = null;
 
 const MAX_SLOTS = 3;
@@ -627,6 +629,7 @@ function getAudio(){
 }
 function toggleSound(){
   _soundOn=!_soundOn;
+  if (!_soundOn) Crab.hush();
   const btn=document.getElementById('soundToggleBtn');
   if(btn){btn.querySelector('.hud-btn-icon').textContent=_soundOn?'🔊':'🔇';
           btn.querySelector('.hud-btn-label').textContent=_soundOn?'Sound':'Muted';}
@@ -921,6 +924,7 @@ function showLevelUp(from, to) {
   const text = document.getElementById('levelUpText');
   if (!overlay || !text) return;
   text.textContent = `${label} unlocked!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   if (typeof spawnConfetti === 'function') spawnConfetti();
   try {
@@ -978,6 +982,7 @@ function showBandMastery() {
                   : resolvedBandG === 'band_2' ? 'Ages 6–8'
                   : 'Ages 8–10';
   text.textContent = `${bandLabel} Mastered!`;
+  Crab.visit('cheer', text.textContent, { quick: true });
   overlay.classList.add('show');
   // Big confetti
   if (typeof spawnConfetti === 'function') {
@@ -1283,6 +1288,7 @@ function startGame(){
   buildProgressPips();
   updateMasteryVisual();
   updateHUD();
+  Crab.hello();
   loadExperiment();
 }
 
@@ -1347,6 +1353,7 @@ function loadExperiment(){
   _hintUsed=false;
   const hb=document.getElementById('hintBtn');
   if(hb){hb.disabled=false;hb.textContent='💡 Hint';}
+  Crab.say(['Mix the right things to make this!', currentExp.target.n + '!']);
 
   updatePips();
 }
@@ -1507,6 +1514,7 @@ function selectIngredient(id,btn){
   selected.push(id);
   btn.classList.add('selected','used');
   playSound('tap');
+  Crab.say(currentExp.ingredients.find(x=>x.id===id).n + '!');
 
   updateSlots();
   fillBeaker();
@@ -1543,6 +1551,7 @@ function _highlightHint(id,ing,prefix){
   document.getElementById('hintToastText').textContent=`${prefix} ${ing.e} ${ing.n}!`;
   t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),4000);
+  Crab.say(['Try adding this one!', ing.n + '!']);
 }
 
 function showHint(){
@@ -1825,11 +1834,13 @@ function showResult(correct,outOfLives){
 
   // Hint box — wrong only
   const hintBox=document.getElementById('hintBox');
+  let hintName='';
   if(!correct){
     const allCorrect=currentExp.correct;
     const hintId=allCorrect[Math.floor(Math.random()*allCorrect.length)];
     const hintIng=currentExp.ingredients.find(x=>x.id===hintId);
     if(hintIng){
+      hintName=hintIng.n;
       document.getElementById('hintBoxText').textContent=
         'Try using '+hintIng.e+' '+hintIng.n+' next time — it\'s one of the ingredients needed to make '+currentExp.target.e+' '+currentExp.target.n+'!';
     }
@@ -1837,6 +1848,10 @@ function showResult(correct,outOfLives){
   } else {
     hintBox.style.display='none';
   }
+
+  // Read the whole card: the result, then the fact or the hint. A quiz question follows below.
+  const lines=correct?['Correct!',currentExp.target.n+'!',currentExp.fact]
+    :[outOfLives?'Game over!':'Oops!','Next time, try this one!',hintName+'!'];
 
   const nextBtn=document.querySelector('#resultOverlay .btn-next');
   if(outOfLives){
@@ -1867,6 +1882,7 @@ function showResult(correct,outOfLives){
       `<button class="qz-opt" onclick="answerQuiz(this,${o===q.answer})">${o}</button>`
     ).join('');
     document.getElementById('quizCard').style.display='';
+    lines.push('Quiz time!', q.prompt, ...opts);
   } else {
     nextBtn.textContent=correct?'Next Experiment →':'Next →';
     nextBtn.disabled=false;
@@ -1875,10 +1891,14 @@ function showResult(correct,outOfLives){
   }
 
   overlay.classList.remove('hidden');
+  if(correct)Crab.visit('cheer',lines[0],{quick:true});
+  Crab.say(correct?lines.slice(1):lines);
 }
 
 function answerQuiz(btn, correct) {
   // Lock all options
+  if (correct) Crab.right();
+  else Crab.say(['Not quite. The answer is this one!', document.querySelector('.qz-opt[onclick*="true"]').textContent]);
   document.querySelectorAll('.qz-opt').forEach(o => {
     o.classList.add(o === btn ? (correct ? 'qz-correct' : 'qz-wrong') : 'qz-muted');
   });
@@ -1903,6 +1923,7 @@ function answerQuiz(btn, correct) {
 
 function nextExperiment(){
   document.getElementById('resultOverlay').classList.add('hidden');
+  Crab.hush();
   // Record result for this experiment if not already set
   if(pipResults[expIndex]===undefined){
     pipResults[expIndex]=livesAtExpStart-lives;
@@ -1925,6 +1946,7 @@ function endGame(){
   const pct=score/total;
   const stars=pct===1?'⭐⭐⭐':pct>=.67?'⭐⭐':pct>=.34?'⭐':'';
   document.getElementById('endTitle').textContent=pct===1?'Perfect Lab! 🎉':pct>=.5?'Great Science!':'Keep Experimenting!';
+  Crab.visit('cheer', document.getElementById('endTitle').textContent);
   document.getElementById('endScore').textContent=`${score} / ${total} experiments correct`;
   document.getElementById('endStars').textContent=stars;
 

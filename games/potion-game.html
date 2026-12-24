@@ -213,6 +213,7 @@
       <div class="hud-item streak-hb" id="h-streak-b"><span class="hud-label">Streak</span><span class="hud-value" id="h-streak">×1</span></div>
       <div class="hud-item tries-hb" id="h-tries-b"><span class="hud-label">Tries</span><span class="hud-value" id="h-tries">10</span></div>
       <div id="wb-avatar-hud" data-hud-size="44"></div>
+      <button class="hud-btn" id="sound-btn" aria-label="Turn sound off"><span class="hud-btn-icon">🔊</span><span class="hud-btn-label">Sound</span></button>
       <button class="hud-btn" id="new-game-btn"><span class="hud-btn-icon">🔄</span><span class="hud-btn-label">New</span></button>
     </div>
     <h1 class="game-title">Witch's Brew Workshop</h1>
@@ -323,7 +324,11 @@
   </div>
 </div>
 
+<script src="/js/crab.js?v=1"></script>
 <script>
+let _soundOn=true;
+Crab.setup({game:'witch',muted:()=>!_soundOn});
+
 // ═══════════════════════════════════════════════
 // DATA
 // ═══════════════════════════════════════════════
@@ -544,6 +549,7 @@ function addIng(id){
   // Visual feedback on button
   const btn=document.querySelector(`.ibtn[data-id="${id}"]`);
   if(btn){ btn.classList.add('sel'); flyIng(btn,ingPic(ing)); playSound('add'); }
+  Crab.say(ing.name+'!');
   // Cauldron effects
   setTimeout(()=>{ spawnMist(ing.col); spawnMist(ing.col); spawnStir(ing.col); },350);
   addBub(ing.col);addBub(ing.col);addBub(ing.col);
@@ -751,6 +757,7 @@ function brew(){
     const btn=document.getElementById('brew-btn');
     const orig=btn.textContent;
     btn.textContent='Already brewed!';
+    Crab.say(['Already brewed!','Try a different mix!']);
     btn.disabled=true;
     setTimeout(()=>{btn.textContent=orig;btn.disabled=sel.length<3;},1800);
     return;
@@ -794,6 +801,7 @@ function brew(){
       : FAIL_LINES[Math.floor(Math.random()*FAIL_LINES.length)];
     const wr=ww.getBoundingClientRect();
     showWitchBubble(line, wr.left+65, wr.top+10);
+    Crab.quick(line);
     // More bubbles while stirring
     for(let k=0;k<8;k++) setTimeout(()=>{
       sel.forEach(id=>{const ing=ING.find(x=>x.id===id);if(ing)addBub(ing.col);});
@@ -902,21 +910,20 @@ function showResult(recipe,snap){
   document.getElementById('res-ovl').classList.add('show');
   // Update button label for last brew
   document.getElementById('close-btn').textContent = triesLeft <= 0 ? 'See Results!' : 'Keep Brewing!';
+  // Read the card. It stays open until he has finished.
+  const reading=Crab.say(recipe?[isNew&&'New discovery!',recipe.n+'!',recipe.fx,recipe.sci]
+    :['Mystery Brew!',document.getElementById('res-fx').textContent,'Try a different mix next time!']);
   // Play sound
   if(recipe){ playSound(recipe.r==='legendary'?'legendary':'success'); } else { playSound('fail'); }
   // Auto-close: 8s for success, 5s for fail. If game just ended, close sooner and show game over.
   // Exception: if last brew was a SUCCESS, use full 10s so user can read the result.
   const isLastBrew = triesLeft <= 0;
   const autoDelay = isLastBrew ? (recipe ? 10000 : 2000) : (recipe ? 10000 : 5000);
-  startResAutoClose(recipe && triesLeft>0);
-  if(triesLeft<=0){
-    clearTimeout(resAutoCloseTimer);
-    resAutoCloseTimer=setTimeout(()=>{
-      document.getElementById('res-ovl').classList.remove('show');
-      clearCauldron();
-      endGame();
-    }, autoDelay);
-  }
+  const opened=Date.now(), card=++resCardId;
+  reading.then(()=>{
+    // unless the child has already closed this card
+    if(card===resCardId) startResAutoClose(Math.max(2500, autoDelay-(Date.now()-opened)));
+  });
 }
 
 function calcPts(rar,tries){
@@ -944,6 +951,7 @@ function endGame(){
   document.getElementById('go-legendary').textContent=rc.legendary;
   document.getElementById('gameover-ovl').classList.add('show');
   playSound('gameover');
+  Crab.visit('cheer','All brewed up! What a lot of potions!');
   awardWitchBrewEndBadges();
 }
 
@@ -1086,6 +1094,7 @@ function doLightning(col,cRect){
 let audioCtx=null;
 function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function playSound(type){
+  if(!_soundOn)return;
   try{
     const ac=getAudio();
     if(type==='add'){
@@ -1140,11 +1149,10 @@ function playSound(type){
 // ═══════════════════════════════════════════════
 // AUTO-CLOSE TIMERS
 // ═══════════════════════════════════════════════
-let resAutoCloseTimer=null;
+let resAutoCloseTimer=null, resCardId=0;
 
-function startResAutoClose(isSuccess){
+function startResAutoClose(delay){
   clearTimeout(resAutoCloseTimer);
-  const delay=isSuccess?10000:5000;
   resAutoCloseTimer=setTimeout(()=>{
     const ovl=document.getElementById('res-ovl');
     if(ovl.classList.contains('show')){
@@ -1156,6 +1164,7 @@ function startResAutoClose(isSuccess){
 }
 
 function cancelResAutoClose(){
+  resCardId++;
   clearTimeout(resAutoCloseTimer);
   resAutoCloseTimer=null;
 }
@@ -1321,9 +1330,20 @@ function init(){
   // Close result — cancel auto-close when manually dismissed
   document.getElementById('close-btn').addEventListener('click',()=>{
     cancelResAutoClose();
+    Crab.hush();
     document.getElementById('res-ovl').classList.remove('show');
     clearCauldron();
     if(triesLeft<=0) endGame();
+  });
+
+  // Sound on and off
+  document.getElementById('sound-btn').addEventListener('click',e=>{
+    _soundOn=!_soundOn;
+    if(!_soundOn)Crab.hush();
+    const b=e.currentTarget;
+    b.querySelector('.hud-btn-icon').textContent=_soundOn?'🔊':'🔇';
+    b.querySelector('.hud-btn-label').textContent=_soundOn?'Sound':'Muted';
+    b.setAttribute('aria-label',_soundOn?'Turn sound off':'Turn sound on');
   });
 
   // Play again (from game over modal)
@@ -1351,6 +1371,7 @@ function init(){
 }
 
 init();
+Crab.hello();
 </script>
   <script>
     if ('serviceWorker' in navigator) {

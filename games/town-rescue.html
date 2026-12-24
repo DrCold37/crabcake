@@ -26,14 +26,14 @@
   <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/clay.css?v=2">
   <link rel="stylesheet" href="/css/clay-game.css?v=1">
-  <link rel="stylesheet" href="/css/town-rescue.css?v=3">
+  <link rel="stylesheet" href="/css/town-rescue.css?v=4">
 </head>
 <body class="cc tr">
 
 <main id="start" class="tr-screen tr-start">
   <a class="cc-btn cc-pop is-plain tr-home" href="/index.html#games">Home</a>
   <h1 class="game-title">Town Rescue</h1>
-  <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab.webp"><img class="tr-start-crab" src="/assets/clay/crab-wave.webp" alt="" width="501" height="369"></picture>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/clay/crab/rescue-still.webp"><img class="tr-start-crab" src="/assets/clay/crab/rescue-silly.webp" alt="" width="360" height="360"></picture>
   <div class="cc-card tr-start-card">
     <p class="tr-start-ask">Someone needs help! Find the right helper in town.</p>
     <div id="levels" class="tr-levels" role="group" aria-label="Pick a level"></div>
@@ -63,7 +63,7 @@
       </div>
     </div>
     <div class="tr-kid" id="kid" aria-hidden="true"></div>
-    <img class="tr-crab" id="crab" src="/assets/clay/crab.webp" alt="" width="501" height="369">
+    <img class="tr-crab" id="crab" src="/assets/clay/crab/rescue-still.webp" alt="" width="360" height="360">
   </section>
 
   <section class="tr-townwrap" aria-label="The town">
@@ -99,6 +99,7 @@
 <div class="badge-toast" id="toast" role="status"></div>
 
 <script src="/crabcake-avatar.js?v=11" defer></script>
-<script src="/games/town-rescue.js?v=3" defer></script>
+<script src="/js/crab.js?v=1" defer></script>
+<script src="/games/town-rescue.js?v=4" defer></script>
 </body>
 </html>

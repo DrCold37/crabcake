@@ -4,7 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const DATA_URL='/data/town-rescue.json?v=1';
-const TOWN='/assets/clay/town/',SCENE='/assets/clay/rescue/',VOICE='/assets/town-rescue/voice/',CRAB='/assets/crab-mascot/audio/',SFX='/assets/town-rescue/sfx/';
+const TOWN='/assets/clay/town/',SCENE='/assets/clay/rescue/',SFX='/assets/town-rescue/sfx/';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Street order, left to right. h: building height, x: where the helper stands, vh: vehicle height (all shares of the town). */
@@ -81,59 +81,24 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ── Sound ── */
-let muted=false,voice=null,voiceDone=null,lastSaid=null,sayId=0;
+let muted=false,lastSaid=null;
 const sfxCache={};
 function sfx(name,vol=.6){
   if(muted)return;
   const a=(sfxCache[name]=sfxCache[name]||new Audio(SFX+name+'.mp3')).cloneNode();a.volume=vol;a.play().catch(()=>{});
 }
 const music=new Audio(SFX+'music.mp3');music.loop=true;music.volume=.16;
-function hush(){
-  sayId++;if(voice){voice.pause();voice=null}
-  try{speechSynthesis.cancel()}catch(e){}
-  crabTalk(false);if(voiceDone){const d=voiceDone;voiceDone=null;d()}
-}
-/* Plays each part in turn: a recorded crab line, or the device's own voice when there is no recording. Resolves when finished. */
-async function speak(parts){
-  hush();lastSaid=parts;if(muted)return;
-  const id=sayId;crabTalk(true);
-  for(const p of parts){if(id!==sayId)return;await playLine(p)}
-  if(id===sayId)crabTalk(false);
-}
-function playLine({file,text}){
-  return new Promise(done=>{
-    voiceDone=done;
-    const end=()=>{if(voiceDone===done)voiceDone=null;done()};
-    const a=voice=new Audio(file);let fell=false;
-    const fall=()=>{if(fell||voice!==a)return;fell=true;device(text,end)};
-    a.onended=end;a.onerror=fall;a.play().catch(e=>{if(e.name!=='AbortError')fall()});
-  });
-}
-function device(text,end){
-  try{
-    const u=new SpeechSynthesisUtterance(text);u.rate=.98;u.pitch=1.3;
-    const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
-    u.voice=v.find(x=>/samantha|karen|female|natural/i.test(x.name))||v[0]||null;
-    u.onend=u.onerror=end;speechSynthesis.speak(u);
-    setTimeout(end,1500+text.length*110); /* some browsers never report the end */
-  }catch(e){end()}
-}
-function crabTalk(on){$('crab').classList.toggle('is-talk',on)}
+const hush=()=>Crab.hush();
+/* He sits on the emergency card and reads it. lastSaid is for the Hear it button. */
+function speak(parts){lastSaid=parts;return Crab.say(parts)}
+Crab.setup({game:'rescue',muted:()=>muted,seat:()=>$('game').hidden?null:$('crab'),playing:()=>$('game').hidden?$('end').hidden:S.open});
+document.addEventListener('crabtalk',e=>{music.volume=e.detail?.07:.16});
 function crabFeel(c){const el=$('crab');el.classList.remove('is-happy','is-sad');void el.offsetWidth;el.classList.add(c)}
-const isSK=()=>S.grade==='sk';
-const skNo=()=>S.list[S.i].id.slice(-2);
 const line={
-  ask(){const c=S.list[S.i];
-    if(isSK())return[{file:CRAB+'crab-q-sk-'+skNo()+'.mp3',text:c.text}];
-    const out=[],st=c.steps[S.step];
-    if(S.step===0)out.push({file:VOICE+c.id+'.mp3',text:c.text});
-    if(st.prompt)out.push({file:VOICE+c.id+'-'+(S.step+1)+'.mp3',text:st.prompt});
-    return out},
-  hint(){const c=S.list[S.i],t=c.steps[S.step].target;
-    return c.hint?[{file:CRAB+'crab-hint-sk-'+skNo()+'.mp3',text:c.hint}]:[{file:VOICE+'hint-'+t+'.mp3',text:DATA.helpers[t].hint}]},
-  reveal(t){return[{file:CRAB+'crab-reveal-'+t+'.mp3',text:'Let me help you with this one! It\u2019s the '+DATA.helpers[t].place+'!'}]},
-  praise(){const n=Math.floor(Math.random()*PRAISE.length);return{file:CRAB+'crab-praise-'+(n+1)+'.mp3',text:PRAISE[n]}},
-  done(){const c=S.list[S.i];return{file:VOICE+c.id+'-done.mp3',text:c.done}}
+  ask(){const c=S.list[S.i],st=c.steps[S.step];return[S.step===0&&c.text,st.prompt||(S.step>0&&c.text)]},
+  hint(){const c=S.list[S.i];return[c.hint||DATA.helpers[c.steps[S.step].target].hint]},
+  reveal(t){return['Let me help you with this one! It\u2019s the '+DATA.helpers[t].place+'!']},
+  done(){return S.list[S.i].done}
 };
 
 /* ── The child's own avatar: beside the card on wide screens, on the end screen everywhere ── */
@@ -293,7 +258,7 @@ async function tap(k){
     S.tries++;if(S.tries===1){record(false);S.steps++;S.clean=false}
     clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');kidDo('oops',1.6);
     const b=document.createElement('span');b.className='tr-bubble';b.textContent=DATA.helpers[k].job;l.el.append(b);lookAt(k);act(k,'talk');
-    if(S.tries===1)return hint();
+    if(S.tries===1){hint();return speak([DATA.helpers[k].job,...line.hint()])}
     /* Second miss: one heart, then the crab shows the way. The rescue still happens. */
     S.hearts--;drawHud();$('hintBtn').hidden=true;
     say('<p>This is a job for <b>'+DATA.helpers[st.target].name+'</b>! Tap the '+DATA.helpers[st.target].place+'.</p>');
@@ -307,7 +272,7 @@ async function tap(k){
   clearMarks();l.el.classList.add('is-yes');lookAt(k);act(k,'cheer');sfx('right',.6);crabFeel('is-happy');kidDo('cheer',2.5);
   $('hintBtn').hidden=$('hearBtn').hidden=true;
   say('<p><b>'+DATA.helpers[k].name+'</b> is on the way!</p>');
-  const cheer=speak([line.praise()]);
+  const cheer=Crab.quick(DATA.helpers[k].name+' is on the way!');
   await wait(calm?200:550);if(run!==S.run)return;
   await Promise.all([drive(k),cheer]);if(run!==S.run)return;
   S.step++;
@@ -318,7 +283,7 @@ async function tap(k){
   sfx('rescued',.6);confetti();kidDo('cheer',2.5);$('step').hidden=true;say('<p>'+c.done+'</p>');
   $('nextBtn').hidden=$('hearBtn').hidden=false;
   $('nextBtn').textContent=S.i+1<S.list.length&&S.hearts>0?'Next':'Finish';$('nextBtn').focus({preventScroll:true});
-  speak([line.done()]);
+  speak([pick(PRAISE),line.done()]);
 }
 function next(){
   if(S.open||$('nextBtn').hidden)return;
@@ -340,8 +305,7 @@ function finish(){
   if(all)confetti();
   if(kid){kid.destroy();kid=null}
   if(!endKid)endKid=mountKid('endKid',{});if(endKid)endKid.play(all?'dance':'wave',5);
-  const f=!all?'crab-end-ok.mp3':stars>=S.list.length*.8?'crab-end-great.mp3':'crab-end-good.mp3';
-  speak([{file:CRAB+f,text:!all?'Nice try! Let\u2019s play again to learn more!':'Amazing work!'}]);
+  Crab.visit('cheer',[$('endTitle').textContent,!all?'Nice try! Let\u2019s play again to learn more!':'Amazing work!']);
 }
 function confetti(){
   if(calm)return;

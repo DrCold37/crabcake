@@ -51,9 +51,7 @@
 .tr-crab{position:absolute;right:-26px;bottom:-22px;width:138px!important;height:auto;pointer-events:none;transform-origin:50% 100%}
 .tr-crab.is-happy{animation:tr-hop .5s ease-out 3}
 .tr-crab.is-sad{animation:cc-shake .4s ease-out}
-.tr-crab.is-talk{animation:tr-talk .42s ease-in-out infinite}
 @keyframes tr-hop{40%{translate:0 -26px;scale:.95 1.07}85%{translate:0 0;scale:1.08 .9}}
-@keyframes tr-talk{50%{scale:1.03 .97}}
 
 .tr-kid{display:none}
 @media (min-width:1080px) and (min-height:560px){.tr-kid{display:block;position:absolute;right:calc(100% - 16px);bottom:-20px;width:150px;height:200px}}
