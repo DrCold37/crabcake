@@ -153,8 +153,8 @@ function buildTown(){
     el.className='tr-lot';el.style.setProperty('--h',L.h);el.style.setProperty('--x',L.x+'%');
     el.setAttribute('aria-label',h.place+', '+h.name);
     const who=document.createElement('span');who.className='tr-who';
-    const [fw,fh]=h.frame||[1,2];
-    who.style.cssText='--sheet:url('+TOWN+'helpers/'+L.k+'-idle.webp);--c:4;--r:4;--ar:'+fw/fh;
+    if(h.frame)who.style.cssText='--sheet:url('+TOWN+'helpers/'+L.k+'-idle.webp);--c:4;--r:4;--ar:'+h.frame[0]/h.frame[1];
+    else{who.classList.add('is-still');who.style.animationDelay=-n*.37+'s';who.append(img('',TOWN+'helpers/'+L.k+'.webp'))}
     const name=document.createElement('span');name.className='tr-name';name.textContent=h.place;
     el.append(img('bld',TOWN+'buildings/'+L.b+'.webp'),who,name);
     el.addEventListener('click',()=>{if(!dragged)tap(L.k)});
@@ -167,7 +167,7 @@ function buildTown(){
 /* One slow clock moves every helper on screen, like stop motion. */
 setInterval(()=>{
   if(calm||$('game').hidden||document.hidden)return;
-  for(const k in lots){const l=lots[k];if(!l.seen)continue;l.f=(l.f+1)%16;l.who.style.backgroundPosition=(l.f%4)*100/3+'% '+(l.f>>2)*100/3+'%'}
+  for(const k in lots){const l=lots[k];if(!l.seen||!DATA.helpers[k].frame)continue;l.f=(l.f+1)%16;l.who.style.backgroundPosition=(l.f%4)*100/3+'% '+(l.f>>2)*100/3+'%'}
 },125);
 
 /* ── Moving around ── */
