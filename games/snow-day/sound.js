@@ -3,7 +3,7 @@
 const SnowSound = (() => {
   'use strict';
   const OWN = '/assets/snow-day/audio/', SHARED = '/assets/clay/habitat/audio/';
-  const FILES = { pop: SHARED + 'pop', right: SHARED + 'right', wrong: SHARED + 'wrong', win: SHARED + 'win', whoosh: OWN + 'whoosh', freeze: OWN + 'freeze', melt: OWN + 'melt', zip: OWN + 'zip', crunch: OWN + 'crunch' };
+  const FILES = { pop: SHARED + 'pop', right: SHARED + 'right', wrong: SHARED + 'wrong', win: SHARED + 'win', whoosh: OWN + 'whoosh', freeze: OWN + 'freeze', melt: OWN + 'melt' };
   const LOUD = { wrong: .5, right: .6, win: .7, whoosh: .5, melt: .8 };
   const buffers = {};
   let ctx = null, out = null, tune = null, tuneGain = null, wanted = false, muted = false, talking = false;

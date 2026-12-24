@@ -73,10 +73,11 @@
     for (G.round = 0; G.round < rounds.length; G.round++) {
       G.here = 0; lightUp([]); clear(id); host.set('still');
       if (id !== 'sled') pips(G.round, rounds.length);
-      if (id !== 'bundle') { kid.setState(S.warm()); S.place('winter', 'snow'); }
+      if (id !== 'bundle') S.place('winter', 'snow');
       kid.play('idle');
       let done; const solved = new Promise(r => { done = r; });
       G.view = VIEWS[id](rounds[G.round], done, alive);
+      if (id !== 'bundle') kid.setState(S.warm()); // only once the avatar is on the page, so it knows its size
       if (!calm) move(stage, [{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350 });
       G.view.again();
       await solved; if (!alive()) return;
@@ -134,7 +135,7 @@
           if (k === 'mitts' && left.has('coat')) { pop(b, 'cc-shake'); Snd.play('wrong'); return say('b_last'); }
           left.delete(k); on.push(k); G.here = 0; lightUp([]);
           b.disabled = true; b.classList.add('worn');
-          Snd.play('zip', .9 + Math.random() * .25); kid.setState(S.outfit(on, hot));
+          Snd.play('pop', .9 + Math.random() * .25); kid.setState(S.outfit(on, hot));
           if (!calm) kidBox.animate([{ scale: 1 }, { scale: '1.06 .95', offset: .4 }, { scale: 1 }], { duration: 300 });
           if (left.size) return say('w_' + k);
           Q.right(kidBox, 'w_' + k, null, () => { kid.play('dance', 4); return say('b_ready'); });
@@ -149,13 +150,12 @@
       tray.hidden = true;
       const run = el('div', 'run', stage), track = el('div', 'track', run), sled = el('div', 'sled', run);
       const bumps = el('div', 'bumps', track); el('i', 'rut', track); el('i', 'rut', track);
-      sled.append(kidBox); img('sledfront', sled, 'front');
+      img('sledfront', sled, 'back'); sled.append(kidBox); img('sledfront', sled, 'front');
       const turnBy = d => steer(lane + d);
       button('cc-btn is-plain is-round go-l', run, 'Steer left', () => turnBy(-1)).innerHTML = icon('left');
       button('cc-btn is-plain is-round go-r', run, 'Steer right', () => turnBy(1)).innerHTML = icon('right');
       let lane = 1, at = 0, last = 0, items = [], hits = null, dead = false, loose = 0, frame = 0, slide = 0;
       steering = true;
-      const cy = .24; // where the sled is, from the top of the run
       function steer(n) { n = Math.max(0, Math.min(2, n)); if (n === lane) return; if (!calm) sled.animate([{ rotate: n < lane ? '7deg' : '-7deg' }, { rotate: '0deg' }], { duration: 380 }); lane = n; Snd.play('whoosh', 1 + Math.random() * .2); sled.style.setProperty('--lane', n); }
       const toLane = e => { if (e.target.closest('.cc-btn')) return; const b = track.getBoundingClientRect(); steer(Math.floor((e.clientX - b.left) / b.width * 3)); };
       run.addEventListener('pointerdown', e => { toLane(e); if (run.setPointerCapture && !e.target.closest('.cc-btn')) run.setPointerCapture(e.pointerId); });
@@ -166,12 +166,13 @@
       const drop = it => { it.n.remove(); items = items.filter(x => x !== it); };
       function tick(t) {
         if (dead) return;
-        const dt = Math.min(.05, (t - last) / 1000 || 0), h = track.clientHeight; last = t; frame = requestAnimationFrame(tick);
+        const dt = Math.min(.05, (t - last) / 1000 || 0), h = track.clientHeight, cy = sled.offsetHeight * .8 / h; last = t; // cy: the front of the sled
+        frame = requestAnimationFrame(tick);
         if (!calm) { slide = (slide + h * dt * .3) % 400; bumps.style.transform = `translateY(${-slide}px)`; }
         if (!hits && (loose -= dt) < 0) { loose = .8; add({ flake: true }, Math.floor(Math.random() * 3), .3); } // something to catch while the captain talks
         [...items].forEach(it => {
           it.y -= it.speed * dt; it.n.style.transform = `translate(-50%,-50%) translateY(${it.y * h}px)`;
-          const near = Math.abs(it.y - cy - .06) < .05 && it.l === lane;
+          const near = Math.abs(it.y - cy) < .05 && it.l === lane;
           if (near && it.flake) { Snd.play('pop', 1.2); drop(it); }
           else if (near && hits) { const f = hits; hits = null; f(it); }
           else if (it.y < -.12) drop(it);
@@ -412,7 +413,7 @@
       pic.style.setProperty('--ground', PICS[id][0]); b.append(W.LINES['s_' + id].replace('!', ''));
       const d = el('div', 'dots', b); d.setAttribute('role', 'img'); d.setAttribute('aria-label', `${n} of 4 levels finished`); d.innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
       if (PICS[id][1]) img(PICS[id][1], pic); else if (id === 'thermo') S.thermometer(pic, 5, { numbers: false }); else S.flakeBox(pic, [{ k: 'twig', p: .5 }, { k: 'diamond', p: .92 }], {}, 300);
-      b.addEventListener('click', () => { Snd.unlock(); Snd.play('crunch'); start(id); });
+      b.addEventListener('click', () => { Snd.unlock(); Snd.play('pop'); start(id); });
     });
     homeKid = homeKid || S.kid($('homeKid'), S.warm()); homeKid.play('wave', 2.4);
     $('homeFriend').hidden = !P.state.stage; if (P.state.stage) S.friend($('homeFriend'), P.state.friend);
