@@ -119,7 +119,6 @@
     .feedback{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
     .feedback p{margin:0;flex:1 1 300px;font-size:19px;font-weight:600}
     .feedback .cc-btn{font-size:18px}
-    [id^=hp-claim]{display:none;flex-basis:100%}
 
     .split{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px}
     .split>*{flex:1 1 320px;min-width:0}
@@ -488,11 +487,9 @@
     </details>
 
     <div class="feedback">
-      <p>Found a bug, or have an idea for a new game?</p>
-      <a id="feedback-bug" class="cc-btn is-plain cc-pop" href="#" onclick="hpShowClaim('bug')">Report a Bug</a>
-      <a id="feedback-idea" class="cc-btn is-plain cc-pop" href="#" onclick="hpShowClaim('idea')">Suggest a Game</a>
-      <div id="hp-claim-bug"><button type="button" class="cc-btn is-second cc-pop" onclick="hpClaimBadge('bug')">I sent it! Claim my 🐛 Bug Hunter badge</button></div>
-      <div id="hp-claim-idea"><button type="button" class="cc-btn is-second cc-pop" onclick="hpClaimBadge('idea')">I sent it! Claim my 💡 Big Ideas badge</button></div>
+      <p>Grown-ups: found a bug, or have an idea for a new game? Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
+      <a id="feedback-bug" class="cc-btn is-plain cc-pop" href="#">Report a Bug</a>
+      <a id="feedback-idea" class="cc-btn is-plain cc-pop" href="#">Suggest a Game</a>
     </div>
     </div>
   </section>
@@ -637,8 +634,8 @@
       cg_fan:{game:'crabcake',em:'🦀',name:'Crabcake Fan',desc:'Play any 5 Crabcake games at least once',hint:"Try 5 different games"},
       cg_allround:{game:'crabcake',em:'🌟',name:'All-Rounder',desc:'Earn at least one badge in every game',hint:"Badge in all 4 games"},
       cg_dedicated:{game:'crabcake',em:'🎮',name:'Dedicated',desc:'Play 10 games total across all games',hint:"Play 10 total games"},
-      cg_bughunter:{game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake',hint:"Report a bug via email"},
-      cg_bigideas:{game:'crabcake',em:'💡',name:'Big Ideas',desc:'Suggested a new game idea for Crabcake',hint:"Suggest a game via email"},
+      cg_bughunter:{old:true,game:'crabcake',em:'🐛',name:'Bug Hunter',desc:'Reported a bug to help improve Crabcake',hint:"Report a bug via email"},
+      cg_bigideas:{old:true,game:'crabcake',em:'💡',name:'Big Ideas',desc:'Suggested a new game idea for Crabcake',hint:"Suggest a game via email"},
       md_bullseye:{game:'mathdive',em:'🎯',name:'Bullseye',desc:'Finish a game without a single wrong answer',hint:'No wrong answers in Math Dive'},
       md_repeat:{game:'mathdive',em:'🌊',name:'Deep Diver',desc:'Play Math Dive 5 times',hint:'Play Math Dive 5 times'},
       jw_speed:{game:'junglewords',em:'🔤',name:'Speed Reader',desc:'Complete a game in under 90 seconds',hint:'Finish Jungle Words in 90 seconds'},
@@ -870,32 +867,6 @@
         }, 500);
       } catch {}
     })();
-
-    // ── Homepage feedback badge claim ──
-    const HP_BADGE_KEY = 'crabcake_badges_v1';
-    function _hpAward(id) {
-      try {
-        const d = JSON.parse(localStorage.getItem(HP_BADGE_KEY)||'{}');
-        if (d[id]) return false;
-        d[id] = { earned: true, date: new Date().toLocaleDateString() };
-        localStorage.setItem(HP_BADGE_KEY, JSON.stringify(d));
-        return true;
-      } catch { return false; }
-    }
-    function hpShowClaim(type) {
-      setTimeout(() => {
-        const el = document.getElementById('hp-claim-' + type);
-        if (el) el.style.display = 'block';
-      }, 800);
-    }
-    function hpClaimBadge(type) {
-      const id = type === 'bug' ? 'cg_bughunter' : 'cg_bigideas';
-      const btn = document.querySelector('#hp-claim-' + type + ' button');
-      const isNew = _hpAward(id);
-      if (isNew) showBadgeWon(id);
-      btn.textContent = isNew ? 'Badge earned!' : 'Already earned!';
-      btn.disabled = true;
-    }
 
     // ── Build email links at runtime so Cloudflare can't obfuscate them ──
     (function() {

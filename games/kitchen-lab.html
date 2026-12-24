@@ -32,7 +32,7 @@
   <title>Kitchen Lab 👨‍🔬 – Free Science Game for Kids Ages 5–10 | Crabcake Kids</title>
         <noscript></noscript>
 <link rel="stylesheet" href="/css/clay.css?v=5">
-<link rel="stylesheet" href="/css/clay-game.css?v=1">
+<link rel="stylesheet" href="/css/clay-game.css?v=2">
 <style>
 :root{--scene:url(/assets/clay/kitchen/lab.webp);--scene-phone:url(/assets/clay/kitchen/lab-phone.webp);--sign:#1f7a74}
 body{background:#a9e2dc}
@@ -300,17 +300,12 @@ body{background:#a9e2dc}
     <a class="btn-home" href="/index.html#games">Home</a>
   </div>
   <div class="feedback-strip">
-    <p class="feedback-text">Found a bug or have a game idea?</p>
+    <p class="feedback-text">Grown-ups: found a bug or have a game idea?</p>
     <div class="feedback-btns">
       <a class="feedback-btn" href="#" data-feedback="bug">🐛 Report a Bug</a>
       <a class="feedback-btn" href="#" data-feedback="idea">💡 Suggest a Game</a>
     </div>
-    <div class="feedback-claim" id="feedback-claim-bug">
-      <button class="feedback-claim-btn" onclick="claimFeedbackBadge('bug')">I sent it! Claim my 🐛 Bug Hunter badge</button>
-    </div>
-    <div class="feedback-claim" id="feedback-claim-idea">
-      <button class="feedback-claim-btn" onclick="claimFeedbackBadge('idea')">I sent it! Claim my 💡 Big Ideas badge</button>
-    </div>
+      <p class="feedback-note">Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
   </div>
 </div>
 
@@ -2160,7 +2155,7 @@ function awardKitchenLabBadges(score,total,age,ne){
 
 </script>
 
-<script src="/js/clay-game.js?v=1"></script>
+<script src="/js/clay-game.js?v=2"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var hudEl = document.getElementById('kl-avatar-hud');

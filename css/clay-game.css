@@ -20,7 +20,7 @@ button{font-family:inherit;color:inherit}
 .game-hero{display:block;width:auto;height:min(34vh,320px);margin:0 auto 4px;animation:cc-bob 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 10px rgba(30,30,60,.25))}
 
 /* ── buttons ── */
-.start-btn,.start-exp-btn,.end-btn,.btn-play-again,.btn-home,.mix-btn,.hint-btn,.btn-next,.feedback-btn,.feedback-claim-btn,.band-picker-btns button,.gpill,.hud-btn{
+.start-btn,.start-exp-btn,.end-btn,.btn-play-again,.btn-home,.mix-btn,.hint-btn,.btn-next,.feedback-btn,.band-picker-btns button,.gpill,.hud-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 26px;border:0;border-radius:99px;
   background:var(--piece,var(--clay-paper));color:var(--clay-ink);font:400 20px/1.1 var(--clay-display);text-decoration:none;text-align:center;cursor:pointer;
   box-shadow:var(--clay-press);touch-action:manipulation;transition:translate .16s ease-out,scale .16s ease-out,opacity .2s}
@@ -123,8 +123,7 @@ button{font-family:inherit;color:inherit}
 .new-badge::after{content:"New";position:absolute;top:-6px;right:4px;padding:3px 9px;border-radius:99px;background:var(--clay-coral);font:400 14px/1.1 var(--clay-display)}
 .feedback-text{font-weight:600;margin-bottom:10px}
 .feedback-btn{--piece:var(--clay-tag);min-height:48px;padding:6px 18px;font-size:16px}
-.feedback-claim{display:none;margin-top:12px}
-.feedback-claim-btn{--piece:var(--clay-yellow);font-size:17px}
+.feedback-note{margin:12px 0 0;font-size:16px}
 
 .badge-toast{position:fixed;left:50%;top:14px;z-index:9999;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(380px,100% - 28px);padding:12px 22px 12px 14px;border-radius:32px;background:var(--clay-paper);box-shadow:var(--clay-lift);transform:translate(-50%,-160px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.3,.5,1),opacity .3s}
 .badge-toast.show{transform:translate(-50%,0);opacity:1}

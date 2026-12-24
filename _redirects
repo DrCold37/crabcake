@@ -1,2 +1,8 @@
 # Redirect old filenames to current ones
 /games/math-dive.html /games/maths-dive.html 301
+# Old page copies in the fonts folder: send visitors to the current pages
+/fonts/privacy* /privacy.html 301
+/fonts/avatar* /avatar.html 301
+/fonts/color-sort-game* /games/color-sort-game.html 301
+/fonts/jungle-words* /games/jungle-words.html 301
+/fonts/potion-game* /games/potion-game.html 301
