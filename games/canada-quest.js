@@ -192,7 +192,7 @@ function setDots(at, total) {
 /* The Captain asks. Choices are read out one by one and light up as he reads them. */
 function ask(panel, text, opts = {}) {
   const say = el('div', 'cq-say', '<img src="' + Crab.art('still') + '" alt="">');
-  const h = el('h2', '', text);
+  const h = el('h2', text.length > 70 ? 'is-long' : '', text);
   h.tabIndex = -1;
   const read = el('button', 'cc-btn is-second is-round', SPEAKER);
   read.setAttribute('aria-label', 'Read it to me');
@@ -215,6 +215,8 @@ function ask(panel, text, opts = {}) {
     }
   }
   read.addEventListener('click', () => speak());
+  // on a small screen the note may be below the fold
+  const show = () => requestAnimationFrame(() => note.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }));
   const t = {
     body,
     speak,
@@ -226,6 +228,7 @@ function ask(panel, text, opts = {}) {
       note.innerHTML = '<b>' + word + '</b>';
       note.append(el('span', '', msg));
       live.textContent = word + ' ' + msg;
+      if (kind === 'oops' && !body.querySelector('.cq-tray')) show();
     },
     /* a right answer: a cheer, then Finley tells more */
     good(fact) {
@@ -249,8 +252,7 @@ function ask(panel, text, opts = {}) {
     next(label, fn) {
       const b = button(label, 'cq-next', () => { Crab.hush(); fn(); });
       body.append(b);
-      // on a small screen the button may be below the fold
-      requestAnimationFrame(() => note.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }));
+      show();
       return b;
     }
   };
@@ -346,10 +348,10 @@ function countryMap(pick) {
   D.places.forEach(p => {
     if (SMALL.includes(p.id)) {
       const at = M.places[p.id].at, spot = { NB: [.5, .5], NS: [.5, .74], PE: [.55, .2] }[p.id];
-      close.pin(el('span', 'cq-name', p.id === 'PE' ? 'P.E.I.' : p.name), at[0] + at[2] * spot[0], at[1] + at[3] * spot[1]);
+      close.pin(el('span', 'cq-name', { PE: 'P.E.I.', NB: 'New<br>Brunswick', NS: 'Nova<br>Scotia' }[p.id]), at[0] + at[2] * spot[0], at[1] + at[3] * spot[1]);
     } else {
       const [x, y] = { NL: [762, 512], NU: [370, 372], ON: [505, 640], QC: [690, 590], NT: [243, 350], BC: [140, 540] }[p.id] || M.places[p.id].mid;
-      main.pin(el('span', 'cq-name', p.id === 'NL' ? 'Newfoundland<br>and Labrador' : p.name), x, y);
+      main.pin(el('span', 'cq-name', { NL: 'Newfoundland<br>and Labrador', BC: 'British<br>Columbia', NT: 'Northwest<br>Territories' }[p.id] || p.name), x, y);
     }
   });
 
@@ -568,7 +570,7 @@ function visit(id) {
     sfx('stamp');
     setTimeout(() => { if (me === screen) sfx('win'); }, 500);
     act('dance');
-    Crab.visit('cheer', [D.talk.stamp, gift]);
+    Crab.say([D.talk.stamp, gift]);
     t.body.append(button('Keep flying', 'cq-next', showHome));
   }
 }
@@ -612,7 +614,7 @@ function finish(panel, words, stars, back) {
   showKid(t.body.querySelector('.cq-kid'));
   act('dance');
   sfx('win');
-  Crab.visit('cheer', [words]);
+  Crab.say(words);
 }
 
 /* ---------- map puzzle ---------- */
@@ -658,7 +660,7 @@ function puzzle(z) {
     hold(null);
     map.pieces[id].classList.remove('is-hole');
     again(map.pieces[id], 'is-placed');
-    const [mx, my] = id === 'NL' ? [762, 512] : M.places[id].mid;
+    const [mx, my] = id === 'NL' ? [762, 512] : M.places[id].mid.map((n, i) => n + ({ NB: [-50, 10], NS: [42, 28], PE: [58, -16] }[id] || [0, 0])[i]);
     map.pin(el('span', 'cq-name is-shown', place(id).name), mx, my);
     sfx('right');
     act('cheer', 1.6);
