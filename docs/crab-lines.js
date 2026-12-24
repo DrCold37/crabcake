@@ -112,11 +112,16 @@ const GAMES = {
       ...[x.symbol, x.land, x.known].flatMap(q => [q.q, { fact: q.why }]), ...[x.land, x.known].flatMap(q => q.options.map(o => o + '.'))));
     D.regions.forEach(r => out.push(r.name + '!', r.find, r.clue, { fact: r.fact }));
     return out;
+  }],
+  code: ['treasure-code.html', () => {
+    const out = [...Object.values(WHY), LOOK, MORE, ...Object.values(SAY)];
+    D.islands.forEach(isle => { out.push(isle.intro); isle.levels.forEach(l => out.push(l.say, l.hint, l.fact && { fact: l.fact })); });
+    return out;
   }]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */
-const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/ };
+const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\.html/, habitat: /games\/habitat-heroes\.js/, rescue: /games\/town-rescue\.js/, canada: /games\/canada-quest\.js/, code: /games\/treasure-code\.js/ };
 
 (async () => {
   const b = await chromium.launch(), all = {};

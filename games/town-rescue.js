@@ -101,12 +101,21 @@ const line={
   done(){return S.list[S.i].done}
 };
 
-/* ── The child's own avatar: beside the card on wide screens, on the end screen everywhere ── */
-let kid=null,endKid=null;
-const roomForKid=matchMedia('(min-width: 1080px) and (min-height: 560px)');
+/* ── The child's own avatar: walks along the street while the town scrolls, and is on the end screen ── */
+let endKid=null;
+Buddy.setup({at:'#kid',start:'.tr-start-card'});
 function mountKid(id,opt){try{return CrabcakeAvatar.mount($(id),opt)}catch(e){return null}}
-function kidDo(move,secs){if(kid)kid.play(move,secs)}
-function showKid(){if(!kid&&roomForKid.matches)kid=mountKid('kid',{pet:false})}
+let strollX=0,strollEnd=0,strolling=false;
+function stroll(){
+  const dx=town.scrollLeft-strollX;strollX=town.scrollLeft;
+  if(calm||Math.abs(dx)<1)return;
+  $('kid').classList.toggle('is-left',dx<0);
+  if(!strolling){strolling=true;Buddy.play('walk')}
+  clearTimeout(strollEnd);strollEnd=setTimeout(()=>{strolling=false;$('kid').classList.remove('is-left');after?after():Buddy.play('idle');after=null},160);
+}
+/* What to do now, or as soon as the walk is over */
+let after=null;
+function kidDo(what){if(strolling)after=Buddy[what];else{Buddy[what]();after=Buddy[what]}setTimeout(()=>{if(!strolling)after=null},400)}
 
 /* ── Building the town ── */
 function img(cls,src){const i=new Image();i.className=cls;i.src=src;i.alt='';i.decoding='async';i.draggable=false;i.onerror=()=>{i.style.visibility='hidden'};return i}
@@ -156,7 +165,7 @@ addEventListener('pointermove',e=>{
 addEventListener('pointerup',()=>{drag=null;town.classList.remove('is-drag')});
 town.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();town.scrollLeft+=e.deltaY}},{passive:false});
 town.addEventListener('scroll',()=>{
-  $('hills').style.backgroundPositionX=-town.scrollLeft*.35+'px';navState();
+  $('hills').style.backgroundPositionX=-town.scrollLeft*.35+'px';navState();stroll();
 },{passive:true});
 function navState(){
   $('navL').disabled=town.scrollLeft<8;
@@ -220,7 +229,7 @@ function startLevel(g){
   if(!muted)music.play().catch(()=>{});
   clearMarks();town.scrollLeft=0;navState();
   if(typeof CrabcakeAvatar!=='undefined')CrabcakeAvatar.refreshHUD();
-  showKid();if(endKid){endKid.destroy();endKid=null}
+  if(endKid){endKid.destroy();endKid=null}
   crisis();
 }
 function crisis(){
@@ -239,7 +248,7 @@ function ask(){
   if(st.prompt)p.push('<p>'+st.prompt+'</p>');
   say(p.join(''));
   $('hintBtn').hidden=$('hearBtn').hidden=false;$('nextBtn').hidden=true;
-  kidDo('think');speak(line.ask());
+  Buddy.play('think',2.5);speak(line.ask());
 }
 function hint(){
   if(!S.open)return;
@@ -256,7 +265,7 @@ async function tap(k){
   if(!right){
     if(S.tries>=2){l.el.classList.remove('is-no');void l.el.offsetWidth;l.el.classList.add('is-no');lookAt(st.target);return}
     S.tries++;if(S.tries===1){record(false);S.steps++;S.clean=false}
-    clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');kidDo('oops',1.6);
+    clearMarks();void l.el.offsetWidth;l.el.classList.add('is-no');sfx('wrong',.5);crabFeel('is-sad');kidDo('wrong');
     const b=document.createElement('span');b.className='tr-bubble';b.textContent=DATA.helpers[k].job;l.el.append(b);lookAt(k);act(k,'talk');
     if(S.tries===1){hint();return speak([DATA.helpers[k].job,...line.hint()])}
     /* Second miss: one heart, then the crab shows the way. The rescue still happens. */
@@ -269,7 +278,7 @@ async function tap(k){
   }
   S.open=false;
   if(S.tries===0){record(true);S.first++;S.steps++}
-  clearMarks();l.el.classList.add('is-yes');lookAt(k);act(k,'cheer');sfx('right',.6);crabFeel('is-happy');kidDo('cheer',2.5);
+  clearMarks();l.el.classList.add('is-yes');lookAt(k);act(k,'cheer');sfx('right',.6);crabFeel('is-happy');kidDo('right');
   $('hintBtn').hidden=$('hearBtn').hidden=true;
   say('<p><b>'+DATA.helpers[k].name+'</b> is on the way!</p>');
   const cheer=Crab.quick(DATA.helpers[k].name+' is on the way!');
@@ -280,7 +289,7 @@ async function tap(k){
   /* Rescued */
   $('picA').classList.add('is-off');$('picB').classList.remove('is-off');$('desk').classList.add('is-done');
   S.album.push({id:c.id,star:S.clean,text:c.done});drawHud();
-  sfx('rescued',.6);confetti();kidDo('cheer',2.5);$('step').hidden=true;say('<p>'+c.done+'</p>');
+  sfx('rescued',.6);confetti();kidDo('right');$('step').hidden=true;say('<p>'+c.done+'</p>');
   $('nextBtn').hidden=$('hearBtn').hidden=false;
   $('nextBtn').textContent=S.i+1<S.list.length&&S.hearts>0?'Next':'Finish';$('nextBtn').focus({preventScroll:true});
   speak([pick(PRAISE),{fact:line.done()}]);
@@ -303,7 +312,6 @@ function finish(){
   $('endBadges').innerHTML=S.badges.map(id=>'<div class="badge-coin new-badge"><div class="badge-coin-em" aria-hidden="true">'+BADGES[id].em+'</div><div class="badge-coin-name">'+BADGES[id].name+'</div></div>').join('');
   $('game').hidden=true;$('end').hidden=false;$('end').scrollTop=0;$('againBtn').focus({preventScroll:true});
   if(all)confetti();
-  if(kid){kid.destroy();kid=null}
   if(!endKid)endKid=mountKid('endKid',{});if(endKid)endKid.play(all?'dance':'wave',5);
   Crab.visit('cheer',[$('endTitle').textContent,!all?'Nice try! Let\u2019s play again to learn more!':'Amazing work!']);
 }
