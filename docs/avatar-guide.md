@@ -3,7 +3,7 @@
 One file draws every avatar: `/crabcake-avatar.js`. Children make theirs on `/avatar.html`. It is saved on their device as `crabcake_avatar_v1`, and avatars from the old creator are carried over when they are read.
 
 ```html
-<script src="/crabcake-avatar.js?v=10" defer></script>
+<script src="/crabcake-avatar.js?v=11" defer></script>
 ```
 
 Use the same `?v=` as `avatar.html`, because the service worker keeps old copies. Everything works before a child has made an avatar: they get the starter kid.
@@ -50,7 +50,7 @@ ctx.drawImage(s.canvas, i % s.columns * s.frameWidth, Math.floor(i / s.columns) 
   x - s.frameWidth * s.originX, floorY - s.frameHeight * s.originY, s.frameWidth, s.frameHeight);
 ```
 
-`await CrabcakeAvatar.still({ view: 'head', height: 96 })` gives one still picture as a canvas. Views: `body`, `pet`, `head`, `face`.
+`await CrabcakeAvatar.still({ view: 'head', height: 96 })` gives one still picture as a canvas. Views: `body`, `pet`, `head`, `face`, `top`, `bottom`, `hand`, `back`, `stage`.
 
 ## Small round avatar in a game bar
 
@@ -63,4 +63,4 @@ This is the call the games already use. It draws once and keeps a small copy, so
 
 ## Adding art
 
-Each part is a WebP in `assets/avatar/` on the same 768 x 1024 stage, named `hair-`, `top-`, `bottom-`, `costume-`, `hat-`, `glasses-`, `back-`, `held-` or `pet-` plus its id, and listed in `CATALOG`. Make new parts in Ludo with `editImage` on `docs/avatar-source/base.webp` ("Give the child ... Keep everything else exactly the same: same size, same position, same pose"), then cut them out with `docs/avatar-source/make.py`. Clothes and hair that change colour are made in white. Raise `ART_VERSION` when a picture changes, and never rename an id: children have them saved.
+Each part is a WebP in `assets/avatar/` on the same 768 x 1024 stage, named `hair-`, `top-`, `bottom-`, `costume-`, `hat-`, `glasses-`, `back-`, `held-` or `pet-` plus its id, and listed in `CATALOG`. Make new parts in Ludo with `editImage` on `docs/avatar-source/base.webp` ("Give the child ... Keep everything else exactly the same: same size, same position, same pose"), then cut them out with the scripts in `docs/avatar-source` (`items.py` has a helper for each kind of part, `set*.py` show every part made so far). Clothes and hair that change colour are made in white. Raise `ART_VERSION` when a picture changes, and never rename an id: children have them saved.
