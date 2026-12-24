@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "game_id": "habitat-heroes",
   "curriculum": "Ontario Science and Technology 2022, Strand B (Life Systems)",
-  "animated": ["beaver"],
+  "animated": ["beaver", "frog", "fox", "orca", "polarbear", "turtle", "bear", "otter", "walrus"],
   "orgs": {
     "sun":        {"name": "Sun", "job": "sun", "fact": "The Sun gives plants the energy they need to make food."},
     "algae":      {"name": "algae", "job": "producer", "plant": true, "fact": "Algae are tiny green living things. They make their own food from sunlight."},
