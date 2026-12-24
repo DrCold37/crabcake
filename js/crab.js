@@ -136,7 +136,7 @@ const Crab = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); leave(); } });
 
   /* ---------- the crab himself ---------- */
-  let pal = null, pic = null, bubble = null, gone = null, busyMove = null, seated = null, away = null;
+  let pal = null, pic = null, bubble = null, gone = null, busyMove = null, seated = null, away = null, guard = 0;
   const art = move => ART + game + '-' + (calm.matches ? 'still' : move) + '.webp';
 
   function build() {
@@ -204,16 +204,25 @@ const Crab = (() => {
       pal.style.transition = 'none'; void pal.offsetWidth; pal.style.transition = '';
     }
     // there is only one Crabcake, so his place on the page is empty while he is here
-    const s = seat();
-    if (s && s !== true) { s.style.visibility = 'hidden'; if (away && away !== s) away.style.visibility = ''; away = s; }
+    emptySeat();
+    clearInterval(guard);
+    guard = setInterval(emptySeat, 150); // the page may draw a new seat meanwhile
     const src = art(move);
     if (!pic.src.endsWith(src)) pic.src = src;
     if (words) bubble.textContent = words;
     pal.classList.toggle('has-words', !!words);
     pal.classList.add('is-in');
   }
+  function emptySeat() {
+    const s = seat();
+    if (!s || s === true || s === away) return;
+    if (away) away.style.visibility = '';
+    s.style.visibility = 'hidden';
+    away = s;
+  }
   function leave() {
     clearTimeout(gone);
+    clearInterval(guard);
     if (pal) pal.classList.remove('is-in', 'has-words');
     if (away) { away.style.visibility = ''; away = null; }
   }
