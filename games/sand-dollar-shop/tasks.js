@@ -47,7 +47,7 @@ const TEXT = {
   change: 'How much change do they get?', total: 'How much is that all together?',
   is: v => 'That is the ' + MONEY[v].name + '.',
   // after a slip
-  countHint: 'Start with the biggest coin, then count up.', billHint: 'Start with the biggest bill, then count up.', sameCoins: 'Count by the number on the coin.',
+  countHint: 'Start with the biggest coin, then count up.', billHint: 'Start with the biggest bill, then count up.', sameCoins: 'Say the number on each coin and keep adding.',
   tooMuch: 'That is too much. Take some back.', tooLittle: 'Not enough yet. Add some more.',
   changeMore: 'They need more change. Count up from the price.', changeLess: 'That is too much change. Count up from the price.',
   same: 'You made it that way already. Try different money!', totalHint: 'Add the two prices together.',

@@ -16,7 +16,7 @@ SHEETS = {
 def spans(alpha, axis, n):
     """n objects along one axis, split at the emptiest gaps"""
     im = alpha.resize((alpha.width, 1) if axis == 0 else (1, alpha.height), Image.BOX)
-    v = list(im.getdata()); runs = []; start = None
+    v = list(im.get_flattened_data()); runs = []; start = None
     for i, x in enumerate(v + [0]):
         if x > 0 and start is None: start = i
         if x == 0 and start is not None: runs.append([start, i]); start = None

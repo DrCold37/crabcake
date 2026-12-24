@@ -38,9 +38,13 @@ const SAY = {
   yes: 'Yes!', nope: 'Not quite.', done: 'The shop is closed. Great work today!', week: 'You ran the shop for the whole week!',
   shells: 'You earned some shells. Use them to decorate your shop!', bought: 'Ooh, that looks lovely!', poor: 'You need more shells for that one.'
 };
+const CAPTAIN = {
+  hello: 'Sunscreen on! Let’s open the shop!',
+  silly: ['Do you like my shopkeeper hat?', 'I pay with my claws. Snip snap, sold!', 'Somebody ate the popsicles. It was not me!']
+};
 /* The Captain is in js/crab.js. The game still works without him. */
 const silent = () => Promise.resolve(true);
-const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, quick: silent, visit: silent, hush() {}, hello: silent, GAMES: {} };
+const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, right: silent, visit: silent, hush() {}, hello: silent };
 
 const app = document.getElementById('app'), backBtn = document.getElementById('backBtn'), soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('stepDots'), live = document.getElementById('live');
@@ -105,8 +109,7 @@ soundBtn.addEventListener('click', () => {
   showSound(); music();
   if (!soundOn) Crab.hush();
 });
-Crab.GAMES.shop = { hello: 'Sunscreen on! Let’s open the shop!', silly: ['Do you like my shopkeeper hat?', 'I pay with my claws. Snip snap, sold!', 'Somebody ate the popsicles. It was not me!'] };
-Crab.setup({ game: 'shop', muted: () => !soundOn, seat: () => document.querySelector('.sd-say img') });
+Crab.setup({ game: 'shop', muted: () => !soundOn, seat: () => document.querySelector('.sd-say img'), lines: CAPTAIN, voice: 'shop' });
 
 /* ---------- helpers ---------- */
 function el(tag, cls, html) {
@@ -379,7 +382,7 @@ function ask(say, hint) {
     note.className = 'sd-note ' + kind;
     note.innerHTML = '<b>' + word + '</b><span>' + shown(parts) + '</span>';
     live.textContent = note.textContent;
-    Crab.say([word, ...spoken(parts)]);
+    if (kind === 'good') { Crab.right(); Crab.say(spoken(parts)); } else Crab.say([word, ...spoken(parts)]);
     requestAnimationFrame(() => note.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }));
   }
   return {
