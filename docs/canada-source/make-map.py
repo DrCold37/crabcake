@@ -59,7 +59,7 @@ CITIES = {  # longitude, latitude
     'NT': [('Yellowknife', -114.372, 62.454), ('Inuvik', -133.723, 68.361), ('Hay River', -115.799, 60.816)],
     'NU': [('Iqaluit', -68.517, 63.747), ('Rankin Inlet', -92.085, 62.809), ('Cambridge Bay', -105.060, 69.117)]}
 REGIONS = {'cordillera': '#7fd3a4', 'plains': '#ffd75c', 'shield': '#ff9fbb', 'hudson': '#bda3f2',
-           'lowlands': '#ff9184', 'appalachian': '#ffb073', 'arctic': '#eef3ff'}
+           'lowlands': '#ff9184', 'appalachian': '#ffb073', 'arctic': '#a9c4ff'}
 
 
 UNGAVA = to_map(-80, 62.9)[0], to_map(-74, 62.75)[1]  # west and north edge of mainland Quebec
@@ -179,6 +179,8 @@ def main():
         g = unary_union([p for p in polygons(g) if p.area > smallest])
         spot, _ = piece(g, k.lower(), colour, S, 9, 6, 1.2)
         near = unary_union([p for p in polygons(g) if p.area > 45e6])   # without tiny islands far out at sea
+        if k == 'NU':                                                        # nor its islands far south in James Bay
+            near = unary_union([p for p in polygons(near) if p.centroid.y > to_map(-80, 61)[1]])
         zoom = 900 / max(near.bounds[2] - near.bounds[0], near.bounds[3] - near.bounds[1])
         _, (bx, by, sc, sz) = piece(near, k.lower() + '-big', colour, zoom, 15, 16)
         centre = max(polygons(g), key=lambda p: p.area).representative_point()

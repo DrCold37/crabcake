@@ -122,7 +122,7 @@ soundBtn.addEventListener('click', () => {
 Crab.setup({
   game: 'canada', voice: 'canada', muted: () => !soundOn, seat: () => document.querySelector('.cq-say img'),
   lines: {
-    hello: 'Captain Crabcake, ready for take-off! Let’s explore Canada!',
+    hello: 'Goggles on! Let’s explore Canada!',
     silly: ['Do you like my pilot goggles?', 'Zoom! Look at me, I’m flying!', 'Are we there yet?']
   }
 });
@@ -500,9 +500,8 @@ function visit(id) {
     const map = el('div', 'cq-city-map', '<img src="' + MAP + id.toLowerCase() + '-big.webp" alt="">');
     map.style.setProperty('--ratio', m.big[0] / m.big[1]);
     const list = shuffle(m.cities.map(([name, left, top], i) => {
-      const b = el('button', 'cq-city' + (left > 62 ? ' to-left' : ''), STAR + '<span>' + name + '</span>');
-      b.style.left = left + '%';
-      b.style.top = top + '%';
+      const dot = el('i', 'cq-dot'), b = el('button', 'cq-city', STAR + '<span>' + name + '</span>');
+      [dot, b].forEach(n => { n.style.left = left + '%'; n.style.top = top + '%'; });
       b.addEventListener('click', () => {
         if (map.classList.contains('is-done')) return;
         if (i) {
@@ -517,10 +516,11 @@ function visit(id) {
         t.good(x.capital);
         t.next('Next', next);
       });
-      map.append(b);
+      map.append(dot, b);
       return { node: b, text: name + '.' };
     }));
     t.body.append(map);
+    spreadOut(map, list.map(c => c.node), panel);
     t.choices(list);
     t.speak();
   }
@@ -571,6 +571,28 @@ function visit(id) {
     Crab.visit('cheer', [D.talk.stamp, gift]);
     t.body.append(button('Keep flying', 'cq-next', showHome));
   }
+}
+/* Put each city's name on the side of its dot where the names don't cover each other */
+function spreadOut(map, names, panel) {
+  const area = map.getBoundingClientRect(), edge = panel.getBoundingClientRect(), gap = 11;
+  const spots = names.map(n => {
+    const x = area.left + area.width * parseFloat(n.style.left) / 100, y = area.top + area.height * parseFloat(n.style.top) / 100;
+    const w = n.offsetWidth, h = n.offsetHeight;
+    return [['right', x + gap, y - h / 2], ['left', x - gap - w, y - h / 2], ['above', x - w / 2, y - gap - h], ['below', x - w / 2, y + gap]]
+      .map(([side, l, t]) => ({ side, l, t, r: l + w, b: t + h, x, y }));
+  });
+  const overlap = (p, q) => Math.max(0, Math.min(p.r, q.r) - Math.max(p.l, q.l)) * Math.max(0, Math.min(p.b, q.b) - Math.max(p.t, q.t));
+  let best = null;
+  for (const a of spots[0]) for (const b of spots[1]) for (const c of spots[2]) {
+    const all = [a, b, c];
+    let cost = overlap(a, b) + overlap(a, c) + overlap(b, c);
+    all.forEach((p, i) => {
+      cost += (Math.max(0, edge.left + 6 - p.l) + Math.max(0, p.r - edge.right + 6)) * 200 + (p.side === 'right' ? 0 : p.side === 'left' ? 2 : 4);
+      all.forEach((q, j) => { if (i !== j) cost += overlap(p, { l: q.x - 9, r: q.x + 9, t: q.y - 9, b: q.y + 9 }) * 3; });
+    });
+    if (!best || cost < best.cost) best = { cost, all };
+  }
+  names.forEach((n, i) => n.classList.add('at-' + best.all[i].side));
 }
 function postcard(x) {
   const m = M.places[x.id], c = el('div', 'cq-shape', '<img src="' + MAP + x.id.toLowerCase() + '-big.webp" alt="">');
