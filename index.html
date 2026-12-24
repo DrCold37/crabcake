@@ -340,6 +340,15 @@
     <p class="band-note" id="bandNote" role="status"></p>
 
     <div class="cc-grid" style="--min:250px">
+      <article class="game-card cc-card cc-pop" id="card-treasure-code" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/treasure-code.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-treasure-code.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/treasure-code.html">Treasure Code</a></h3>
+          <p>Learn to code! Line up blocks to lead your avatar to the treasure, use repeats and ifs, and fix the bugs.</p>
+          <div class="tags"><span class="cc-tag">Ages 6–10</span><span class="cc-tag">Math</span></div>
+          <div class="grade-links" id="links-treasure-code"></div>
+        </div>
+      </article>
       <article class="game-card cc-card cc-pop" id="card-shape-train" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/shape-train.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-shape-train.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
         <div class="game-info">
@@ -435,6 +444,7 @@
     <details class="ca-list cc-card" id="curriculum-list">
       <summary>What each game teaches</summary>
       <dl>
+        <div><dt>Treasure Code</dt><dd>Grade 1 to 4 Math, the coding part: putting steps in order, steps at the same time, repeats, and repeats inside repeats.</dd></div>
         <div><dt>Shape Train</dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
         <div><dt>Math Dive</dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
         <div><dt>Jungle Words</dt><dd>Kindergarten to Grade 4 Language: letter sounds, reading and spelling words, building sentences and punctuation.</dd></div>
@@ -689,8 +699,16 @@
   st_repeat:{game:'shapetrain',em:'🎟️',name:'Season Ticket',desc:'Finish 10 stations',hint:'Finish 10 stations'},
   st_band_1:{game:'shapetrain',em:'🥉',name:'Ages 4–6 Conductor',desc:'Finish every level for Ages 4–6 on the Shape Train',hint:'All 4–6 levels'},
   st_band_2:{game:'shapetrain',em:'🥈',name:'Ages 6–8 Conductor',desc:'Finish every level for Ages 6–8 on the Shape Train',hint:'All 6–8 levels'},
+  tc_first:{game:'treasurecode',em:'🗺️',name:'First Treasure',desc:'Lead your avatar to a treasure chest',hint:'Find any treasure'},
+  tc_bug:{game:'treasurecode',em:'🐞',name:'Bug Fixer',desc:'Fix 5 broken programs',hint:'Fix 5 broken programs'},
+  tc_loop:{game:'treasurecode',em:'🔁',name:'Loop Star',desc:'Finish every level on Loop Reef',hint:'Finish Loop Reef'},
+  tc_if:{game:'treasurecode',em:'🔮',name:'If Wizard',desc:'Finish every level in the If Caves',hint:'Finish the If Caves'},
+  tc_perfect:{game:'treasurecode',em:'💎',name:'Neat Coder',desc:'Get 3 stars on every level of one island',hint:'3 stars on a whole island'},
+  tc_all:{game:'treasurecode',em:'🏴‍☠️',name:'Treasure Hunter',desc:'Finish every level on all five islands',hint:'Finish all five islands'},
+  tc_band_2:{game:'treasurecode',em:'🥈',name:'Ages 6–8 Champion',desc:'Finish Step Beach and Twin Lagoon',hint:'Step Beach and Twin Lagoon'},
+  tc_band_3:{game:'treasurecode',em:'🥇',name:'Ages 8–10 Champion',desc:'Finish Loop Reef and Nesting Island',hint:'Loop Reef and Nesting Island'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -698,7 +716,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -986,6 +1004,7 @@
       'ck_helpers_found',
       ...['mathdive','junglewords','kitchenlab','helpers','rescue','shapetrain','mysteries'].map(g => `ck_${g}_progress`),
       'crabcake_hh_progress_v1',
+      'crabcake_tc_progress_v1',
     ];
 
     function exportBadges() {

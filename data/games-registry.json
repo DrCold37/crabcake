@@ -80,6 +80,16 @@
       "data_type": "question_sets"
     },
     {
+      "game_id": "treasure-code",
+      "display_name": { "en": "Treasure Code", "fr": "Le code au trésor" },
+      "file": "treasure-code.html",
+      "subjects": ["numeracy"],
+      "bands": ["band_2", "band_3"],
+      "data_file": "treasure-code.json",
+      "data_type": "levels",
+      "extra_files": ["treasure-code.js", "treasure-code-engine.js"]
+    },
+    {
       "game_id": "town-mysteries",
       "display_name": { "en": "Town Mysteries", "fr": "Mystères en ville" },
       "file": "town-mysteries.html",

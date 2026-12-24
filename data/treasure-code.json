@@ -1,0 +1,505 @@
+{
+ "schema": "1.0",
+ "game_id": "treasure-code",
+ "islands": [
+  {
+   "id": "steps",
+   "name": "Step Beach",
+   "grade": "grade_1",
+   "idea": "Steps in order",
+   "intro": "Code is a list of steps. Put them in order!",
+   "blocks": ["R", "L", "U", "D"],
+   "levels": [
+    {
+     "kind": "code",
+     "maps": [
+      ["C..T"]
+     ],
+     "sol": "R R R",
+     "say": "Tap the arrows to make code. Then press Go!",
+     "hint": "The treasure is three steps to the right.",
+     "fact": "Code is a list of steps. A computer does them one at a time, in order."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["..T", "..#", "C.#"]
+     ],
+     "sol": "R U U R",
+     "say": "Now find a way around the rocks.",
+     "hint": "Go right once, then up. Then look for the treasure."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["...T", "C#..", "...."]
+     ],
+     "sol": "U R R R",
+     "say": "There’s a rock right in the way! Which step comes first?",
+     "hint": "You can’t go right yet. Go up first."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.o.T"]
+     ],
+     "sol": "R R dig R R",
+     "say": "See the sand pile? Stop on it and dig up the gem!",
+     "hint": "Take two steps, then dig. Then keep going.",
+     "dig": 1,
+     "fact": "Order matters in code! If you dig too soon, there is nothing there."
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["..T", ".#.", "C.."]
+     ],
+     "sol": "R R U U",
+     "say": "This code has a bug! Tap the wrong block and change it.",
+     "hint": "The first three blocks are right. Look at the last one.",
+     "start": "R R U R",
+     "fact": "A mistake in code is called a bug. Fixing it is called debugging."
+    },
+    {
+     "kind": "guess",
+     "maps": [
+      ["....", "....", "C..."]
+     ],
+     "sol": "R R U",
+     "say": "Read the code. Where will your explorer stop? Tap the spot!",
+     "hint": "Use your finger. Go right, right, then up.",
+     "fact": "Good coders read their code and picture what it will do."
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      [".oT", ".#.", "C.."]
+     ],
+     "sol": "U U R dig R",
+     "say": "Oh no, this code forgets the gem! What is missing?",
+     "hint": "Dig when your explorer is on the sand pile.",
+     "start": "U U R R",
+     "dig": 1
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.#T", "#o.o", "..#."]
+     ],
+     "sol": "R D dig R R dig U",
+     "say": "Two gems this time! Plan your whole path.",
+     "hint": "Go right, down and dig. The next gem is two steps away.",
+     "dig": 1,
+     "fact": "Ada Lovelace shared a famous computer program in 1843. That was about 100 years before modern computers!"
+    }
+   ]
+  },
+  {
+   "id": "twins",
+   "name": "Twin Lagoon",
+   "grade": "grade_2",
+   "idea": "Two at the same time",
+   "intro": "Finley has code too! You both move at the same time.",
+   "blocks": ["R", "L", "U", "D"],
+   "levels": [
+    {
+     "kind": "code",
+     "maps": [
+      ["C..T", "~~~~", "F~~P"]
+     ],
+     "sol": "R R R",
+     "say": "Finley wants the pearl. Make code for your explorer and for Finley!",
+     "hint": "They both need three steps to the right.",
+     "solF": "R R R",
+     "fact": "When two things happen at the same time, coders call them concurrent."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C..T", "~~~~", "F~r~", "~~~P"]
+     ],
+     "sol": "R R R",
+     "say": "Watch out for the sea rock, Finley!",
+     "hint": "Finley can swim down first, then right.",
+     "solF": "D R R R"
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.g.T", "~~~~~", "F~b~~"]
+     ],
+     "sol": "R wait R R R",
+     "say": "The gate is shut! Finley can press the button. Your explorer may need to wait.",
+     "hint": "Finley needs two steps to press the button. Wait one turn for him.",
+     "solF": "R R",
+     "wait": 1
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.B.T", "~~~~~", "F~w~P"]
+     ],
+     "sol": "R R R R",
+     "say": "Now your explorer opens the sea gate for Finley!",
+     "hint": "Finley swims one step, then waits one turn.",
+     "solF": "R wait R R R",
+     "wait": 1,
+     "fact": "Traffic lights work like this too. One side waits while the other side goes."
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["C.g.T", "~~~~~", "~Fr~~", "~~~b~"]
+     ],
+     "sol": "R wait wait R R R",
+     "say": "Bug alert! Your explorer gets to the gate too early.",
+     "hint": "Count Finley’s steps to the button. Your explorer needs to wait two turns.",
+     "start": "R R R R",
+     "startF": "D R R",
+     "solF": "D R R",
+     "wait": 1
+    },
+    {
+     "kind": "guess",
+     "maps": [
+      ["C..T", "~~~~", "F~~~", "~~~~"]
+     ],
+     "sol": "R R R",
+     "say": "Read both codes. Where will Finley be at the end? Tap the spot!",
+     "hint": "Follow only Finley’s code. Right, down, right.",
+     "solF": "R D R",
+     "who": "fin"
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["C.o.T", "~~~~~", "F~~~~", "~~r~P"]
+     ],
+     "sol": "R R dig R R",
+     "say": "Finley’s code has a bug. Can you fix it?",
+     "hint": "Two of Finley’s blocks are mixed up. He must swim past the rock before he goes down.",
+     "startF": "R R D R R",
+     "start": "R R dig R R",
+     "solF": "R R R D R",
+     "dig": 1
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.B.g.T", "~~~~~~~", "F~w~b~P"]
+     ],
+     "sol": "R R R wait wait R R R",
+     "say": "Two gates! Help each other to reach the end.",
+     "hint": "Your explorer opens the sea gate first. Then wait near the land gate for Finley.",
+     "solF": "R wait R R R R R",
+     "wait": 1,
+     "fact": "In 1947, workers found a real moth stuck in a computer. They taped the bug into their notebook!"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "name": "Loop Reef",
+   "grade": "grade_3",
+   "idea": "Repeats",
+   "intro": "Doing the same thing again and again? Use a repeat!",
+   "blocks": ["R", "L", "U", "D", "rep"],
+   "levels": [
+    {
+     "kind": "code",
+     "maps": [
+      ["C.....T"]
+     ],
+     "sol": "6(R)",
+     "say": "So many steps! Put one arrow inside a repeat.",
+     "hint": "Repeat right six times.",
+     "max": 3,
+     "fact": "Repeating steps in code is called a loop."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["~~~T", "~~..", "~..", "C.~~"]
+     ],
+     "sol": "3(R U)",
+     "say": "Climb the stairs! Which steps repeat?",
+     "hint": "Each stair is right, then up. There are three stairs.",
+     "max": 4
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["CoooT"]
+     ],
+     "sol": "3(R dig) R",
+     "say": "Three gems in a row! What do you do again and again?",
+     "hint": "Repeat right and dig three times. Then one more step.",
+     "max": 5,
+     "dig": 1,
+     "fact": "Loops make code shorter. Short code is easier to read and to fix."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C....", "####.", "####.", "####T"]
+     ],
+     "sol": "4(R) 3(D)",
+     "say": "You can use more than one repeat!",
+     "hint": "One repeat goes right. The next one goes down. Tap the big plus to add after a repeat.",
+     "max": 5
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["C.....", "#####T"]
+     ],
+     "sol": "5(R) D",
+     "say": "This repeat has a bug. Is the number right?",
+     "hint": "Count the steps to the corner. Then change the number.",
+     "start": "4(R) D"
+    },
+    {
+     "kind": "guess",
+     "maps": [
+      ["C....", ".....", ".....", "....."]
+     ],
+     "sol": "2(R D) R",
+     "say": "Read the repeat. Where will your explorer stop? Tap the spot!",
+     "hint": "Do right and down. Do it again. Then go right once.",
+     "fact": "Songs have loops too. The chorus comes back again and again!"
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["~~~oT", "~~o.~", "~o.~~", "C.~~~"]
+     ],
+     "sol": "3(R U dig) R",
+     "say": "This code leaves gems behind! Which block is in the wrong place?",
+     "hint": "The dig block should be inside the repeat. Drag it in!",
+     "start": "3(R U) dig R",
+     "dig": 1,
+     "fact": "Canada made a robot arm for the space station. It follows commands that people send from Earth!"
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.o.o", "~~~~.", "~~~~o", "~~~~.", "~~~~T"]
+     ],
+     "sol": "2(R R dig) D D dig D D",
+     "say": "A big one! Look for the parts that repeat.",
+     "hint": "Right, right, dig happens two times. Then turn down.",
+     "dig": 1
+    }
+   ]
+  },
+  {
+   "id": "nest",
+   "name": "Nesting Island",
+   "grade": "grade_4",
+   "idea": "Repeats inside repeats",
+   "intro": "You can put a repeat inside another repeat!",
+   "blocks": ["R", "L", "U", "D", "rep"],
+   "levels": [
+    {
+     "kind": "code",
+     "maps": [
+      ["~~~~~~T", "~~~~...", "~~...~~", "C..~~~~"]
+     ],
+     "sol": "3(2(R) U)",
+     "say": "Each stair is two steps long. Try a repeat inside a repeat!",
+     "hint": "Inside the big repeat, go right two times, then up once.",
+     "max": 5,
+     "fact": "A loop inside a loop is called a nested loop."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["~~~~~~T", "~~~~~~.", "~~~....", "~~~.~~~", "C...~~~"]
+     ],
+     "sol": "2(3(R) 2(U))",
+     "say": "These stairs are even bigger!",
+     "hint": "One big stair is three steps right and two steps up. Do it two times.",
+     "max": 6
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C..o~~~", "~~~.~~~", "~~~...o", "~~~~~~.", "~~~~~~T"]
+     ],
+     "sol": "2(3(R) dig 2(D))",
+     "say": "Collect a gem at every corner!",
+     "hint": "Go right three times, dig, then go down two times. Then do it all again.",
+     "max": 7,
+     "dig": 1
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["Cooo~~~", "~~~.ooo", "~~~~~~T"]
+     ],
+     "sol": "2(3(R dig) D)",
+     "say": "Wow, two rows of gems! Dig up every one.",
+     "hint": "The small repeat is right and dig. After it, go down once.",
+     "max": 6,
+     "dig": 1,
+     "fact": "A clock is like a nested loop. The minute hand goes all the way around for every hour!"
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["C..~~~~", "~~.~~~~", "~~...~~", "~~~~.~~", "~~~~..T"]
+     ],
+     "sol": "2(2(R) 2(D)) 2(R)",
+     "say": "Splash! One number in this code is wrong.",
+     "hint": "Look at the repeat that goes down. How many steps is it really?",
+     "start": "2(2(R) 3(D)) 2(R)"
+    },
+    {
+     "kind": "guess",
+     "maps": [
+      ["C....", ".....", ".....", "....."]
+     ],
+     "sol": "2(2(R) D)",
+     "say": "Read the nested repeat. Where will your explorer stop?",
+     "hint": "Right, right, down. Then do it one more time."
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["~~~~~~T", "~~~.ooo", "Cooo~~~"]
+     ],
+     "sol": "2(3(R dig) U)",
+     "say": "One block is in the wrong repeat. Can you find it?",
+     "hint": "Up should happen after the small repeat, not inside it.",
+     "start": "2(3(R dig U))",
+     "dig": 1
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["Cooo", "ooo.", ".ooo", "ooo.", "T###"]
+     ],
+     "sol": "2(3(R dig) D 3(L dig) D)",
+     "say": "Gems everywhere! Go back and forth, row by row.",
+     "hint": "Dig along one row, go down, dig back the other way, go down. Repeat it all.",
+     "max": 10,
+     "dig": 1,
+     "fact": "Your screen is made of rows and rows of tiny dots. A nested loop can visit every one!"
+    }
+   ]
+  },
+  {
+   "id": "ifs",
+   "name": "If Caves",
+   "grade": "grade_4",
+   "idea": "If this, then that",
+   "intro": "Here the beach changes! Your code must work on both maps.",
+   "blocks": ["R", "L", "U", "D", "rep"],
+   "levels": [
+    {
+     "kind": "code",
+     "maps": [
+      ["C.o.T"],
+      ["Co..T"]
+     ],
+     "sol": "4(R ?o(dig))",
+     "say": "The sand pile moves! Dig only if there is a sand pile.",
+     "hint": "In each repeat, go right. Then add the if block, and put dig inside it.",
+     "max": 5,
+     "dig": 1,
+     "ifs": "o",
+     "fact": "If is a question in code. The computer checks first, then picks what to do."
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["C.o.", "###o", "###.", "###T"],
+      ["Co.o", "###.", "###o", "###T"]
+     ],
+     "sol": "3(R ?o(dig)) 3(D ?o(dig))",
+     "say": "Around the corner! Check for sand piles all the way.",
+     "hint": "Use one repeat to go right and one to go down. Put an if in both.",
+     "max": 9,
+     "dig": 1,
+     "ifs": "o"
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["~~~T", "~..*", "C*~~"],
+      ["~..T", "~*~~", "C*~~"]
+     ],
+     "sol": "5(?*(U|R))",
+     "say": "Follow the starfish! A starfish means go up. If there isn’t one, go right.",
+     "hint": "Repeat five times: if starfish, go up, or else go right.",
+     "max": 5,
+     "ifs": "*",
+     "fact": "An automatic door uses an if. If somebody is near, then it opens!"
+    },
+    {
+     "kind": "guess",
+     "maps": [
+      ["C.*..", ".....", ".....", "....."]
+     ],
+     "sol": "4(?*(D|R))",
+     "say": "Read the if. Where will your explorer stop? Tap the spot!",
+     "hint": "Go right until you stand on the starfish. Then go down, and right again.",
+     "ifs": "*"
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["Co.oT"],
+      ["C.ooT"]
+     ],
+     "sol": "4(R ?o(dig))",
+     "say": "This code digs even when there’s nothing there! Add an if.",
+     "hint": "Put an if after right. Then drag dig inside the if.",
+     "start": "4(R dig)",
+     "dig": 1,
+     "ifs": "o"
+    },
+    {
+     "kind": "fix",
+     "maps": [
+      ["~~~T", "~~.*", "C.*~"],
+      ["~~.T", "~.*~", "C*~~"]
+     ],
+     "sol": "5(?*(U|R))",
+     "say": "The arrows in this if are mixed up. Swap them!",
+     "hint": "On a starfish, go up. Or else, go right.",
+     "start": "5(?*(R|U))",
+     "ifs": "*"
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["~~~~T", "~~o.*", "Co*~~"],
+      ["~~~oT", "~.o*~", "C*~~~"]
+     ],
+     "sol": "6(?*(U|R) ?o(dig))",
+     "say": "Starfish and sand piles! You need two ifs.",
+     "hint": "In the repeat, follow the starfish first. After that, check for a sand pile.",
+     "max": 7,
+     "dig": 1,
+     "ifs": "*o"
+    },
+    {
+     "kind": "code",
+     "maps": [
+      ["Co.~~~~", "~~..o~~", "~~~~.oo", "~~~~~~T"],
+      ["C.o~~~~", "~~.o.~~", "~~~~..o", "~~~~~~T"]
+     ],
+     "sol": "3(2(R ?o(dig)) D)",
+     "say": "The last cave! Use everything you know.",
+     "hint": "Repeat three times: go right two times and check for sand, then go down once.",
+     "max": 7,
+     "dig": 1,
+     "ifs": "o",
+     "fact": "Robots on Mars use ifs. If there’s a big rock ahead, they drive around it!"
+    }
+   ],
+   "extra": true
+  }
+ ]
+}
