@@ -461,7 +461,7 @@ function takeOut(id) {
   hit.list.splice(hit.i, 1);
   if (hit.block.body && inside(hit.block, G.into.list)) G.into = { lane: hit.lane, list: listOf(hit.lane) };
   G.picked = null;
-  sfx('off', 0.4);
+  sfx('pop', 0.3);
   drawCode();
 }
 function clearAll() {
@@ -471,7 +471,7 @@ function clearAll() {
   G.code = { me: E.parse(G.l.start), fin: E.parse(G.l.startF) };
   G.into = { lane: G.into.lane, list: listOf(G.into.lane) };
   G.picked = null;
-  sfx('off', 0.4);
+  sfx('pop', 0.3);
   drawCode();
 }
 
@@ -791,7 +791,7 @@ function doStep(who, did) {
   }
   if (who === 'me') act('walk', 1);
   place(n, did.to);
-  sfx(who === 'me' ? 'step' : 'swim', who === 'me' ? 0.35 : 0.25);
+  if (who === 'me') sfx('step', 0.35); else sfx('splash', 0.12);
 }
 function showBug(r) {
   const n = r.block && G.codeBox.querySelector('[data-id="' + r.block.id + '"]');
