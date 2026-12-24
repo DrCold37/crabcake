@@ -98,6 +98,16 @@
       "data_file": "town-rescue.json",
       "data_type": "question_sets",
       "extra_files": ["town-rescue.js"]
+    },
+    {
+      "game_id": "canada-quest",
+      "display_name": { "en": "Canada Quest", "fr": "À la découverte du Canada" },
+      "file": "canada-quest.html",
+      "subjects": ["social_studies"],
+      "bands": ["band_3"],
+      "data_file": "canada-quest.json",
+      "data_type": "question_sets",
+      "extra_files": ["canada-quest.js", "data/canada-map.json"]
     }
   ]
 }
