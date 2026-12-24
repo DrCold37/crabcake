@@ -104,7 +104,7 @@
 .sg-cold{position:absolute;right:12px;top:12px;padding:7px 16px 9px;border-radius:18px;background:var(--clay-blue);box-shadow:var(--clay-press);font:400 clamp(18px,4cqmin,28px)/1.1 var(--clay-display)}
 .sg-blanket{position:absolute;left:var(--x);bottom:calc(var(--ground) - 1.5cqh);height:30cqh;translate:-50% 0;animation:sg-drop .7s cubic-bezier(.3,1.4,.5,1)}
 @keyframes sg-drop{0%{opacity:0;translate:-50% -60cqh}60%{opacity:1}}
-.sg-stake{position:absolute;left:calc(var(--x) + 2cqh);bottom:calc(var(--ground) - 4cqh);height:52cqh;translate:-50% 0;animation:sg-drop .6s cubic-bezier(.3,1.4,.5,1)}
+.sg-stake{position:absolute;z-index:2;left:calc(50% + 6cqw + 1cqh);bottom:calc(var(--soil) - 5cqh);height:46cqh;translate:-50% 0;animation:sg-drop .6s cubic-bezier(.3,1.4,.5,1)}
 .sg-fly{position:absolute;left:calc(var(--x) - 6cqh);bottom:calc(var(--ground) + 10cqh);height:24cqh;translate:-100% 0}
 .sg-fly.is-tipping{animation:sg-tip 1.5s ease-in-out}
 @keyframes sg-tip{0%{opacity:0;transform:translateY(-40%)}30%,75%{opacity:1;transform:rotate(38deg)}50%{transform:rotate(48deg) translateY(4%)}100%{opacity:0;transform:rotate(38deg) translateY(-20%)}}
@@ -126,6 +126,7 @@
 .sg-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:0}
 .sg-note{min-height:56px;border-radius:var(--clay-radius-sm);padding:10px 16px;background:var(--clay-paper);font-size:18px;line-height:1.35;display:flex;align-items:center;gap:10px}
 .sg-note:empty{visibility:hidden}
+@media (min-width:900px) and (min-height:600px){.sg-note.good,.sg-note.oops{width:min(620px,100%);align-self:center;margin-bottom:7dvh;font-size:21px}}
 .sg-note.good{background:var(--clay-green)}
 .sg-note.oops{background:var(--clay-orange)}
 .sg-note b{font:400 19px var(--clay-display);flex:none}
@@ -165,6 +166,7 @@
 
 .sg-parts{width:min(440px,100%);height:clamp(270px,48dvh,470px);display:grid;place-items:center;border-radius:34px;background:linear-gradient(#bfe6f8 0 70%,#a87550 70%);box-shadow:inset 0 5px 9px rgba(64,38,79,.16)}
 .sg-parts.is-lab{background:#cdeaf9}
+.sg-parts.is-lab .sg-whole{width:94%;height:auto}
 .sg-whole{position:relative;height:clamp(262px,47dvh,460px);aspect-ratio:var(--ratio);max-width:100%}
 .sg-whole>img{width:100%;height:100%;object-fit:contain;display:block}
 .sg-spot{position:absolute;translate:-50% -50%;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -189,12 +191,13 @@
 .sg-choices.has-art .cc-btn{flex-direction:column;--piece:var(--clay-paper);font-size:clamp(15px,1.4vw,19px);justify-content:flex-start}
 .sg-choices.has-art .is-yes{--piece:var(--clay-green)}
 .sg-choices img{width:100%;height:clamp(84px,17dvh,150px);object-fit:contain;border-radius:18px}
+.sg-choices img:is([src*=autumn],[src*=spring],[src*=summer]){object-fit:cover}
 
 .sg-board{position:relative;width:min(560px,100%);height:clamp(270px,48dvh,440px);border-radius:34px;overflow:hidden;box-shadow:inset 0 5px 9px rgba(64,38,79,.2);touch-action:none;user-select:none;-webkit-user-select:none}
 .sg-meadow{background:radial-gradient(circle at 20% 90%,#8fcf6a 0 26%,transparent 27%),radial-gradient(circle at 80% 95%,#7ec35c 0 30%,transparent 31%),linear-gradient(#bfe6f8,#a9dba0);cursor:none}
 .sg-bloom,.sg-fruit{position:absolute;translate:-50% -50%;width:86px;height:86px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sg-sway 3.6s ease-in-out var(--d) infinite}
 .sg-meadow .sg-bloom{cursor:none;transition:scale .3s,filter .3s;filter:saturate(.55) brightness(1.06)}
-.sg-bloom img,.sg-fruit img{max-width:100%;max-height:100%;pointer-events:none}
+.sg-bloom img,.sg-fruit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sg-bloom.is-done{scale:1.14;filter:none}
 .sg-bloom.is-happy{animation:cc-squish .5s ease-out 2}
 .sg-puff{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd23c 0 5px,transparent 6px),radial-gradient(circle at 70% 25%,#ffc21c 0 4px,transparent 5px),radial-gradient(circle at 50% 75%,#ffd23c 0 5px,transparent 6px),radial-gradient(circle at 82% 62%,#ffc21c 0 4px,transparent 5px),radial-gradient(circle at 16% 65%,#ffd23c 0 4px,transparent 5px);animation:sg-puff .9s ease-out forwards}
@@ -207,7 +210,7 @@
 .sg-basket{display:flex;align-items:center;gap:12px}
 .sg-basket img{height:70px}
 .sg-basket b{font:400 34px/1 var(--clay-display);min-width:1.4em;padding:6px 14px 9px;border-radius:18px;background:var(--clay-yellow);text-align:center}
-.sg-row-bed{background:linear-gradient(#bfe6f8 0 42%,var(--earth) 42%)}
+.sg-row-bed{background:linear-gradient(#bfe6f8 0 48%,var(--earth) 48%)}
 .sg-carrot{position:absolute;bottom:3%;width:32%;height:84%;translate:-50% 0;padding:0;border:0;background:none;cursor:grab;touch-action:none;display:grid;place-items:end center}
 .sg-carrot img{height:100%;max-width:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;translate:0 calc(var(--up,0)*-22%);transition:translate .12s}
 .sg-carrot.is-out img{translate:0 -16%;animation:sg-pop .6s ease-out}
@@ -249,6 +252,8 @@
 }
 @media (min-width:600px) and (orientation:portrait){.sg-task{padding-inline:7vw}.sg-body{gap:22px}.sg-say h2{font-size:27px}}
 @media (max-width:480px){
+  .sg-play:has(.sg-parts,.sg-board,.sg-depth){grid-template-rows:max(170px,25dvh) auto} /* a big board to play on: the garden makes room */
+  .sg-parts,.sg-board{height:clamp(270px,44dvh,400px)}.sg-whole{height:clamp(262px,43dvh,392px)}
   .sg-measure{height:clamp(220px,33dvh,300px)}
   .sg{--bar:64px}
   .sg-bar{padding:0 10px;gap:6px}
@@ -277,6 +282,9 @@
   .sg-tools:has(:nth-child(5)):not(:has(:nth-child(7))){grid-template-columns:repeat(3,1fr);width:min(660px,100%)}
   .sg-tool img{height:clamp(90px,16dvh,150px)}
   .sg .sg-tool{font-size:20px;padding:16px 10px}
+  .sg-tools:has(:nth-child(7)){grid-template-columns:repeat(4,1fr);gap:12px;width:min(720px,100%)}
+  .sg-tools:has(:nth-child(7)) .sg-tool{font-size:17px;padding:14px 6px}
+  .sg-tools:has(:nth-child(7)) img{height:clamp(76px,13dvh,120px)}
 }
 @media (max-height:480px) and (orientation:landscape){
   .sg-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}

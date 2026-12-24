@@ -440,10 +440,10 @@ function ask(say, hint) {
 const JOBS = {
   /* what does the plant need today? */
   care(j) {
-    const n = NEEDS[j.need], easy = grade === 'grade_1';
+    const n = NEEDS[j.need], easy = run.plant.grade === 'grade_1';
     const t = ask(easy ? [n.clue, TEXT.need] : [TEXT.need, TEXT.look], n.clue);
     const box = el('div', 'sg-tools');
-    TOOLBOX[grade].forEach(id => {
+    TOOLBOX[run.plant.grade].forEach(id => {
       const b = el('button', 'cc-btn cc-pop is-plain sg-tool');
       b.dataset.tool = id;
       b.append(img('tool-' + id), el('span', '', TOOLS[id]));
@@ -778,7 +778,7 @@ const HELP = {
     bugs.forEach((b, i) => setTimeout(() => { b.classList.add('is-gone'); if (i % 2 === 0) sfx('pop'); }, calm.matches ? 0 : 500 + i * 260));
     wait(2500).then(done);
   },
-  stake(t, done) { run.props.append(img('stake', 'A stake', 'sg-stake')); sfx('dig'); act('stir', 1.2); wait(900).then(done); },
+  stake(t, done) { run.stage.querySelector('.sg-plant').before(img('stake', 'A stake', 'sg-stake')); /* behind the plant, and it stays */ sfx('dig'); act('stir', 1.2); wait(900).then(done); },
   weed(t, done) {
     t.ask(TEXT.pull);
     let left = 0;
