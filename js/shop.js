@@ -11,13 +11,51 @@
   else if (location.search === '?problem') { say('We couldn\u2019t start the payment, and nothing was charged. Please try again in a few minutes.'); history.replaceState(null, '', location.pathname); }
   else if (shop.preview) say(shop.pretend ? 'This is a preview. The buttons skip the payment and give a pretend code.' : 'This is a preview. Use Stripe\u2019s test card, 4242 4242 4242 4242. No money moves.');
 
+  // Every item is drawn the way the avatar maker shows it: on a kid, up close, with nothing else in the way.
+  const LISTS = { costumes: ['Costumes', 'costume', 'body'], hats: ['Hats', 'hat', 'head'], tops: ['Tops', 'topStyle', 'top'], bottoms: ['Bottoms', 'bottomStyle', 'bottom'], shoes: ['Shoes', 'shoeStyle', 'bottom'], glasses: ['Glasses and masks', 'glasses', 'head'], backs: ['On your back', 'back', 'back'], held: ['In your hand', 'held', 'hand'], pets: ['Pets'] };
+  const KID = { gender: 'girl', look: 'girl', lashes: true, skin: 2, hairStyle: 'bob', hairColour: 'brown', topStyle: 'tee', top: 'white', bottomStyle: 'jeans', bottom: 'denim', shoeStyle: 'plain', shoeColour: 'white', costume: 'none', hat: 'none', glasses: 'none', back: 'none', held: 'none', petId: 'none' };
+  let drawing = 0;
+  async function pictures(jobs) {
+    const mine = ++drawing;
+    for (const j of jobs) {
+      if (mine !== drawing) return; // closed, or another pack was opened
+      const c = await CrabcakeAvatar.still({ state: j.look, view: j.view, height: 240 }); c.setAttribute('aria-hidden', 'true'); j.pic.replaceChildren(c);
+      await new Promise(function (done) { setTimeout(done, 0); }); // lets a slow phone scroll in between
+    }
+  }
+  function open(item) {
+    const C = CrabcakeAvatar.catalog, box = $('box-items'), jobs = []; box.replaceChildren(); box.scrollTop = 0;
+    $('box-name').textContent = item === 'four' ? 'All four packs' : P[item].name;
+    (item === 'four' ? all : [item]).forEach(function (p) {
+      if (item === 'four') { const h = document.createElement('h3'); h.className = 'is-pack'; h.textContent = P[p].name; box.append(h); }
+      Object.keys(LISTS).filter(function (l) { return P[p].items[l]; }).forEach(function (l) {
+        const L = LISTS[l], h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = L[0]; ul.className = 'pk-items';
+        P[p].items[l].forEach(function (id) {
+          const li = document.createElement('li'), pic = document.createElement('span'), it = C[l][id]; pic.className = l === 'costumes' ? 'pk-pic is-tall' : 'pk-pic'; li.append(pic, it.label); ul.append(li);
+          if (l === 'pets') { const im = new Image(); im.alt = ''; im.src = CrabcakeAvatar.petImage(id); pic.append(im); return; }
+          const look = Object.assign({}, KID); look[L[1]] = id;
+          if (l === 'costumes') { if (it.hat) look.hat = it.hat; if (it.glasses) look.glasses = it.glasses; }
+          jobs.push({ pic: pic, look: look, view: L[2] });
+        });
+        box.append(h, ul);
+      });
+    });
+    $('box-buy').innerHTML = item !== 'four' && AvatarPacks.open().indexOf(item) >= 0 ? '' : buy(item, item === 'four' ? 'Buy all four' : 'Buy this pack');
+    $('box').showModal(); document.documentElement.style.overflow = 'hidden'; pictures(jobs);
+  }
+  $('shop').addEventListener('click', function (e) { const b = e.target.closest('[data-see]'); if (b) open(b.dataset.see); });
+  $('box-close').addEventListener('click', function () { $('box').close(); });
+  $('box').addEventListener('click', function (e) { if (e.target === $('box')) $('box').close(); }); // a tap outside
+  $('box').addEventListener('close', function () { drawing++; document.documentElement.style.overflow = ''; });
+
+  const buy = function (item, label) { return shop.open ? '<form class="pk-buy" method="post" action="/api/checkout"><p class="pk-price">' + money(shop.prices[item]) + '</p><button class="cc-btn" name="item" value="' + item + '">' + label + '</button></form>' : ''; };
   function draw() {
     const has = AvatarPacks.open();
-    const buy = function (item, label) { return shop.open ? '<form class="pk-buy" method="post" action="/api/checkout"><p class="pk-price">' + money(shop.prices[item]) + '</p><button class="cc-btn" name="item" value="' + item + '">' + label + '</button></form>' : ''; };
-    const kids = function (l) { return '<div class="pk-kids">' + l.map(function (n) { return '<img src="/assets/packs/' + n + '.webp" alt="" loading="lazy">'; }).join('') + '</div>'; };
+    const kids = function (l, item) { return '<button type="button" class="pk-kids is-tap" data-see="' + item + '" tabindex="-1" aria-hidden="true">' + l.map(function (n) { return '<img src="/assets/packs/' + n + '.webp" alt="" loading="lazy">'; }).join('') + '</button>'; };
+    const see = function (item, n) { return '<button type="button" class="cc-btn is-second pk-see" data-see="' + item + '">See all ' + n + ' items</button>'; };
     $('shop').innerHTML = all.map(function (p) {
-      return '<div class="cc-card">' + kids([p + '-0', p + '-1', p + '-2']) + '<h2>' + P[p].name + '</h2><p>' + P[p].about + ' ' + count(p) + ' items.</p>' + (has.indexOf(p) >= 0 ? '<p class="pk-open">Open on this device</p>' : buy(p, 'Buy ' + P[p].name)) + '</div>';
-    }).join('') + (has.length ? '' : '<div class="cc-card pk-four">' + kids(all.map(function (p) { return p + '-1'; })) + '<h2>All four packs</h2><p>' + all.reduce(function (s, p) { return s + count(p); }, 0) + ' items with one code.' + (shop.open ? ' Save ' + money(all.reduce(function (s, p) { return s + shop.prices[p]; }, 0) - shop.prices.four) + '.' : '') + '</p>' + buy('four', 'Buy all four') + '</div>');
+      return '<div class="cc-card">' + kids([p + '-0', p + '-1', p + '-2'], p) + '<h2>' + P[p].name + '</h2><p>' + P[p].about + '</p>' + see(p, count(p)) + (has.indexOf(p) >= 0 ? '<p class="pk-open">Open on this device</p>' : buy(p, 'Buy ' + P[p].name)) + '</div>';
+    }).join('') + (has.length ? '' : '<div class="cc-card pk-four">' + kids(all.map(function (p) { return p + '-1'; }), 'four') + '<h2>All four packs</h2><p>Everything, with one code.' + (shop.open ? ' Save ' + money(all.reduce(function (s, p) { return s + shop.prices[p]; }, 0) - shop.prices.four) + '.' : '') + '</p>' + see('four', all.reduce(function (s, p) { return s + count(p); }, 0)) + buy('four', 'Buy all four') + '</div>');
   }
   draw();
   addEventListener('pageshow', function (e) { if (e.persisted) draw(); });

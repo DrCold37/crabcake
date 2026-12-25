@@ -2,11 +2,11 @@
 import { PACKS, tidy, scramble, newCode, ready } from './_codes.js';
 
 export const SHOP = {
-  fairy: { name: 'Fairy Tale avatar pack', price: 399, packs: ['fairy'] },
-  adventure: { name: 'Big Adventure avatar pack', price: 399, packs: ['adventure'] },
-  heroes: { name: 'Heroes and Helpers avatar pack', price: 399, packs: ['heroes'] },
-  party: { name: 'Party Animals avatar pack', price: 399, packs: ['party'] },
-  four: { name: 'All four avatar packs', price: 1199, packs: ['fairy', 'adventure', 'heroes', 'party'] }
+  fairy: { name: 'Fairy Tale avatar pack', price: 499, packs: ['fairy'] },
+  adventure: { name: 'Big Adventure avatar pack', price: 499, packs: ['adventure'] },
+  heroes: { name: 'Heroes and Helpers avatar pack', price: 499, packs: ['heroes'] },
+  party: { name: 'Party Animals avatar pack', price: 499, packs: ['party'] },
+  four: { name: 'All four avatar packs', price: 1599, packs: ['fairy', 'adventure', 'heroes', 'party'] }
 };
 export const USES = 3;
 const TAX_CODE = 'txcd_10000000'; // Stripe's category for digital services. Stripe works out the sales tax from it.
