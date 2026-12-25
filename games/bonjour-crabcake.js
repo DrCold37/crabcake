@@ -217,11 +217,13 @@ const starRow = (n, big) => '<span class="bj-stars' + (big ? ' big' : '') + '" r
 const pic = id => '<img src="' + ART + id + '.webp" alt="" draggable="false">';
 /* French text, with le in blue and la in pink */
 const french = t => '<span lang="fr">' + t.replace(/^(le|la) /, (m, a) => '<em class="is-' + a + '">' + a + '</em> ') + '</span>';
+/* A colour as a picture, not a style: dark mode tools change styles, and then red is no longer red */
+const paint = colour => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" preserveAspectRatio="none" viewBox="0 0 1 1"><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#40264f" stop-opacity="0"/><stop offset="1" stop-color="#40264f" stop-opacity=".28"/></linearGradient><path fill="' + colour + '" d="M0 0h1v1H0z"/><path fill="url(#g)" d="M0 0h1v1H0z"/></svg>');
 /* what a word looks like without its French */
 function picture(w) {
   if (w.pic) return pic(w.pic);
   if (w.num) return '<b class="bj-num" style="--h:' + w.num * 47 % 360 + '">' + w.num + '</b>';
-  if (w.color) return '<b class="bj-blob" style="--blob:' + w.color + '"></b>';
+  if (w.color) return '<b class="bj-blob"><img src="' + paint(w.color) + '" alt="" draggable="false"></b>';
   return (w.sign ? pic(w.sign) : '') + '<small>' + w.en + '</small>';
 }
 const hasPics = stop => !stop.words[0].sign;

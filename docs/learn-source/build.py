@@ -43,6 +43,8 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
 <!-- Made by docs/learn-source/build.py. Change the words in docs/learn-source/games.py. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">

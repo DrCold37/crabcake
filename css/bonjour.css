@@ -50,7 +50,7 @@
 
 /* what a word looks like */
 .bj-num{display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:32%;background:hsl(var(--h) 72% 78%);box-shadow:var(--clay-press);font:400 clamp(26px,3vw,40px)/1 var(--clay-display)}
-.bj-blob{display:block;width:clamp(64px,7vw,96px);aspect-ratio:1.1;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:var(--blob);box-shadow:inset 0 -9px 12px rgba(64,38,79,.24),inset 0 7px 9px rgba(255,255,255,.55),0 0 0 2px rgba(64,38,79,.16),0 7px 10px rgba(64,38,79,.25)}
+.bj-blob{display:block;width:clamp(64px,7vw,96px);aspect-ratio:1.1;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;overflow:hidden;box-shadow:0 0 0 2px rgba(64,38,79,.16),0 7px 10px rgba(64,38,79,.25)}
 
 /* village */
 .bj-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
@@ -99,6 +99,7 @@
 .bj-half img{height:100%;width:100%;object-fit:contain}
 .bj-half:has(small){justify-content:flex-start;padding-left:16px}
 .bj-half:has(small) img{width:44px;flex:none}
+.bj .bj-blob img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill}
 .bj-half .bj-blob{width:auto;height:86%}
 .bj-half .bj-num{font-size:26px}
 .bj-half small{font:600 16px/1.1 var(--clay-body);text-align:left}

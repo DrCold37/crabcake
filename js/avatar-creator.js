@@ -161,6 +161,20 @@
   }
 
   // ── The choices ──
+  // The colour circles are painted, not styled: dark mode tools on phones change page colours but leave pictures alone,
+  // and a changed circle no longer matches the avatar.
+  function paintDot(colour) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), n = c.width = c.height = 168, many = colour.match(/#\w+/g) || [];
+    let fill = colour;
+    if (many.length > 1) { fill = x.createLinearGradient(n * .25, 0, n * .75, n); many.forEach(function (m, i) { fill.addColorStop(i / (many.length - 1), m); }); }
+    x.beginPath(); x.arc(n / 2, n / 2, n / 2, 0, 7); x.clip(); x.fillStyle = fill; x.fillRect(0, 0, n, n);
+    const lit = function (from, to, white) { // the soft clay edge: light on top, shade below
+      const g = x.createLinearGradient(0, from * n, 0, to * n), rgb = white ? '255,255,255,' : '64,38,79,';
+      g.addColorStop(0, 'rgba(' + rgb + (white ? .4 : .2) + ')'); g.addColorStop(1, 'rgba(' + rgb + '0)'); x.fillStyle = g; x.fillRect(0, 0, n, n);
+    };
+    lit(0, .24, true); lit(1, .76, false);
+    c.setAttribute('aria-hidden', 'true'); return c;
+  }
   function button(cls, label, on, click) {
     const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-pressed', on);
     b.addEventListener('click', click); if (label) b.setAttribute('aria-label', label); return b;
@@ -183,7 +197,7 @@
       const row = document.createElement('div'); row.className = g.dots ? 'av-dots' : g.big ? 'av-tiles is-big' : 'av-tiles'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.title);
       (g.dots || (g.looks ? readyList(state) : g.list)).forEach(function (o) {
         const b = button(g.dots ? 'av-dot' : 'av-tile', g.dots ? o[1] : '', isOn(g, o[0]), function () { choose(g, o[0]); });
-        if (g.dots) { b.style.setProperty('--dot', o[2]); b.title = o[1]; }
+        if (g.dots) { b.appendChild(paintDot(o[2])); b.title = o[1]; }
         else { const pic = document.createElement('span'); pic.className = 'av-pic'; b.append(pic, o[1]); }
         row.appendChild(b); shown.push({ group: g, value: o[0], button: b });
       });

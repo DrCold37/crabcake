@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
   <!-- PWA -->
   <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,7 +60,8 @@
     .av-tile[aria-pressed=true]{background:var(--clay-yellow)}
     .av-tile[aria-pressed=true] .av-pic,.av-dot[aria-pressed=true]{outline:5px solid var(--clay-ink);outline-offset:-5px}
     .av-dots{display:flex;flex-wrap:wrap;gap:12px}
-    .av-dot{width:56px;height:56px;border:0;border-radius:50%;background:var(--dot);box-shadow:var(--clay-press);cursor:pointer;touch-action:manipulation}
+    .av-dot{width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;box-shadow:0 5px 10px rgba(64,38,79,.22);cursor:pointer;touch-action:manipulation}
+    .av-dot canvas{display:block;width:100%;height:100%;border-radius:50%}
     .av-dot[aria-pressed=true]{outline-offset:3px}
     .av-safe{margin:30px 0 0;font-weight:600}
     @media (max-width:860px){
@@ -158,7 +161,7 @@
 
   <script src="/js/clay-nav.js?v=1" defer></script>
   <script src="/crabcake-avatar.js?v=15" defer></script>
-  <script src="/js/avatar-creator.js?v=5" defer></script>
+  <script src="/js/avatar-creator.js?v=6" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
