@@ -9,3 +9,16 @@
 - The privacy page describes this. Change it first if any of this changes, and again before anything is sold.
 
 Try it locally from the project folder: `npx wrangler pages dev . --d1 CODES --binding CODES_PASSWORD=correct-horse-battery`
+
+## Selling packs
+
+- `/packs` is the shop, linked from `/unlock` and `/learn/` only, never from the avatar maker or a game. A buy button posts to `functions/api/checkout.js`, which sends the buyer to Stripe's own page. Stripe then returns them to `/thanks`, which shows their code. No Stripe code runs on this site.
+- Prices and pack contents are in `functions/api/_shop.js`, in cents before tax. "All four" opens today's four packs, not later ones.
+- Stripe Managed Payments must be on in the Stripe account. Stripe is then the seller on the receipt and handles sales tax.
+- Settings in Cloudflare Pages, both saved as secrets, and each needs a new deployment:
+  - `STRIPE_KEY`: a test key in Preview, a live key in Production. A key of the wrong kind closes the shop. It needs to read and write Checkout Sessions and read payments and charges.
+  - `STRIPE_WEBHOOK`: the signing secret of a webhook to `https://crabcake.kids/api/stripe` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded`. It makes the code work even if the buyer closes the page, and turns the code off after a full refund. `/thanks` works without it.
+- With no key, the live site says packs aren't for sale yet, and a preview skips the payment and gives a pretend code that works on previews only.
+- Codes bought with a test card are saved with `test ` in front, so they never open anything on the live site.
+- A buyer who lost their code: find the payment in Stripe. The code is in its metadata.
+- To close the shop, remove `STRIPE_KEY` from Production and deploy again.

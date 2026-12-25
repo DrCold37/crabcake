@@ -18,3 +18,9 @@
 .pk-checks{display:grid;gap:8px;margin-top:8px}.pk-checks label{display:flex;align-items:center;gap:12px;min-height:44px}.pk-checks input{width:28px;height:28px;accent-color:var(--clay-ink)}
 .pk-admin{min-height:100vh}.pk-admin .cc-sign{margin-bottom:20px}.pk-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 #found,#made{width:100%}#made{display:grid;gap:12px;justify-items:start}
+/* The shop (/packs) and the page after paying (/thanks) */
+.pk-buy{margin-top:auto;padding-top:14px}.pk-buy .cc-btn{width:100%}
+.pk-price{font:400 28px/1 var(--clay-display);margin:0 0 12px!important}
+.pk-four{grid-column:1/-1}.pk-four .pk-kids img{width:min(22%,150px)}.pk-four .cc-btn{max-width:420px}
+.pk-code{display:block;margin:14px 0;padding:16px 8px;border-radius:22px;background:#fff;border:3px solid #cdb9da;text-align:center;font:700 clamp(19px,5.6vw,30px)/1.2 var(--clay-body);letter-spacing:.03em;user-select:all;-webkit-user-select:all}
+#shop:empty{display:none}#said+.pk-list{margin-top:22px}
