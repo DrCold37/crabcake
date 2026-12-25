@@ -3,7 +3,11 @@
   'use strict';
   const A = CrabcakeAvatar, C = A.catalog, $ = function (id) { return document.getElementById(id); };
   const none = function (label) { return [['none', label]]; };
-  const items = function (list, first) { return (first || []).concat(Object.keys(C[list]).map(function (id) { return [id, C[list][id].label]; })); };
+  // Only what this child can wear is shown: the free items, the opened packs, and whatever they were wearing already.
+  const opened = AvatarPacks.open(), before = A.load();
+  const WORN = { hair: 'hairStyle', hats: 'hat', tops: 'topStyle', bottoms: 'bottomStyle', shoes: 'shoeStyle', costumes: 'costume', glasses: 'glasses', backs: 'back', held: 'held', pets: 'petId' };
+  const mine = function (list) { return Object.keys(C[list]).filter(function (id) { return AvatarPacks.has(list, id, opened) || before[WORN[list]] === id; }); };
+  const items = function (list, first) { return (first || []).concat(mine(list).map(function (id) { return [id, C[list][id].label]; })); };
   const names = {
     skin: ['Light', 'Medium light', 'Medium', 'Medium tan', 'Tan', 'Dark', 'Deep', 'Golden brown'],
     skinOrder: [0, 1, 2, 3, 7, 4, 5, 6], // light to dark; the numbers are what gets saved, so they never change
@@ -49,7 +53,10 @@
       { title: 'Pets', key: 'petId', pets: true, list: items('pets', none('No pet')), badge: 'pet' },
       { title: 'My picture colour', key: 'avatarBg', dots: bubbles },
       { title: "Pet's picture colour", key: 'petBg', dots: bubbles }] }
-  ];
+  ].filter(function (t) { // nothing to choose from: leave it out
+    t.groups = t.groups.filter(function (g) { return !g.list || g.list.length > 1; });
+    return t.groups.length;
+  });
 
   let state = A.load(), tab = 0, drawing = 0;
   const past = [], kid = A.mount($('kid'), { state: state, action: 'idle' });
@@ -120,9 +127,9 @@
   // name, hair, top and its colour, bottoms and their colour, shoes and their colour, then anything extra
   const READY = {
     boy: [['Sunny', 'curlytop', 'star', 'yellow', 'denim', 'denim', 'hightops', 'red'], ['Sporty', 'short', 'raglan', 'red', 'joggers', 'navy', 'hightops', 'white', { hat: 'cap' }], ['Cosy', 'b3', 'hoodie', 'green', 'jeans', 'denim', 'hightops', 'black'],
-      ['Beach', 'b1', 'stripe', 'blue', 'shorts', 'orange', 'plain', 'teal'], ['Smart', 'buzz', 'shirt', 'white', 'trousers', 'navy', 'plain', 'brown', { glasses: 'round' }], ['Adventure', 'b2', 'tee', 'orange', 'oliveshorts', 'olive', 'boots', 'brown', { back: 'cape' }]],
+      ['Beach', 'b1', 'stripe', 'blue', 'shorts', 'orange', 'plain', 'teal'], ['Smart', 'buzz', 'polo', 'white', 'trousers', 'navy', 'plain', 'brown', { glasses: 'round' }], ['Adventure', 'b2', 'tee', 'orange', 'shorts', 'olive', 'boots', 'brown']],
     girl: [['Sunny', 'long', 'star', 'yellow', 'skirt', 'denim', 'hightops', 'pink'], ['Sporty', 'g1', 'raglan', 'purple', 'joggers', 'navy', 'hightops', 'white'], ['Cosy', 'g2', 'hoodie', 'pink', 'jeans', 'denim', 'boots', 'brown'],
-      ['Dancer', 'buns', 'plain', 'teal', 'tutu', 'pink', 'maryjanes', 'white'], ['Smart', 'bob', 'sweater', 'red', 'longskirt', 'navy', 'maryjanes', 'black', { glasses: 'round' }], ['Adventure', 'curls', 'tee', 'green', 'oliveshorts', 'olive', 'boots', 'brown', { back: 'fairywings' }]]
+      ['Bright', 'buns', 'plain', 'teal', 'skirt', 'pink', 'plain', 'white'], ['Smart', 'bob', 'sweater', 'red', 'longskirt', 'navy', 'plain', 'black', { glasses: 'round' }], ['Adventure', 'curls', 'tee', 'green', 'shorts', 'olive', 'boots', 'brown']]
   };
   function readyList(s) {
     const who = lookOf(s), some = who ? READY[who].map(function (r, i) { return [who + i, r[0]]; }) : [];
@@ -148,13 +155,13 @@
     apply(change(state, group, value), group.badge, { look: 'wave', ready: 'cheer', costume: 'cheer', petId: 'wave', back: 'jump' }[group.key]);
   }
   function surprise() {
-    const any = function (list) { return list[Math.floor(Math.random() * list.length)]; }, ids = function (l) { return Object.keys(C[l]); };
-    const maybe = function (list, odds) { return Math.random() < odds ? any(ids(list)) : 'none'; };
+    const any = function (list) { return list[Math.floor(Math.random() * list.length)]; }, ids = mine;
+    const maybe = function (list, odds) { return Math.random() < odds && ids(list).length ? any(ids(list)) : 'none'; };
     const who = lookOf(state), not = who ? SWAP[who] : {}; // what is typical of the other one is left to the child to pick
-    const mine = function (list, key) { return any(ids(list).filter(function (id) { return !(not[key] || {})[id]; })); };
+    const fits = function (list, key) { return any(ids(list).filter(function (id) { return !(not[key] || {})[id]; })); };
     const next = Object.assign({}, state, { // skin, boy or girl and eyelashes stay: they are who they are
-      hairStyle: mine('hair', 'hairStyle'), hairColour: any(Object.keys(A.colours.hair)), costume: maybe('costumes', .45), hat: maybe('hats', .5),
-      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: mine('bottoms', 'bottomStyle'), bottom: any(cloth)[0], shoeStyle: mine('shoes', 'shoeStyle'), shoeColour: any(cloth)[0],
+      hairStyle: fits('hair', 'hairStyle'), hairColour: any(Object.keys(A.colours.hair)), costume: maybe('costumes', .45), hat: maybe('hats', .5),
+      topStyle: any(ids('tops')), top: any(cloth)[0], bottomStyle: fits('bottoms', 'bottomStyle'), bottom: any(cloth)[0], shoeStyle: fits('shoes', 'shoeStyle'), shoeColour: any(cloth)[0],
       eyes: any(['round', 'round', 'sparkle', 'happy']), mouth: any(['smile', 'grin', 'laugh', 'cheeky']), glasses: maybe('glasses', .25), back: maybe('backs', .3), held: maybe('held', .3), petId: maybe('pets', .9)
     });
     apply(wear(next, next.costume), 'outfit', 'cheer');
