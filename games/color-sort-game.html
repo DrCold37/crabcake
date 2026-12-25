@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
   <meta name="description" content="Move the balls until every tube holds one colour. A free colour sort puzzle for kids ages 4 to 10: 15 levels, no timer and no ads.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
   <!-- PWA -->
   <!-- Preload critical fonts -->
   <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +57,8 @@
   .tube-cap{position:relative;z-index:1;width:calc(var(--tube-w) + 10px);height:14px;margin:0 -5px -7px;border-radius:99px;background:linear-gradient(#fff,#b9d9ea);box-shadow:0 3px 4px rgba(64,38,79,.25)}
   .tube-inner{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:var(--tube-w);height:calc(var(--tube-w)*3.62);padding:calc(var(--tube-w)*.06);border-radius:0 0 99px 99px;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,.42) 35%,rgba(203,232,245,.62));box-shadow:inset 0 0 0 3px rgba(130,180,205,.75),0 8px 12px rgba(100,50,60,.22)}
   .segment{width:calc(var(--tube-w)*.84);height:calc(var(--tube-w)*.84);flex-shrink:0;border-radius:50%;transition:translate .25s cubic-bezier(.2,1.4,.5,1)}
-  .segment.ball{box-shadow:inset 0 calc(var(--tube-w)*-.11) calc(var(--tube-w)*.16) rgba(64,38,79,.3),inset 0 calc(var(--tube-w)*.07) calc(var(--tube-w)*.12) rgba(255,255,255,.6),0 2px 3px rgba(64,38,79,.25)}
+  .segment.ball{overflow:hidden;box-shadow:0 2px 3px rgba(64,38,79,.25)}
+  .segment.ball img{display:block;width:100%;height:100%;pointer-events:none}
   @media (hover:hover){.tube-wrapper:hover:not(.done){translate:0 -5px}}
   .game-area.is-fixed .tube-wrapper{touch-action:none}
   .tube-wrapper.selected{translate:0 -10px}
@@ -193,6 +196,8 @@ const COLOR_HEX = {
 };
 const COLOR_NAME = { c1: 'Red', c2: 'Teal', c3: 'Yellow', c4: 'Purple', c5: 'Pink', c6: 'Green', c7: 'Orange', c8: 'Blue', c9: 'Brown', c10: 'Lime green' };
 const ALL_COLORS = Object.keys(COLOR_HEX);
+// A ball's colour is a picture, not a style: dark mode tools change styles, and then two colours can look the same
+const paint = colour => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" preserveAspectRatio="none" viewBox="0 0 1 1"><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#40264f" stop-opacity="0"/><stop offset="1" stop-color="#40264f" stop-opacity=".28"/></linearGradient><path fill="' + colour + '" d="M0 0h1v1H0z"/><path fill="url(#g)" d="M0 0h1v1H0z"/></svg>');
 
 // ─── Levels: [numColors, extraEmpty, label, emoji] ────────────────────────────
 const LEVELS = [
@@ -500,7 +505,7 @@ function render(landedIn) {
       if (idx === firstFilled) seg.classList.add('top-segment');
       if (color) {
         seg.classList.add('ball');
-        seg.style.background = COLOR_HEX[color];
+        const pic = new Image(); pic.alt = ''; pic.draggable = false; pic.src = paint(COLOR_HEX[color]); seg.appendChild(pic);
       }
       inner.appendChild(seg);
     });

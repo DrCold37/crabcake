@@ -105,3 +105,7 @@ Each part is a WebP in `assets/avatar/` on the same 768 x 1024 stage, named `hai
 - The maker's first tab sets `look` (`boy` or `girl`), `gender` and `lashes`, and swaps hair, bottoms and shoes that are typical of the other one. Nothing is locked: every item stays open to every child. The ready-made looks are in `READY` in `js/avatar-creator.js`.
 - `skin` is saved as a number, so never reorder or remove a tone in `SKINS`. The order of the buttons is `skinOrder` in the maker (light to dark), and their colour is `colours.skinSeen`, the tone as it looks on the clay.
 - Tinted parts are kept and shared between avatars. Never draw on what `part()` returns; copy it first.
+
+## Dark mode tools
+
+Some phones recolour light pages when dark mode is on. They change styles but leave pictures alone. Every page has `<meta name="color-scheme" content="only light">` and `<meta name="darkreader-lock">` to ask them not to. Where a colour carries meaning (a skin tone, a ball to sort, a colour word), draw it as a picture or on a canvas, never as a CSS background.
