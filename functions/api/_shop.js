@@ -1,5 +1,6 @@
 // Shared by the shop endpoints. Prices are in Canadian cents, before tax. This is the only place to change them.
 import { PACKS, tidy, scramble, newCode, ready } from './_codes.js';
+import { mailCode } from './_mail.js';
 
 export const SHOP = {
   fairy: { name: 'Fairy Tale avatar pack', price: 499, packs: ['fairy'] },
@@ -50,8 +51,8 @@ export function startCheckout(key, origin, item) {
 
 export const rowId = async (code, live) => (live ? '' : 'test ') + await scramble(code);
 
-// Turns a paid order into a working code. Safe to run any number of times for the same order.
-export async function finish(key, id, env) {
+// Turns a paid order into a working code and emails it once. Safe to run any number of times for the same order.
+export async function finish(key, id, env, origin) {
   const s = await stripe(key, 'checkout/sessions/' + encodeURIComponent(id) + '?expand[]=payment_intent.latest_charge');
   const it = s.metadata && Object.hasOwn(SHOP, s.metadata.item) ? SHOP[s.metadata.item] : null, code = it && tidy(s.metadata.code);
   if (!code) return { why: 'unknown' };
@@ -59,8 +60,11 @@ export async function finish(key, id, env) {
   const charge = s.payment_intent && s.payment_intent.latest_charge;
   if (charge && charge.refunded) return { why: 'refunded' };
   await ready(env.CODES);
-  await env.CODES.prepare('INSERT OR IGNORE INTO codes (id, packs, allowed) VALUES (?, ?, ?)').bind(await rowId(code, s.livemode), it.packs.join('.'), USES).run();
-  return { code, item: s.metadata.item, packs: it.packs };
+  const saved = await env.CODES.prepare('INSERT OR IGNORE INTO codes (id, packs, allowed) VALUES (?, ?, ?)').bind(await rowId(code, s.livemode), it.packs.join('.'), USES).run();
+  const to = s.customer_details && s.customer_details.email;
+  let mailed = !!(env.MAIL_KEY && to); // the page and Stripe's webhook both come here, and only the first one sends
+  if (saved.meta.changes) mailed = await mailCode(env, to, { code, name: it.packs.length > 1 ? 'all four avatar packs' : 'the ' + it.name, uses: USES, origin, live: s.livemode });
+  return { code, item: s.metadata.item, packs: it.packs, mailed };
 }
 
 // Before there is a Stripe key, a preview skips the payment and gives one of these. They work on previews only.

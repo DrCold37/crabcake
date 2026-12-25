@@ -19,7 +19,7 @@
     copy.type = 'button';
     copy.addEventListener('click', async function () { try { await navigator.clipboard.writeText(r.code); copy.textContent = 'Copied'; } catch (e) { copy.textContent = 'Press and hold the code to copy it'; } });
     row.append(link('Open it on this device', '/unlock#' + r.code, 'cc-btn'), copy, link('Email it to yourself', 'mailto:?subject=' + encodeURIComponent('Our Crabcake avatar code') + '&body=' + encodeURIComponent('Code: ' + r.code + '\nIt opens ' + names + ' at https://crabcake.kids/unlock and works 3 times.'), 'cc-btn is-second'));
-    say('Thank you!', 'This code opens ' + names + '. It works 3 times, once for each device or browser.', [el('strong', r.code, 'pk-code'), el('p', 'Please keep it somewhere safe. It isn\u2019t in your receipt email.'), row]);
+    say('Thank you!', 'This code opens ' + names + '. It works 3 times, once for each device or browser.', [el('strong', r.code, 'pk-code'), el('p', r.mailed ? 'We\u2019ve also sent it to the email you paid with. If you don\u2019t see it, check your junk folder. Your receipt comes separately.' : 'Please keep it somewhere safe. It isn\u2019t in your receipt email.'), row]);
   } else if (r.why === 'waiting') say('Your payment is still going through', 'Please keep this page and reload it in a few minutes. Your code will be here.', [write]);
   else if (r.why === 'unpaid') say('This order wasn\u2019t paid', 'Nothing was charged. You can try again whenever you like.', [link('See the packs', '/packs', 'cc-btn')]);
   else if (r.why === 'refunded') say('This order was refunded', 'Its code no longer works.', [link('See the packs', '/packs', 'cc-btn')]);

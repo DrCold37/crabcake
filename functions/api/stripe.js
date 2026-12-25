@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
   if (!await signed(body, request.headers.get('Stripe-Signature'), env.STRIPE_WEBHOOK)) return reply({ ok: false }, 400);
   const event = JSON.parse(body), it = event.data.object;
   try { // an error makes Stripe try again later
-    if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') await finish(key, it.id, env);
+    if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') await finish(key, it.id, env, new URL(request.url).origin);
     else if (event.type === 'charge.refunded' && it.refunded && it.payment_intent) {
       const [s] = (await stripe(key, 'checkout/sessions?limit=1&payment_intent=' + encodeURIComponent(it.payment_intent))).data, code = s && s.metadata && tidy(s.metadata.code);
       if (code) await env.CODES.prepare('UPDATE codes SET off = 1 WHERE id = ?').bind(await rowId(code, s.livemode)).run();

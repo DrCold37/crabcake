@@ -18,6 +18,7 @@ Try it locally from the project folder: `npx wrangler pages dev . --d1 CODES --b
 - Settings in Cloudflare Pages, both saved as secrets, and each needs a new deployment:
   - `STRIPE_KEY`: a test key in Preview, a live key in Production. A key of the wrong kind closes the shop. It needs to read and write Checkout Sessions and read payments and charges.
   - `STRIPE_WEBHOOK`: the signing secret of a webhook to `https://crabcake.kids/api/stripe` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded`. It makes the code work even if the buyer closes the page, and turns the code off after a full refund. `/thanks` works without it.
+- `MAIL_KEY` (optional secret): a Resend key that may only send. With it, `functions/api/_mail.js` emails the buyer their code once, from hello@crabcake.kids. The address comes from Stripe and is never saved on our side. Without it, or if sending fails, the code is still on `/thanks`.
 - With no key, the live site says packs aren't for sale yet, and a preview skips the payment and gives a pretend code that works on previews only.
 - Codes bought with a test card are saved with `test ` in front, so they never open anything on the live site.
 - A buyer who lost their code: find the payment in Stripe. The code is in its metadata.
