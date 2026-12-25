@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Pack codes | Crabcake</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#78c3ea">
+<link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=6">
+<link rel="stylesheet" href="/css/packs.css?v=1">
+</head>
+<body class="cc">
+<main class="cc-band pk-admin" style="--ground:var(--clay-sky)"><div class="cc-read">
+<h1 class="cc-sign">Pack codes</h1>
+<form class="cc-card pk-form" id="enter"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="cc-btn" type="submit">Open</button></form>
+<p class="cc-card pk-said" id="said" role="status" hidden></p>
+<div id="tools" hidden>
+<form class="cc-card pk-form" id="find"><h2>Help someone</h2><label for="code">Their code</label><input id="code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CRAB-XXXXX-XXXXX"><button class="cc-btn" type="submit">Look it up</button><div id="found" role="status"></div></form>
+<form class="cc-card pk-form" id="make"><h2>Make new codes</h2>
+<fieldset><legend>What it opens</legend><div class="pk-checks" id="which"></div></fieldset>
+<label for="count">How many codes</label><input id="count" type="number" inputmode="numeric" min="1" max="200" value="1">
+<label for="allowed">Uses for each code</label><select id="allowed"><option value="3">3 uses</option><option value="5">5 uses</option><option value="10">10 uses</option><option value="">No limit (family)</option></select>
+<button class="cc-btn" type="submit">Make</button>
+<div id="made" hidden><label for="list">New codes. Copy them now: they can't be shown again.</label><textarea id="list" rows="6" readonly></textarea><button class="cc-btn is-second" type="button" id="copy">Copy</button></div></form>
+<p><button class="cc-btn is-plain" type="button" id="leave">Lock this page</button></p>
+</div></div></main>
+<script src="/js/avatar-packs.js?v=1" defer></script>
+<script src="/js/codes.js?v=1" defer></script>
+</body>
+</html>

@@ -247,6 +247,7 @@ def index_page():
       <h2 class="gap">How the matching works</h2>
       {NOTE}
       <p>Crabcake is made by a parent in Ontario. All the games are free, with no ads and no accounts, and they work in the browser at home or in class.</p>
+      <p>Have a code for an avatar pack? <a href="/unlock">Open it here</a>.</p>
     </div>
   </div>
 </section>
