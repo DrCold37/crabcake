@@ -29,3 +29,16 @@ export async function ready(db) {
 export async function read(request) {
   try { const body = await request.json(); return body && typeof body === 'object' ? body : {}; } catch { return {}; }
 }
+
+async function right(given, wanted) { // compares scrambled copies, so the time it takes gives nothing away
+  const [a, b] = await Promise.all([scramble(String(given || '')), scramble(wanted)]);
+  let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+// The owner's pages send the password in CODES_PASSWORD with every request. Gives the answer to send back when it is wrong, or null.
+export async function refuse(ask, env) {
+  if (!env.CODES_PASSWORD || env.CODES_PASSWORD.length < 12) return reply({ ok: false, why: 'not-ready' }, 503);
+  if (await right(ask.password, env.CODES_PASSWORD)) return null;
+  await new Promise(done => setTimeout(done, 1500)); // slows down guessing
+  return reply({ ok: false, why: 'password' }, 401);
+}
