@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
   if (!key) return go(origin + '/support?problem');
   try {
     return go((await stripe(key, 'checkout/sessions', {
-      mode: 'payment',
+      mode: 'payment', 'managed_payments[enabled]': 'false', // it is on by default in the Stripe account
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'cad',
       'line_items[0][price_data][unit_amount]': amount,
