@@ -30,6 +30,7 @@ const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6
 
 const app = document.getElementById('app');
 const backBtn = document.getElementById('backBtn');
+const gameName = document.getElementById('gameName');
 const soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('dots');
 const live = document.getElementById('live');
@@ -177,6 +178,7 @@ function open(cls, back) {
   Crab.hush();
   dots.hidden = true;
   onMap = back === 'Home';
+  gameName.hidden = !onMap;
   backBtn.textContent = back;
   const view = el('section', 'cq-view'), panel = el('section', 'cq-panel');
   const both = el('div', 'cq-play ' + cls);

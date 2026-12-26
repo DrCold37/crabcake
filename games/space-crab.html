@@ -21,12 +21,13 @@
 <link rel="preload" href="/data/space-crab.json?v=1" as="fetch" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/space-crab.css?v=3">
+<link rel="stylesheet" href="/css/space-crab.css?v=4">
 </head>
 <body class="cc sx">
 
 <header class="sx-bar">
   <button class="cc-btn is-plain" id="backBtn" type="button">Home</button>
+  <h1 class="sx-title" id="gameName">Space Crab</h1>
   <div class="sx-dots" id="dots" role="img" hidden></div>
   <button class="cc-btn is-plain" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
 </header>
@@ -42,6 +43,17 @@
 <script src="/crabcake-avatar.js?v=15" defer></script>
 <script src="/js/crab.js?v=6" defer></script>
 <script src="/games/space-crab-play.js?v=1" defer></script>
-<script src="/games/space-crab.js?v=3" defer></script>
+<script src="/games/space-crab.js?v=4" defer></script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-while="#gameName:not([hidden])">
+  <h2 id="grownUpsTitle">For grown-ups: about Space Crab</h2>
+  <p>Your child flies a clay rocket to ten places in the solar system. Each one has something to try, a question and a sticker.</p>
+  <p><b>Good for</b> ages 6–10. Free, with no ads and no accounts.</p>
+  <p>Ontario covers the solar system mostly in Grade 6, which is older than this site is made for. So Space Crab does not carry our curriculum mark. It is for children who love space now.</p>
+  <a href="/learn/space-crab">More about this game, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
 </body>
 </html>

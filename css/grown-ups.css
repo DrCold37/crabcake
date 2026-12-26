@@ -1,0 +1,15 @@
+/* The short note for parents and teachers under each game's start screen.
+   It starts right below the first screen, so it never moves or covers the game. See docs/learn-pages.md. */
+.grown-ups{position:absolute;top:100%;left:0;right:0;z-index:60;margin:0;padding:34px max(20px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background:var(--clay-paper);color:var(--clay-ink);text-align:left;font:500 17px/1.5 var(--clay-body)}
+.grown-ups[hidden]{display:none}
+.grown-ups.grown-ups>*{display:block;width:min(680px,100%);margin:0 auto 12px}
+.grown-ups h2{font:400 26px/1.15 var(--clay-display);color:var(--clay-ink)}
+.grown-ups.grown-ups>ul{padding:0;list-style:none}
+.grown-ups li{padding:8px 0;border-top:2px solid #efe4f6}
+.grown-ups b{font-weight:700}
+.grown-ups a{color:#5a2bb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.grown-ups small{font-size:15px;color:var(--clay-ink-soft)}
+/* Some games hold the page still. Let it scroll while the start screen shows. */
+.has-grown-ups body{position:relative;overflow:visible}
+@media (max-width:900px){.grown-ups{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}

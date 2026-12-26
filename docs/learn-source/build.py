@@ -278,6 +278,59 @@ def heads():
         f.write_text(s)
 
 
+# Where the note for grown-ups goes in each game. "inside" is a start screen that scrolls by itself,
+# "while" is something that is on the page only when the start screen shows. Neither: the game has no start screen.
+NOTE_PLACE = {
+    **{f: 'data-inside="#startScreen"' for f in ['maths-dive', 'jungle-words', 'kitchen-lab', 'community-helpers']},
+    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'shape-train', 'snow-day', 'story-shell']},
+    'town-rescue': 'data-inside="#start"', 'town-mysteries': 'data-inside="#board"',
+    **{f: f'data-while="#app>.{c}-home"' for f, c in {'build-it-bay': 'bb', 'treasure-code': 'tc', 'habitat-heroes': 'hh', 'pizza-pier': 'pp',
+                                                     'sand-dollar-shop': 'sd', 'sprout-garden': 'sg'}.items()},
+    **{f: 'data-while="#gameName:not([hidden])"' for f in ['bonjour-crabcake', 'canada-quest', 'space-crab']},
+    'potion-game': '', 'color-sort-game': ''}
+
+
+def few_codes(g, most=4):
+    """One code from each grade first, then more until there are enough."""
+    rows = [(k, i, *r) for k, v in g['codes'].items() for i, r in enumerate(v)]
+    picked = sorted(rows, key=lambda r: r[1])[:max(most, len(g['codes']))]
+    return [r for r in rows if r in picked]
+
+
+def grown_ups_note(g):
+    if g['codes']:
+        subject = 'Core French' if g['subject'] == 'French' else g['subject']
+        fits = f"{grade_range(g)} {subject}, ages {g['ages']}"
+        if m := re.match(r'Grade (\d) to Grade (\d)', fits):
+            fits = f"Grades {m[1]} {'and' if int(m[2]) == int(m[1]) + 1 else 'to'} {m[2]}{fits[m.end():]}"
+        body = ('<ul>' + ''.join(f'<li><b>{GRADES[k][0]}, {c}</b> {e(t)}</li>' for k, _, _, c, t in few_codes(g)) + '</ul>\n'
+                '  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>')
+        link = "All the codes, and ideas to try at home"
+    else:
+        fits, body, link = f"ages {g['ages']}", f'<p>{e(g["plain"])}</p>', 'More about this game, and ideas to try at home'
+    return f'''<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" {NOTE_PLACE[g['file']]}>
+  <h2 id="grownUpsTitle">For grown-ups: {f"what {e(g['name'])} teaches" if g['codes'] else f"about {e(g['name'])}"}</h2>
+  <p>{e(g['lead'])}</p>
+  <p><b>Good for</b> {e(fits)}. Free, with no ads and no accounts.</p>
+  {body}
+  <a href="{g['guide']}">{link}</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
+'''
+
+
+def notes():
+    """The note for grown-ups at the end of each game page. Replaces the one from the last run."""
+    for g in GAMES:
+        f = ROOT / 'games' / (g['file'] + '.html')
+        s = re.sub(r'<!-- grown-ups:.*?<!-- /grown-ups -->\n', '', f.read_text(), flags=re.S)
+        at = s.rindex('</body>')
+        f.write_text(s[:at] + grown_ups_note(g) + s[at:])
+
+
 def sitemap():
     today = datetime.date.today().isoformat()
     def changed(path):
@@ -300,5 +353,6 @@ for k in GRADES:
     grade_page(k)
 index_page()
 heads()
+notes()
 sitemap()
 print('Built', len(GAMES) + len(GRADES) + 1, 'pages, the game titles and sitemap.xml')
