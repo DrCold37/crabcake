@@ -24,3 +24,7 @@ Try it locally from the project folder: `npx wrangler pages dev . --d1 CODES --b
 - A buyer who lost their code: find the payment in Stripe. The code is in its metadata.
 - `/support` lets a grown-up give $3, $5, $10 or $20 (`functions/api/support.js`). It is a plain Stripe payment without Managed Payments and gives no code. It is linked from `/learn/` and `/packs` only. Stripe lets us call it support or a tip, but not a donation, which needs a specific charitable purpose.
 - To close the shop, remove `STRIPE_KEY` from Production and deploy again.
+
+## Refunds
+
+The pack page promises a refund within 14 days if the code hasn't been used. Before refunding, look the code up on `/codes`; the payment in Stripe lists it. A full refund turns the code off, a partial one doesn't, and neither closes a pack that is already open in a browser. Stripe can also approve refunds itself, because Link is the seller.
