@@ -1,20 +1,12 @@
 // POST from /codes, the owner's page: make codes, look one up, add uses, turn one off or on. Needs the password in CODES_PASSWORD.
-import { PACKS, reply, tidy, scramble, newCode, ready, read } from './_codes.js';
+import { PACKS, reply, tidy, scramble, newCode, ready, read, refuse } from './_codes.js';
 
-async function right(given, wanted) { // compares scrambled copies, so the time it takes gives nothing away
-  const [a, b] = await Promise.all([scramble(String(given || '')), scramble(wanted)]);
-  let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
 const whole = (v, from, to) => Number.isInteger(v) && v >= from && v <= to;
 
 export async function onRequestPost({ request, env }) {
-  if (!env.CODES || !env.CODES_PASSWORD || env.CODES_PASSWORD.length < 12) return reply({ ok: false, why: 'not-ready' }, 503);
-  const ask = await read(request);
-  if (!await right(ask.password, env.CODES_PASSWORD)) {
-    await new Promise(done => setTimeout(done, 1500)); // slows down guessing
-    return reply({ ok: false, why: 'password' }, 401);
-  }
+  if (!env.CODES) return reply({ ok: false, why: 'not-ready' }, 503);
+  const ask = await read(request), no = await refuse(ask, env);
+  if (no) return no;
   const db = env.CODES;
   await ready(db);
 

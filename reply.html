@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Write to a parent | Crabcake</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#78c3ea">
+<link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=6">
+<link rel="stylesheet" href="/css/packs.css?v=5">
+</head>
+<body class="cc">
+<main class="cc-band pk-admin" style="--ground:var(--clay-sky)"><div class="cc-read">
+<h1 class="cc-sign">Write to a parent</h1>
+<form class="cc-card pk-form" id="enter"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="cc-btn" type="submit">Open</button></form>
+<p class="cc-card pk-said" id="said" role="status" hidden></p>
+<div id="tools" hidden>
+<form class="cc-card pk-form" id="write">
+<label for="to">Parent's email address</label><input id="to" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<label for="subject">Subject</label><input id="subject" type="text" autocomplete="off" maxlength="200" value="Re: " required>
+<label for="message">Your message</label><textarea id="message" rows="12" maxlength="20000" required></textarea>
+<button class="cc-btn" type="submit">See how it looks</button></form>
+<section class="cc-card pk-form" id="look" hidden><h2>Ready to send?</h2><p id="who"></p><iframe id="page" class="pk-letter" title="How the email will look" sandbox></iframe>
+<div class="pk-row"><button class="cc-btn" type="button" id="send">Send</button><button class="cc-btn is-second" type="button" id="change">Change it</button></div></section>
+<p class="pk-row"><a class="cc-btn is-plain" href="/codes">Pack codes</a><button class="cc-btn is-plain" type="button" id="leave">Lock this page</button></p>
+</div></div></main>
+<script src="/js/reply.js?v=1" defer></script>
+</body>
+</html>
