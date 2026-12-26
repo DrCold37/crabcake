@@ -43,7 +43,7 @@
   <meta name="twitter:title" content="Crabcake – Free Learning Games for Kids, JK to Grade 4"/>
   <meta name="twitter:description" content="Free learning games for ages 4 to 10 that follow the Ontario curriculum: math, reading, French, science, social studies and music. No ads, no accounts."/>
   <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
-  <link rel="stylesheet" href="/css/clay.css?v=6">
+  <link rel="stylesheet" href="/css/clay.css?v=7">
   <style>
     html{scroll-behavior:smooth;scroll-padding-top:84px}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -148,14 +148,10 @@
     .cta .cc-lead{margin:0 auto 24px}
     .cta img{display:block;width:min(260px,60vw);height:auto;margin:0 auto 12px}
 
-    .grown .cc-card{display:flex;flex-direction:column;text-align:center;padding:24px}
-    .grown h3{font:400 24px/1.15 var(--clay-display);margin:0 0 8px}
-    .grown p{margin:0 0 18px}
-    .grown .cc-btn{margin-top:auto;font-size:19px}
-    .grown-pic{display:flex;justify-content:center;align-items:flex-end;height:170px;margin-bottom:14px}
-    .grown-pic img{height:100%;width:auto;min-width:0;object-fit:contain}
-    .grown-more{margin:24px 0 0;font-weight:600}
-    @media (min-width:901px) and (max-width:1120px){.nav-extra{display:none}}
+    .pack-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;padding-top:22px;border-top:3px dotted rgba(64,38,79,.3)}
+    .pack-links p{flex:1 0 100%;margin:0;font-weight:600}
+    .pack-links .cc-btn{font-size:18px}
+    .split>.give-crab{max-width:340px;margin-inline:auto}
 
     .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
     .step{padding:24px}
@@ -367,18 +363,20 @@
 <body class="cc">
 
   <!-- NAV -->
-  <header class="cc-nav">
+  <header class="cc-nav is-long">
     <nav class="cc-wrap" aria-label="Main">
       <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
       <ul class="cc-menu" id="nav-menu">
         <li><a href="#games">Games</a></li>
         <li><a href="avatar.html">My Avatar</a></li>
         <li><a href="#my-badges">Badges</a></li>
-        <li class="nav-extra"><a href="#transfer-badges">Transfer Badges</a></li>
-        <li><a href="#grown-ups">For Grown-Ups</a></li>
+        <li class="is-extra"><a href="#transfer-badges">Transfer Badges</a></li>
+        <li><a href="/packs">Avatar Packs</a></li>
+        <li><a href="/unlock">Have a Code?</a></li>
+        <li><a href="#support">Support Crabcake</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li class="nav-extra"><a data-mail href="#">Contact Us</a></li>
+        <li class="is-extra"><a href="privacy.html">Privacy</a></li>
+        <li class="is-extra"><a data-mail href="#">Contact Us</a></li>
       </ul>
       <div id="nav-avatar-hud" data-hud-size="48" data-hud-link="/avatar.html"></div>
       <button type="button" class="cc-menu-btn" id="hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
@@ -667,11 +665,16 @@
   <!-- AVATAR -->
   <section class="cc-band cc-edge" style="--ground:var(--clay-mint)">
     <div class="cc-wrap split">
-      <img src="/assets/clay/kids.webp" alt="Three avatar kids in pirate, astronaut and mermaid outfits with a puppy" loading="lazy">
+      <img src="/assets/clay/kids.webp" alt="Three avatar kids in pirate, astronaut and mermaid outfits with a puppy" width="715" height="568" loading="lazy">
       <div>
         <h2 class="cc-title">Make your own avatar</h2>
         <p class="cc-lead">Choose your look, dress up and pick a pet. Then bring your character into the games.</p>
         <a href="avatar.html" class="cc-btn is-second cc-pop">Create my avatar</a>
+        <div class="pack-links">
+          <p>Grown-ups: avatar packs add more outfits, hats and pets.</p>
+          <a href="/packs" class="cc-btn cc-pop">See the packs</a>
+          <a href="/unlock" class="cc-btn is-plain cc-pop">Have a code?</a>
+        </div>
       </div>
     </div>
   </section>
@@ -702,39 +705,10 @@
   <!-- CTA -->
   <section class="cc-band cc-edge cta" style="--ground:var(--clay-rose)">
     <div class="cc-wrap">
-    <img src="/assets/clay/crab-trophy.webp" alt="Captain Crabcake holding a trophy" loading="lazy">
+    <img src="/assets/clay/crab-trophy.webp" alt="Captain Crabcake holding a trophy" width="442" height="560" loading="lazy">
     <h2 class="cc-title">Ready to dive in?</h2>
     <p class="cc-lead">Join other kids already playing and learning on Crabcake every day!</p>
     <a href="#games" class="cc-btn is-second cc-pop">Start Playing!</a>
-    </div>
-  </section>
-
-  <!-- GROWN-UPS -->
-  <section class="cc-band cc-edge" id="grown-ups" style="--ground:var(--clay-mint)">
-    <div class="cc-wrap">
-    <h2 class="cc-title">For grown-ups</h2>
-    <p class="cc-lead">Every game is free. These are extras for parents.</p>
-    <div class="cc-grid grown" style="--min:260px">
-      <div class="cc-card">
-        <div class="grown-pic"><img src="/assets/packs/fairy-0.webp" alt="" loading="lazy"><img src="/assets/packs/heroes-0.webp" alt="" loading="lazy"><img src="/assets/packs/adventure-0.webp" alt="" loading="lazy"></div>
-        <h3>Avatar packs</h3>
-        <p>More outfits, hats and pets for your child's avatar.</p>
-        <a href="/packs" class="cc-btn cc-pop">See the packs</a>
-      </div>
-      <div class="cc-card">
-        <div class="grown-pic"><img src="/assets/packs/party-0.webp" alt="" loading="lazy"></div>
-        <h3>Have a code?</h3>
-        <p>Enter it to open your pack on this device.</p>
-        <a href="/unlock" class="cc-btn is-second cc-pop">Open a pack</a>
-      </div>
-      <div class="cc-card">
-        <div class="grown-pic"><img src="/assets/clay/crab-captain.webp" alt="" loading="lazy"></div>
-        <h3>Support Crabcake</h3>
-        <p>Help keep the games free, from $3.</p>
-        <a href="/support" class="cc-btn is-second cc-pop">Support Crabcake</a>
-      </div>
-    </div>
-    <p class="grown-more"><a href="/learn/">What each game teaches, by grade</a></p>
     </div>
   </section>
 
@@ -757,6 +731,18 @@
         <p id="importStatus" role="status"></p>
       </div>
     </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="cc-band cc-edge" id="support" style="--ground:var(--clay-mint)">
+    <div class="cc-wrap split">
+      <img class="give-crab" src="/assets/clay/crab-captain.webp" alt="Captain Crabcake waving" width="501" height="369" loading="lazy">
+      <div>
+        <h2 class="cc-title">Support Crabcake</h2>
+        <p class="cc-lead">Grown-ups: every game here is free, with no ads. If your family enjoys them, you can help keep it that way, from $3.</p>
+        <a href="/support" class="cc-btn cc-pop">Support Crabcake</a>
+      </div>
     </div>
   </section>
 
@@ -1036,7 +1022,7 @@
         });
         html+='</div></div>';
       });
-      content.innerHTML=html||'<div class="badges-empty"><img src="/assets/clay/crab-trophy.webp" alt="" loading="lazy"><p>No badges yet. Play a game to earn your first one!</p></div>';
+      content.innerHTML=html||'<div class="badges-empty"><img src="/assets/clay/crab-trophy.webp" alt="" width="442" height="560" loading="lazy"><p>No badges yet. Play a game to earn your first one!</p></div>';
     }
 
     // Tap a badge to see what it is, or how to earn it

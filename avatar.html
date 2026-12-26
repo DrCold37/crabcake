@@ -34,7 +34,7 @@
   <meta name="twitter:title" content="Create Your Avatar – Crabcake Kids"/>
   <meta name="twitter:description" content="Customise your Crabcake Kids avatar — choose your style, skin tone, hair and pet. Free, no account needed!"/>
   <meta name="twitter:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
-  <link rel="stylesheet" href="/css/clay.css?v=6">
+  <link rel="stylesheet" href="/css/clay.css?v=7">
   <style>
     .av-page{background:var(--clay-pink)}
     .av{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:clamp(20px,3vw,40px);width:min(1280px,100% - 36px);margin-inline:auto;padding:clamp(16px,2.6vw,32px) 0 80px;align-items:start}
@@ -49,6 +49,7 @@
     .av-tabs::-webkit-scrollbar{display:none}
     .av-tab{flex:1 0 auto;min-height:56px;padding:8px 18px;border:0;border-radius:99px;background:var(--clay-paper);color:var(--clay-ink);font:400 18px/1 var(--clay-display);box-shadow:var(--clay-press);cursor:pointer;touch-action:manipulation}
     .av-tab[aria-selected=true]{background:var(--clay-yellow)}
+    .av-options{min-width:0}
     .av-group{margin:0 0 26px}
     .av-group h2{font:400 22px/1.1 var(--clay-display);margin:0 0 12px}
     .av-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
@@ -63,6 +64,22 @@
     .av-dot{width:56px;height:56px;border:0;border-radius:50%;padding:0;background:none;box-shadow:0 5px 10px rgba(64,38,79,.22);cursor:pointer;touch-action:manipulation}
     .av-dot canvas{display:block;width:100%;height:100%;border-radius:50%}
     .av-dot[aria-pressed=true]{outline-offset:3px}
+    /* in a pack: shown dimmed, with a lock */
+    .av-tile.is-locked{background:#efe6ee;box-shadow:inset 0 -4px 8px rgba(64,38,79,.1);color:var(--clay-ink-soft)}
+    .is-locked .av-pic{position:relative}
+    .is-locked .av-pic>:is(canvas,img){opacity:.55;filter:grayscale(.4)}
+    .av-lock{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--clay-yellow);box-shadow:0 3px 7px rgba(64,38,79,.35)}
+    .av-lock svg{width:20px;height:20px;fill:var(--clay-ink)}
+    .av-packs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 0;padding:20px 22px}
+    .av-packs h2{flex:1 0 100%;margin:0;font:400 24px/1.1 var(--clay-display)}
+    .av-packs p{flex:1 0 100%;margin:-4px 0 4px}
+    .av-packs .cc-btn,.av-ask .cc-btn{font-size:18px}
+    .av-ask{width:min(420px,calc(100vw - 32px));margin:auto;padding:26px 24px;border:0;border-radius:var(--clay-radius);background:var(--clay-paper);color:var(--clay-ink);text-align:center}
+    .av-ask[open]{display:grid;gap:12px;justify-items:stretch}
+    .av-ask::backdrop{background:rgba(64,38,79,.6)}
+    .av-ask canvas,.av-ask img{display:block;height:170px;width:auto;margin:0 auto}
+    .av-ask h2{margin:0;font:400 26px/1.1 var(--clay-display)}
+    .av-ask p{margin:0 0 6px}
     .av-safe{margin:30px 0 0;font-weight:600}
     @media (max-width:860px){
       .av{grid-template-columns:minmax(0,1fr);width:100%;padding:0 0 60px;gap:0}
@@ -125,16 +142,19 @@
   </script>
 </head>
 <body class="cc av-page">
-  <header class="cc-nav">
+  <header class="cc-nav is-long">
     <nav class="cc-wrap" aria-label="Main">
       <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
       <ul class="cc-menu" id="nav-menu">
         <li><a href="/#games">Games</a></li>
         <li><a href="/avatar.html" aria-current="page">My Avatar</a></li>
         <li><a href="/#my-badges">Badges</a></li>
+        <li><a href="/packs">Avatar Packs</a></li>
+        <li><a href="/unlock">Have a Code?</a></li>
+        <li><a href="/support">Support Crabcake</a></li>
         <li><a href="/about.html">About</a></li>
-        <li><a href="/privacy.html">Privacy</a></li>
-        <li><a data-mail href="#">Contact Us</a></li>
+        <li class="is-extra"><a href="/privacy.html">Privacy</a></li>
+        <li class="is-extra"><a data-mail href="#">Contact Us</a></li>
       </ul>
       <div id="nav-avatar-hud" data-hud-size="48" data-hud-link="/avatar.html"></div>
       <button type="button" class="cc-menu-btn" id="hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
@@ -154,15 +174,29 @@
     <section class="av-options" aria-label="Choices">
       <div class="av-tabs" role="tablist" aria-label="What to change" id="tabs"></div>
       <div role="tabpanel" id="panel" tabindex="-1"></div>
+      <div class="cc-card av-packs" id="packs">
+        <h2>Avatar packs</h2>
+        <p>For grown-ups: four packs with more outfits, hats and pets.</p>
+        <a class="cc-btn cc-pop" href="/packs">See the packs</a>
+        <a class="cc-btn is-second cc-pop" href="/unlock">Have a code?</a>
+      </div>
       <p class="av-safe">Your avatar saves by itself, only on this device.</p>
       <a class="cc-btn cc-pop" id="play" href="/#games">Play games</a>
     </section>
   </main>
+  <dialog class="av-ask" id="ask" aria-labelledby="ask-name">
+    <div id="ask-pic"></div>
+    <h2 id="ask-name"></h2>
+    <p>Packs are for grown-ups to open.</p>
+    <a class="cc-btn" id="ask-pack" href="/packs">See this pack</a>
+    <a class="cc-btn is-second" href="/unlock">Have a code?</a>
+    <button type="button" class="cc-btn is-plain" id="ask-close">Keep playing</button>
+  </dialog>
 
   <script src="/js/clay-nav.js?v=1" defer></script>
   <script src="/crabcake-avatar.js?v=15" defer></script>
-  <script src="/js/avatar-packs.js?v=1" defer></script>
-  <script src="/js/avatar-creator.js?v=7" defer></script>
+  <script src="/js/avatar-packs.js?v=2" defer></script>
+  <script src="/js/avatar-creator.js?v=8" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

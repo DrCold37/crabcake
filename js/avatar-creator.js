@@ -3,11 +3,14 @@
   'use strict';
   const A = CrabcakeAvatar, C = A.catalog, $ = function (id) { return document.getElementById(id); };
   const none = function (label) { return [['none', label]]; };
-  // Only what this child can wear is shown: the free items, the opened packs, and whatever they were wearing already.
+  // This child can wear the free items, the opened packs, and whatever they were wearing already. The rest is shown last, locked.
   const opened = AvatarPacks.open(), before = A.load();
   const WORN = { hair: 'hairStyle', hats: 'hat', tops: 'topStyle', bottoms: 'bottomStyle', shoes: 'shoeStyle', costumes: 'costume', glasses: 'glasses', backs: 'back', held: 'held', pets: 'petId' };
   const mine = function (list) { return Object.keys(C[list]).filter(function (id) { return AvatarPacks.has(list, id, opened) || before[WORN[list]] === id; }); };
-  const items = function (list, first) { return (first || []).concat(mine(list).map(function (id) { return [id, C[list][id].label]; })); };
+  const items = function (list, first) {
+    const wear = mine(list), rest = Object.keys(C[list]).filter(function (id) { return wear.indexOf(id) < 0; });
+    return (first || []).concat(wear.map(function (id) { return [id, C[list][id].label]; }), rest.map(function (id) { return [id, C[list][id].label, AvatarPacks.pack(list, id)]; }));
+  };
   const names = {
     skin: ['Light', 'Medium light', 'Medium', 'Medium tan', 'Tan', 'Dark', 'Deep', 'Golden brown'],
     skinOrder: [0, 1, 2, 3, 7, 4, 5, 6], // light to dark; the numbers are what gets saved, so they never change
@@ -182,6 +185,19 @@
     lit(0, .24, true); lit(1, .76, false);
     c.setAttribute('aria-hidden', 'true'); return c;
   }
+  // A locked item never changes the avatar. It says which pack it is in, and a grown-up can go on from there.
+  const LOCK = '<span class="av-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a1 1 0 0 1 1-1zm3 0h6V8a3 3 0 0 0-6 0z"/></svg></span>';
+  function ask(label, pack, pic) {
+    const art = pic.querySelector('canvas,img'), big = art && art.cloneNode(); // a copied canvas is empty until it is drawn again
+    if (big && big.getContext) big.getContext('2d').drawImage(art, 0, 0);
+    $('ask-pic').replaceChildren.apply($('ask-pic'), big ? [big] : []);
+    $('ask-name').textContent = label + ' is in the ' + AvatarPacks.PACKS[pack].name + ' pack'; $('ask-pack').href = '/packs#' + pack; $('ask').showModal();
+  }
+  $('ask-close').addEventListener('click', function () { $('ask').close(); });
+  $('ask').addEventListener('click', function (e) { if (e.target === $('ask')) $('ask').close(); }); // a tap outside
+  $('packs').hidden = opened.length === Object.keys(AvatarPacks.PACKS).length;
+  addEventListener('pageshow', function (e) { if (e.persisted && AvatarPacks.open().length !== opened.length) location.reload(); }); // back from opening a pack
+
   function button(cls, label, on, click) {
     const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-pressed', on);
     b.addEventListener('click', click); if (label) b.setAttribute('aria-label', label); return b;
@@ -203,10 +219,10 @@
       const h = document.createElement('h2'); h.textContent = g.title; box.appendChild(h);
       const row = document.createElement('div'); row.className = g.dots ? 'av-dots' : g.big ? 'av-tiles is-big' : 'av-tiles'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.title);
       (g.dots || (g.looks ? readyList(state) : g.list)).forEach(function (o) {
-        const b = button(g.dots ? 'av-dot' : 'av-tile', g.dots ? o[1] : '', isOn(g, o[0]), function () { choose(g, o[0]); });
+        const pack = !g.dots && o[2], b = button(g.dots ? 'av-dot' : pack ? 'av-tile is-locked' : 'av-tile', g.dots ? o[1] : pack ? o[1] + ', in a pack' : '', isOn(g, o[0]), function () { if (pack) ask(o[1], pack, b.firstChild); else choose(g, o[0]); });
         if (g.dots) { b.appendChild(paintDot(o[2])); b.title = o[1]; }
-        else { const pic = document.createElement('span'); pic.className = 'av-pic'; b.append(pic, o[1]); }
-        row.appendChild(b); shown.push({ group: g, value: o[0], button: b });
+        else { const pic = document.createElement('span'); pic.className = 'av-pic'; b.append(pic, o[1]); if (pack) { b.removeAttribute('aria-pressed'); pic.innerHTML = LOCK; } }
+        row.appendChild(b); shown.push({ group: g, value: o[0], button: b, locked: !!pack });
       });
       box.appendChild(row); panel.appendChild(box);
     });
@@ -218,18 +234,18 @@
   function breathe() { return new Promise(function (done) { requestAnimationFrame(function () { setTimeout(done, 0); }); }); }
   async function refresh(ready) {
     const mine = ++drawing;
-    shown.forEach(function (s) { s.button.setAttribute('aria-pressed', isOn(s.group, s.value)); });
+    shown.forEach(function (s) { if (!s.locked) s.button.setAttribute('aria-pressed', isOn(s.group, s.value)); });
     await ready; await breathe();
     for (const s of shown) {
       if (mine !== drawing) return;
       const pic = s.button.querySelector('.av-pic'); if (!pic) continue;
       const g = s.group;
-      if (g.pets) { if (!pic.firstChild && s.value !== 'none') { const im = new Image(); im.alt = ''; im.src = A.petImage(s.value); pic.appendChild(im); } continue; }
+      if (g.pets) { if (!pic.querySelector('img') && s.value !== 'none') { const im = new Image(); im.alt = ''; im.src = A.petImage(s.value); pic.prepend(im); } continue; }
       const look = Object.assign(change(state, g, s.value), g.with || {});
       const key = JSON.stringify(look); if (s.key === key) continue;
       const c = await A.still({ state: look, view: g.view, height: 240 });
       if (mine !== drawing) return;
-      c.setAttribute('aria-hidden', 'true'); pic.replaceChildren(c); s.key = key;
+      c.setAttribute('aria-hidden', 'true'); const old = pic.querySelector('canvas'); if (old) old.replaceWith(c); else pic.prepend(c); s.key = key;
       await breathe();
     }
   }

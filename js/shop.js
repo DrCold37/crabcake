@@ -58,5 +58,8 @@
     }).join('') + (has.length ? '' : '<div class="cc-card pk-four">' + kids(all.map(function (p) { return p + '-1'; }), 'four') + '<h2>All four packs</h2><p>Everything, with one code.' + (shop.open ? ' Save ' + money(all.reduce(function (s, p) { return s + shop.prices[p]; }, 0) - shop.prices.four) + '.' : '') + '</p>' + see('four', all.reduce(function (s, p) { return s + count(p); }, 0)) + buy('four', 'Buy all four') + '</div>');
   }
   draw();
+  // A locked item in the avatar maker leads to /packs#fairy, which shows that pack
+  const wanted = function () { const p = location.hash.slice(1); if (Object.hasOwn(P, p) && !$('box').open) open(p); };
+  addEventListener('hashchange', wanted); wanted();
   addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
 })();

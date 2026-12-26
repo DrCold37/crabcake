@@ -1,5 +1,5 @@
 // Which avatar items come in packs, and which packs this device has opened. Everything not listed here is free.
-// Games never ask this: what a child already wears, or a game lends, always shows.
+// The avatar maker shows the rest dimmed, with a lock. Games never ask this: what a child already wears, or a game lends, always shows.
 const AvatarPacks = (function () {
   'use strict';
   const KEY = 'crabcake_packs_v1', COOKIE = /(?:^|;\s*)crabcake_packs=([a-z.]*)/;
@@ -20,5 +20,5 @@ const AvatarPacks = (function () {
     return Object.keys(PACKS).filter(function (p) { return all.indexOf('all') >= 0 || all.indexOf(p) >= 0; });
   }
   function add(packs) { try { localStorage.setItem(KEY, JSON.stringify(Array.from(new Set(saved().concat(packs))))); } catch (e) { /* private mode: the cookie does it */ } }
-  return { PACKS: PACKS, open: open, add: add, has: function (list, id, opened) { const p = home[list + ' ' + id]; return !p || (opened || open()).indexOf(p) >= 0; } };
+  return { PACKS: PACKS, open: open, add: add, has: function (list, id, opened) { const p = home[list + ' ' + id]; return !p || (opened || open()).indexOf(p) >= 0; }, pack: function (list, id) { return home[list + ' ' + id] || ''; } };
 })();
