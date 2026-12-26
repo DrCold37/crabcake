@@ -248,6 +248,7 @@ def index_page():
       {NOTE}
       <p>Crabcake is made by a parent in Ontario. All the games are free, with no ads and no accounts, and they work in the browser at home or in class.</p>
       <p>Want more outfits for your child's avatar? <a href="/packs">See the avatar packs</a>. Have a code already? <a href="/unlock">Open it here</a>.</p>
+      <p>Would you like to help keep the games free? <a href="/support">Support Crabcake</a>.</p>
     </div>
   </div>
 </section>

@@ -22,4 +22,5 @@ Try it locally from the project folder: `npx wrangler pages dev . --d1 CODES --b
 - With no key, the live site says packs aren't for sale yet, and a preview skips the payment and gives a pretend code that works on previews only.
 - Codes bought with a test card are saved with `test ` in front, so they never open anything on the live site.
 - A buyer who lost their code: find the payment in Stripe. The code is in its metadata.
+- `/support` lets a grown-up give $3, $5, $10 or $20 (`functions/api/support.js`). It is a plain Stripe payment without Managed Payments and gives no code. It is linked from `/learn/` and `/packs` only. Stripe lets us call it support or a tip, but not a donation, which needs a specific charitable purpose.
 - To close the shop, remove `STRIPE_KEY` from Production and deploy again.
