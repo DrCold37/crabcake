@@ -133,4 +133,22 @@ button{font-family:inherit;color:inherit}
 .badge-toast-desc{font-size:15px}
 
 @media (max-height:620px){.game-hero{height:min(26vh,200px)}.game-title{font-size:clamp(36px,8vh,60px)}}
+/* phone on its side: title on the left, choices on the right, so Start needs no scrolling */
+@media (max-height:480px) and (orientation:landscape){
+  #hud{padding:6px 12px}
+  .hud-item,.hud-btn{min-height:48px;padding-block:3px}
+  #startScreen:not(.hidden){display:grid;grid-template:"hero band" auto "hero grade" auto "title start" auto "title me" auto/minmax(0,1fr) minmax(0,1.15fr);align-content:safe center;align-items:center;gap:8px 20px;padding:14px 18px}
+  #startScreen::before,#startScreen::after{display:none}
+  #startScreen .game-hero{grid-area:hero;height:min(46vh,190px);margin:0 auto;align-self:end}
+  #startScreen .game-title{grid-area:title;margin:0;font-size:clamp(30px,6vw,46px)}
+  #startScreen #bandDisplay{grid-area:band;margin:0;align-self:end}
+  #startScreen #gradeSelector{grid-area:grade;margin:0}
+  #startScreen .band-picker-btns{gap:8px}
+  #startScreen .band-picker-btns button{padding:8px 4px;border-radius:24px}
+  #startScreen .bp-age{font-size:17px;white-space:nowrap}
+  #startScreen .band-pill{padding:8px 16px;font-size:16px}
+  #startScreen .ck-me{grid-area:me;justify-self:center;margin:0}
+  #startScreen .start-btn,#startScreen .start-exp-btn{grid-area:start;justify-self:center;min-height:60px;font-size:25px}
+}
+@media (max-height:480px) and (max-width:640px) and (orientation:landscape){#startScreen .bp-age{font-size:14px}.progress-dots,.progress-pips{display:none!important}}
 @media (prefers-reduced-motion:reduce){.game-hero,.start-btn.ready,.start-exp-btn:not(:disabled),.new-badge .badge-coin-em{animation:none!important}.confetti-piece{display:none}}

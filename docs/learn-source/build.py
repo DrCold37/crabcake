@@ -61,7 +61,8 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
 <meta name="theme-color" content="#78c3ea">
 <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/clay.css?v=6">
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
 <link rel="stylesheet" href="/css/learn.css?v=1">
 <script type="application/ld+json">
 {graph}

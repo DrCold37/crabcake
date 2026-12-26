@@ -59,3 +59,7 @@ Ludo links expire after 7 days, so save files straight away. Web copies go in `a
 `css/clay-game.css` (load after `clay.css`) styles what the games share: `.scene` background (`--scene`, `--scene-phone`), `.screen`, `.game-title`, `.hud-btn`, age and grade pickers, progress ring, end screen, badges and the badge toast. `js/clay-game.js` runs the "Report a Bug" and "Suggest a Game" buttons; it needs `_award()` and `_toast()` from the game. See `games/kitchen-lab.html` for a full example.
 
 Raise `?v=` on a changed CSS, JS or JSON file, because the service worker keeps old copies.
+
+## Phones on their side
+
+Test every page and game at 750x340 and 667x331 as well as upright: an iPhone in Safari leaves only about 340px of height. Put the picture and the controls side by side with `@media (max-height:480px) and (orientation:landscape)`, so the main button needs no scrolling. Load `/js/turn.js` in the head: it keeps games from being pinched bigger and tries to undo zoom left over after turning the phone.

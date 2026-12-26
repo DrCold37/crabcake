@@ -32,8 +32,9 @@
   <meta name="apple-mobile-web-app-title" content="Crabcake">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>Tube Sort – Free Colour Sorting Puzzle Game for Kids</title>
-<link rel="stylesheet" href="/css/clay.css?v=6">
-<link rel="stylesheet" href="/css/clay-game.css?v=3">
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/clay-game.css?v=4">
 <style>
   :root{--scene:url(/assets/clay/tubes/playroom.webp);--scene-phone:url(/assets/clay/tubes/playroom-phone.webp);--sign:#a8456b;--tube-w:58px}
   body{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,18px);padding:12px 12px 18px;background:#ffd3bd;overflow-y:auto}
@@ -97,6 +98,23 @@
   .overlay-badges-wrap{width:min(560px,100%);padding:16px 18px;border-radius:32px;background:var(--clay-paper);box-shadow:var(--clay-lift)}
   @media (max-width:480px){.controls{gap:8px}.controls>*{padding:8px 17px;font-size:17px}}
   @media (prefers-reduced-motion:reduce){.tube-wrapper.landed .top-segment,.tube-wrapper.completing,.overlay-hero{animation:none}}
+  /* phone on its side: tubes on the left, buttons on the right, nothing to scroll */
+  @media (max-height:480px) and (orientation:landscape){
+    body{display:grid;grid-template:"head bar" auto "area foot" minmax(0,1fr)/minmax(0,1fr) auto;height:100dvh;gap:4px 12px;padding:8px 14px}
+    header{grid-area:head;grid-template-columns:auto 1fr auto;width:100%}
+    .game-title{font-size:32px;text-align:left}
+    .top-bar{grid-area:bar;gap:8px}
+    .level-badge{padding:8px 14px;font-size:18px}
+    .level-progress{display:none}
+    .game-area{grid-area:area;margin:auto;padding:12px 4px 4px}
+    .foot{grid-area:foot;gap:8px;align-items:center;justify-content:flex-end}
+    .buddy-spot{height:min(38vh,150px);margin:0}
+    .foot .controls{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;padding:0}
+    .foot .controls>*{min-height:46px;padding:6px 16px;font-size:17px}
+    .overlay{gap:7px;padding:8px 16px}
+    .overlay .ck-buddy-end{height:84px}.overlay-emoji{font-size:52px}.overlay-hero{height:110px}
+    .overlay-title{font-size:32px}.stars{font-size:32px}.overlay-sub{font-size:16px}
+  }
 </style>
 </head>
 <body>
@@ -445,18 +463,20 @@ function render(landedIn) {
 
   // ── Size the tubes to fill the space without scrolling ──
   const n = tubes.length;
-  const wide = window.innerWidth > 700;
+  const side = window.matchMedia('(max-height:480px) and (orientation:landscape)').matches; // phone on its side
+  const wide = side || window.innerWidth > 700;
   const cols = wide ? (n <= 9 ? n : Math.ceil(n / 2)) : (n <= 10 ? Math.min(5, Math.ceil(n / 2)) : Math.ceil(n / 2));
   const rows = Math.ceil(n / cols);
-  const gap  = wide ? 22 : 12;
-  const availW = Math.min(window.innerWidth - 40, 1000);
-  const availH = window.innerHeight - 330;
+  const gap  = wide && !side ? 22 : 12;
+  const rowGap = side ? 14 : 22;
+  const availW = side ? window.innerWidth - 290 : Math.min(window.innerWidth - 40, 1000);
+  const availH = window.innerHeight - (side ? 94 : 330);
   const byWidth  = (availW - (cols - 1) * gap) / cols;
-  const byHeight = (availH - (rows - 1) * 22) / rows / 3.8;
-  const tubeW = Math.floor(Math.max(38, Math.min(90, byWidth, byHeight)));
+  const byHeight = (availH - (rows - 1) * rowGap) / rows / 3.8;
+  const tubeW = Math.floor(Math.max(side ? 26 : 38, Math.min(90, byWidth, byHeight)));
   document.documentElement.style.setProperty('--tube-w', tubeW + 'px');
   area.style.maxWidth = cols * tubeW + (cols - 1) * gap + 8 + 'px';
-  area.style.gap = `22px ${gap}px`;
+  area.style.gap = `${rowGap}px ${gap}px`;
 
   tubes.forEach((tube, i) => {
     const wrapper = document.createElement('button');

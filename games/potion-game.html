@@ -31,8 +31,9 @@
   <meta name="apple-mobile-web-app-title" content="Crabcake">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>Witch's Brew Workshop – Free Potion Making Game for Kids</title>
-  <link rel="stylesheet" href="/css/clay.css?v=6">
-  <link rel="stylesheet" href="/css/clay-game.css?v=3">
+  <link rel="stylesheet" href="/css/clay.css?v=8">
+  <script src="/js/turn.js?v=1" defer></script>
+  <link rel="stylesheet" href="/css/clay-game.css?v=4">
   <style>
     :root{--scene:url(/assets/clay/witch/workshop.webp);--scene-phone:url(/assets/clay/witch/workshop-phone.webp);--sign:#6b3fa8}
     html,body{height:auto;min-height:100%;overflow:visible}
@@ -205,6 +206,19 @@
     @media (max-width:374px){.cslot{width:56px;height:56px}}
     @media (max-width:359px){.cw{width:104px}.cslot{width:48px;height:48px;font-size:24px}.cslot-em img{width:34px;height:34px}.brew-btn{font-size:19px}}
     @media (prefers-reduced-motion:reduce){.brew-btn:not(:disabled),.res-em,.new-find,#witch.stirring{animation:none}.cf-piece{display:none}}
+    /* phone on its side: the cauldron stays in view on the right while the shelf and the book scroll */
+    @media (max-height:480px) and (orientation:landscape){
+      .hud .hud-item,.hud .hud-btn{min-height:46px;padding-block:3px}
+      h1.game-title{display:none}
+      .wrap{padding-top:6px}
+      .main{grid-template-columns:minmax(0,1fr) 270px;margin-top:8px;gap:12px 16px}
+      .cauldron-area{order:0;grid-column:2;grid-row:1/3;position:sticky;top:8px;display:flex;width:100%;gap:8px;margin:0}
+      .cw{width:min(170px,45vh)}
+      .buddy-spot{width:min(90px,24vh)}
+      .cauldron-slots{flex-direction:row;gap:12px}
+      .brew-btn{min-height:50px;font-size:21px}
+      .panel{grid-column:1}
+    }
   </style>
 </head>
 <body>

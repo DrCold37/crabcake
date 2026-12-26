@@ -33,8 +33,9 @@
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <title>Kitchen Lab – Free Science Experiments Game for Kids Ages 4–10</title>
         <noscript></noscript>
-<link rel="stylesheet" href="/css/clay.css?v=6">
-<link rel="stylesheet" href="/css/clay-game.css?v=3">
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/clay-game.css?v=4">
 <style>
 :root{--scene:url(/assets/clay/kitchen/lab.webp);--scene-phone:url(/assets/clay/kitchen/lab-phone.webp);--sign:#1f7a74}
 body{background:#a9e2dc}
@@ -113,6 +114,32 @@ body{background:#a9e2dc}
 .btn-next{--piece:var(--clay-coral);min-height:62px;font-size:22px}
 .btn-next:disabled{--piece:#e4e0ea;color:var(--clay-ink-soft);cursor:default}
 @media (prefers-reduced-motion:reduce){.beaker-svg-wrap.bubbling,.mix-btn.pulse,.ing-btn.hinted,.ing-slot.filled{animation:none}}
+/* phone on its side: the experiment on the left, the shelf on the right */
+@media (max-height:480px) and (orientation:landscape){
+#hud .hud-center{visibility:hidden}
+#gameScreen:not(.hidden){display:grid;grid-template:"target title" auto "bench shelf" auto "acts shelf" auto/minmax(0,1fr) minmax(0,1.1fr);align-content:safe center;justify-items:center;gap:6px 16px;padding:64px 14px 8px}
+#gameScreen::before,#gameScreen::after{display:none}
+.round-bar{position:fixed;top:9px;left:50%;z-index:21;translate:-50% 0;flex-wrap:nowrap}
+.progress-pips{flex-wrap:nowrap;gap:6px;padding:8px 12px}.pip{width:12px;height:12px}
+.target-card{grid-area:target;padding:5px 16px;gap:10px;border-radius:24px}
+.target-label{font-size:13px;line-height:1.2}.target-name{font-size:21px}.target-emoji{font-size:32px}.target-emoji img{width:44px;height:40px}
+.bench{grid-area:bench;gap:10px}
+.buddy-spot{height:min(34vh,140px)}
+.beaker-svg-wrap{flex:none;width:min(27vh,110px)}
+.slot-row{flex-wrap:nowrap;gap:8px;max-width:none}
+.ing-slot{width:64px;height:68px;border-radius:20px}.ing-slot img{width:36px;height:32px}.slot-name{font-size:12px}
+.slot-row:has(:nth-child(3)) .ing-slot{width:52px}
+.lab-actions{grid-area:acts}
+.mix-btn{min-height:50px;font-size:21px;padding:6px 24px}.hint-btn{min-height:50px;font-size:17px;padding:6px 16px}
+#resultOverlay{gap:7px;padding:8px 16px}#resultOverlay .ck-buddy-end{height:76px}
+.result-emoji{font-size:52px}.result-emoji img{width:76px;height:76px}.result-title{font-size:30px}.result-subtitle{padding:4px 14px;font-size:16px}
+.fact-box,.hint-box,#quizCard{width:min(640px,100%);padding:9px 18px;border-radius:26px}.fact-text{font-size:16px;line-height:1.35}
+.qz-sign{font-size:44px}.qz-prompt{font-size:18px;margin-bottom:8px}.qz-options{gap:8px}.qz-opt{min-height:46px;font-size:17px}
+.btn-next{min-height:50px;font-size:20px}
+.shelf-title{grid-area:title;align-self:end;font-size:15px}
+.ingredient-shelf{grid-area:shelf;align-self:start;gap:8px}
+.ing-btn{width:84px;min-height:82px;border-radius:22px}.ing-em img{width:46px;height:42px}.ing-name{font-size:14px}
+}
 </style>
 </head>
 <body>

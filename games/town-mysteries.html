@@ -24,7 +24,8 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/clay.css?v=6">
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
 <style>
 html,body{height:100%}
 .tm{height:100dvh;overflow:hidden;background:var(--clay-sky);user-select:none;-webkit-user-select:none}
@@ -91,6 +92,15 @@ body[data-screen=search] .bar h2{color:#fff}
 .fact b{font-family:var(--clay-display);font-weight:400}
 .earned{display:grid;gap:3px;text-align:center;font-weight:600}
 @media (max-width:760px),(max-aspect-ratio:1/1){.story{grid-template-columns:1fr;max-width:620px}}
+/* phone on its side: the picture beside the words, all in view */
+@media (max-height:480px) and (orientation:landscape){
+  .bar{padding-block:6px}
+  .board-in h1{font-size:40px;margin-bottom:6px}.board-in .crab .spr{width:64px}.board-in .bubble{padding:8px 16px;margin-bottom:8px;font-size:16px}.grades{margin-bottom:12px}
+  .cases{grid-template-columns:repeat(4,1fr);gap:10px}.case{padding:8px 8px 12px;--clay-radius:28px}.case b{font-size:16px;margin-top:8px}.stars img{width:26px}
+  .story{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;max-width:none;padding-bottom:10px}
+  .story .pic{padding:8px;justify-self:center;width:min(100%,(100dvh - 104px)*4/3)}
+  .story .side{gap:8px}.story h1{font-size:25px}.story .crab .spr{width:60px}.story .bubble{padding:9px 14px;margin-bottom:6px;font-size:16px;line-height:1.3}
+}
 
 /* town map */
 #map{overflow:hidden;background:#a5d86c}

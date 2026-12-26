@@ -207,8 +207,10 @@
   .is-mercury .sx-sign{left:10px;right:auto}
   .sx-kid[data-when]{width:112px;height:112px;border-width:4px;border-radius:26px;padding-top:6px}
   .sx-kid[data-when]::after{font-size:13px;padding:3px 0 5px}
-  .sx-say>img{width:96px;margin:-20px -14px -10px -16px}
-  .sx-say h2{font-size:18px}.sx-say h2.is-long{font-size:16px}
+  .sx-say>img{width:76px;margin:-16px -12px -10px -14px}
+  .sx-body>.sx-kid:not([data-when]){width:42px;height:56px}
+  .sx-choices.has-pictures .cc-btn{padding:6px 4px 8px;font-size:15px}.sx-choices.has-pictures img{height:52px}
+  .sx-say h2{font-size:17px}.sx-say h2.is-long{font-size:16px}
   .sx-choices{gap:8px}.sx-choices .cc-btn{min-height:52px;font-size:17px;padding:6px 14px}
 }
 @media (prefers-reduced-motion:reduce){
