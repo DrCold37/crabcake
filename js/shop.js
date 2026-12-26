@@ -7,6 +7,7 @@
   const count = function (p) { return Object.keys(P[p].items).reduce(function (s, l) { return s + P[p].items[l].length; }, 0); };
   const money = function (c) { return '$' + (c / 100).toFixed(2); };
   let shop; try { shop = await (await fetch('/api/checkout')).json(); } catch (e) { return say('We couldn\u2019t load the packs. Please check your internet and try again.'); }
+  if (shop.away) return say(shop.away === 'quebec' ? 'Avatar packs aren\u2019t sold in Quebec yet. If you have a code, you can still open it. Les ensembles d\u2019avatars ne sont pas encore vendus au Qu\u00e9bec.' : shop.away === 'province' ? 'Avatar packs aren\u2019t sold in your province yet. If you have a code, you can still open it.' : 'Avatar packs are only sold in parts of Canada and in the United States for now. If you have a code, you can still open it.');
   if (!shop.open) say('Packs aren\u2019t for sale yet. If you have a code, you can still open it.');
   else if (location.search === '?problem') { say('We couldn\u2019t start the payment, and nothing was charged. Please try again in a few minutes.'); history.replaceState(null, '', location.pathname); }
   else if (shop.preview) say(shop.pretend ? 'This is a preview. The buttons skip the payment and give a pretend code.' : 'This is a preview. Use Stripe\u2019s test card, 4242 4242 4242 4242. No money moves.');
@@ -41,6 +42,7 @@
       });
     });
     $('box-buy').innerHTML = item !== 'four' && AvatarPacks.open().indexOf(item) >= 0 ? '' : buy(item, item === 'four' ? 'Buy all four' : 'Buy this pack');
+    if (shop.open && $('box-buy').firstChild) { const l = document.createElement('p'); l.className = 'pk-license'; l.innerHTML = $('license').innerHTML; $('box-buy').prepend(l); }
     $('box').showModal(); document.documentElement.style.overflow = 'hidden'; pictures(jobs);
   }
   $('shop').addEventListener('click', function (e) { const b = e.target.closest('[data-see]'); if (b) open(b.dataset.see); });
@@ -48,7 +50,8 @@
   $('box').addEventListener('click', function (e) { if (e.target === $('box')) $('box').close(); }); // a tap outside
   $('box').addEventListener('close', function () { drawing++; document.documentElement.style.overflow = ''; });
 
-  const buy = function (item, label) { return shop.open ? '<form class="pk-buy" method="post" action="/api/checkout"><p class="pk-price">' + money(shop.prices[item]) + '</p><button class="cc-btn" name="item" value="' + item + '">' + label + '</button></form>' : ''; };
+  const buy = function (item, label) { return shop.open ? '<form class="pk-buy" method="post" action="/api/checkout"><p class="pk-price">' + money(shop.prices[item]) + '</p><button class="cc-btn" name="item" value="' + item + '">' + label + '</button><p class="pk-ok">Kids need a grown-up\u2019s permission to buy.</p></form>' : ''; };
+  $('license').hidden = !shop.open;
   function draw() {
     const has = AvatarPacks.open();
     const kids = function (l, item) { return '<button type="button" class="pk-kids is-tap" data-see="' + item + '" tabindex="-1" aria-hidden="true">' + l.map(function (n) { return '<img src="/assets/packs/' + n + '.webp" alt="" loading="lazy">'; }).join('') + '</button>'; };
@@ -58,5 +61,8 @@
     }).join('') + (has.length ? '' : '<div class="cc-card pk-four">' + kids(all.map(function (p) { return p + '-1'; }), 'four') + '<h2>All four packs</h2><p>Everything, with one code.' + (shop.open ? ' Save ' + money(all.reduce(function (s, p) { return s + shop.prices[p]; }, 0) - shop.prices.four) + '.' : '') + '</p>' + see('four', all.reduce(function (s, p) { return s + count(p); }, 0)) + buy('four', 'Buy all four') + '</div>');
   }
   draw();
+  // A locked item in the avatar maker leads to /packs#fairy, which shows that pack
+  const wanted = function () { const p = location.hash.slice(1); if (Object.hasOwn(P, p) && !$('box').open) open(p); };
+  addEventListener('hashchange', wanted); wanted();
   addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
 })();

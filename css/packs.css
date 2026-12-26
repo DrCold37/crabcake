@@ -39,3 +39,5 @@
 .pk-box-buy{padding:12px 22px 18px;box-shadow:0 -6px 16px rgba(64,38,79,.12)}.pk-box-buy:empty{display:none}
 .pk-box-buy .pk-buy{display:flex;align-items:center;gap:16px;padding:0;margin:0}.pk-box-buy .pk-price{margin:0!important}
 .pk-give{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:18px 0}
+.pk-license{font-weight:600}.pk-license.cc-card{padding:18px 24px}.pk-said:not([hidden])+.pk-license{margin-top:18px}.pk-list .pk-ok,.pk-box .pk-ok{margin:10px 0 0;font-size:16px}
+.pk-box-buy .pk-license{margin:0 0 12px;font-size:16px}.pk-box-buy .pk-buy{flex-wrap:wrap}.pk-box-buy .pk-buy .cc-btn{flex:1;width:auto}.pk-box-buy .pk-ok{flex-basis:100%;margin:0}

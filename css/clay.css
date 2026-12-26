@@ -101,6 +101,13 @@
   .cc-menu{display:none;position:absolute;top:calc(100% + 8px);right:18px;flex-direction:column;min-width:230px;padding:10px 24px;border-radius:28px;background:var(--clay-paper);box-shadow:var(--clay-lift);font-size:18px}
   .cc-menu.open{display:flex}
 }
+/* a long menu (.is-long): the button up to 1140px, and on wider screens the .is-extra links stay in the footer only */
+@media (max-width:1140px){
+  .is-long .cc-menu-btn{display:grid}
+  .is-long .cc-menu{display:none;position:absolute;top:calc(100% + 8px);right:18px;flex-direction:column;min-width:230px;max-height:calc(100dvh - 96px);overflow-y:auto;padding:10px 24px;border-radius:28px;background:var(--clay-paper);box-shadow:var(--clay-lift);font-size:18px}
+  .is-long .cc-menu.open{display:flex}
+}
+@media (min-width:1141px){.is-long .is-extra{display:none}}
 
 /* reading pages: hero over sky, then paper cards of text */
 .cc-hero{background:var(--clay-sky) url(/assets/clay/bg-town.webp) 50% 78%/cover;text-align:center;padding:clamp(40px,6vw,72px) 0 clamp(64px,9vw,110px)}
