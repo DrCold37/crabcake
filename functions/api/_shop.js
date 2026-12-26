@@ -17,6 +17,8 @@ export function isPreview(request) {
   const host = new URL(request.url).hostname;
   return host === 'localhost' || host === '127.0.0.1' || host.endsWith('.crabcake.pages.dev');
 }
+// Packs aren't sold in Quebec yet: terms of sale there must be offered in French first. The place is Cloudflare's estimate.
+export const inQuebec = request => !!request.cf && request.cf.country === 'CA' && request.cf.regionCode === 'QC';
 // The real site takes only a live Stripe key and a preview only a test key, so a mix-up closes the shop instead of selling wrongly.
 export function stripeKey(request, env) {
   const key = env.STRIPE_KEY || '';
