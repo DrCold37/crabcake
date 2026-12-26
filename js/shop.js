@@ -7,7 +7,7 @@
   const count = function (p) { return Object.keys(P[p].items).reduce(function (s, l) { return s + P[p].items[l].length; }, 0); };
   const money = function (c) { return '$' + (c / 100).toFixed(2); };
   let shop; try { shop = await (await fetch('/api/checkout')).json(); } catch (e) { return say('We couldn\u2019t load the packs. Please check your internet and try again.'); }
-  if (shop.away) return say(shop.away === 'quebec' ? 'Avatar packs aren\u2019t sold in Quebec yet. If you have a code, you can still open it. Les ensembles d\u2019avatars ne sont pas encore vendus au Qu\u00e9bec.' : 'Avatar packs are only sold in Canada and the United States for now. If you have a code, you can still open it.');
+  if (shop.away) return say(shop.away === 'quebec' ? 'Avatar packs aren\u2019t sold in Quebec yet. If you have a code, you can still open it. Les ensembles d\u2019avatars ne sont pas encore vendus au Qu\u00e9bec.' : shop.away === 'province' ? 'Avatar packs aren\u2019t sold in your province yet. If you have a code, you can still open it.' : 'Avatar packs are only sold in parts of Canada and in the United States for now. If you have a code, you can still open it.');
   if (!shop.open) say('Packs aren\u2019t for sale yet. If you have a code, you can still open it.');
   else if (location.search === '?problem') { say('We couldn\u2019t start the payment, and nothing was charged. Please try again in a few minutes.'); history.replaceState(null, '', location.pathname); }
   else if (shop.preview) say(shop.pretend ? 'This is a preview. The buttons skip the payment and give a pretend code.' : 'This is a preview. Use Stripe\u2019s test card, 4242 4242 4242 4242. No money moves.');
