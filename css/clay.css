@@ -39,6 +39,9 @@
   --clay-lift:inset 0 -8px 12px rgba(64,38,79,.1),inset 0 5px 8px #fff,0 14px 24px rgba(64,38,79,.2);
 }
 
+/* Phones enlarge text by themselves when turned on their side, and zoom on a double tap */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+
 /* page base: put class="cc" on <body> */
 .cc{margin:0;background:var(--clay-sand);color:var(--clay-ink);font:500 17px/1.5 var(--clay-body);overflow-x:clip}
 .cc *,.cc *::before,.cc *::after{box-sizing:border-box}

@@ -16,7 +16,7 @@ const WHOLE = { 'assets/clay/town': ['community-helpers', 'town-rescue'], 'asset
 /* What every game uses: the child's avatar, whatever it wears, and Finley */
 const EVERY_GAME = ['assets/avatar', 'assets/clay/sidekick'];
 /* The page that opens without internet */
-const SHELL = ['offline.html', 'css/clay.css', 'css/offline.css', 'js/offline-store.js', 'js/offline.js', 'js/clay-nav.js', 'fonts/TitanOne-Regular.woff2', 'fonts/Fredoka-Variable.woff2',
+const SHELL = ['offline.html', 'css/clay.css', 'css/offline.css', 'js/offline-store.js', 'js/offline.js', 'js/clay-nav.js', 'js/turn.js', 'fonts/TitanOne-Regular.woff2', 'fonts/Fredoka-Variable.woff2',
   'assets/clay/crab.webp', 'assets/clay/crab-captain.webp', 'icons/icon-192.png', 'manifest.json'];
 
 const walk = dir => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(dir + '/' + e.name) : [dir + '/' + e.name]);

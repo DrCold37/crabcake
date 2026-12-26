@@ -159,8 +159,15 @@
   .hh-play{height:auto;min-height:calc(100dvh - 64px);grid-template-columns:1fr 1.1fr}
   .hh-scene{position:sticky;top:0;height:calc(100dvh - 64px)}
   .hh-task{overflow:visible;overflow-x:clip;gap:8px;padding-block:10px}
-  .hh-visitor img{height:84px}
+  .hh-say>img{width:56px;margin:-6px -4px -4px -8px}
+  .hh-say h2{font-size:17px}
+  .hh-visitor{display:flex;align-items:center;gap:10px}
+  .hh-visitor img{height:64px;margin:0}
+  .hh-visitor strong{font-size:20px}
   .hh-body{gap:8px}
+  .hh-choices{gap:8px}.hh-choices .cc-btn{min-height:52px;padding:6px 12px;font-size:17px}
+  .hh-note{min-height:0;padding:8px 14px;font-size:16px}.hh-note:empty{display:none}
+  .hh-tray{min-height:96px;gap:8px}.hh-card{width:78px;border-radius:20px}.hh-card span{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .hh-crit,.hh-crit img,.hh-visitor img,.hh-star.on{animation:none!important;transition:none!important}

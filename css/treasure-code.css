@@ -208,7 +208,12 @@ div.tc-cell.is-yes::before,div.tc-cell.is-no::before{animation:tc-ask 1s both}
   .tc-bar{padding-block:3px}
   .tc-play{height:auto;min-height:calc(100dvh - 62px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
   .tc-scene{position:sticky;top:0;height:calc(100dvh - 62px)}
-  .tc-panel{overflow:visible}
+  .tc-panel{overflow:visible;min-height:max-content;gap:8px;padding-block:8px}
+  .tc{--b:48px}
+  .tc-say>img{width:70px;margin:-12px -10px -8px -12px}
+  .tc-say h2{font-size:17px}
+  .tc-code{flex-basis:76px;min-height:66px;padding:8px}
+  .tc-btns{gap:8px}.tc-btns .cc-btn{min-height:46px;font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
   .tc *,.tc *::before{animation:none!important}

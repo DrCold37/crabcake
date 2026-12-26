@@ -184,6 +184,8 @@
 @media (max-height:520px) and (orientation:landscape){
   .cq-bar{padding-block:4px}
   .cq-panel{gap:8px;padding-block:10px}
+  .cq-say>img{width:76px;margin:-16px -12px -10px -14px}
+  .cq-say h2{font-size:17px}.cq-say h2.is-long{font-size:16px}
   .cq-city-map{width:min(100%,60vh*var(--ratio))}
   .cq-play{grid-template-columns:minmax(0,1.1fr) minmax(330px,1fr)}
 }
