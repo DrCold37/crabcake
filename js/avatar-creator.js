@@ -1,14 +1,19 @@
 // The avatar creator page. Drawing and saving live in /crabcake-avatar.js.
-(function () {
+(async function () {
   'use strict';
   const A = CrabcakeAvatar, C = A.catalog, $ = function (id) { return document.getElementById(id); };
   const none = function (label) { return [['none', label]]; };
+  // Locked items stay out in Quebec, offline, and when the answer is slow (functions/api/locks.js)
+  const locks = await Promise.race([
+    fetch('/api/locks').then(function (r) { return r.json(); }).then(function (r) { return r.show === true; }).catch(function () { return false; }),
+    new Promise(function (done) { setTimeout(done, 2000, false); })
+  ]);
   // This child can wear the free items, the opened packs, and whatever they were wearing already. The rest is shown last, locked.
   const opened = AvatarPacks.open(), before = A.load();
   const WORN = { hair: 'hairStyle', hats: 'hat', tops: 'topStyle', bottoms: 'bottomStyle', shoes: 'shoeStyle', costumes: 'costume', glasses: 'glasses', backs: 'back', held: 'held', pets: 'petId' };
   const mine = function (list) { return Object.keys(C[list]).filter(function (id) { return AvatarPacks.has(list, id, opened) || before[WORN[list]] === id; }); };
   const items = function (list, first) {
-    const wear = mine(list), rest = Object.keys(C[list]).filter(function (id) { return wear.indexOf(id) < 0; });
+    const wear = mine(list), rest = Object.keys(C[list]).filter(function (id) { return locks && wear.indexOf(id) < 0; });
     return (first || []).concat(wear.map(function (id) { return [id, C[list][id].label]; }), rest.map(function (id) { return [id, C[list][id].label, AvatarPacks.pack(list, id)]; }));
   };
   const names = {
@@ -195,7 +200,7 @@
   }
   $('ask-close').addEventListener('click', function () { $('ask').close(); });
   $('ask').addEventListener('click', function (e) { if (e.target === $('ask')) $('ask').close(); }); // a tap outside
-  $('packs').hidden = opened.length === Object.keys(AvatarPacks.PACKS).length;
+  $('packs').hidden = !locks || opened.length === Object.keys(AvatarPacks.PACKS).length;
   addEventListener('pageshow', function (e) { if (e.persisted && AvatarPacks.open().length !== opened.length) location.reload(); }); // back from opening a pack
 
   function button(cls, label, on, click) {

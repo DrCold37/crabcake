@@ -670,7 +670,7 @@
         <h2 class="cc-title">Make your own avatar</h2>
         <p class="cc-lead">Choose your look, dress up and pick a pet. Then bring your character into the games.</p>
         <a href="avatar.html" class="cc-btn is-second cc-pop">Create my avatar</a>
-        <div class="pack-links">
+        <div class="pack-links" id="pack-links" hidden>
           <p>Grown-ups: avatar packs add more outfits, hats and pets.</p>
           <a href="/packs" class="cc-btn cc-pop">See the packs</a>
           <a href="/unlock" class="cc-btn is-plain cc-pop">Have a code?</a>
@@ -747,6 +747,9 @@
   </section>
 
   </main>
+
+  <!-- The pack buttons stay hidden in Quebec, see functions/api/locks.js -->
+  <script>fetch('/api/locks').then(r => r.json()).then(r => { document.getElementById('pack-links').hidden = !r.show; }).catch(() => {});</script>
 
   <!-- FOOTER -->
   <footer class="cc-band cc-edge cc-foot">
