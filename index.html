@@ -122,6 +122,11 @@
     .feedback{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
     .feedback p{margin:0;flex:1 1 300px;font-size:19px;font-weight:600}
     .feedback .cc-btn{font-size:18px}
+    .take-along{padding:18px 26px;border-radius:var(--clay-radius);background:var(--clay-paper);box-shadow:var(--clay-lift)}
+    .take-along+.feedback{margin-top:28px}
+    .take-along img{width:96px;height:auto}
+    .take-along p{flex-basis:200px}
+    .take-along strong{display:block;font:400 23px/1.2 var(--clay-display)}
 
     .split{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px}
     .split>*{flex:1 1 320px;min-width:0}
@@ -375,6 +380,7 @@
         <li><a href="/unlock">Have a Code?</a></li>
         <li><a href="#support">Support Crabcake</a></li>
         <li><a href="about.html">About</a></li>
+        <li class="is-extra"><a href="/offline">Play Offline</a></li>
         <li class="is-extra"><a href="privacy.html">Privacy</a></li>
         <li class="is-extra"><a data-mail href="#">Contact Us</a></li>
       </ul>
@@ -654,6 +660,12 @@
       <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark. Space Crab teaches the Sun, the planets and the Moon, which Ontario covers mostly in Grade 6, so it does not have the mark either.</p>
     </details>
 
+    <div class="feedback take-along">
+      <img src="/assets/clay/crab-captain.webp" width="501" height="369" alt="" loading="lazy">
+      <p><strong>Going on a car ride?</strong> Save your favourite games and play them without internet.</p>
+      <a class="cc-btn is-second cc-pop" href="/offline">Play Offline</a>
+    </div>
+
     <div class="feedback">
       <p>Grown-ups: found a bug, or have an idea for a new game? Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
       <a id="feedback-bug" class="cc-btn is-plain cc-pop" href="#">Report a Bug</a>
@@ -755,7 +767,7 @@
   <footer class="cc-band cc-edge cc-foot">
     <div class="cc-wrap cc-foot-row">
       <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
-      <a href="/learn/">For Grown-Ups</a><a href="/packs">Avatar Packs</a><a href="/unlock">Have a Code?</a><a href="/support">Support Crabcake</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a data-mail href="#">Contact Us</a>
+      <a href="/learn/">For Grown-Ups</a><a href="/offline">Play Offline</a><a href="/packs">Avatar Packs</a><a href="/unlock">Have a Code?</a><a href="/support">Support Crabcake</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a data-mail href="#">Contact Us</a>
       <span>© 2026 Crabcake. Safe and fun learning for kids ages 4–10.</span>
     </div>
   </footer>
@@ -763,7 +775,7 @@
   <!-- PWA install prompts -->
   <div id="pwa-banner" role="dialog" aria-label="Install Crabcake app">
     <img src="/assets/clay/crab.webp" alt="">
-    <div><strong>Add to Home Screen</strong>Play offline, like a real app!</div>
+    <div><strong>Add to Home Screen</strong>Then save games to play offline!</div>
     <button type="button" id="pwa-banner-btn" class="cc-btn">Install</button>
     <button type="button" id="pwa-banner-close" class="cc-btn is-plain is-round" aria-label="Dismiss">✕</button>
   </div>

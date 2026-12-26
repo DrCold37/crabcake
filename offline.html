@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#78c3ea">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Crabcake">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png"/>
+  <title>Play Offline – Save Crabcake Games for the Road</title>
+  <meta name="description" content="Save your favourite Crabcake learning games on a phone or tablet and play them without internet, in the car or on a plane."/>
+  <link rel="canonical" href="https://crabcake.kids/offline"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://crabcake.kids/offline"/>
+  <meta property="og:title" content="Play Offline – Save Crabcake Games for the Road"/>
+  <meta property="og:description" content="Save your favourite Crabcake games and play them without internet."/>
+  <meta property="og:image" content="https://crabcake.kids/images/og-image.png?v=2"/>
+  <!-- Without internet sw.js shows this page in place of any other, under that page's own address. Links here must start with a slash. -->
+  <script>if (!/^\/offline(\.html)?$/.test(location.pathname) || !navigator.onLine) document.documentElement.classList.add('no-net');</script>
+  <link rel="stylesheet" href="/css/clay.css?v=7">
+  <link rel="stylesheet" href="/css/offline.css?v=1">
+</head>
+<body class="cc of">
+
+  <header class="cc-nav is-long">
+    <nav class="cc-wrap" aria-label="Main">
+      <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
+      <ul class="cc-menu" id="nav-menu">
+        <li><a href="/#games">Games</a></li>
+        <li><a href="/avatar.html">My Avatar</a></li>
+        <li><a href="/#my-badges">Badges</a></li>
+        <li><a href="/offline" aria-current="page">Play Offline</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li class="is-extra"><a href="/privacy.html">Privacy</a></li>
+      </ul>
+      <button type="button" class="cc-menu-btn" id="hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-hero">
+      <div class="cc-wrap">
+        <img class="of-captain" src="/assets/clay/crab-captain.webp" width="501" height="369" alt="Captain Crabcake in his captain's hat">
+        <h1 class="cc-sign" id="title">Take Games With&nbsp;You!</h1>
+        <p id="lead">Save games here and play them in the car, on a plane or anywhere without internet.</p>
+        <button type="button" class="cc-btn cc-pop" id="back" hidden>You’re back online! Open Crabcake</button>
+      </div>
+    </section>
+
+    <section class="cc-band cc-edge" style="--ground:var(--clay-pink)">
+      <div class="cc-wrap">
+        <div class="of-notes" id="notes" hidden></div>
+        <p class="of-status" id="status" role="status"></p>
+        <div class="of-grid" id="grid"></div>
+        <noscript><p class="cc-note">This page needs JavaScript.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-band cc-edge cc-foot">
+    <div class="cc-wrap cc-foot-row">
+      <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
+      <span class="of-links"><a href="/learn/">For Grown-Ups</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></span>
+      <span>© 2026 Crabcake. Safe and fun learning for kids ages 4–10.</span>
+    </div>
+  </footer>
+
+  <script src="/js/clay-nav.js?v=1" defer></script>
+  <script src="/js/offline-store.js?v=1" defer></script>
+  <script src="/js/offline.js?v=1" defer></script>
+</body>
+</html>

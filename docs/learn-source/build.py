@@ -74,6 +74,7 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
     <ul class="cc-menu" id="nav-menu">
       <li><a href="/#games">Games</a></li>
       <li><a href="/learn/"{' aria-current="page"' if here == 'index' else ''}>For Grown-Ups</a></li>
+      <li><a href="/offline">Play Offline</a></li>
       <li><a href="/packs">Avatar Packs</a></li>
       <li><a href="/support">Support Crabcake</a></li>
       <li><a href="/about">About</a></li>
@@ -88,7 +89,7 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
 <footer class="cc-band cc-edge cc-foot">
   <div class="cc-wrap cc-foot-row">
     <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
-    <a href="/learn/">For Grown-Ups</a><a href="/packs">Avatar Packs</a><a href="/unlock">Have a Code?</a><a href="/support">Support Crabcake</a><a href="/about">About</a><a href="/privacy">Privacy</a>
+    <a href="/learn/">For Grown-Ups</a><a href="/offline">Play Offline</a><a href="/packs">Avatar Packs</a><a href="/unlock">Have a Code?</a><a href="/support">Support Crabcake</a><a href="/about">About</a><a href="/privacy">Privacy</a>
     <span>© 2026 Crabcake. Safe and fun learning for kids ages 4–10.</span>
   </div>
 </footer>
@@ -286,7 +287,7 @@ def sitemap():
     pages += [(f'/learn/{k}', f'learn/{k}.html') for k in GRADES]
     for g in GAMES:
         pages += [(f"/games/{g['file']}", f"games/{g['file']}.html"), (g['guide'], g['guide'][1:] + '.html')]
-    pages += [('/avatar', 'avatar.html'), ('/about', 'about.html'), ('/privacy', 'privacy.html')]
+    pages += [('/avatar', 'avatar.html'), ('/offline', 'offline.html'), ('/about', 'about.html'), ('/privacy', 'privacy.html')]
     pages += [(f'/blog/{p.stem}', f'blog/{p.name}') for p in sorted((ROOT / 'blog').glob('*.html'))]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by docs/learn-source/build.py -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{changed(f)}</lastmod></url>\n' for p, f in pages) + '</urlset>\n')
