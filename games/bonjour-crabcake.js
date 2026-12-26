@@ -22,6 +22,7 @@ const SPEAKER = svg('<path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path d=
 
 const app = document.getElementById('app');
 const backBtn = document.getElementById('backBtn');
+const gameName = document.getElementById('gameName');
 const soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('dots');
 const live = document.getElementById('live');
@@ -266,6 +267,7 @@ function open(cls, back, sceneId) {
   hush();
   dots.hidden = true;
   atHome = back === 'Home';
+  gameName.hidden = !atHome;
   backBtn.textContent = back;
   const view = scene(sceneId), panel = el('section', 'bj-panel'), both = el('div', 'bj-play ' + cls);
   both.append(view, panel);

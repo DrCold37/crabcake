@@ -28,6 +28,7 @@ const SPEAKER = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="tr
 
 const app = document.getElementById('app');
 const backBtn = document.getElementById('backBtn');
+const gameName = document.getElementById('gameName');
 const soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('dots');
 const live = document.getElementById('live');
@@ -178,6 +179,7 @@ function open(cls, back) {
   Crab.hush();
   dots.hidden = true;
   onMap = back === 'Home';
+  gameName.hidden = !onMap;
   backBtn.textContent = back;
   const view = el('section', 'sx-view'), panel = el('section', 'sx-panel');
   const both = el('div', 'sx-play ' + cls);

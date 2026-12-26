@@ -21,12 +21,13 @@
 <link rel="preload" href="/data/bonjour.json?v=1" as="fetch" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/bonjour.css?v=3">
+<link rel="stylesheet" href="/css/bonjour.css?v=4">
 </head>
 <body class="cc bj">
 
 <header class="bj-bar">
   <button class="cc-btn is-plain" id="backBtn" type="button">Home</button>
+  <h1 class="bj-title" id="gameName">Bonjour, Crabcake!</h1>
   <div class="bj-dots" id="dots" role="img" hidden></div>
   <button class="cc-btn is-plain" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
 </header>
@@ -41,6 +42,18 @@
 
 <script src="/crabcake-avatar.js?v=15" defer></script>
 <script src="/js/crab.js?v=6" defer></script>
-<script src="/games/bonjour-crabcake.js?v=3" defer></script>
+<script src="/games/bonjour-crabcake.js?v=4" defer></script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-while="#gameName:not([hidden])">
+  <h2 id="grownUpsTitle">For grown-ups: what Bonjour, Crabcake! teaches</h2>
+  <p>Your child visits a French village with Margot, a puffin who speaks only French. They listen, match, build sentences and answer her.</p>
+  <p><b>Good for</b> Grade 4 Core French, ages 8–10. Free, with no ads and no accounts.</p>
+  <ul><li><b>Grade 4, A1.2</b> Listening: understanding familiar French words and phrases, with pictures to help</li><li><b>Grade 4, C1.2</b> Reading: understanding short French texts with pictures and familiar words</li></ul>
+  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>
+  <a href="/learn/bonjour-crabcake">All the codes, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
 </body>
 </html>

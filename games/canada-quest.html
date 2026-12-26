@@ -22,12 +22,13 @@
 <link rel="preload" href="/data/canada-map.json?v=1" as="fetch" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/canada-quest.css?v=4">
+<link rel="stylesheet" href="/css/canada-quest.css?v=5">
 </head>
 <body class="cc cq">
 
 <header class="cq-bar">
   <button class="cc-btn is-plain" id="backBtn" type="button">Home</button>
+  <h1 class="cq-title" id="gameName">Canada Quest</h1>
   <div class="cq-dots" id="dots" role="img" hidden></div>
   <button class="cc-btn is-plain" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
 </header>
@@ -42,6 +43,18 @@
 
 <script src="/crabcake-avatar.js?v=15" defer></script>
 <script src="/js/crab.js?v=6" defer></script>
-<script src="/games/canada-quest.js?v=3" defer></script>
+<script src="/games/canada-quest.js?v=4" defer></script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-while="#gameName:not([hidden])">
+  <h2 id="grownUpsTitle">For grown-ups: what Canada Quest teaches</h2>
+  <p>Your child flies across Canada and collects a passport stamp in all 13 provinces and territories. Then they build the map themselves.</p>
+  <p><b>Good for</b> Grade 4 Social Studies, ages 8–10. Free, with no ads and no accounts.</p>
+  <ul><li><b>Grade 4, B3.5</b> The provinces and territories, their capitals and where they are</li><li><b>Grade 4, B3.1</b> The physical regions of Canada and how they are different</li></ul>
+  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>
+  <a href="/learn/canada-quest">All the codes, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
 </body>
 </html>
