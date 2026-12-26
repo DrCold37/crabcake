@@ -148,6 +148,15 @@
     .cta .cc-lead{margin:0 auto 24px}
     .cta img{display:block;width:min(260px,60vw);height:auto;margin:0 auto 12px}
 
+    .grown .cc-card{display:flex;flex-direction:column;text-align:center;padding:24px}
+    .grown h3{font:400 24px/1.15 var(--clay-display);margin:0 0 8px}
+    .grown p{margin:0 0 18px}
+    .grown .cc-btn{margin-top:auto;font-size:19px}
+    .grown-pic{display:flex;justify-content:center;align-items:flex-end;height:170px;margin-bottom:14px}
+    .grown-pic img{height:100%;width:auto;min-width:0;object-fit:contain}
+    .grown-more{margin:24px 0 0;font-weight:600}
+    @media (min-width:901px) and (max-width:1120px){.nav-extra{display:none}}
+
     .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
     .step{padding:24px}
     .step label,.step .step-name{display:block;font:400 22px/1.15 var(--clay-display);margin-bottom:14px}
@@ -365,10 +374,11 @@
         <li><a href="#games">Games</a></li>
         <li><a href="avatar.html">My Avatar</a></li>
         <li><a href="#my-badges">Badges</a></li>
-        <li><a href="#transfer-badges">Transfer Badges</a></li>
+        <li class="nav-extra"><a href="#transfer-badges">Transfer Badges</a></li>
+        <li><a href="#grown-ups">For Grown-Ups</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a data-mail href="#">Contact Us</a></li>
+        <li class="nav-extra"><a data-mail href="#">Contact Us</a></li>
       </ul>
       <div id="nav-avatar-hud" data-hud-size="48" data-hud-link="/avatar.html"></div>
       <button type="button" class="cc-menu-btn" id="hamburger" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
@@ -699,6 +709,35 @@
     </div>
   </section>
 
+  <!-- GROWN-UPS -->
+  <section class="cc-band cc-edge" id="grown-ups" style="--ground:var(--clay-mint)">
+    <div class="cc-wrap">
+    <h2 class="cc-title">For grown-ups</h2>
+    <p class="cc-lead">Every game is free. These are extras for parents.</p>
+    <div class="cc-grid grown" style="--min:260px">
+      <div class="cc-card">
+        <div class="grown-pic"><img src="/assets/packs/fairy-0.webp" alt="" loading="lazy"><img src="/assets/packs/heroes-0.webp" alt="" loading="lazy"><img src="/assets/packs/adventure-0.webp" alt="" loading="lazy"></div>
+        <h3>Avatar packs</h3>
+        <p>More outfits, hats and pets for your child's avatar.</p>
+        <a href="/packs" class="cc-btn cc-pop">See the packs</a>
+      </div>
+      <div class="cc-card">
+        <div class="grown-pic"><img src="/assets/packs/party-0.webp" alt="" loading="lazy"></div>
+        <h3>Have a code?</h3>
+        <p>Enter it to open your pack on this device.</p>
+        <a href="/unlock" class="cc-btn is-second cc-pop">Open a pack</a>
+      </div>
+      <div class="cc-card">
+        <div class="grown-pic"><img src="/assets/clay/crab-captain.webp" alt="" loading="lazy"></div>
+        <h3>Support Crabcake</h3>
+        <p>Help keep the games free, from $3.</p>
+        <a href="/support" class="cc-btn is-second cc-pop">Support Crabcake</a>
+      </div>
+    </div>
+    <p class="grown-more"><a href="/learn/">What each game teaches, by grade</a></p>
+    </div>
+  </section>
+
   <!-- BADGE TRANSFER -->
   <section class="cc-band cc-edge" id="transfer-badges" style="--ground:var(--clay-sand)">
     <div class="cc-wrap">
@@ -727,7 +766,7 @@
   <footer class="cc-band cc-edge cc-foot">
     <div class="cc-wrap cc-foot-row">
       <a href="/" class="cc-logo"><img src="/assets/clay/crab.webp" width="52" height="52" alt=""><span>Cr<b>a</b><b>b</b><b>c</b>ake</span></a>
-      <a href="/learn/">For Grown-Ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a data-mail href="#">Contact Us</a>
+      <a href="/learn/">For Grown-Ups</a><a href="/packs">Avatar Packs</a><a href="/unlock">Have a Code?</a><a href="/support">Support Crabcake</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a data-mail href="#">Contact Us</a>
       <span>© 2026 Crabcake. Safe and fun learning for kids ages 4–10.</span>
     </div>
   </footer>
