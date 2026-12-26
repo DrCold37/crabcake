@@ -30,6 +30,7 @@
       const left = r.left === null ? '' : r.left ? ' This code has ' + r.left + (r.left === 1 ? ' spare use' : ' spare uses') + ' left, in case you need it again.' : ' That was the last use of this code.';
       say(r.again ? 'Already open here' : 'It\u2019s open!', (r.again ? 'This device already has ' + names(r.opened) + ', so no use was counted.' : 'You opened ' + names(r.opened) + ' on this device.') + left, '<a class="cc-btn" href="/avatar.html">Go to the avatar maker</a>');
     } else if (r.why === 'used-up') say('This code is used up', 'Each code works a few times. If you need it again, for a new phone or because your browser cleared its data, email us and we\u2019ll sort it out.', write(code.toUpperCase().replace(/[^A-Z0-9-]/g, '')));
+    else if (r.why === 'off') say('This code is turned off', 'That happens after a refund. If you think it\u2019s a mistake, email us and we\u2019ll sort it out.', write(code.toUpperCase().replace(/[^A-Z0-9-]/g, '')));
     else if (r.why === 'unknown') say('We don\u2019t know that code', 'Please check each letter and number, or copy it from your email. Codes never use 0, 1, I or O.', write(code.toUpperCase().replace(/[^A-Z0-9-]/g, '')));
     else say('That didn\u2019t work', 'We couldn\u2019t check the code right now, and no use was counted. Please check your internet and try again in a few minutes.');
   });

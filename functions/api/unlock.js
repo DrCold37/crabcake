@@ -14,7 +14,8 @@ export async function onRequestPost({ request, env }) {
     const find = i => env.CODES.prepare('SELECT packs, used, allowed, off FROM codes WHERE id = ?').bind(i).first();
     let row = pretend ? { packs: pretend.packs.join('.'), used: 1, allowed: 3, off: 0 } : await find(id);
     if (!row && isPreview(request)) row = await find(id = await rowId(code, false)); // bought with a test card, so never good on the real site
-    if (!row || row.off) return reply({ ok: false, why: 'unknown' });
+    if (!row) return reply({ ok: false, why: 'unknown' });
+    if (row.off) return reply({ ok: false, why: 'off' });
 
     const found = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)crabcake_packs=([a-z.]*)/);
     const have = (found ? found[1].split('.') : []).filter(p => p === 'all' || PACKS.includes(p));
