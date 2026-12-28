@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Trace in the Sand – Free Letter and Number Tracing, JK to Grade 1</title>
+<meta name="description" content="Trace big letters, small letters and numbers with a finger, one stroke at a time. A free, spoken tracing game for ages 4 to 6. No reading needed.">
+<link rel="canonical" href="https://crabcake.kids/games/trace-sand">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/trace-sand">
+<meta property="og:title" content="Trace in the Sand – Free Letter and Number Tracing, JK to Grade 1">
+<meta property="og:description" content="Trace big letters, small letters and numbers with a finger, one stroke at a time. A free, spoken tracing game for ages 4 to 6. No reading needed.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-trace-sand.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#3fb6cf">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/games/trace-sand/style.css?v=1">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 18 19.5 6.5"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">Trace in the Sand</h1>
+    <div class="sets" id="sets" role="group" aria-label="What to trace">
+      <button class="cc-btn is-plain" data-set="big" aria-label="Big letters">ABC</button>
+      <button class="cc-btn is-plain" data-set="small" aria-label="Small letters">abc</button>
+      <button class="cc-btn is-plain" data-set="number" aria-label="Numbers">123</button>
+    </div>
+    <div class="letters" id="letters"></div>
+  </div>
+  <div class="kid-spot" id="homeKid"></div>
+</main>
+
+<main class="screen play-screen" id="play" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to all letters"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span class="gap"></span>
+    <div class="pips" id="pips" role="img"></div>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="talk">
+    <div class="crab" id="crab" aria-hidden="true"></div>
+    <button class="say" id="say" aria-live="polite" title="Hear it again"></button>
+  </div>
+  <div class="stage">
+    <div class="kid-spot" id="kid"></div>
+    <div class="tray" id="tray" role="img" data-crab-clear></div>
+    <div class="side">
+      <div class="prize" id="prize"></div>
+      <button class="cc-btn is-plain" id="show" aria-label="Show me again"><svg class="ico"><use href="#i-eye"/></svg></button>
+      <button class="cc-btn is-main" id="next" aria-label="Next" hidden><svg class="ico"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party"><div class="crab" id="endCrab" aria-hidden="true"></div><div class="kid-spot" id="endKid"></div></div>
+    <div class="end-words">
+      <div class="five" id="five" role="img"></div>
+      <h2 id="endTitle"></h2>
+      <div class="won" id="won"></div>
+      <div class="end-go">
+        <button class="cc-btn is-plain" id="endHome" aria-label="All letters"><svg class="ico"><use href="#i-home"/></svg></button>
+        <button class="cc-btn is-main" id="endNext" aria-label="Trace more"><svg class="ico"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/crabcake-avatar.js?v=15"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/trace-sand/strokes.js?v=1"></script>
+<script src="/games/trace-sand/words.js?v=1"></script>
+<script src="/games/trace-sand/progress.js?v=1"></script>
+<script src="/games/trace-sand/sound.js?v=1"></script>
+<script src="/games/trace-sand/sand.js?v=1"></script>
+<script src="/games/trace-sand/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-inside="#home">
+  <h2 id="grownUpsTitle">For grown-ups: what Trace in the Sand teaches</h2>
+  <p>In Trace in the Sand your child writes letters and numbers in wet sand with a finger. Everything is spoken, so a child who can&#x27;t read yet can play alone.</p>
+  <p><b>Good for</b> Kindergarten to Grade 1 Language, ages 4–6. Free, with no ads and no accounts.</p>
+  <ul><li><b>Kindergarten, A2.1</b> Naming big and small letters, in any order</li><li><b>Kindergarten, A2.2</b> Writing letters with the right strokes</li><li><b>Kindergarten, A6.3</b> Writing numbers (the game does 0 to 10)</li><li><b>Grade 1, B2.2</b> Naming and writing big and small letters</li></ul>
+  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>
+  <a href="/learn/trace-sand">All the codes, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
+</body>
+</html>

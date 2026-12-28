@@ -94,6 +94,18 @@ GAMES = [
          G4:[('Language','B3.1','Sentences with prepositional phrases and more than one clause'),('Language','B3.2','Words such as who and that, and perfect verb tenses'),('Language','B3.3','Commas when speaking to someone, and capitals such as Italian')]},
   home=['Say a word slowly, sound by sound, and let your child guess it.','Take turns making the silliest sentence that still ends with the right punctuation.']),
 
+ dict(slug='trace-sand', name='Trace in the Sand', subject='Language', ages='4–6', topic='letter and number tracing game',
+  title='Trace in the Sand – Free Letter and Number Tracing, JK to Grade 1',
+  desc='Trace big letters, small letters and numbers with a finger, one stroke at a time. A free, spoken tracing game for ages 4 to 6. No reading needed.',
+  lead='In Trace in the Sand your child writes letters and numbers in wet sand with a finger. Everything is spoken, so a child who can\'t read yet can play alone.',
+  does=['Choose big letters, small letters, or the numbers 0 to 10.',
+        'Watch Captain Crabcake walk along the letter to see where each stroke starts and goes.',
+        'Trace it with arrows and spoken help, then once more without them.',
+        'Hear a word that starts with the letter, or count shells to match the number.'],
+  codes={K:[('Language','A2.1','Naming big and small letters, in any order'),('Language','A2.2','Writing letters with the right strokes'),('Math','A6.3','Writing numbers (the game does 0 to 10)')],
+         G1:[('Language','B2.2','Naming and writing big and small letters')]},
+  home=['Draw letters in sand, snow or a tray of flour with one finger.','Trace a letter on your child\'s back and let them guess which one it is.']),
+
  dict(slug='story-shell', name='Story Shell', subject='Language', ages='5–9', topic='storytelling game',
   title='Story Shell – Free Story Maker for Kids, SK to Grade 3',
   desc='Choose the characters, the place and the problem, then hear your own story read aloud. A free story making game for ages 5 to 9.',

@@ -201,6 +201,15 @@
       "bands": ["band_1", "band_2", "band_3"],
       "data_file": null,
       "extra_files": ["story-shell/game.js", "story-shell/progress.js", "story-shell/scene.js", "story-shell/sound.js", "story-shell/words.js"]
+    },
+    {
+      "game_id": "trace-sand",
+      "display_name": { "en": "Trace in the Sand", "fr": "Trace dans le sable" },
+      "file": "trace-sand.html",
+      "subjects": ["literacy"],
+      "bands": ["band_1"],
+      "data_file": null,
+      "extra_files": ["trace-sand/game.js", "trace-sand/progress.js", "trace-sand/sand.js", "trace-sand/sound.js", "trace-sand/strokes.js", "trace-sand/words.js"]
     }
   ]
 }
