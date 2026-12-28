@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/games/captains-lookout/style.css?v=1">
+<link rel="stylesheet" href="/games/captains-lookout/style.css?v=2">
 </head>
 <body class="cc">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,7 +32,6 @@
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5m0-5-5 5"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500zm0 0v13"/></symbol>
-  <symbol id="i-spy" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5.500 5.500"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500 10 18 19.500 6.500"/></symbol>
 </svg>
 <div class="scene" aria-hidden="true"></div>
@@ -59,7 +58,7 @@
   <div class="bar">
     <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to all places"><svg class="ico"><use href="#i-back"/></svg></button>
     <span class="gap"></span>
-    <button class="cc-btn is-second" id="hint"><svg class="ico"><use href="#i-spy"/></svg><span>Hint</span></button>
+    <button class="cc-btn is-second" id="hint"><img class="glass" src="/assets/story-shell/things/telescope.webp?v=1" alt=""><span>Hint</span></button>
     <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
   </div>
   <div class="talk">
@@ -106,12 +105,12 @@
 <script src="/crabcake-avatar.js?v=15"></script>
 <script src="/js/crab.js?v=6"></script>
 <script src="/js/buddy.js?v=2"></script>
-<script src="/games/captains-lookout/things.js?v=1"></script>
-<script src="/games/captains-lookout/words.js?v=1"></script>
-<script src="/games/captains-lookout/hunt.js?v=1"></script>
-<script src="/games/captains-lookout/progress.js?v=1"></script>
-<script src="/games/captains-lookout/sound.js?v=1"></script>
-<script src="/games/captains-lookout/game.js?v=1"></script>
+<script src="/games/captains-lookout/things.js?v=2"></script>
+<script src="/games/captains-lookout/words.js?v=2"></script>
+<script src="/games/captains-lookout/hunt.js?v=2"></script>
+<script src="/games/captains-lookout/progress.js?v=2"></script>
+<script src="/games/captains-lookout/sound.js?v=2"></script>
+<script src="/games/captains-lookout/game.js?v=2"></script>
 <script>
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 </script>

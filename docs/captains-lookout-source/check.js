@@ -8,7 +8,7 @@ for (const scene of Object.keys(T.SCENES)) for (const band of ['band_1', 'band_2
   let least = 99, hidden = 0, worst = 0; const asked = new Set(), seen = new Set();
   for (let n = 0; n < N; n++) {
     const h = H.make(scene, band), things = h.things.map(i => T.THINGS[i]); least = Math.min(least, things.length);
-    if (h.clues.length !== (band === 'band_1' ? 6 : 8)) bad.push([scene, 'clues', h.clues.length]);
+    if (h.clues.length !== (band === 'band_1' ? 5 : 6)) bad.push([scene, 'clues', h.clues.length]);
     if (new Set(things.map(t => t.word)).size !== things.length) bad.push([scene, 'two things with one word']);
     h.clues.forEach(c => {
       const f = things.map(t => H.fits(c, t)); asked.add(W.clue(c));
@@ -16,9 +16,10 @@ for (const scene of Object.keys(T.SCENES)) for (const band of ['band_1', 'band_2
       if (f.filter(Boolean).length < c.need) bad.push([scene, W.clue(c), 'too few']);
       if (!texts.has(W.clue(c))) bad.push(['no text', W.clue(c)]);
     });
+    h.clues.filter(c => c.type === 'riddle').forEach(c => T.THINGS[c.id].near.forEach(i => { if (h.things.includes(i)) bad.push([scene, c.id, 'the riddle fits this too', i]); }));
     things.forEach(t => { seen.add(t.id); if (h.clues.filter(c => H.fits(c, t)).length > 1) bad.push([scene, t.id, 'fits two clues']); });
     if (n % 10 === 0) {
-      const p = H.place(scene, h.things, band, aspect), all = Object.values(p);
+      const p = H.place(scene, h.things, aspect), all = Object.values(p);
       all.forEach((a, i) => { if (a.x - a.w / 2 < 0 || a.x + a.w / 2 > 100 || a.y - a.h < -.01 || a.y > 75) bad.push([scene, 'outside', Object.keys(p)[i], a]); all.slice(i + 1).forEach(b => { const o = H.overlap(a, b); worst = Math.max(worst, o); if (o > .4) hidden++; }); });
     }
   }

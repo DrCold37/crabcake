@@ -4,17 +4,18 @@ A find the items game for ages 4 to 8. The Captain reads a list, the child finds
 
 | | Ages 4–6 (`band_1`) | Ages 6–8 (`band_2`) |
 | --- | --- | --- |
-| List | 6 clues, pictures with words | 8 clues, words without pictures |
+| List | 5 clues, pictures with words | 6 clues, words without pictures |
 | Clues | things, a colour, a first letter or things that go together | things, colours, first letters, groups, rhymes, riddles |
-| Things in the scene | about 15 | about 20 |
+| Things in the scene | 10 | 12 |
 
 Every list is new: the things, their places and the clues are drawn again each time.
 
 ## Files (`games/captains-lookout/`)
 
-- `things.js`: every thing (picture, word, colour, group, rhyme, riddle, first letter), the six scenes and the rows where things may stand.
+- `things.js`: every thing (picture, word, colour, group, rhyme, riddle, first letter), the six furnished scenes and their spots. A spot is a place in the picture (a shelf, a peg, the sky) with the things that belong there: `x y size how things`, where how is g stands, h hangs, s sky, w floats. Nothing is ever put anywhere else.
 - `words.js`: everything that is said. `hunt.js`: makes a list and places the things. `progress.js`: saving and badges. `game.js`, `sound.js`, `style.css`: the game itself.
-- After changing things, words or rows run `node docs/captains-lookout-source/check.js 400`. It makes 400 lists for each scene and age and checks that each can be finished, that no clue has a doubtful answer and that nothing is hidden behind something else.
+- After changing things, words or spots run `node docs/captains-lookout-source/check.js 400`. It makes 400 lists for each scene and age and checks that each can be finished, that no clue has a doubtful answer and that nothing is hidden behind something else.
+- Opening (`dash` in `game.js`): the child's pet runs across the empty scene with the avatar after it, both jump to their own spot, and then the things appear. A child without a pet chases a butterfly. A tap skips it, and it is left out with reduced motion. The pet stays beside the avatar and hops at each find.
 - Large scenes are wider than a phone: the child drags or uses the arrows.
 
 ## Saved on the device
@@ -38,4 +39,4 @@ Badges: `look_first`, `look_sharp`, `look_finley`, `look_words`, `look_book`, `l
 
 ## Voices
 
-The Captain's 557 recordings are in `assets/crab-voice/lookout/` and Finley's 12 in `assets/sidekick-voice/lookout/`. Each was compared with its text by speech recognition.
+The Captain's 533 recordings are in `assets/crab-voice/lookout/` and Finley's 12 in `assets/sidekick-voice/lookout/`. Each was compared with its text by speech recognition.

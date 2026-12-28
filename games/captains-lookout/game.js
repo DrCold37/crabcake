@@ -78,17 +78,44 @@
   const wanted = i => i.finley || !!clueFor(i);
 
   /* ---------- a hunt ---------- */
-  function halt() { G.trip++; G.reading = false; clearTimeout(G.nudge); light(null); Crab.hush(); listMark(null); }
+  /* The child's pet sits beside the avatar on every screen. No pet chosen: the avatar chases a butterfly, which then flies off. */
+  const petId = CrabcakeAvatar.load().petId, hasPet = petId && petId !== 'none', pet = image(hasPet ? CrabcakeAvatar.petImage(petId) : T.THINGS.butterfly.src); pet.className = 'pet' + (hasPet ? '' : ' is-butterfly'); pet.hidden = !hasPet;
+  function stand(spot) { Buddy.at(spot); $(spot.slice(1)).append(pet); }
+  const petHop = () => { if (!calm && hasPet) pet.animate([0, 1, 0, 1, 0].map(u => ({ transform: `translateY(${-u * 38}%)` })), { duration: 800, easing: 'ease-in-out' }); };
+
+  /* Before the things are laid out, the pet runs across the front of the scene with the avatar after it, and both jump up to their own spot. A tap ends it. */
+  let dashing = null;
+  async function dash() {
+    const kid = $('kid').querySelector('.ck-buddy'), v = view.getBoundingClientRect(), k = kid && kid.getBoundingClientRect(); if (calm || !k || !k.height) return;
+    const talk = document.querySelector('.talk'), TIME = 3000, floor = v.bottom - v.height * .04, way = k.left + k.width / 2 > v.left + v.width / 2 ? 1 : -1; talk.classList.add('is-dashing');
+    const run = (node, tall, late, hops) => {
+      const r = node.getBoundingClientRect(), big = tall / r.height, w = r.width * big, y = floor - r.bottom, from = (way > 0 ? -w : innerWidth + w) - r.left - r.width / 2;
+      const to = Math.max(v.left + w / 2, Math.min(v.right - w / 2, r.left + r.width / 2)) - r.left - r.width / 2, steps = [], N = hops * 2; // up and down, all the way along the floor
+      for (let i = 0; i <= N; i++) { const u = i / N, up = i % 2; steps.push({ transform: `translate(${from + (to - from) * u}px,${y - up * tall * .24}px) rotate(${up ? way * 5 : 0}deg) scale(${big})`, offset: late + u * (.8 - late * .6), easing: up ? 'ease-in' : 'ease-out' }); }
+      const last = steps[N].offset; steps.unshift({ ...steps[0], opacity: 1, offset: 0 });
+      steps.push({ transform: `translate(${to * .5}px,${Math.min(y * .5, 0) - tall * .35}px) rotate(${-way * 8}deg) scale(${(big + 1) / 2})`, opacity: 1, offset: (last + 1) / 2, easing: 'ease-in' }, { transform: 'none', opacity: node === pet && !hasPet ? 0 : 1, offset: 1 });
+      return node.animate(steps, { duration: TIME, fill: 'backwards' });
+    };
+    const tall = Math.min(v.height * .42, 300); node0(pet); pet.hidden = false; Buddy.play('walk', TIME / 1000 + .1); Snd.play('pop', 1.3);
+    dashing = [run(pet, tall * (hasPet ? .5 : .3), 0, 6), run(kid, tall, .13, 5)];
+    await Promise.all(dashing.map(a => a.finished.catch(() => {}))); dashing = null; pet.hidden = !hasPet; talk.classList.remove('is-dashing'); petHop();
+  }
+  const node0 = n => n.getAnimations().forEach(a => a.cancel());
+  const endDash = () => { if (dashing) dashing.forEach(a => a.finish()); };
+  document.addEventListener('pointerdown', endDash, true);
+
+  function halt() { G.trip++; endDash(); G.reading = false; clearTimeout(G.nudge); light(null); Crab.hush(); listMark(null); }
   async function start(scene) {
     halt(); const trip = G.trip, ok = () => trip === G.trip, band = P.state.band;
     G.scene = scene; G.hunt = H.make(scene, band); G.hints = 0; G.won = []; G.stage = 'list'; G.items = {}; G.chosen = null;
     $('home').hidden = $('end').hidden = $('book').hidden = true; $('play').hidden = false; $('play').className = 'screen is-' + band;
-    world.innerHTML = ''; world.style.backgroundImage = `url(${T.SCENES[scene].bg})`; host.src = Crab.art('still'); $('say').textContent = ''; Buddy.at('#kid'); drawList(); fit(); slide((V.full - V.w) / 2);
+    world.innerHTML = ''; world.style.backgroundImage = `url(${T.SCENES[scene].bg})`; host.src = Crab.art('still'); $('say').textContent = ''; stand('#kid'); drawList(); fit(); slide((V.full - V.w) / 2);
     const s = {}; await Promise.all([...G.hunt.things.map(async id => { s[id] = await shape(T.THINGS[id].src); }), shape(FINLEY).then(f => { G.finShape = f; })]); if (!ok()) return;
-    const spots = H.place(scene, G.hunt.things, band, id => s[id].aspect);
+    fit(); slide((V.full - V.w) / 2); G.reading = true; const greet = say(W.LINES[scene]); await dash(); if (!ok()) return;
+    const spots = H.place(scene, G.hunt.things, id => s[id].aspect);
     G.hunt.things.forEach((id, n) => put({ id, ...spots[id], shape: s[id] }, n));
     nudgeLater();
-    G.reading = true; await say(W.LINES[scene]); if (!ok()) return;
+    await greet; if (!ok()) return;
     for (const c of G.hunt.clues) { if (!ok() || !G.reading) return; if (c.got.length >= c.need) continue; listMark(c); await say(W.clue(c)); await wait(120); }
     if (ok() && G.reading) { G.reading = false; listMark(null); }
   }
@@ -135,7 +162,7 @@
     if (G.stage !== 'list') { wobble(i); say(W.thats(T.THINGS[i.id]), W.LINES.keep); return; }
     const c = clueFor(i), t = T.THINGS[i.id];
     if (!c) { Snd.play('pop', .8); wobble(i); label(i, t.word); Buddy.play('think', 1.2); say(W.thats(t), Math.random() < .4 && W.LINES.keep); return; }
-    c.got.push(i.id); i.gone = true; light(null); P.found(i.id); Snd.play('right'); label(i, t.word); Buddy.play('cheer', 1.4);
+    c.got.push(i.id); i.gone = true; light(null); P.found(i.id); Snd.play('right'); petHop(); label(i, t.word); Buddy.play('cheer', 1.4);
     if (G.chosen === c || c.got.length >= c.need) { G.chosen = null; listMark(null); }
     fly(i, c);
     const left = c.need - c.got.length, over = G.hunt.clues.every(k => k.got.length >= k.need);
@@ -174,14 +201,14 @@
 
   /* ---------- Finley hides last, and then tells something he knows ---------- */
   function hideFinley() {
-    const trip = G.trip, rows = T.SCENES[G.scene].rows.filter(r => r.on === 'g'), row = pick(rows), w = 7.4 * row.s, h = w / G.finShape.aspect;
+    const trip = G.trip, free = T.SCENES[G.scene].spots.filter(p => p.how === 'g' && p.size >= 7.5 && !Object.values(G.items).some(i => !i.gone && Math.abs(i.x - p.x) < 6 && Math.abs(i.y - p.y) < 6)), w = 7, h = w / G.finShape.aspect;
     // partly behind something that is still there, but never so well hidden that a child can't see and touch him
     const here = Object.values(G.items).filter(i => !i.gone), covers = here.filter(i => i.on === 'g' && i.h > 7);
     const seen = (x, y) => { let all = 0, free = 0; for (let a = .05; a < 1; a += .1) for (let b = .05; b < 1; b += .1) if (G.finShape.solid(a, b)) { all++; const px = x + (a - .5) * w, py = y - h + b * h; if (!here.some(i => i.y > y && i.shape.solid((px - i.x) / i.w + .5, (py - i.y + i.h) / i.h))) free++; } return free / all; };
     let spot = null;
     for (let n = 0; n < 60; n++) {
-      const c = n < 40 && covers.length ? pick(covers) : null, y = c ? c.y - .6 : row.y, x = c ? c.x + (Math.random() < .5 ? -1 : 1) * (c.w / 2 + w * .12) : row.a + w + Math.random() * (row.b - row.a - 2 * w);
-      if (x < w / 2 + 1 || x > 99 - w / 2) continue; const free = seen(x, y); if (!spot || free > spot.free) spot = { x, y, free }; if (free > .55 && (free < .95 || !c)) { spot = { x, y, free }; break; }
+      const c = n < 40 && covers.length ? pick(covers) : null, row = pick(free), y = c ? c.y - .6 : row.y, x = c ? c.x + (Math.random() < .5 ? -1 : 1) * (c.w / 2 + w * .12) : row.x;
+      if (x < w / 2 + 1 || x > 99 - w / 2) continue; const open = seen(x, y); if (!spot || open > spot.open) spot = { x, y, open }; if (open > .55 && (open < .95 || !c)) break;
     }
     put({ id: 'finley', finley: true, x: spot.x, y: spot.y, w, h, on: 'g', shape: G.finShape }, 0);
     Buddy.play('cheer', 2); nudgeLater(); return say(W.LINES.all, W.LINES.where).then(() => trip === G.trip);
@@ -207,20 +234,20 @@
     const row = $('haul'); row.innerHTML = ''; row.setAttribute('aria-label', 'You found: ' + got.map(id => T.THINGS[id].word).join(', '));
     got.forEach((id, i) => { const p = image(T.THINGS[id].src, row); if (!calm) p.animate([{ scale: 0 }, { scale: 1.25, offset: .7 }, { scale: 1 }], { duration: 380, delay: 150 + i * 90, fill: 'backwards' }); });
     $('won').innerHTML = ''; won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
-    Buddy.at('#endKid'); Buddy.play('dance', 5); Snd.play('win'); $('endNext').focus({ preventScroll: true });
+    stand('#endKid'); Buddy.play('dance', 5); Snd.play('win'); $('endNext').focus({ preventScroll: true });
     setTimeout(() => { if (trip === G.trip) Crab.say([W.LINES.end, won.length && W.LINES.badge]); }, 600);
   }
   const nextPlace = () => { const s = P.SCENES, i = s.indexOf(G.scene), round = s.slice(i + 1).concat(s.slice(0, i + 1)); return round.find(k => !P.state.done[k + '.' + P.state.band]) || round[0]; };
 
   /* ---------- start screen ---------- */
   function home() {
-    halt(); G.hunt = null; $('play').hidden = $('end').hidden = $('book').hidden = true; $('home').hidden = false; Buddy.at('#homeKid');
+    halt(); G.hunt = null; $('play').hidden = $('end').hidden = $('book').hidden = true; $('home').hidden = false; stand('#homeKid');
     document.querySelectorAll('[data-band]').forEach(b => b.setAttribute('aria-pressed', b.dataset.band === P.state.band));
     $('known').textContent = P.known() || '';
     const box = $('places'); box.innerHTML = '';
     P.SCENES.forEach(id => {
       const s = T.SCENES[id], done = P.state.done[id + '.' + P.state.band], b = el('button', 'place' + (done ? ' is-done' : ''), box); b.type = 'button';
-      image(`/assets/captains-lookout/card-${id}.webp?v=1`, b); el('b', '', b).textContent = s.name;
+      image(`/assets/captains-lookout/card-${id}.webp?v=2`, b); el('b', '', b).textContent = s.name;
       if (done) { const k = el('i', 'tick', b); k.innerHTML = '<svg class="ico"><use href="#i-check"/></svg>'; }
       b.setAttribute('aria-label', s.name + (done ? ', finished' : '')); b.addEventListener('click', () => { Snd.unlock(); Snd.play('pop'); start(id); });
     });
