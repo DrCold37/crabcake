@@ -9,7 +9,7 @@
  {"id":"penguin-and-snowman","group":"colouring","title":"Penguin and the Snowman","art":"snow","about":"A snowy day with a log cabin and big snowflakes."},
 
  {"id":"trace-lines","group":"tracing","title":"Lines and Curves","about":"Straight, wavy, zigzag and loopy paths. A good first step before letters.","ages":"3 to 5"},
- {"id":"trace-capital-letters","group":"tracing","title":"Capital Letters A to Z","about":"A picture, a letter with numbered strokes, and six to trace.","ages":"4 to 6","codes":{"kindergarten":[["Language","A2.2","Writing letters with the right strokes, in the right order"]]}},
+ {"id":"trace-capital-letters","group":"tracing","title":"Capital Letters A to Z","about":"A picture, a letter with numbered strokes, and plenty to trace.","ages":"4 to 6","codes":{"kindergarten":[["Language","A2.2","Writing letters with the right strokes, in the right order"]]}},
  {"id":"trace-small-letters","group":"tracing","title":"Small Letters a to z","about":"The same pictures with small letters.","ages":"4 to 6","codes":{"kindergarten":[["Language","A2.2","Writing letters with the right strokes, in the right order"]]}},
  {"id":"trace-numbers","group":"tracing","title":"Numbers 0 to 10","about":"Count the pictures, then trace the number.","ages":"4 to 6","codes":{"kindergarten":[["Math","A6.3","Knowing and writing numbers"]]}},
  {"id":"write-my-name","group":"tracing","title":"My Name","about":"Lines for writing a name, with room for a self-portrait.","ages":"4 to 7"},
