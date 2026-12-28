@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Made by docs/learn-source/build.py -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://crabcake.kids/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/kindergarten</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/grade-1</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://crabcake.kids/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/kindergarten</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/grade-1</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://crabcake.kids/learn/grade-2</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/learn/grade-3</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/learn/grade-4</loc><lastmod>2026-12-26</lastmod></url>
@@ -19,11 +19,13 @@
   <url><loc>https://crabcake.kids/games/treasure-code</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/learn/treasure-code</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/games/jungle-words</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/jungle-words</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/jungle-words</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://crabcake.kids/games/trace-sand</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/trace-sand</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://crabcake.kids/games/story-shell</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/story-shell</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/story-shell</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://crabcake.kids/games/town-mysteries</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://crabcake.kids/learn/town-mysteries</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://crabcake.kids/learn/town-mysteries</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://crabcake.kids/games/bonjour-crabcake</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/learn/bonjour-crabcake</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://crabcake.kids/games/kitchen-lab</loc><lastmod>2026-12-26</lastmod></url>
