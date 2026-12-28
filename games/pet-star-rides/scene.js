@@ -203,6 +203,10 @@ const RideScene = (() => {
       bits = bits.filter(b => (b.age += dt) < b.life);
       bits.forEach(b => {
         const u = b.age / b.life;
+        if (b.text) { // points float up
+          c.globalAlpha = 1 - u * u * u; c.font = `700 ${b.r}px Fredoka, sans-serif`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = '#fffaf0'; c.fillStyle = b.colour;
+          c.strokeText(b.text, b.x, b.y - (calm ? 0 : u * 46)); c.fillText(b.text, b.x, b.y - (calm ? 0 : u * 46)); c.globalAlpha = 1; return;
+        }
         if (b.home) { // the caught star flies to the riders
           const e = u * u, x = b.x + (F.x - b.x) * e, y = b.y + (rideY - F.w * .55 - b.y) * e - Math.sin(u * Math.PI) * 60, s = F.r * 2.5 * (1 - u * .72);
           c.save(); c.translate(x, y); c.rotate(u * 5); c.drawImage(b.pic, -s / 2, -s / 2, s, s); c.restore(); return;
@@ -262,6 +266,9 @@ const RideScene = (() => {
         pose.kid = 'cheer'; pose.since = me.t; pose.till = me.t + 1;
       },
       missTap(s) { s.hit = me.t; pose.kid = 'oops'; pose.since = me.t; pose.till = me.t + 1.2; pose.jolt = 1; },
+      points(s, text, good) { bits.push({ text, x: Math.min(W - 40, starX(s)), y: starY(s) - F.r * .5, r: Math.round(F.r * .8), colour: good ? '#6a2bd9' : '#c0392f', age: 0, life: 1 }); },
+      /* A right star nobody tapped is out of reach now */
+      passed: s => starX(s) < F.pass - F.r * .8,
       act(move, seconds) { pose.kid = move; pose.since = me.t; pose.till = seconds ? me.t + seconds : 0; },
       confetti() { if (!calm) for (let i = 0; i < 70; i++) bits.push({ x: Math.random() * W, y: -20 - Math.random() * H * .4, vx: (Math.random() - .5) * 60, vy: 120 + Math.random() * 120, fall: 60, r: 5 + Math.random() * 6, colour: ['#ee5a52', '#ffd040', '#4a9fe6', '#58c07f', '#a077e2', '#ff9db6'][i % 6], age: 0, life: 3 }); },
       draw(dt) {

@@ -30,9 +30,11 @@ const TraceWords = (() => {
     LINES['small_' + k.toLowerCase()] = `This is the small letter ${k}.`;
     LINES['is_' + k] = k === 'X' ? 'X is at the end of fox!' : k === 'C' ? 'C is for crab! That’s me!' : `${k} is for ${w}!`;
   });
+  // written out in full: docs/offline-source/build.js looks here for lines whose recording is in the shared folder
+  const COUNT = ['', 'One!', 'Two!', 'Three!', 'Four!', 'Five!', 'Six!', 'Seven!', 'Eight!', 'Nine!', 'Ten!'];
   NUM.forEach((w, n) => {
     LINES['number_' + n] = `This is the number ${w}.`;
-    LINES['n_' + n] = w[0].toUpperCase() + w.slice(1) + '!';
+    if (n) LINES['n_' + n] = COUNT[n];
     LINES['shells_' + n] = n ? `Yes, ${w} ${n > 1 ? 'shells' : 'shell'}!` : 'Zero! That means no shells at all.';
   });
   const FACTS = { // Finley reads one at the end of five

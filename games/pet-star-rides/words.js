@@ -4,13 +4,14 @@ const RideWords = (() => {
   const COLOURS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown', 'white', 'black'];
   const LINES = {
     pick: 'Pick your pet, pick your ride, and pick your stars!',
-    how: 'Tap the right stars to go faster! The wrong ones slow you down.',
+    how: 'Tap the right stars to go faster and win more points! Don’t let them get away!',
     ready: 'Ready, set, go!',
     colour: 'Colour stars!', number: 'Number stars!', letter: 'Letter stars!',
     words: 'Read the colour word, and tap the matching stars.',
     small: 'The stars have small letters. Find the ones that match!',
     top: 'Full speed! Wheee!',
-    first: 'You made it! Now you have a time to beat.', best: 'New best time! You beat your record!', close: 'So close to your best time! Try again?', done: 'What a ride! Want to go again?',
+    first: 'You made it! Now you have a score to beat.', best: 'New best score! You beat your record!', close: 'So close to your best score! Try again?',
+    gold: 'Gold medal! What a ride!', silver: 'Silver medal! Catch more stars to win gold.', bronze: 'Bronze medal! Catch more stars to win silver.',
     perfect: 'Not one wrong star! Amazing!', badge: 'You earned a new badge!',
     coaster: 'Roller coaster!', plane: 'Airplane!', train: 'Train!', car: 'Car!'
   };
