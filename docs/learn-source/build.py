@@ -345,7 +345,7 @@ def heads():
 # "while" is something that is on the page only when the start screen shows. Neither: the game has no start screen.
 NOTE_PLACE = {
     **{f: 'data-inside="#startScreen"' for f in ['maths-dive', 'jungle-words', 'kitchen-lab', 'community-helpers']},
-    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'pet-star-rides', 'shape-train', 'snow-day', 'story-shell', 'trace-sand']},
+    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'captains-lookout', 'pet-star-rides', 'shape-train', 'snow-day', 'story-shell', 'trace-sand']},
     'town-rescue': 'data-inside="#start"', 'town-mysteries': 'data-inside="#board"',
     **{f: f'data-while="#app>.{c}-home"' for f, c in {'build-it-bay': 'bb', 'treasure-code': 'tc', 'habitat-heroes': 'hh', 'pizza-pier': 'pp',
                                                      'sand-dollar-shop': 'sd', 'sprout-garden': 'sg'}.items()},

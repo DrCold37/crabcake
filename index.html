@@ -371,6 +371,12 @@
           "position": 22,
           "name": "Kitchen Lab",
           "url": "https://crabcake.kids/games/kitchen-lab.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Captain's Lookout",
+          "url": "https://crabcake.kids/games/captains-lookout.html"
         }
       ]
     }
@@ -457,6 +463,15 @@
           <p>Watch the Captain, then write letters and numbers in the sand with your finger!</p>
           <div class="tags"><span class="cc-tag">Ages 4–6</span><span class="cc-tag">Language</span></div>
           <div class="grade-links" id="links-trace-sand"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-captains-lookout" data-bands='["band_1","band_2"]' data-subject="literacy" data-category="Language" data-file="/games/captains-lookout.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-captains-lookout.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/captains-lookout.html">Captain's Lookout</a></h3>
+          <p>Listen to the Captain's list, then look around and find everything on it!</p>
+          <div class="tags"><span class="cc-tag">Ages 4–8</span><span class="cc-tag">Language</span></div>
+          <div class="grade-links" id="links-captains-lookout"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-snow-day" data-bands='["band_1","band_2"]' data-subject="science" data-category="Science" data-file="/games/snow-day.html">
@@ -665,6 +680,7 @@
         <div><dt><a href="/learn/treasure-code">Treasure Code</a></dt><dd>Grade 1 to 4 Math, the coding part: putting steps in order, steps at the same time, repeats, and repeats inside repeats.</dd></div>
         <div><dt><a href="/learn/pizza-pier">Pizza Pier</a></dt><dd>Grade 1 to 3 Math (fractions): equal shares, comparing fractions, and different fractions that show the same amount.</dd></div>
         <div><dt><a href="/learn/pet-star-rides">Pet Star Rides</a></dt><dd>Kindergarten: naming capital and small letters, and numbers to 20. Grade 1: reading numbers to 50.</dd></div>
+        <div><dt><a href="/learn/captains-lookout">Captain's Lookout</a></dt><dd>Kindergarten and Grade 1 Language: hearing first sounds and rhymes, matching letters and sounds, and reading the words on a list.</dd></div>
         <div><dt><a href="/learn/shape-train">Shape Train</a></dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
         <div><dt><a href="/learn/math-dive">Math Dive</a></dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
         <div><dt><a href="/learn/sand-dollar-shop">Sand Dollar Shop</a></dt><dd>Grade 1 to 3 Math: Canadian coins and bills, paying in different ways, making change, how long things take, and reading clocks in Grade 3.</dd></div>
@@ -1061,8 +1077,15 @@
   ride_all:{game:'petrides',em:'🎟️',name:'Ticket to Ride',desc:'Go on all four rides',hint:'Go on all four rides in Pet Star Rides'},
   ride_band_1:{game:'petrides',em:'🥉',name:'Ages 4–6 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 4–6',hint:'Finish every ride with all three kinds of stars for Ages 4–6 in Pet Star Rides'},
   ride_band_2:{game:'petrides',em:'🥈',name:'Ages 6–9 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 6–9',hint:'Finish every ride with all three kinds of stars for Ages 6–9 in Pet Star Rides'},
+  look_first:{game:'lookout',em:'🔎',name:'First Lookout',desc:'Find everything on your first list',hint:'Finish one list in Captain\'s Lookout'},
+  look_sharp:{game:'lookout',em:'👀',name:'Sharp Eyes',desc:'Finish a list without a hint',hint:'Finish a list in Captain\'s Lookout without a hint'},
+  look_finley:{game:'lookout',em:'🐟',name:'Finley Finder',desc:'Find Finley 10 times',hint:'Finley hides at the end of every list in Captain\'s Lookout'},
+  look_words:{game:'lookout',em:'📖',name:'Word Collector',desc:'Put 50 things in your word book',hint:'Find 50 different things in Captain\'s Lookout'},
+  look_book:{game:'lookout',em:'📚',name:'Full Word Book',desc:'Put everything in your word book',hint:'Find every single thing in Captain\'s Lookout'},
+  look_band_1:{game:'lookout',em:'🔭',name:'Picture Spotter',desc:'Finish all six places with pictures',hint:'Finish all six places in Captain\'s Lookout with Ages 4–6'},
+  look_band_2:{game:'lookout',em:'🧭',name:'Riddle Spotter',desc:'Finish all six places with words and riddles',hint:'Finish all six places in Captain\'s Lookout with Ages 6–8'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',petrides:'🎢 Pet Star Rides',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',petrides:'🎢 Pet Star Rides',lookout:'🔎 Captain\'s Lookout',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -1070,7 +1093,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','petrides','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','petrides','lookout','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -1352,6 +1375,7 @@
       'crabcake_sd_progress_v1',
       'ck_bandstandbop_progress',
       'crabcake_cq_progress_v1',
+      'ck_lookout_progress',
       'ck_trace_progress',
       'ck_petrides_progress',
       'ck_storyshell_progress',

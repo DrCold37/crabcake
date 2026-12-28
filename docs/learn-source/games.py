@@ -106,6 +106,18 @@ GAMES = [
          G1:[('Language','B2.2','Naming and writing big and small letters')]},
   home=['Draw letters in sand, snow or a tray of flour with one finger.','Trace a letter on your child\'s back and let them guess which one it is.']),
 
+ dict(slug='captains-lookout', name="Captain's Lookout", subject='Language', ages='4–8', topic='find the items game',
+  title="Captain's Lookout – Free Find the Items Game for Kids",
+  desc='Hear a list, look around the scene and find everything on it. A free, spoken seek and find game with first letters, rhymes and riddles, for ages 4 to 8.',
+  lead="In Captain's Lookout your child hears a list and looks for each thing in a busy scene. Everything is spoken, there is no clock, and a hint button is always there.",
+  does=['Pick a place: the beach, the playroom, the kitchen, the garden, the Captain\'s ship or the snowy yard.',
+        'Ages 4 to 6 follow a list with pictures, and look for colours, first sounds and things that go together.',
+        'Ages 6 to 8 read the list as words, and work out first letters, rhymes and riddles.',
+        'Everything found goes into a word book, with its name read aloud.'],
+  codes={K:[('Language','A2.3','Hearing the sounds in words, such as the first sound and rhymes'),('Language','A2.4','Matching letters and sounds')],
+         G1:[('Language','B2.4','Using phonics to read the words on the list')]},
+  home=['Play I Spy at supper: "I spy something that starts with S."','Put ten things on a tray and take turns making up riddles about them.']),
+
  dict(slug='story-shell', name='Story Shell', subject='Language', ages='5–9', topic='storytelling game',
   title='Story Shell – Free Story Maker for Kids, SK to Grade 3',
   desc='Choose the characters, the place and the problem, then hear your own story read aloud. A free story making game for ages 5 to 9.',

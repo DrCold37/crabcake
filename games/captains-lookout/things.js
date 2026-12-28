@@ -1,0 +1,223 @@
+/* Everything that can be hidden in Captain's Lookout, and the six scenes. See docs/captains-lookout.md
+
+   A thing: id: [picture, word, colour, { more }]
+     colour  the one colour a child would name, or '' when it has several
+     x       other colours in it. It never lies in a scene where that colour is asked for
+     is      wear, eat, animal, music            not   groups a child could argue about; same rule as x
+     alt     first letters of other names for it, or of a sound that doesn't fit the letter; same rule
+     r       rhyme family (see RHYMES)           many  the word is a plural
+     size    1 is a cup                          on    where it goes: g ground, t shelf or table, s sky, w water, p perch
+     riddle  the older children's clue */
+const LookThings = (() => {
+  const W = '/assets/clay/words/', THINGS = {
+    // food
+    apple: ['/assets/trace-sand/apple.webp', 'apple', 'red', { is: 'eat', x: 'green', riddle: 'I am a red fruit. I grow on a tree and I go crunch!' }],
+    banana: ['/assets/captains-lookout/banana.webp', 'banana', 'yellow', { is: 'eat', riddle: 'I am a yellow fruit. Peel me before you eat me!' }],
+    bread: ['/assets/clay/kitchen/bread.webp', 'bread', '', { is: 'eat', x: 'brown orange yellow', alt: 'l', riddle: 'Slice me, toast me, or make a sandwich with me!' }],
+    broccoli: ['/assets/clay/pizza/top-broccoli.webp', 'broccoli', 'green', { is: 'eat', alt: 't', riddle: 'I am a green vegetable, and I look like a tiny tree!' }],
+    butter: ['/assets/clay/kitchen/butter.webp', 'butter', 'yellow', { is: 'eat', alt: 'c', size: .9 }],
+    cabbage: ['/assets/clay/kitchen/cabbage.webp', 'cabbage', 'purple', { is: 'eat', alt: 'l' }],
+    cake: [W + 'cake.webp', 'cake', '', { is: 'eat', x: 'pink red yellow', r: 'ake', size: 1.15, riddle: 'I have candles on top. Blow them out and make a wish!' }],
+    carrot: ['/assets/snow-day/f-carrot.webp', 'carrot', 'orange', { is: 'eat', riddle: 'I am long and orange, and rabbits love me!' }],
+    cherries: ['/assets/captains-lookout/cherries.webp', 'cherries', 'red', { many: 1, is: 'eat', x: 'green', alt: 'c', size: .9 }],
+    chili: ['/assets/clay/pizza/top-chili.webp', 'hot pepper', 'red', { is: 'eat', x: 'green', alt: 'c p r', riddle: 'I am small and red, and I taste very, very spicy!' }],
+    cookie: ['/assets/story-shell/things/cookie.webp', 'cookie', '', { is: 'eat', x: 'brown orange yellow', riddle: 'I am round and sweet, with chocolate chips in me!' }],
+    corn: [W + 'corn.webp', 'corn', 'yellow', { is: 'eat', x: 'green', alt: 'k', riddle: 'I am yellow, and I can pop into a snack for movie night!' }],
+    cupcake: ['/assets/captains-lookout/cupcake.webp', 'cupcake', 'pink', { is: 'eat', alt: 'm', r: 'ake' }],
+    egg: ['/assets/trace-sand/egg.webp', 'egg', '', { is: 'eat', size: .85, riddle: 'A hen lays me. Crack me open to eat me!' }],
+    grapes: ['/assets/captains-lookout/grapes.webp', 'grapes', 'purple', { many: 1, is: 'eat', x: 'green brown', riddle: 'We are small, round and purple, and we grow in a bunch!' }],
+    icecream: ['/assets/clay/shop/item-icecream.webp', 'ice cream', 'pink', { is: 'eat', x: 'orange red brown', alt: 'c', riddle: 'I am cold and sweet in a cone. Lick me before I melt!' }],
+    jam: [W + 'jam.webp', 'jam', 'red', { is: 'eat', alt: 's', riddle: 'I am made of fruit. Spread me on your toast!' }],
+    juice: ['/assets/snow-day/juice.webp', 'juice', 'orange', { not: 'eat', alt: 'o d', r: 'oose' }],
+    lemon: ['/assets/clay/kitchen/lemon.webp', 'lemon', 'yellow', { is: 'eat', size: .9, riddle: 'I am a yellow fruit, and I taste very sour!' }],
+    lemonade: ['/assets/clay/shop/item-lemonade.webp', 'lemonade', 'yellow', { not: 'eat', alt: 'j d', riddle: 'I am a cold drink made with lemons!' }],
+    milk: ['/assets/snow-day/milk.webp', 'milk', '', { not: 'eat', alt: 'g', riddle: 'I am a white drink, and I come from a cow!' }],
+    mushroom: ['/assets/clay/habitat/mushroom.webp', 'mushrooms', 'brown', { many: 1, not: 'eat', riddle: 'We look like tiny umbrellas growing on the ground!' }],
+    onion: ['/assets/clay/pizza/top-onion.webp', 'onion', 'purple', { is: 'eat', x: 'pink' }],
+    pancakes: ['/assets/story-shell/things/pancakes.webp', 'pancakes', '', { many: 1, is: 'eat', x: 'brown orange red yellow', riddle: 'We are flat and round. Stack us up for breakfast!' }],
+    pear: ['/assets/captains-lookout/pear.webp', 'pear', 'green', { is: 'eat', x: 'brown', r: 'air' }],
+    beans: ['/assets/clay/sprout/fruit-beans.webp', 'beans', 'green', { many: 1, is: 'eat', alt: 'p' }],
+    popsicle: ['/assets/snow-day/popsicle.webp', 'popsicle', 'orange', { is: 'eat', alt: 'i', riddle: 'I am frozen juice on a stick!' }],
+    pumpkin: ['/assets/clay/sprout/fruit-pumpkin.webp', 'pumpkin', 'orange', { is: 'eat', x: 'green', size: 1.2, riddle: 'I am big and orange. Carve a face in me for Halloween!' }],
+    strawberry: ['/assets/clay/sprout/fruit-strawberry.webp', 'strawberry', 'red', { is: 'eat', x: 'green', alt: 'b', size: .9, riddle: 'I am a red berry with tiny seeds on the outside!' }],
+    tomato: ['/assets/clay/sprout/fruit-tomato.webp', 'tomato', 'red', { is: 'eat', x: 'green', alt: 'a', size: .9 }],
+    watermelon: ['/assets/snow-day/melon.webp', 'watermelon', 'red', { is: 'eat', x: 'green', alt: 'm', riddle: 'I am green outside and red inside, with black seeds!' }],
+    // the kitchen
+    basket: ['/assets/clay/sprout/basket.webp', 'basket', 'brown', { x: 'orange yellow', size: 1.15, riddle: 'I have a handle. Take me on a picnic!' }],
+    bowl: ['/assets/captains-lookout/bowl.webp', 'bowl', 'blue', { size: 1.1, riddle: 'Pour your soup or your cereal into me!' }],
+    clock: ['/assets/clay/sprout/tool-wait.webp', 'clock', '', { x: 'brown orange', r: 'ock', riddle: 'I have two hands, and I tell you the time!' }],
+    cup: [W + 'cup.webp', 'cup', 'yellow', { alt: 'm', r: 'up', riddle: 'I have one handle. Drink from me!' }],
+    lamp: [W + 'lamp.webp', 'lamp', 'yellow', { x: 'brown orange', size: 1.2, r: 'amp', riddle: 'I have a shade on top. Turn me on to read in bed!' }],
+    mop: [W + 'mop.webp', 'mop', '', { x: 'orange brown', alt: 'b', r: 'op', size: 1.4, on: 'g', riddle: 'Get me wet, and I will clean your floor!' }],
+    pan: [W + 'pan.webp', 'frying pan', '', { alt: 'p', r: 'an', size: 1.2 }],
+    spoon: ['/assets/snow-day/f-spoon.webp', 'spoon', 'brown', { x: 'orange', r: 'oon', riddle: 'Stir with me, or eat your soup with me!' }],
+    teapot: ['/assets/captains-lookout/teapot.webp', 'teapot', 'blue', { alt: 'k p', size: 1.15, riddle: 'I have a spout and a lid. Pour hot tea out of me!' }],
+    // clothes
+    boots: ['/assets/snow-day/boots.webp', 'boots', 'purple', { many: 1, is: 'wear', x: 'pink', alt: 's', size: 1.1, riddle: 'We come in twos and keep your feet warm in the snow!' }],
+    coat: ['/assets/snow-day/coat.webp', 'coat', 'red', { is: 'wear', alt: 'j', r: 'oat', size: 1.2, riddle: 'I have long, puffy sleeves. Put me on when it is cold!' }],
+    crown: ['/assets/captains-lookout/crown.webp', 'crown', 'yellow', { is: 'wear', alt: 'h', riddle: 'A king or a queen puts me on!' }],
+    earmuffs: ['/assets/captains-lookout/earmuffs.webp', 'earmuffs', 'pink', { many: 1, is: 'wear', alt: 'h', riddle: 'We are fluffy, and we keep your ears warm!' }],
+    flipflops: ['/assets/clay/shop/item-flipflops.webp', 'flip-flops', 'orange', { many: 1, is: 'wear', alt: 's', riddle: 'Wear us on your feet at the beach. Flip, flop!' }],
+    gloves: ['/assets/clay/sprout/tool-weed.webp', 'gloves', 'yellow', { many: 1, is: 'wear', riddle: 'We each have five fingers, and we keep your hands clean!' }],
+    hat: [W + 'hat.webp', 'hat', 'green', { is: 'wear', alt: 'c', r: 'at' }],
+    mittens: ['/assets/snow-day/mitts.webp', 'mittens', 'red', { many: 1, is: 'wear', x: 'pink', alt: 'g', riddle: 'We keep your hands warm, but we have no fingers!' }],
+    raincoat: ['/assets/snow-day/raincoat.webp', 'raincoat', 'yellow', { is: 'wear', alt: 'c j', r: 'oat', size: 1.2, riddle: 'I am yellow, and I keep you dry in the rain!' }],
+    rainboots: ['/assets/snow-day/rainboots.webp', 'rain boots', 'green', { many: 1, is: 'wear', alt: 'b', size: 1.1, riddle: 'Put us on and jump in a puddle!' }],
+    scarf: ['/assets/snow-day/scarf.webp', 'scarf', '', { is: 'wear', x: 'red pink', size: 1.1, riddle: 'I am long and soft. Wrap me around your neck!' }],
+    shorts: ['/assets/snow-day/shorts.webp', 'shorts', 'blue', { many: 1, is: 'wear', alt: 's p', size: 1.1 }],
+    skates: ['/assets/snow-day/skates.webp', 'skates', '', { many: 1, is: 'wear', x: 'brown', alt: 'b', size: 1.15, riddle: 'We have sharp blades, and we glide on the ice!' }],
+    snowpants: ['/assets/snow-day/pants.webp', 'snow pants', 'blue', { many: 1, is: 'wear', alt: 'p', size: 1.2 }],
+    sock: [W + 'sock.webp', 'sock', '', { is: 'wear', x: 'pink orange yellow green blue', r: 'ock', riddle: 'I go on your foot before your shoe!' }],
+    sunglasses: ['/assets/clay/shop/item-sunglasses.webp', 'sunglasses', 'pink', { many: 1, is: 'wear', alt: 'g', riddle: 'Wear us when the sun is too bright for your eyes!' }],
+    sunhat: ['/assets/clay/shop/item-hat.webp', 'sun hat', '', { is: 'wear', x: 'blue yellow orange', alt: 'h', r: 'at', size: 1.15 }],
+    sweater: ['/assets/captains-lookout/sweater.webp', 'sweater', 'green', { is: 'wear', alt: 's j', size: 1.2 }],
+    tophat: ['/assets/snow-day/f-tophat.webp', 'top hat', '', { is: 'wear', x: 'red', alt: 'h', r: 'at', riddle: 'I am tall and black. A magician pulls a rabbit out of me!' }],
+    tshirt: ['/assets/snow-day/tee.webp', 'T-shirt', 'orange', { is: 'wear', alt: 's', size: 1.1 }],
+    woollyhat: ['/assets/snow-day/hat.webp', 'woolly hat', 'blue', { is: 'wear', alt: 'h t', r: 'at', riddle: 'I am soft and blue, and I keep your head warm!' }],
+    ring: [W + 'ring.webp', 'ring', '', { is: 'wear', x: 'red yellow orange', r: 'ing', size: .9, riddle: 'I am small and shiny. Wear me on your finger!' }],
+    // animals
+    bat: [W + 'bat.webp', 'bat', 'purple', { is: 'animal', r: 'at', on: 's', size: 1.1, riddle: 'I sleep upside down, and I fly at night!' }],
+    bee: ['/assets/clay/sprout/bee.webp', 'bee', '', { is: 'animal', x: 'yellow', r: 'ee', on: 's g p', riddle: 'I buzz around the flowers, and I make honey!' }],
+    bluejay: ['/assets/clay/canada/symbol-bluejay.webp', 'blue jay', 'blue', { is: 'animal', alt: 'j', on: 'p g', riddle: 'I am a blue bird, and I have a pointy crest!' }],
+    butterfly: ['/assets/clay/sprout/friend-monarch.webp', 'butterfly', 'orange', { is: 'animal', alt: 'm', on: 's g', size: 1.1, riddle: 'I was a caterpillar once. Now I have wings!' }],
+    cardinal: ['/assets/captains-lookout/cardinal.webp', 'cardinal', 'red', { is: 'animal', alt: 'b r', on: 'p g', riddle: 'I am a bright red bird!' }],
+    cat: [W + 'cat.webp', 'cat', 'orange', { is: 'animal', alt: 'k', r: 'at', size: 1.15, riddle: 'I say meow, and I love to chase mice!' }],
+    caterpillar: ['/assets/clay/habitat/caterpillar.webp', 'caterpillar', 'green', { is: 'animal', x: 'orange', riddle: 'I eat lots of leaves. One day I will be a butterfly!' }],
+    chickadee: ['/assets/clay/canada/symbol-chickadee.webp', 'chickadee', '', { is: 'animal', alt: 'b c', on: 'p g' }],
+    dog: [W + 'dog.webp', 'dog', 'brown', { is: 'animal', alt: 'p', r: 'og', size: 1.15, riddle: 'I bark and wag my tail!' }],
+    dragonfly: ['/assets/clay/habitat/dragonfly.webp', 'dragonfly', 'blue', { is: 'animal', x: 'green', on: 's g' }],
+    duck: [W + 'duck.webp', 'duck', 'yellow', { is: 'animal', x: 'orange', r: 'uck', on: 'g w t', riddle: 'I say quack, and I love to swim!' }],
+    fish: [W + 'fish.webp', 'fish', 'orange', { is: 'animal', alt: 'g', r: 'ish', riddle: 'I have fins, and I breathe under water!' }],
+    flamingo: ['/assets/clay/shop/decor-flamingo.webp', 'flamingo', 'pink', { is: 'animal', alt: 'b', on: 'g', size: 1.5, riddle: 'I am a pink bird, and I like to stand on one leg!' }],
+    fox: [W + 'fox.webp', 'fox', 'orange', { is: 'animal', r: 'ox', on: 'g', size: 1.3, riddle: 'I am orange, with a big, bushy tail with a white tip!' }],
+    frog: [W + 'frog.webp', 'frog', 'green', { is: 'animal', alt: 't', r: 'og', riddle: 'I am green. I hop, and I say ribbit!' }],
+    hen: [W + 'hen.webp', 'hen', '', { is: 'animal', x: 'red orange yellow', alt: 'c', r: 'en', on: 'g', size: 1.2, riddle: 'I say cluck, and I lay eggs!' }],
+    jellyfish: ['/assets/clay/habitat/jellyfish.webp', 'jellyfish', 'pink', { is: 'animal', size: 1.1, r: 'ish' }],
+    ladybug: ['/assets/clay/sprout/friend-ladybug.webp', 'ladybug', 'red', { is: 'animal', alt: 'b', size: .9, riddle: 'I am a little red bug with black spots!' }],
+    monkey: ['/assets/story-shell/friends/monkey.webp', 'monkey', 'brown', { is: 'animal', size: 1.3, on: 'g', riddle: 'I swing from tree to tree with my long tail!' }],
+    octopus: ['/assets/clay/pizza/who-octopus.webp', 'octopus', 'purple', { is: 'animal', x: 'orange', on: 'g', size: 1.35, riddle: 'I live in the sea, and I have eight arms!' }],
+    owl: ['/assets/clay/habitat/snowyowl.webp', 'owl', '', { is: 'animal', x: 'yellow', alt: 's b', on: 'p g', size: 1.15, riddle: 'I am a bird that says hoo, hoo!' }],
+    parrot: ['/assets/clay/shop/decor-parrot.webp', 'parrot', 'green', { is: 'animal', x: 'red blue yellow orange', alt: 'b', on: 'g p t', size: 1.2, riddle: 'I am a colourful bird, and I can copy what you say!' }],
+    puffin: ['/assets/clay/canada/symbol-puffin.webp', 'puffin', '', { is: 'animal', x: 'orange red', alt: 'b', on: 'g', size: 1.15 }],
+    rabbit: ['/assets/clay/habitat/hare.webp', 'rabbit', 'brown', { is: 'animal', x: 'orange', alt: 'b h', on: 'g', size: 1.25, riddle: 'I have long ears, and I hop, hop, hop!' }],
+    whiterabbit: ['/assets/snow-day/harewhite.webp', 'rabbit', '', { is: 'animal', alt: 'b h', on: 'g', size: 1.2 }],
+    seal: ['/assets/clay/habitat/seal.webp', 'seal', '', { is: 'animal', on: 'g', size: 1.35 }],
+    snail: ['/assets/clay/habitat/snail.webp', 'snail', 'brown', { is: 'animal', x: 'orange', riddle: 'I am very slow, and I carry my house on my back!' }],
+    squirrel: ['/assets/clay/habitat/squirrel.webp', 'squirrel', 'brown', { is: 'animal', x: 'orange red', on: 'g p', size: 1.15, riddle: 'I have a fluffy tail, and I hide nuts for the winter!' }],
+    starfish: ['/assets/clay/treasure/starfish.webp', 'starfish', 'orange', { is: 'animal', r: 'ish', riddle: 'I live in the sea, and I have five arms!' }],
+    turtle: ['/assets/bandstand-bop/turtle.webp', 'turtle', 'green', { is: 'animal', size: 1.2, on: 'g', riddle: 'I am slow and green, and I hide inside my shell!' }],
+    whale: ['/assets/trace-sand/whale.webp', 'whale', 'blue', { is: 'animal', r: 'ail', on: 'w', size: 1.25, riddle: 'I am the biggest animal in the sea!' }],
+    worm: ['/assets/clay/sprout/friend-worm.webp', 'worm', 'pink', { is: 'animal', size: .95, riddle: 'I have no legs. I wiggle in the soil!' }],
+    // music
+    bell: [W + 'bell.webp', 'bell', '', { is: 'music', x: 'yellow orange brown', r: 'ell', riddle: 'Shake me and I go ding, dong!' }],
+    drum: ['/assets/story-shell/things/drum.webp', 'drum', 'red', { is: 'music', x: 'yellow', r: 'um', size: 1.15, riddle: 'Hit me with two sticks. Boom, boom, boom!' }],
+    guitar: ['/assets/bandstand-bop/guitar.webp', 'guitar', '', { is: 'music', x: 'orange brown yellow', r: 'ar', size: 1.5, on: 'g', riddle: 'I have six strings. Strum me and sing along!' }],
+    maracas: ['/assets/bandstand-bop/maracas.webp', 'maracas', '', { many: 1, is: 'music', x: 'yellow orange', alt: 's', riddle: 'Shake us! Shake us, shake us, shake!' }],
+    tambourine: ['/assets/bandstand-bop/tambourine.webp', 'tambourine', 'purple', { is: 'music', alt: 'd', riddle: 'I am round, with little jingles. Tap me or shake me!' }],
+    triangle: ['/assets/bandstand-bop/triangle.webp', 'triangle', '', { is: 'music', x: 'blue pink', riddle: 'I am a shape with three sides, and I go ting!' }],
+    trumpet: ['/assets/bandstand-bop/trumpet.webp', 'trumpet', '', { is: 'music', x: 'yellow orange', alt: 'h', size: 1.2, riddle: 'Blow into me! Toot, toot, toot!' }],
+    violin: ['/assets/bandstand-bop/violin.webp', 'violin', '', { is: 'music', x: 'red brown pink orange', alt: 'f', size: 1.2 }],
+    xylophone: ['/assets/bandstand-bop/xylophone.webp', 'xylophone', '', { is: 'music', x: 'red orange yellow green blue purple', alt: 'z', size: 1.25, riddle: 'I am a rainbow of bars. Tap me to play a tune!' }],
+    // toys and playing outside
+    ball: ['/assets/clay/shop/item-ball.webp', 'beach ball', '', { x: 'red blue yellow green orange', alt: 'b', r: 'all', size: 1.1, riddle: 'I am round and full of air. Bounce me on the sand!' }],
+    redball: ['/assets/story-shell/things/ball.webp', 'ball', 'red', { r: 'all', riddle: 'I am round. Throw me, catch me or kick me!' }],
+    balloon: ['/assets/story-shell/things/balloon.webp', 'hot-air balloon', '', { x: 'red blue yellow green orange', alt: 'b', on: 's', size: 1.5 }],
+    blocks: ['/assets/story-shell/things/blocks.webp', 'blocks', '', { many: 1, x: 'red blue yellow green orange pink', alt: 'l t', size: 1.3, riddle: 'Stack us up high to build a tower!' }],
+    book: [W + 'book.webp', 'book', 'red', { r: 'ook', riddle: 'I am full of pages. Open me and read a story!' }],
+    bubbles: ['/assets/clay/shop/item-bubbles.webp', 'bubbles', 'blue', { many: 1, riddle: 'Blow us through a ring. We float, and then we pop!' }],
+    bucket: ['/assets/clay/shop/item-bucket.webp', 'bucket', 'red', { x: 'yellow orange', alt: 'p', size: 1.1, riddle: 'Fill me with sand, and tip me over to make a castle!' }],
+    car: ['/assets/clay/town/vehicles/teachercar.webp', 'car', 'yellow', { r: 'ar', size: 1.2, riddle: 'I have four wheels, and I drive on the road. Vroom!' }],
+    dinosaur: ['/assets/clay/canada/souvenir-dinosaur.webp', 'dinosaur', 'green', { not: 'animal', size: 1.2, riddle: 'I lived long, long ago. Rawr!' }],
+    dollhouse: ['/assets/story-shell/things/house.webp', 'dollhouse', 'pink', { x: 'yellow orange', alt: 'h', size: 1.35 }],
+    dragon: ['/assets/story-shell/visitors/dragon.webp', 'dragon', 'green', { not: 'animal', x: 'yellow', size: 1.3, riddle: 'I am in fairy tales. I have wings, and I can breathe fire!' }],
+    firetruck: ['/assets/clay/town/vehicles/firetruck.webp', 'fire truck', 'red', { alt: 't', r: 'uck', size: 1.35, riddle: 'I am a red truck with a ladder. Nee-naw, nee-naw!' }],
+    hockeystick: ['/assets/captains-lookout/hockeystick.webp', 'hockey stick', '', { x: 'brown orange yellow', alt: 's', size: 1.4, on: 'g', riddle: 'Hit the puck with me and score a goal!' }],
+    kite: ['/assets/story-shell/things/kite.webp', 'kite', '', { x: 'blue orange', r: 'ite', on: 's', size: 1.35, riddle: 'I fly in the wind on a long string!' }],
+    pinwheel: ['/assets/clay/shop/item-pinwheel.webp', 'pinwheel', '', { x: 'red blue yellow green orange', alt: 'w', size: 1.15, riddle: 'Blow on me, and I spin around and around!' }],
+    plane: ['/assets/clay/canada/plane.webp', 'plane', 'red', { x: 'yellow', alt: 'a', on: 's', size: 1.3, riddle: 'I have wings and a propeller, and people ride in me!' }],
+    robot: ['/assets/story-shell/visitors/robot.webp', 'robot', 'blue', { size: 1.25, riddle: 'I am made of metal, and I say beep, boop!' }],
+    rocket: ['/assets/clay/space/rocket.webp', 'rocket', '', { x: 'red pink yellow green', alt: 's', size: 1.25, riddle: 'Three, two, one, blast off! I fly to the moon!' }],
+    sandcastle: ['/assets/clay/shop/decor-castle.webp', 'sandcastle', '', { x: 'brown orange yellow red', alt: 'c', on: 'g', size: 1.5, riddle: 'Build me at the beach. A big wave can wash me away!' }],
+    shovel: ['/assets/snow-day/shovel.webp', 'shovel', 'red', { alt: 's', size: 1.2, riddle: 'Dig a big hole with me!' }],
+    skis: ['/assets/snow-day/skis.webp', 'skis', 'purple', { many: 1, size: 1.3, on: 'g', not: 'wear', riddle: 'We are long and thin. Slide down a snowy hill on us!' }],
+    surfboard: ['/assets/clay/shop/decor-surfboard.webp', 'surfboard', '', { x: 'blue green yellow', alt: 'b', on: 'g', size: 1.6, riddle: 'Stand on me and ride a wave!' }],
+    swimring: ['/assets/clay/shop/item-ring.webp', 'swim ring', 'pink', { alt: 'd r f', r: 'ing', size: 1.15 }],
+    teddy: ['/assets/story-shell/things/teddy.webp', 'teddy bear', 'brown', { not: 'animal', x: 'red orange', alt: 'b', r: 'air', size: 1.25, riddle: 'I am a soft bear. Hug me at bedtime!' }],
+    toboggan: ['/assets/snow-day/toboggan.webp', 'toboggan', 'brown', { x: 'orange', alt: 's', size: 1.25, on: 'g', riddle: 'Sit on me and zoom down a snowy hill!' }],
+    train: ['/assets/captains-lookout/train.webp', 'train', 'purple', { alt: 'c', size: 1.25, r: 'ain', riddle: 'I ride on tracks. Choo, choo!' }],
+    treasure: ['/assets/clay/build/chest.webp', 'treasure chest', '', { x: 'brown', alt: 'c b', size: 1.35, on: 'g', riddle: 'I am locked. Pirates keep their gold in me!' }],
+    van: [W + 'van.webp', 'van', 'orange', { alt: 't c', r: 'an', size: 1.25 }],
+    wagon: ['/assets/story-shell/things/wagon.webp', 'wagon', 'red', { alt: 'c', size: 1.35, on: 'g', riddle: 'I have four wheels and a handle. Pull me along!' }],
+    yoyo: ['/assets/trace-sand/yoyo.webp', 'yo-yo', 'red', { x: 'yellow', riddle: 'I go up and down, up and down, on a string!' }],
+    // things
+    anchor: ['/assets/captains-lookout/anchor.webp', 'anchor', '', { size: 1.3, on: 'g', riddle: 'I am very heavy. I stop a ship from floating away!' }],
+    barrel: ['/assets/captains-lookout/barrel.webp', 'barrel', 'brown', { x: 'orange', size: 1.35, on: 'g' }],
+    birdhouse: ['/assets/captains-lookout/birdhouse.webp', 'birdhouse', 'blue', { alt: 'h', size: 1.2, riddle: 'I am a tiny home for a bird!' }],
+    blanket: ['/assets/story-shell/things/blanket.webp', 'blanket', 'blue', { x: 'yellow', size: 1.2, riddle: 'I am soft, and I keep you warm in bed!' }],
+    bluebucket: ['/assets/clay/canada/souvenir-bucket.webp', 'bucket', 'blue', { x: 'red pink', alt: 'p', size: 1.1 }],
+    boat: ['/assets/clay/build/boat.webp', 'boat', 'blue', { alt: 's t', r: 'oat', on: 'w', size: 1.4, riddle: 'I float on the water, and people ride in me!' }],
+    bottle: ['/assets/captains-lookout/bottle.webp', 'bottle', 'green', { x: 'brown', alt: 'm', size: 1.1, riddle: 'I have a secret message inside me!' }],
+    box: [W + 'box.webp', 'box', 'brown', { x: 'orange', r: 'ox', size: 1.25, riddle: 'I am made of cardboard. Put your things in me!' }],
+    feather: ['/assets/story-shell/things/feather.webp', 'feather', '', { riddle: 'I am very light, and I fell off a bird!' }],
+    flashlight: ['/assets/story-shell/things/flashlight.webp', 'flashlight', 'blue', { alt: 'l t', r: 'ite', riddle: 'Hold me in your hand to see in the dark!' }],
+    flowerpot: ['/assets/clay/shop/decor-flowers.webp', 'flowers', 'orange', { many: 1, x: 'green', alt: 'p', size: 1.3, riddle: 'We smell lovely, and we live in a pot!' }],
+    gem: ['/assets/clay/treasure/gem.webp', 'gem', 'blue', { alt: 'd j g', size: .85 }],
+    key: ['/assets/captains-lookout/key.webp', 'key', 'yellow', { x: 'orange brown', r: 'ee', size: .95, riddle: 'I am small. Turn me to open a lock!' }],
+    lantern: ['/assets/story-shell/things/lantern.webp', 'lantern', '', { x: 'yellow brown orange', size: 1.15, riddle: 'I have a handle on top, and a warm light behind glass!' }],
+    leaf: [W + 'leaf.webp', 'leaf', 'green', { riddle: 'I grow on a tree, and I fall down in autumn!' }],
+    log: [W + 'log.webp', 'log', 'brown', { x: 'orange', alt: 'w', r: 'og', size: 1.25, on: 'g', riddle: 'I am a piece of a tree trunk!' }],
+    map: [W + 'map.webp', 'map', '', { x: 'red brown orange yellow', r: 'ap', size: 1.1, riddle: 'Follow the line on me to find the treasure!' }],
+    musicbox: ['/assets/story-shell/things/musicbox.webp', 'music box', 'pink', { not: 'music', x: 'yellow', alt: 'b', r: 'ox' }],
+    nest: [W + 'nest.webp', 'nest', '', { x: 'blue brown', alt: 'e', r: 'est', riddle: 'A bird made me for her eggs!' }],
+    pillow: ['/assets/story-shell/things/pillow.webp', 'pillow', '', { x: 'yellow', alt: 'm', size: 1.15, riddle: 'I am soft. Rest your head on me when you sleep!' }],
+    pinecone: ['/assets/snow-day/cone.webp', 'pine cone', 'brown', { alt: 'c', size: .95, riddle: 'I am brown and bumpy, and I fall from a pine tree!' }],
+    rope: ['/assets/story-shell/things/rope.webp', 'rope', 'brown', { x: 'orange', size: 1.1, r: 'ope', riddle: 'I am long and strong. Tie a knot in me!' }],
+    shell: ['/assets/clay/shop/item-seashell.webp', 'seashell', 'pink', { alt: 'c', r: 'ell', riddle: 'Find me on the sand. Hold me to your ear and listen!' }],
+    snowman: ['/assets/snow-day/snowman.webp', 'snowman', '', { x: 'red orange brown', size: 1.5, on: 'g', riddle: 'I have a carrot nose, and I melt in the sun!' }],
+    sunflower: ['/assets/clay/sprout/sunflower-4.webp', 'sunflower', 'yellow', { x: 'green brown orange', alt: 'f', size: 1.5, on: 'g', riddle: 'I am a tall yellow flower, and I am full of seeds!' }],
+    telescope: ['/assets/story-shell/things/telescope.webp', 'telescope', '', { x: 'yellow brown orange', alt: 's', size: 1.35, riddle: 'Look through me to see the stars up close!' }],
+    umbrella: ['/assets/clay/sprout/umbrella.webp', 'umbrella', '', { x: 'red pink brown', size: 1.5, on: 'g', riddle: 'Open me up, and sit in my shade!' }],
+    wateringcan: ['/assets/clay/sprout/tool-water.webp', 'watering can', 'blue', { alt: 'c', size: 1.2, riddle: 'Fill me up and give your plants a drink!' }],
+    wheel: ['/assets/clay/shop/decor-wheel.webp', 'ship’s wheel', 'brown', { x: 'yellow orange', alt: 'w', size: 1.4, on: 'g', riddle: 'The captain turns me to steer the ship!' }],
+    cocoa: ['/assets/snow-day/cocoa.webp', 'hot chocolate', '', { not: 'eat', x: 'red brown', alt: 'c d m', riddle: 'I am a warm, sweet, chocolatey drink!' }]
+  };
+
+  const things = {};
+  Object.entries(THINGS).forEach(([id, [src, word, colour, o]]) => {
+    const list = s => (s || '').split(' ').filter(Boolean);
+    things[id] = { id, src: src + '?v=1', word, colour, many: !!o.many, x: list(o.x), is: list(o.is), not: list(o.not), alt: list(o.alt), r: o.r || '', size: o.size || 1, on: list(o.on || 'g t'), riddle: o.riddle || '', letter: word[0].toLowerCase() };
+  });
+
+  /* A scene is 100 wide and 75 tall. A row is a line that things stand on: where, from-to, height above the floor, how big things look there, room above it.
+     colours: what may be asked here. Colours of the room itself are left out, so a child never taps a red wall in vain. */
+  const g = (y, a, b, s) => ({ on: 'g', y, a, b, s }), t = (y, a, b, s, room) => ({ on: 't', y, a, b, s, room });
+  const SCENES = {
+    beach: { name: 'The Beach', bg: '/assets/captains-lookout/bg-beach.webp?v=1', colours: ['pink', 'orange', 'red'], groups: ['animal', 'eat', 'wear'],
+      rows: [{ on: 's', y: 16, a: 33, b: 70, s: .9 }, { on: 'w', y: 26.5, a: 34, b: 62, s: .8 }, g(43, 8, 74, .8), g(51, 5, 95, .92), g(60, 20, 95, 1.05), g(69, 5, 95, 1.18)],
+      things: 'ball flipflops sunhat icecream kite pinwheel popsicle swimring boat shell sunglasses watermelon sandcastle flamingo parrot surfboard umbrella starfish turtle shovel bucket lemonade shorts tshirt bubbles puffin duck seal whale plane jellyfish fish cherries guitar box dog banana balloon' },
+    playroom: { name: 'The Playroom', bg: '/assets/captains-lookout/bg-playroom.webp?v=1', colours: ['red', 'purple', 'blue', 'orange', 'pink'], groups: ['music', 'wear', 'animal'],
+      rows: [t(18.4, 7, 54, .92), t(24.6, 8, 21, .62, 5.4), t(24.6, 24, 39, .62, 5.4), t(30.4, 42, 53, .62, 5), t(36.8, 24, 39, .62, 5.4), t(43, 8, 21, .62, 5.4), t(43, 42, 53, .62, 5.4), t(44, 59, 91, .85), t(51.6, 55, 87, .9), g(56, 4, 48, .92), g(64.5, 4, 52, 1.05), g(66, 60, 96, 1.05), g(73, 5, 95, 1.18)],
+      things: 'teddy blocks robot drum xylophone guitar trumpet maracas tambourine triangle violin dinosaur yoyo book blanket lamp clock sock pillow musicbox wagon car firetruck dollhouse dragon cat dog boots train bell hat tophat redball rocket box van feather flashlight fish cupcake crown' },
+    kitchen: { name: 'The Kitchen', bg: '/assets/captains-lookout/bg-kitchen.webp?v=1', colours: ['red', 'orange', 'green', 'purple'], groups: [],
+      rows: [t(16.8, 58, 89, .85, 9), t(25, 58, 89, .72, 6.8), t(33.6, 29, 41, .6, 7), t(38.6, 7, 64, .88), t(37, 69, 79, .8), t(48.6, 66, 95, 1), g(61, 6, 60, 1), g(71, 5, 95, 1.15)],
+      things: 'apple banana bread broccoli butter cabbage cake carrot cherries chili cookie corn cupcake egg grapes jam juice lemon milk mushroom onion pancakes pear beans pumpkin strawberry tomato watermelon basket bowl clock cup mop pan spoon teapot box cat popsicle' },
+    garden: { name: 'The Garden', bg: '/assets/captains-lookout/bg-garden.webp?v=1', colours: ['red', 'orange', 'yellow', 'blue'], groups: ['animal', 'wear', 'eat'],
+      rows: [{ on: 's', y: 17, a: 30, b: 57, s: .85 }, { on: 'p', y: 28.6, a: 30, b: 58, s: .75 }, t(35.2, 28, 36, .75), g(43, 58, 80, .75), g(47.5, 5, 95, .85), g(55, 5, 95, .98), g(63, 5, 95, 1.1), g(71.5, 5, 95, 1.2)],
+      things: 'wateringcan gloves sunflower ladybug bee butterfly caterpillar rabbit squirrel frog worm pumpkin carrot strawberry tomato nest leaf log basket flowerpot rainboots raincoat shovel hen bluejay snail mushroom fox feather wagon birdhouse dragonfly corn hat apple duck pear umbrella kite cardinal' },
+    ship: { name: 'The Captain’s Ship', bg: '/assets/captains-lookout/bg-ship.webp?v=1', colours: ['yellow', 'green', 'red', 'orange', 'purple'], groups: ['animal', 'music', 'wear', 'eat'],
+      rows: [{ on: 's', y: 24, a: 2, b: 18, s: .9 }, { on: 's', y: 23, a: 83, b: 98, s: .9 }, t(34.8, 34, 42, .8), t(34.4, 60, 76, .8, 8.5), t(43.6, 14, 21, .7), g(50, 27, 82, .85), g(57, 12, 90, .97), g(65, 6, 95, 1.1), g(73, 5, 95, 1.2)],
+      things: 'map treasure telescope parrot wheel rope lantern anchor key barrel crown bottle gem ring bell fish octopus boots cat drum trumpet guitar banana apple flashlight monkey starfish bluebucket feather box mop shell frog bat plane lemon redball turtle hat carrot tambourine grapes' },
+    snow: { name: 'The Snowy Yard', bg: '/assets/captains-lookout/bg-snow.webp?v=1', colours: ['red', 'blue', 'orange', 'yellow'], groups: ['wear', 'animal'],
+      rows: [{ on: 'p', y: 21.6, a: 46, b: 70, s: .75 }, t(31.4, 27, 40, .78), t(31.4, 74, 88, .78), g(40.5, 6, 46, .8), g(46.5, 58, 86, .85), g(50, 5, 46, .95), g(58, 5, 58, 1.05), g(66, 5, 95, 1.12), g(73, 5, 95, 1.2)],
+      things: 'boots coat mittens woollyhat scarf skates toboggan snowman cocoa pinecone owl fox chickadee whiterabbit shovel snowpants lantern carrot hockeystick earmuffs cardinal sweater skis bluejay squirrel log flashlight duck lamp blanket van car redball basket box bell cat gloves' }
+  };
+  Object.entries(SCENES).forEach(([id, s]) => { s.id = id; s.things = s.things.split(' '); });
+
+  /* A word that rhymes with the thing, and isn't in any scene itself */
+  const RHYMES = { at: 'mat', ake: 'snake', oat: 'float', og: 'fog', ock: 'lock', ing: 'king', ell: 'well', uck: 'luck', ish: 'wish', ox: 'socks', ar: 'far', um: 'thumb', all: 'tall', ook: 'cook', ite: 'night', ee: 'three',
+    en: 'ten', an: 'fan', op: 'stop', oon: 'moon', up: 'pup', amp: 'stamp', est: 'best', ap: 'clap', ope: 'soap', air: 'hair', ain: 'rain', ail: 'tail', oose: 'moose' };
+  /* The letter with a word that has its usual sound */
+  const LETTERS = { b: 'baby', c: 'cow', d: 'door', f: 'foot', g: 'goose', h: 'hand', j: 'jet', k: 'king', l: 'lion', m: 'mouse', n: 'nose', p: 'park', r: 'river', s: 'sun', t: 'tiger', w: 'window' };
+  return { THINGS: things, SCENES, RHYMES, LETTERS };
+})();
+if (typeof module !== 'undefined') module.exports = LookThings;
