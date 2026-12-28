@@ -152,7 +152,7 @@ const LookThings = (() => {
     // things
     anchor: ['/assets/captains-lookout/anchor.webp', 'anchor', '', { size: 1.3, riddle: 'I am very heavy. I stop a ship from floating away!' }],
     barrel: ['/assets/captains-lookout/barrel.webp', 'barrel', 'brown', { x: 'orange', size: 1.35 }],
-    birdhouse: ['/assets/captains-lookout/birdhouse.webp', 'birdhouse', 'blue', { alt: 'h', size: 1.2, riddle: 'I am a tiny home for a bird!' }],
+    birdhouse: ['/assets/captains-lookout/birdhouse.webp', 'birdhouse', 'blue', { alt: 'h', size: 1.2, near: 'nest', riddle: 'I am a tiny home for a bird!' }],
     blanket: ['/assets/story-shell/things/blanket.webp', 'blanket', 'blue', { x: 'yellow', size: 1.2, riddle: 'I am soft, and I keep you warm in bed!' }],
     bluebucket: ['/assets/clay/canada/souvenir-bucket.webp', 'bucket', 'blue', { x: 'red pink', alt: 'p', size: 1.1 }],
     boat: ['/assets/clay/build/boat.webp', 'boat', 'blue', { alt: 's t', r: 'oat', size: 1.4, riddle: 'I float on the water, and people ride in me!' }],
@@ -221,7 +221,7 @@ const LookThings = (() => {
         86 67 8 w fish duck jellyfish
         50.5 68.5 8.5 g shell starfish flipflops
         12 70 9.5 g swimring turtle flamingo dog shovel` },
-    playroom: { name: 'The Playroom', bg: '/assets/captains-lookout/scene-playroom.webp?v=1', colours: ['red', 'purple', 'blue', 'green', 'pink'], groups: ['music', 'wear'], noLetters: 's t b c l p w r h', noRhymes: 'ox est all amp ock',
+    playroom: { name: 'The Playroom', bg: '/assets/captains-lookout/scene-playroom.webp?v=1', colours: ['red', 'purple', 'blue', 'green', 'pink'], groups: ['music', 'wear'], noLetters: 's t b c l p w r h', noRhymes: 'ox est all amp ock ite',
       spots: `16.8 11 6 h hat tophat scarf
         28.8 11 6 h hat sweater tophat scarf
         9.5 18.2 7.5 g robot rocket dinosaur dollhouse clock
@@ -245,7 +245,7 @@ const LookThings = (() => {
         64 66 9 g firetruck dragon blocks train dog
         78 65.5 9 g xylophone maracas sock wagon redball
         87.5 59.5 8.5 g cat flashlight blanket dog lantern` },
-    kitchen: { name: 'The Kitchen', bg: '/assets/captains-lookout/scene-kitchen.webp?v=1', colours: ['red', 'green', 'purple', 'yellow'], groups: [], noLetters: 't s w f r c p d h k', noRhymes: 'air all ock up',
+    kitchen: { name: 'The Kitchen', bg: '/assets/captains-lookout/scene-kitchen.webp?v=1', colours: ['red', 'green', 'purple', 'yellow'], groups: [], noLetters: 't s w f r c p d h k j', noRhymes: 'air all ock up',
       spots: `60.5 17 6.5 g jam teapot bowl clock cake
         60 25 6 g jam cookie egg bowl
         95 24 8 h clock
@@ -323,7 +323,7 @@ const LookThings = (() => {
         55 66.5 9 g bluebucket starfish tambourine shell
         71 66 9 g boots mop anchor guitar
         30 71.5 9.5 g telescope tambourine anchor` },
-    snow: { name: 'The Snowy Yard', bg: '/assets/captains-lookout/scene-snow.webp?v=1', colours: ['red', 'blue', 'yellow'], groups: ['wear', 'animal'], noLetters: 'h t s f b p w l r', noRhymes: 'ee og ox amp an',
+    snow: { name: 'The Snowy Yard', bg: '/assets/captains-lookout/scene-snow.webp?v=1', colours: ['red', 'blue', 'yellow'], groups: ['wear', 'animal'], noLetters: 'h t s f b p w l r', noRhymes: 'ee og ox amp an all ite',
       spots: `55 17.2 6.8 g cardinal owl chickadee bluejay
         70.5 18.6 6.8 g bluejay chickadee squirrel cardinal
         90.5 19.7 6.8 g chickadee cardinal squirrel owl

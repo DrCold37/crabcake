@@ -136,6 +136,10 @@ button{font-family:inherit;color:inherit}
   .bar .cc-btn{padding-inline:15px;font-size:18px}
 }
 /* ---------- phones held sideways: scene on the left, everything else beside it ---------- */
+@media (max-width:374px) and (orientation:portrait){
+  .bar{gap:6px}.bar .cc-btn:not(.is-round){padding-inline:12px;font-size:16px;gap:6px}
+  .end-go{gap:8px}.end-go .cc-btn{padding-inline:12px;font-size:16px;min-width:0}.end-go .is-main .ico,#endAgain .ico{display:none}
+}
 @media (max-height:480px) and (orientation:landscape){
   .screen{padding-block:6px}
   #play{gap:6px 12px;grid-template:"cell bar" auto "cell talk" auto "cell list" minmax(0,1fr)/minmax(0,1.32fr) minmax(0,1fr)}
