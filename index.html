@@ -522,6 +522,15 @@
           <div class="grade-links" id="links-story-shell"></div>
         </div>
       </article>
+      <article class="game-card cc-card cc-pop" id="card-pet-star-rides" data-bands='["band_1","band_2"]' data-subject="numeracy" data-category="Math" data-file="/games/pet-star-rides.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-pet-star-rides.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/pet-star-rides.html">Pet Star Rides</a></h3>
+          <p>Ride a roller coaster, plane, train or car with your pet! Tap the right colour, number or letter star to zoom ahead.</p>
+          <div class="tags"><span class="cc-tag">Ages 4–9</span><span class="cc-tag">Math &amp; Letters</span></div>
+          <div class="grade-links" id="links-pet-star-rides"></div>
+        </div>
+      </article>
       <article class="game-card cc-card cc-pop" id="card-treasure-code" data-bands='["band_2","band_3"]' data-subject="numeracy" data-category="Math" data-file="/games/treasure-code.html">
         <div class="game-thumb"><img class="cover" src="/assets/clay/game-treasure-code.webp" width="800" height="600" alt="" loading="lazy"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum"></div>
         <div class="game-info">
@@ -655,6 +664,7 @@
       <dl>
         <div><dt><a href="/learn/treasure-code">Treasure Code</a></dt><dd>Grade 1 to 4 Math, the coding part: putting steps in order, steps at the same time, repeats, and repeats inside repeats.</dd></div>
         <div><dt><a href="/learn/pizza-pier">Pizza Pier</a></dt><dd>Grade 1 to 3 Math (fractions): equal shares, comparing fractions, and different fractions that show the same amount.</dd></div>
+        <div><dt><a href="/learn/pet-star-rides">Pet Star Rides</a></dt><dd>Kindergarten: naming capital and small letters, and numbers to 20. Grade 1: reading numbers to 50.</dd></div>
         <div><dt><a href="/learn/shape-train">Shape Train</a></dt><dd>Kindergarten to Grade 2 Math: patterns, sorting, shapes and symmetry.</dd></div>
         <div><dt><a href="/learn/math-dive">Math Dive</a></dt><dd>Kindergarten to Grade 4 Math: counting, adding, subtracting, multiplying, dividing and rounding.</dd></div>
         <div><dt><a href="/learn/sand-dollar-shop">Sand Dollar Shop</a></dt><dd>Grade 1 to 3 Math: Canadian coins and bills, paying in different ways, making change, how long things take, and reading clocks in Grade 3.</dd></div>
@@ -1034,8 +1044,18 @@
   trace_small:{game:'tracesand',em:'🔡',name:'Small Letter Star',desc:'Trace every small letter',hint:'Trace every small letter in Trace in the Sand'},
   trace_number:{game:'tracesand',em:'🔢',name:'Number Star',desc:'Trace every number from 0 to 10',hint:'Trace every number in Trace in the Sand'},
   trace_all:{game:'tracesand',em:'🏆',name:'Captain of Writing',desc:'Trace every letter and number',hint:'Trace every letter and number in Trace in the Sand'},
+  ride_first:{game:'petrides',em:'🎢',name:'All Aboard, Pets!',desc:'Finish your first ride with your pet',hint:'Finish a ride in Pet Star Rides'},
+  ride_colour:{game:'petrides',em:'🌈',name:'Colour Catcher',desc:'Tap 20 right stars in one colour ride',hint:'Tap 20 right stars in one colour ride in Pet Star Rides'},
+  ride_number:{game:'petrides',em:'🔢',name:'Number Racer',desc:'Tap 20 right stars in one number ride',hint:'Tap 20 right stars in one number ride in Pet Star Rides'},
+  ride_letter:{game:'petrides',em:'🔤',name:'Letter Pilot',desc:'Tap 20 right stars in one letter ride',hint:'Tap 20 right stars in one letter ride in Pet Star Rides'},
+  ride_record:{game:'petrides',em:'⏱️',name:'Record Breaker',desc:'Beat your own best time',hint:'Beat your own best time in Pet Star Rides'},
+  ride_top:{game:'petrides',em:'🚀',name:'Full Speed',desc:'Reach full speed on a ride',hint:'Reach full speed in Pet Star Rides'},
+  ride_perfect:{game:'petrides',em:'💎',name:'Star Eyes',desc:'Tap every right star and no wrong ones',hint:'Tap every right star and no wrong ones in Pet Star Rides'},
+  ride_all:{game:'petrides',em:'🎟️',name:'Ticket to Ride',desc:'Go on all four rides',hint:'Go on all four rides in Pet Star Rides'},
+  ride_band_1:{game:'petrides',em:'🥉',name:'Ages 4–6 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 4–6',hint:'Finish every ride with all three kinds of stars for Ages 4–6 in Pet Star Rides'},
+  ride_band_2:{game:'petrides',em:'🥈',name:'Ages 6–9 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 6–9',hint:'Finish every ride with all three kinds of stars for Ages 6–9 in Pet Star Rides'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',petrides:'🎢 Pet Star Rides',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -1043,7 +1063,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','petrides','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -1321,6 +1341,7 @@
       'ck_bandstandbop_progress',
       'crabcake_cq_progress_v1',
       'ck_trace_progress',
+      'ck_petrides_progress',
       'ck_storyshell_progress',
       'ck_snowday_progress',
       'crabcake_pp_progress_v1',
