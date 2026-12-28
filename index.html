@@ -69,15 +69,21 @@
     .cats .cc-tile{min-width:0;text-align:left;border:0;cursor:pointer;min-height:84px}
     .cats img{width:clamp(72px,8vw,100px);height:clamp(72px,8vw,100px);padding:4px;flex:none;object-fit:contain}
     .cats small{display:block;margin-top:4px;font:600 14px/1.2 var(--clay-body)}
-    @media (max-width:420px){.cats{gap:12px}.cats .cc-tile{flex-direction:column;justify-content:center;text-align:center;padding:14px 8px}}
+    @media (max-width:359px){.cats .cc-tile.cat-btn{font-size:14.5px}}
+    .cat-btn{position:relative}
+    .cat-btn[aria-pressed=true]{outline:4px solid var(--clay-ink);outline-offset:1px}
+    .cat-btn[aria-pressed=true]:focus-visible{outline-color:#6a2bd9;outline-offset:3px}
+    .cat-btn[aria-pressed=true]::after{content:"";position:absolute;top:-8px;right:-6px;width:32px;height:32px;border-radius:50%;background:var(--clay-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17l5 5 9-11'/%3E%3C/svg%3E")}
+    /* Phones: three small tiles in a row, so the ages and games stay close */
+    @media (max-width:560px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.cats .cc-tile{flex-direction:column;justify-content:flex-start;gap:4px;text-align:center;padding:8px 4px 12px;font-size:17px;line-height:1.1}.cats img{width:60px;height:60px;padding:2px}}
 
+    .age-title{margin:clamp(24px,3vw,36px) 0 14px;font:400 26px/1.15 var(--clay-display)}
     .bands{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
     .band-btn{flex:1 1 200px;min-height:76px;flex-direction:column;gap:2px;font-size:22px}
     .band-btn small{font:600 15px/1.2 var(--clay-body)}
     @media (max-width:560px){.bands{gap:10px}.band-btn{flex:1 1 90px;padding:10px 4px;font-size:17px;white-space:nowrap}.band-btn small{font-size:14px}}
-    .band-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:28px;margin:0 0 20px;font-weight:600}
-    .band-note:empty{display:none}
-    .band-note .cc-btn{min-height:48px;padding:8px 20px;font-size:18px}
+    .band-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:48px;margin:0 0 20px;font-weight:600}
+        .band-note .cc-btn{min-height:48px;padding:8px 20px;font-size:18px}
     .game-card{position:relative;transition:translate .18s ease-out,scale .18s ease-out}
     .game-thumb{position:relative;overflow:hidden;border-radius:28px}
     .game-thumb img.cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:scale .5s ease-out}
@@ -416,38 +422,32 @@
     </div>
   </section>
 
-  <!-- CURRICULUM + CATEGORIES -->
+  <!-- CURRICULUM + GAMES -->
   <section id="categories" class="cc-band cc-edge" style="--ground:var(--clay-sand)">
     <div class="cc-wrap">
     <div class="curriculum">
       <strong><img src="/images/ca-logo.webp" width="28" height="28" alt="">Ontario Curriculum Aligned</strong>
-      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, Science &amp; Technology, Social Studies and Music from Kindergarten to Grade 4. More curriculums coming soon, including other Canadian provinces, the UK, and Common Core (US).</span>
+      <span>Our games are designed to reflect the Ontario Ministry of Education standards for Mathematics, Language, Science &amp; Technology, Social Studies and Music from Kindergarten to Grade 4.</span>
     </div>
+    <div id="games">
     <h2 class="cc-title">What do you want to learn?</h2>
-    <p class="cc-lead">Pick a category. Every game teaches something amazing.</p>
-    <div class="cats">
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-yellow)" onclick="showCategory('Math')"><img src="/assets/clay/cat-math.webp" width="192" height="192" alt=""><span>Math<small data-count="Math"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-rose)" onclick="showCategory('Language')"><img src="/assets/clay/cat-language.webp" width="192" height="192" alt=""><span>Language<small data-count="Language"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-green)" onclick="showCategory('Science')"><img src="/assets/clay/cat-science.webp" width="192" height="192" alt=""><span>Science<small data-count="Science"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-orange)" onclick="showCategory('Social Studies')"><img src="/assets/clay/cat-social.webp" width="192" height="192" alt=""><span>Social Studies<small data-count="Social Studies"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-lilac)" onclick="showCategory('Puzzles')"><img src="/assets/clay/cat-puzzles.webp" width="192" height="192" alt=""><span>Puzzles<small data-count="Puzzles"></small></span></button>
-      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-blue)" onclick="showCategory('Music')"><img src="/assets/clay/cat-music.webp" width="192" height="192" alt=""><span>Music<small data-count="Music"></small></span></button>
+    <p class="cc-lead">Pick one category or a few, then your age.</p>
+    <div class="cats" role="group" aria-label="Categories">
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-yellow)" data-cat="Math" aria-pressed="false" onclick="toggleCategory('Math')"><img src="/assets/clay/cat-math.webp" width="192" height="192" alt=""><span>Math<small data-count="Math"></small></span></button>
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-rose)" data-cat="Language" aria-pressed="false" onclick="toggleCategory('Language')"><img src="/assets/clay/cat-language.webp" width="192" height="192" alt=""><span>Language<small data-count="Language"></small></span></button>
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-green)" data-cat="Science" aria-pressed="false" onclick="toggleCategory('Science')"><img src="/assets/clay/cat-science.webp" width="192" height="192" alt=""><span>Science<small data-count="Science"></small></span></button>
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-orange)" data-cat="Social Studies" aria-pressed="false" onclick="toggleCategory('Social Studies')"><img src="/assets/clay/cat-social.webp" width="192" height="192" alt=""><span>Social Studies<small data-count="Social Studies"></small></span></button>
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-lilac)" data-cat="Puzzles" aria-pressed="false" onclick="toggleCategory('Puzzles')"><img src="/assets/clay/cat-puzzles.webp" width="192" height="192" alt=""><span>Puzzles<small data-count="Puzzles"></small></span></button>
+      <button type="button" class="cc-tile cc-pop cat-btn" style="--piece:var(--clay-blue)" data-cat="Music" aria-pressed="false" onclick="toggleCategory('Music')"><img src="/assets/clay/cat-music.webp" width="192" height="192" alt=""><span>Music<small data-count="Music"></small></span></button>
     </div>
-    </div>
-  </section>
-
-  <!-- GAMES -->
-  <section id="games" class="cc-band cc-edge" style="--ground:var(--clay-pink)">
-    <div class="cc-wrap">
-    <h2 class="cc-title">Featured games</h2>
-    <p class="cc-lead">Who is playing today? Pick your age group, then tap a game.</p>
-    <div class="bands" role="group" aria-label="Age group">
+    <h3 class="age-title" id="age-title">How old are you?</h3>
+    <div class="bands" role="group" aria-labelledby="age-title">
       <button type="button" class="cc-btn is-plain cc-pop band-btn" data-band="band_1" aria-pressed="false" onclick="selectBand('band_1')">Ages 4–6<small>JK and SK</small></button>
       <button type="button" class="cc-btn is-plain cc-pop band-btn" data-band="band_2" aria-pressed="false" onclick="selectBand('band_2')">Ages 6–8<small>Grade 1 and 2</small></button>
       <button type="button" class="cc-btn is-plain cc-pop band-btn" data-band="band_3" aria-pressed="false" onclick="selectBand('band_3')">Ages 8–10<small>Grade 3 and 4</small></button>
     </div>
-    <p class="ca-key"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt=""><span>Parents: this mark means the game matches the Ontario curriculum. <a href="#curriculum-list">See what each game teaches</a></span></p>
     <p class="band-note" id="bandNote" role="status"></p>
+    <p class="ca-key"><img class="ca-mark" src="/images/ca-logo.webp" width="64" height="64" alt=""><span>Parents: this mark means the game matches the Ontario curriculum. <a href="#curriculum-list">See what each game teaches</a></span></p>
 
     <div class="cc-grid" style="--min:250px">
       <article class="game-card cc-card cc-pop" id="card-trace-sand" data-bands='["band_1"]' data-subject="literacy" data-category="Language" data-file="/games/trace-sand.html">
@@ -703,6 +703,7 @@
       <p>Grown-ups: found a bug, or have an idea for a new game? Kids, please ask a grown-up to send it. <a href="/privacy.html">Privacy</a></p>
       <a id="feedback-bug" class="cc-btn is-plain cc-pop" href="#">Report a Bug</a>
       <a id="feedback-idea" class="cc-btn is-plain cc-pop" href="#">Suggest a Game</a>
+    </div>
     </div>
     </div>
   </section>
@@ -1269,7 +1270,8 @@
   };
   const gameCards = [...document.querySelectorAll('.game-card')];
   const note = document.getElementById('bandNote');
-  let activeBand = null, activeCategory = null;
+  const pickedCategories = new Set(); // none picked means all of them
+  let activeBand = null;
 
   // Tapping the chosen age group again clears it
   function selectBand(band) {
@@ -1279,14 +1281,15 @@
     updateGames();
   }
 
-  function showCategory(category) {
-    activeCategory = category;
+  // Several categories can be on at once; tapping one again turns it off
+  function toggleCategory(category) {
+    if (!pickedCategories.delete(category)) pickedCategories.add(category);
     updateGames();
-    document.getElementById('games').scrollIntoView();
   }
 
   function showAllGames() {
-    activeCategory = activeBand = null;
+    activeBand = null;
+    pickedCategories.clear();
     localStorage.removeItem('ck_band');
     updateGames();
   }
@@ -1294,25 +1297,23 @@
   const countOf = n => n === 1 ? '1 game' : `${n} games`;
 
   function updateGames() {
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.setAttribute('aria-pressed', pickedCategories.has(btn.dataset.cat)));
     document.querySelectorAll('.band-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.band === activeBand));
     const inBand = card => !activeBand || JSON.parse(card.dataset.bands).includes(activeBand);
     let shown = 0;
     gameCards.forEach(card => {
       const file = card.dataset.file;
-      card.hidden = !inBand(card) || (!!activeCategory && card.dataset.category !== activeCategory);
+      card.hidden = !inBand(card) || (pickedCategories.size > 0 && !pickedCategories.has(card.dataset.category));
       card.querySelector('h3 a').href = activeBand ? `${file}?band=${activeBand}` : file;
       card.querySelector('.grade-links').innerHTML = activeBand
         ? BANDS[activeBand].grades.filter(g => !card.dataset.grades || card.dataset.grades.split(' ').includes(g.id)).map(g => `<a class="cc-btn is-second cc-pop" href="${file}?band=${activeBand}&grade=${g.id}">${g.label}</a>`).join('')
         : '';
       if (!card.hidden) shown++;
     });
-    // The category tiles count only the games for the chosen age
-    document.querySelectorAll('[data-count]').forEach(el => {
-      el.textContent = countOf(gameCards.filter(c => c.dataset.category === el.dataset.count && inBand(c)).length);
-    });
     const age = activeBand ? ` for ${BANDS[activeBand].label}` : '';
-    const kind = activeCategory ? `${activeCategory} ` : '';
-    note.textContent = !age && !kind ? ''
+    const picked = [...document.querySelectorAll('.cat-btn')].map(btn => btn.dataset.cat).filter(c => pickedCategories.has(c));
+    const kind = picked.length ? `${picked.join(', ').replace(/, ([^,]*)$/, ' and $1')} ` : '';
+    note.textContent = !age && !kind ? `Showing all ${gameCards.length} games.`
       : shown ? `${shown} ${kind}${shown === 1 ? 'game' : 'games'}${age}. ` : `No ${kind}games${age} yet. `;
     if (age || kind) {
       const all = document.createElement('button');
@@ -1323,6 +1324,11 @@
       note.append(all);
     }
   }
+
+  // The category tiles always count every game, whatever age is picked
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = countOf(gameCards.filter(c => c.dataset.category === el.dataset.count).length);
+  });
 
   document.querySelector('.ca-key a').addEventListener('click', () => { document.getElementById('curriculum-list').open = true; });
   try { if (BANDS[localStorage.getItem('ck_band')]) activeBand = localStorage.getItem('ck_band'); } catch {}
