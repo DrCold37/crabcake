@@ -13,7 +13,7 @@ e = html.escape
 
 GRADES = {K: ('Kindergarten', 'JK and SK', '4 to 6'), G1: ('Grade 1', 'Grade 1', '6 to 7'), G2: ('Grade 2', 'Grade 2', '7 to 8'),
           G3: ('Grade 3', 'Grade 3', '8 to 9'), G4: ('Grade 4', 'Grade 4', '9 to 10')}
-SUBJECTS = ['Math', 'Language', 'French', 'Science', 'Social Studies', 'Music', 'Puzzles']
+SUBJECTS = ['Math', 'Language', 'French', 'Science', 'Social Studies', 'Music', 'Art', 'Puzzles']
 OFFICIAL = {
     'Math': ('Mathematics, 2020', 'elementary-mathematics'), 'Language': ('Language, 2023', 'elementary-language'),
     'Science': ('Science and Technology, 2022', 'science-technology'), 'Social Studies': ('Social Studies', 'elementary-sshg'),
@@ -31,7 +31,7 @@ for g in GAMES:
 
 # The printable activity pages. Their words are in docs/printables-source/sheets.json, and build.js there makes the files.
 SHEETS = json.loads((ROOT / 'docs/printables-source/sheets.json').read_text())
-SHEET_GROUPS = [('colouring', 'Colouring pages', 'The Captain, Finley and the pets. Good for crayons, pencils or markers.'),
+SHEET_GROUPS = [('colouring', 'Colouring pages', 'The Captain, Finley and the pets. Good for crayons, pencils or markers, or colour them on screen in My Scrapbook.'),
                 ('tracing', 'Letters, numbers and lines', 'Each letter and number shows where to start and which way to go.'),
                 ('math', 'Math pages', 'Two for each grade, from Kindergarten to Grade 4. The answers are on their own page.')]
 
@@ -75,7 +75,7 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/learn.css?v=2">
+<link rel="stylesheet" href="/css/learn.css?v=3">
 <script type="application/ld+json">
 {graph}
 </script>
@@ -210,7 +210,8 @@ def sheet_card(s):
     return (f'<article class="cc-card sheet" id="{s["id"]}"><a class="paper" href="{pdf}" target="_blank" rel="noopener" aria-label="Open {e(s["title"])} to print">'
             f'<img src="{small}" width="510" height="660" alt="" loading="lazy">{mark}</a>'
             f'<h3>{e(s["title"])}</h3><p>{e(s["about"])}</p><p class="fits">{e(fits)}</p>'
-            f'<a class="cc-btn is-second cc-pop" href="{pdf}" target="_blank" rel="noopener" aria-label="Print {e(s["title"])}">Print</a></article>')
+            f'<a class="cc-btn is-second cc-pop" href="{pdf}" target="_blank" rel="noopener" aria-label="Print {e(s["title"])}">Print</a>'
+            + (f'<a class="on-screen" href="/games/scrapbook?page={s["id"]}" aria-label="Colour {e(s["title"])} on screen">Colour on screen</a>' if s['group'] == 'colouring' else '') + '</article>')
 
 
 def printables_page():
@@ -345,7 +346,7 @@ def heads():
 # "while" is something that is on the page only when the start screen shows. Neither: the game has no start screen.
 NOTE_PLACE = {
     **{f: 'data-inside="#startScreen"' for f in ['maths-dive', 'jungle-words', 'kitchen-lab', 'community-helpers']},
-    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'pet-star-rides', 'shape-train', 'snow-day', 'story-shell', 'trace-sand']},
+    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'pet-star-rides', 'scrapbook', 'shape-train', 'snow-day', 'story-shell', 'trace-sand']},
     'town-rescue': 'data-inside="#start"', 'town-mysteries': 'data-inside="#board"',
     **{f: f'data-while="#app>.{c}-home"' for f, c in {'build-it-bay': 'bb', 'treasure-code': 'tc', 'habitat-heroes': 'hh', 'pizza-pier': 'pp',
                                                      'sand-dollar-shop': 'sd', 'sprout-garden': 'sg'}.items()},

@@ -12,3 +12,4 @@
 - **Letter shapes:** `strokes.json` is a copy of the shapes in the tracing game. If the game's shapes change, copy them again.
 - **Pictures:** `trace.py` turns a black and white drawing into clean outlines in `art/`. The drawings came from Ludo's `editImage`: put the clay characters on a white 1080 × 1440 page and ask for a "children's printable colouring book page: pure black outlines on pure white paper, thick clean even lines, no solid black areas except the pupils". Check each one for odd shapes. `RUB_OUT` in `trace.py` removes small ones.
 - Pages are Letter size, black and white, with the text at 13 points or larger apart from the bottom line.
+- **Colouring on screen:** My Scrapbook uses the same colouring pictures. After adding or changing one, run `python3 docs/scrapbook-source/pages.py` too (see `scrapbook.md`).

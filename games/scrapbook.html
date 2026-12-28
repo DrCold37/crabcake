@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>My Scrapbook – Free Online Drawing and Colouring for Kids</title>
+<meta name="description" content="A blank page with crayons, paint, stickers and letters, plus 8 colouring pages to fill in on screen. Free, for ages 4 to 10, with nothing to download.">
+<link rel="canonical" href="https://crabcake.kids/games/scrapbook">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/scrapbook">
+<meta property="og:title" content="My Scrapbook – Free Online Drawing and Colouring for Kids">
+<meta property="og:description" content="A blank page with crayons, paint, stickers and letters, plus 8 colouring pages to fill in on screen. Free, for ages 4 to 10, with nothing to download.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-scrapbook.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#cdb4e0">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/games/scrapbook/style.css?v=1">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9.500h10a5.500 5.500 0 0 1 0 11H8M8.500 5 4 9.500 8.500 14"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 9.500H10a5.500 5.500 0 0 0 0 11h6M15.500 5 20 9.500 15.500 14"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500M10.500 7.800v5.400M7.800 10.500h5.400"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500M7.800 10.500h5.400"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.500h6M10 21h4M8.800 14.500a6 6 0 1 1 6.400 0c-.6.500-.9 1.200-.9 1.900H9.700c0-.7-.3-1.400-.9-1.900z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 18 19.5 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M5 11V5h6M19 13v6h-6M5.500 5.500l13 13"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.500V4h10v4.500M7 17H4V8.500h16V17h-3M7 13.500h10V20H7z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4.500L16 4.500l3.500 3.500L9.500 18zM13.500 7l3.500 3.500"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10.500 11v5.500M13.500 11v5.500"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">My Scrapbook</h1>
+    <div class="tabs" id="tabs" role="group" aria-label="What to look at">
+      <button class="cc-btn is-plain" data-tab="new">New page</button>
+      <button class="cc-btn is-plain" data-tab="mine">My pages <b id="howMany"></b></button>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+  <div class="kid-spot" id="homeKid"></div>
+</main>
+
+<main class="screen" id="draw" hidden>
+  <div class="nav nav-l">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Keep this page and go back"><svg class="ico"><use href="#i-back"/></svg></button>
+    <button class="cc-btn is-plain is-round" id="undo" aria-label="Undo"><svg class="ico"><use href="#i-undo"/></svg></button>
+    <button class="cc-btn is-plain is-round" id="redo" aria-label="Do it again"><svg class="ico"><use href="#i-redo"/></svg></button>
+    <div class="kid-spot" id="kid"></div>
+  </div>
+  <div class="nav nav-r">
+    <button class="cc-btn is-second is-round" id="idea" aria-label="Give me an idea"><svg class="ico"><use href="#i-bulb"/></svg></button>
+    <button class="cc-btn is-plain is-round" id="zoom" aria-label="Look closer"><svg class="ico"><use href="#i-in"/></svg></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+    <button class="cc-btn is-round is-done" id="done" aria-label="My page is finished"><svg class="ico"><use href="#i-check"/></svg></button>
+  </div>
+  <div class="tools" id="tools" role="group" aria-label="Tools">
+    <button data-tool="crayon" aria-label="Crayon"><img src="/assets/scrapbook/tool-crayon.webp" alt="" draggable="false"></button>
+    <button data-tool="brush" aria-label="Paint brush"><img src="/assets/scrapbook/tool-brush.webp" alt="" draggable="false"></button>
+    <button data-tool="fill" aria-label="Paint bucket"><img src="/assets/scrapbook/tool-fill.webp" alt="" draggable="false"></button>
+    <button data-tool="rub" aria-label="Eraser"><img src="/assets/scrapbook/tool-rub.webp" alt="" draggable="false"></button>
+    <button data-tool="sticker" aria-label="Stickers"><img src="/assets/clay/words/star.webp" alt="" draggable="false"></button>
+    <button data-tool="letters" aria-label="Type words"><img src="/assets/scrapbook/tool-letters.webp" alt="" draggable="false"></button>
+    <button id="size" aria-label="Line size"><canvas width="96" height="96"></canvas></button>
+  </div>
+  <div class="table" id="table" data-crab-clear></div>
+  <div class="colours" id="colours" role="group" aria-label="Colours"></div>
+  <p class="hint" id="hint" role="status" hidden></p>
+</main>
+
+<div class="over" id="stickers" hidden role="dialog" aria-modal="true" aria-label="Stickers">
+  <div class="over-card"><div class="sheet-of" id="stickerList"></div><button class="cc-btn is-plain is-round over-x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+</div>
+
+<div class="over is-high" id="words" hidden role="dialog" aria-modal="true" aria-label="Type some words">
+  <form class="over-card words-card">
+    <textarea id="text" rows="2" maxlength="140" placeholder="Type here" aria-label="Words for your page" autocomplete="off" spellcheck="false" enterkeyhint="enter"></textarea>
+    <div class="words-row">
+      <button type="button" class="cc-btn is-plain is-fat" data-font="fat" aria-label="Thick letters">Aa</button>
+      <button type="button" class="cc-btn is-plain is-thin" data-font="thin" aria-label="Thin letters">Aa</button>
+      <span class="gap"></span>
+      <button type="button" class="cc-btn is-plain is-round" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+      <button type="submit" class="cc-btn is-round" aria-label="Put the words on my page"><svg class="ico"><use href="#i-check"/></svg></button>
+    </div>
+  </form>
+</div>
+
+<div class="over" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="over-card end-card">
+    <div class="frame" id="frame"></div>
+    <div class="end-side">
+      <div class="party"><div class="crab" aria-hidden="true"><img id="endCrab" alt=""></div><div class="kid-spot" id="endKid"></div></div>
+      <h2 id="endTitle"></h2>
+      <div class="won" id="won"></div>
+      <div class="end-go">
+        <button class="cc-btn is-plain" id="print"><svg class="ico"><use href="#i-print"/></svg>Print</button>
+        <button class="cc-btn is-plain" id="save"><svg class="ico"><use href="#i-save"/></svg>Save</button>
+        <button class="cc-btn is-second" id="more"><svg class="ico"><use href="#i-pen"/></svg>Keep drawing</button>
+        <button class="cc-btn" id="shelfGo"><svg class="ico"><use href="#i-check"/></svg>My scrapbook</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="over" id="toss" hidden role="alertdialog" aria-modal="true" aria-labelledby="tossTitle">
+  <div class="over-card toss-card">
+    <div class="frame" id="tossPic"></div>
+    <h2 id="tossTitle">Throw this page away?</h2>
+    <div class="end-go"><button class="cc-btn is-second" data-close>Keep it</button><button class="cc-btn is-plain" id="tossYes"><svg class="ico"><use href="#i-bin"/></svg>Throw away</button></div>
+  </div>
+</div>
+<img id="printPage" alt="" hidden>
+
+<script src="/crabcake-avatar.js?v=15"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/scrapbook/pages.js?v=1"></script>
+<script src="/games/scrapbook/words.js?v=1"></script>
+<script src="/games/scrapbook/stickers.js?v=1"></script>
+<script src="/games/scrapbook/progress.js?v=1"></script>
+<script src="/games/scrapbook/store.js?v=1"></script>
+<script src="/games/scrapbook/sound.js?v=1"></script>
+<script src="/games/scrapbook/paper.js?v=1"></script>
+<script src="/games/scrapbook/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-inside="#home">
+  <h2 id="grownUpsTitle">For grown-ups: about My Scrapbook</h2>
+  <p>My Scrapbook is a blank page with a box of tools. Your child draws, colours, writes and adds stickers, and keeps the pages in a scrapbook.</p>
+  <p><b>Good for</b> ages 4–10. Free, with no ads and no accounts.</p>
+  <p>The scrapbook is for making things up. There is no right answer and no score, so we don&#x27;t match it to the curriculum, and it does not carry our curriculum mark.</p>
+  <a href="/learn/scrapbook">More about this game, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
+</body>
+</html>

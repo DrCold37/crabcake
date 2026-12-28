@@ -219,6 +219,15 @@
       "bands": ["band_1", "band_2"],
       "data_file": null,
       "extra_files": ["pet-star-rides/game.js", "pet-star-rides/levels.js", "pet-star-rides/progress.js", "pet-star-rides/scene.js", "pet-star-rides/sound.js", "pet-star-rides/words.js"]
+    },
+    {
+      "game_id": "scrapbook",
+      "display_name": { "en": "My Scrapbook", "fr": "Mon cahier de dessins" },
+      "file": "scrapbook.html",
+      "subjects": ["arts"],
+      "bands": ["band_1", "band_2", "band_3"],
+      "data_file": null,
+      "extra_files": ["scrapbook/game.js", "scrapbook/pages.js", "scrapbook/paper.js", "scrapbook/progress.js", "scrapbook/sound.js", "scrapbook/stickers.js", "scrapbook/store.js", "scrapbook/words.js"]
     }
   ]
 }

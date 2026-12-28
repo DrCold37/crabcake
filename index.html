@@ -65,8 +65,8 @@
     .curriculum strong{display:flex;align-items:center;gap:10px;font:400 24px/1.15 var(--clay-display)}
     .curriculum span{flex:1 1 380px}
 
-    .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(150px,30%),1fr));gap:clamp(12px,1.6vw,18px)}
-    .cats .cc-tile{min-width:0;text-align:left;border:0;cursor:pointer;min-height:84px}
+    .cats{display:flex;flex-wrap:wrap;gap:clamp(12px,1.6vw,18px)}
+    .cats .cc-tile{flex:1 1 max(140px,21%);min-width:0;text-align:left;border:0;cursor:pointer;min-height:84px}
     .cats img{width:clamp(72px,8vw,100px);height:clamp(72px,8vw,100px);padding:4px;flex:none;object-fit:contain}
     .cats small{display:block;margin-top:4px;font:600 14px/1.2 var(--clay-body)}
     @media (max-width:420px){.cats{gap:12px}.cats .cc-tile{flex-direction:column;justify-content:center;text-align:center;padding:14px 8px}}
@@ -243,126 +243,132 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "My Scrapbook",
+          "url": "https://crabcake.kids/games/scrapbook.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "Snow Day",
           "url": "https://crabcake.kids/games/snow-day.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "name": "Build-It Bay",
           "url": "https://crabcake.kids/games/build-it-bay.html"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "name": "Space Crab",
           "url": "https://crabcake.kids/games/space-crab.html"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "Sprout Garden",
           "url": "https://crabcake.kids/games/sprout-garden.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Bonjour, Crabcake!",
           "url": "https://crabcake.kids/games/bonjour-crabcake.html"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "Pizza Pier",
           "url": "https://crabcake.kids/games/pizza-pier.html"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Story Shell",
           "url": "https://crabcake.kids/games/story-shell.html"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "Treasure Code",
           "url": "https://crabcake.kids/games/treasure-code.html"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Bandstand Bop",
           "url": "https://crabcake.kids/games/bandstand-bop.html"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "name": "Sand Dollar Shop",
           "url": "https://crabcake.kids/games/sand-dollar-shop.html"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 13,
           "name": "Canada Quest",
           "url": "https://crabcake.kids/games/canada-quest.html"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 14,
           "name": "Shape Train",
           "url": "https://crabcake.kids/games/shape-train.html"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 15,
           "name": "Habitat Heroes",
           "url": "https://crabcake.kids/games/habitat-heroes.html"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
           "name": "Town Mysteries",
           "url": "https://crabcake.kids/games/town-mysteries.html"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 17,
           "name": "Town Rescue",
           "url": "https://crabcake.kids/games/town-rescue.html"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 18,
           "name": "Community Helpers",
           "url": "https://crabcake.kids/games/community-helpers.html"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 19,
           "name": "Math Dive",
           "url": "https://crabcake.kids/games/maths-dive.html"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 20,
           "name": "Jungle Words",
           "url": "https://crabcake.kids/games/jungle-words.html"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 21,
           "name": "Witch's Brew Workshop",
           "url": "https://crabcake.kids/games/potion-game.html"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 22,
           "name": "Tube Sort",
           "url": "https://crabcake.kids/games/color-sort-game.html"
         },
         {
           "@type": "ListItem",
-          "position": 22,
+          "position": 23,
           "name": "Kitchen Lab",
           "url": "https://crabcake.kids/games/kitchen-lab.html"
         }
@@ -432,6 +438,7 @@
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-orange)" onclick="showCategory('Social Studies')"><img src="/assets/clay/cat-social.webp" width="192" height="192" alt=""><span>Social Studies<small data-count="Social Studies"></small></span></button>
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-lilac)" onclick="showCategory('Puzzles')"><img src="/assets/clay/cat-puzzles.webp" width="192" height="192" alt=""><span>Puzzles<small data-count="Puzzles"></small></span></button>
       <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-blue)" onclick="showCategory('Music')"><img src="/assets/clay/cat-music.webp" width="192" height="192" alt=""><span>Music<small data-count="Music"></small></span></button>
+      <button type="button" class="cc-tile cc-pop" style="--piece:var(--clay-pink)" onclick="showCategory('Art')"><img src="/assets/clay/cat-art.webp" width="192" height="192" alt=""><span>Art<small data-count="Art"></small></span></button>
     </div>
     </div>
   </section>
@@ -457,6 +464,15 @@
           <p>Watch the Captain, then write letters and numbers in the sand with your finger!</p>
           <div class="tags"><span class="cc-tag">Ages 4–6</span><span class="cc-tag">Language</span></div>
           <div class="grade-links" id="links-trace-sand"></div>
+        </div>
+      </article>
+      <article class="game-card cc-card cc-pop" id="card-scrapbook" data-bands='["band_1","band_2","band_3"]' data-subject="arts" data-category="Art" data-file="/games/scrapbook.html">
+        <div class="game-thumb"><img class="cover" src="/assets/clay/game-scrapbook.webp" width="800" height="600" alt="" loading="lazy"><span class="new">New</span></div>
+        <div class="game-info">
+          <h3><a href="/games/scrapbook.html">My Scrapbook</a></h3>
+          <p>Draw, colour, write and stick stickers on your own pages, or colour in the Captain and friends!</p>
+          <div class="tags"><span class="cc-tag">Ages 4–10</span><span class="cc-tag">Art</span></div>
+          <div class="grade-links" id="links-scrapbook"></div>
         </div>
       </article>
       <article class="game-card cc-card cc-pop" id="card-snow-day" data-bands='["band_1","band_2"]' data-subject="science" data-category="Science" data-file="/games/snow-day.html">
@@ -684,7 +700,7 @@
         <div><dt><a href="/learn/bandstand-bop">Bandstand Bop</a></dt><dd>Kindergarten to Grade 2 Music: rhythm and beat, high and low, fast and slow, instruments, playing songs and making tunes.</dd></div>
       </dl>
       <p class="grades">Ontario curriculum codes by grade: <a href="/learn/kindergarten">Kindergarten</a> <a href="/learn/grade-1">Grade 1</a> <a href="/learn/grade-2">Grade 2</a> <a href="/learn/grade-3">Grade 3</a> <a href="/learn/grade-4">Grade 4</a></p>
-      <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, so they do not have the mark. Space Crab teaches the Sun, the planets and the Moon, which Ontario covers mostly in Grade 6, so it does not have the mark either.</p>
+      <p>We match the games to the Ontario curriculum ourselves. The Ministry of Education has not reviewed them. Witch's Brew Workshop and Tube Sort are just for fun and thinking, and My Scrapbook is for making whatever you like, so they do not have the mark. Space Crab teaches the Sun, the planets and the Moon, which Ontario covers mostly in Grade 6, so it does not have the mark either.</p>
     </details>
 
     <div class="feedback take-along">
@@ -1050,6 +1066,12 @@
   trace_small:{game:'tracesand',em:'🔡',name:'Small Letter Star',desc:'Trace every small letter',hint:'Trace every small letter in Trace in the Sand'},
   trace_number:{game:'tracesand',em:'🔢',name:'Number Star',desc:'Trace every number from 0 to 10',hint:'Trace every number in Trace in the Sand'},
   trace_all:{game:'tracesand',em:'🏆',name:'Captain of Writing',desc:'Trace every letter and number',hint:'Trace every letter and number in Trace in the Sand'},
+  scrap_first:{game:'scrapbook',em:'🖼️',name:'First Masterpiece',desc:'Finish your first scrapbook page',hint:'Finish your first scrapbook page'},
+  scrap_five:{game:'scrapbook',em:'📒',name:'Busy Artist',desc:'Finish 5 scrapbook pages',hint:'Finish 5 scrapbook pages'},
+  scrap_blank:{game:'scrapbook',em:'💡',name:'Big Imagination',desc:'Finish 3 pages that started blank',hint:'Finish 3 pages that started blank in My Scrapbook'},
+  scrap_colour:{game:'scrapbook',em:'🖍️',name:'Colour Captain',desc:'Colour all the colouring pages',hint:'Colour all the colouring pages in My Scrapbook'},
+  scrap_sticker:{game:'scrapbook',em:'⭐',name:'Sticker Star',desc:'Use 10 different stickers',hint:'Use 10 different stickers in My Scrapbook'},
+  scrap_tools:{game:'scrapbook',em:'🧰',name:'Full Toolbox',desc:'Use every tool in the scrapbook',hint:'Use every tool in the scrapbook'},
   ride_first:{game:'petrides',em:'🎢',name:'All Aboard, Pets!',desc:'Finish your first ride with your pet',hint:'Finish a ride in Pet Star Rides'},
   ride_colour:{game:'petrides',em:'🌈',name:'Colour Catcher',desc:'Tap 20 right stars in one colour ride',hint:'Tap 20 right stars in one colour ride in Pet Star Rides'},
   ride_number:{game:'petrides',em:'🔢',name:'Number Racer',desc:'Tap 20 right stars in one number ride',hint:'Tap 20 right stars in one number ride in Pet Star Rides'},
@@ -1061,7 +1083,7 @@
   ride_band_1:{game:'petrides',em:'🥉',name:'Ages 4–6 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 4–6',hint:'Finish every ride with all three kinds of stars for Ages 4–6 in Pet Star Rides'},
   ride_band_2:{game:'petrides',em:'🥈',name:'Ages 6–9 Ride Star',desc:'Finish every ride with colours, numbers and letters for Ages 6–9',hint:'Finish every ride with all three kinds of stars for Ages 6–9 in Pet Star Rides'},
     };
-    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',petrides:'🎢 Pet Star Rides',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
+    const GAME_LABELS={mathdive:'🤿 Math Dive',junglewords:'🦁 Jungle Words',witchbrew:'🧙‍♀️ Witch\'s Brew',tubesort:'🧪 Tube Sort',kitchenlab:'👨‍🔬 Kitchen Lab',communityhelpers:'🏘️ Community Helpers',townrescue:'🚨 Town Rescue',shapetrain:'🚂 Shape Train',townmysteries:'🔎 Town Mysteries',habitatheroes:'🦫 Habitat Heroes',treasurecode:'🗺️ Treasure Code',sanddollarshop:'🐚 Sand Dollar Shop',bandstandbop:'🥁 Bandstand Bop',canadaquest:'🍁 Canada Quest',builditbay:'🌉 Build-It Bay',spacecrab:'🚀 Space Crab',sproutgarden:'🌱 Sprout Garden',bonjour:'🥐 Bonjour, Crabcake!',pizzapier:'🍕 Pizza Pier',snowday:'❄️ Snow Day',storyshell:'🐚 Story Shell',tracesand:'🏖️ Trace in the Sand',petrides:'🎢 Pet Star Rides',scrapbook:'🎨 My Scrapbook',avatar:'🎨 Avatar & Pet',crabcake:'🦀 Crabcake'};
     const BADGE_KEY='crabcake_badges_v1';
 
     function renderHomeBadges(){
@@ -1069,7 +1091,7 @@
       try{earned=JSON.parse(localStorage.getItem(BADGE_KEY)||'{}');}catch{}
       const content=document.getElementById('badgesContent');
       if(!content)return;
-      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','petrides','avatar','crabcake'];
+      const order=['mathdive','junglewords','witchbrew','tubesort','kitchenlab','communityhelpers','townrescue','shapetrain','habitatheroes','townmysteries','treasurecode','sanddollarshop','bandstandbop','canadaquest','builditbay','spacecrab','sproutgarden','bonjour','pizzapier','snowday','storyshell','tracesand','petrides','scrapbook','avatar','crabcake'];
       const coins=['yellow','rose','green','orange','lilac','blue'];
       let html='';
       order.forEach((game,g)=>{
@@ -1348,6 +1370,7 @@
       'crabcake_cq_progress_v1',
       'ck_trace_progress',
       'ck_petrides_progress',
+      'ck_scrapbook_progress',
       'ck_storyshell_progress',
       'ck_snowday_progress',
       'crabcake_pp_progress_v1',

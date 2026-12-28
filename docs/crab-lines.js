@@ -133,6 +133,7 @@ const GAMES = {
   }],
   story: ['story-shell.html', () => { const { crab, finley } = ShellWords.all(); return [...crab, ...finley.map(fact => ({ fact }))]; }],
   trace: ['trace-sand.html', () => [...Object.values(TraceWords.LINES), ...Object.values(TraceWords.FACTS).flat().map(fact => ({ fact }))]],
+  scrap: ['scrapbook.html', () => ScrapWords.all()],
   rides: ['pet-star-rides.html', () => [...Object.values(RideWords.LINES), ...Object.values(RideWords.PETS), ...Object.values(RideWords.FACTS).flat().map(fact => ({ fact }))]]
 };
 
