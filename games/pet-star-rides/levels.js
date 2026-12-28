@@ -1,11 +1,11 @@
 /* What a ride asks. Every ride of the same kind has the same number of stars in the same places along
-   the way, so best times can be compared. Only the targets and the heights differ.
+   the way, so best scores can be compared. Only the targets and the heights differ.
    Distances are in screens: 1 is the way from the right edge of the screen to the front of the ride. */
 const RideLevels = (() => {
   const { COLOURS } = typeof RideWords !== 'undefined' ? RideWords : require('./words.js');
   const BANDS = {
-    band_1: { stars: 8, right: 4, step: .24, slow: .17, start: .25, fast: .46 },   // speeds in screens a second
-    band_2: { stars: 10, right: 4, step: .19, slow: .19, start: .29, fast: .64 }
+    band_1: { stars: 8, right: 4, step: .24, slow: .17, start: .25, fast: .52, silver: 400, gold: 750 },   // speeds in screens a second
+    band_2: { stars: 10, right: 4, step: .19, slow: .19, start: .29, fast: .74, silver: 400, gold: 750 }
   };
   const SECTIONS = 6, GAP = 1.05, TOP = 14; // taps from the start speed to full speed
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -68,12 +68,27 @@ const RideLevels = (() => {
     });
     return { kind, band, sections, length: at + .15 };
   }
-  /* Taps move the speed by steps. The first ones do the most, so everybody feels the wind. */
+  /* The score. A right star is worth 10 points in first gear and 50 in fifth, and moves the speed one step up.
+     A right star that gets away moves it one step down. A wrong one costs 10 points and a step and a half.
+     So catching many in a row is worth far more than catching half of them. At the end, being quick adds points. */
+  const gear = steps => 1 + Math.min(4, Math.floor(Math.max(0, steps) / 3));
+  function tally() {
+    const me = { steps: 0, score: 0, right: 0, wrong: 0, missed: 0, row: 0, get gear() { return gear(me.steps); },
+      catchStar() { const won = me.gear * 10; me.right++; me.row++; me.score += won; me.steps = Math.min(TOP, me.steps + 1); return won; },
+      wrongStar() { const lost = Math.min(10, me.score); me.wrong++; me.row = 0; me.score -= lost; me.steps = Math.max(-3, me.steps - 1.5); return lost; },
+      missStar() { me.missed++; me.row = 0; if (me.steps > 0) me.steps = Math.max(0, me.steps - 1); } };
+    return me;
+  }
+  /* 5 points for every second faster than a ride that never speeds up */
+  const quick = (band, length, ms) => Math.max(0, Math.round((length / BANDS[band].start - ms / 1000) * 5));
+  const medal = (band, score) => score >= BANDS[band].gold ? 'gold' : score >= BANDS[band].silver ? 'silver' : 'bronze';
+
+  /* The speed at a number of steps. The first ones do a little more, so everybody feels the wind. */
   function speed(band, steps) {
     const b = BANDS[band];
-    if (steps >= 0) { const u = Math.min(1, steps / TOP); return b.start + (b.fast - b.start) * (1 - (1 - u) * (1 - u)); }
+    if (steps >= 0) { const u = Math.min(1, steps / TOP); return b.start + (b.fast - b.start) * (1 - Math.pow(1 - u, 1.3)); }
     return b.start + (b.slow - b.start) * Math.min(1, -steps / 3);
   }
-  return { BANDS, SECTIONS, TOP, make, speed, clash };
+  return { BANDS, SECTIONS, TOP, make, speed, clash, tally, quick, medal };
 })();
 if (typeof module !== 'undefined') module.exports = RideLevels;

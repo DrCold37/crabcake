@@ -1,11 +1,13 @@
-/* Pet Star Rides: ride with your pet and tap the right stars. A right one makes the ride faster, a wrong
-   one slower, and a missed one does nothing. The best time of every ride is kept on this device. */
+/* Pet Star Rides: ride with your pet and tap the right stars. The score counts how many and how
+   fast: a right star speeds the ride up and is worth more at speed, a wrong or a missed one slows it down.
+   The best score of every ride is kept on this device. */
 (() => {
   'use strict';
   const L = RideLevels, W = RideWords, P = RideProgress, S = RideScene, Snd = RideSound, $ = id => document.getElementById(id);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const RIDE_NAMES = { coaster: 'Coaster', plane: 'Plane', train: 'Train', car: 'Car' }, KIND_NAMES = { colour: 'Colours', number: 'Numbers', letter: 'Letters' };
   const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.append(e); return e; };
+  const MEDALS = { gold: '🥇', silver: '🥈', bronze: '🥉' };
   const clockText = ms => { const s = Math.floor(ms / 100) / 10; return s < 60 ? s.toFixed(1) : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') + '.' + Math.floor(s * 10 % 10); };
 
   /* ---------- pets: only the ones this child has ---------- */
@@ -20,7 +22,7 @@
   const told = new Set();                 // facts read since the page opened
 
   Crab.setup({
-    game: 'rides', voice: 'rides', lines: W.CAPTAIN, muted: () => !P.state.sound,
+    game: 'rides', voice: 'rides', v: 2, lines: W.CAPTAIN, muted: () => !P.state.sound,
     seat: () => !$('end').hidden ? $('endCrab') : !$('play').hidden ? $('crab') : null,
     playing: () => !$('home').hidden // no surprise visits in front of the stars
   });
@@ -43,13 +45,14 @@
   const copy = c => { const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; n.getContext('2d').drawImage(c, 0, 0); return n; };
 
   async function start() {
-    const me = { band: P.band, ride: P.state.ride, kind: P.state.kind, ...L.make(P.state.kind, P.band), part: 0, steps: 0, ms: 0, right: 0, wrong: 0, row: 0, slips: 0, at: [], top: false, going: false };
+    const me = { band: P.band, ride: P.state.ride, kind: P.state.kind, ...L.make(P.state.kind, P.band), part: 0, sum: L.tally(), next: 0, ms: 0, slips: 0, at: [], top: false, going: false };
     me.of = me.sections.reduce((n, s) => n + s.stars.filter(x => x.ok).length, 0);
     me.best = P.best(me.band, me.ride, me.kind);
+    me.stars = me.sections.flatMap(s => s.stars).filter(s => s.ok);
     ride = me;
     Crab.hush(); Snd.unlock(); Snd.pace(1);
     $('home').hidden = true; $('end').hidden = true; $('play').hidden = false;
-    $('clock').textContent = '0.0'; $('count').replaceChildren(); $('want').replaceChildren();
+    $('clock').textContent = '0.0'; $('score').textContent = '0'; $('count').replaceChildren(); $('want').replaceChildren();
     $('ghost').hidden = !me.best; meters();
     await Promise.all([world.load(me.ride), S.seatPet(P.state.pet), document.fonts.load('700 40px Fredoka').catch(() => {})]);
     if (ride !== me) return;
@@ -79,12 +82,17 @@
     if (!ride) return;
     const dt = Math.min(.1, Math.max(0, (now - before) / 1000)); before = now; // a pause of the page is not counted
     if (ride.going) {
-      const aim = L.speed(ride.band, ride.steps);
+      const aim = L.speed(ride.band, ride.sum.steps);
       world.speed += (aim - world.speed) * Math.min(1, dt * 3.5);
       world.d += world.speed * dt; ride.ms += dt * 1000;
       const here = ride.sections[ride.part];
       if (world.d > here.to + .12 && ride.part < ride.sections.length - 1) { ride.at.push(Math.round(ride.ms)); ride.part++; ride.slips = 0; ask(); }
       else if (ride.ms - ride.lastAsk > 9000 && !Crab.talking && world.d < here.to) ask(true);
+      world.stars().forEach(s => { // right ones that got away
+        if (!s.ok || s.caught || s.lost || !world.passed(s)) return;
+        s.lost = true; ride.sum.missStar(); Snd.pace(pace());
+        if (++ride.slips >= 3) { ride.slips = 0; if (!Crab.talking) ask(true); }
+      });
       if (world.d >= ride.length) return finish();
       meters();
     } else if (ride.over) world.speed *= Math.max(0, 1 - dt * 1.5), world.d += world.speed * dt;
@@ -102,44 +110,51 @@
       const [a, b] = [marks[i - 1], marks[i]];
       $('ghost').style.setProperty('--at', Math.min(100, (a[1] + (b[1] - a[1]) * (ride.ms - a[0]) / Math.max(1, b[0] - a[0])) * 100) + '%');
     }
-    const u = Math.max(0, ride.steps) / L.TOP;
+    const u = Math.max(0, ride.sum.steps) / L.TOP, gear = '×' + ride.sum.gear;
+    if ($('gear').textContent !== gear) $('gear').textContent = gear;
+    if ($('score').textContent !== String(ride.sum.score)) $('score').textContent = ride.sum.score;
     $('speed').style.transform = `scaleX(${.12 + .88 * u})`; $('speed').parentNode.classList.toggle('is-full', u >= 1);
   }
 
+  const pace = () => 1 + Math.max(0, ride.sum.steps) / L.TOP * .12;
   $('world').addEventListener('pointerdown', e => {
     if (!ride || !ride.going) return;
     const s = world.at(e.clientX, e.clientY);
     if (!s) return;
+    const sum = ride.sum;
     if (s.ok) {
-      world.catchStar(s); Snd.chime(ride.row); if (ride.row % 3 === 2) Snd.play('boost', 1 + ride.row * .02);
-      ride.right++; ride.row++; ride.slips = 0; ride.steps = Math.min(L.TOP, ride.steps + 1);
-      if (ride.steps >= L.TOP && !ride.top) { ride.top = true; if (!Crab.talking) Crab.say(W.LINES.top); }
+      Snd.chime(sum.row); if (sum.row % 3 === 2) Snd.play('boost', 1 + sum.row * .02);
+      world.points(s, '+' + sum.catchStar(), true); world.catchStar(s); ride.slips = 0;
+      if (sum.steps >= L.TOP && !ride.top) { ride.top = true; if (!Crab.talking) Crab.say(W.LINES.top); }
     } else {
+      const lost = sum.wrongStar(); if (lost) world.points(s, '−' + lost, false);
       world.missTap(s); Snd.play('slow');
-      ride.wrong++; ride.row = 0; ride.steps = Math.max(-3, ride.steps - 1.5);
       if (++ride.slips >= 2) { ride.slips = 0; ask(true); } // say again what to look for
     }
-    Snd.pace(1 + Math.max(0, ride.steps) / L.TOP * .12);
+    Snd.pace(pace());
     meters();
   });
 
   async function finish() {
     const r = ride; r.going = false; r.over = true; r.ms = Math.round(r.ms);
-    const news = P.finish(r);
+    const bonus = L.quick(r.band, r.length, r.ms), { right, wrong } = r.sum, score = r.sum.score += bonus, medal = L.medal(r.band, score);
+    const news = P.finish({ ...r, score, right, wrong });
     meters(); world.confetti(); world.act('cheer', 3); Snd.play('win'); Snd.pace(1);
     frame = requestAnimationFrame(turn);
     await wait(1300); if (ride !== r) return;
-    const close = news.old && !news.record && r.ms - news.old < 2500, clean = !r.wrong && r.right > r.of / 2;
+    const close = !news.record && news.old && news.old - score < 60, clean = !wrong && right === r.of;
     const line = news.first ? 'first' : news.record ? 'best' : close ? 'close' : 'done';
-    $('endTitle').textContent = { first: 'You made it!', best: 'New best time!', close: 'So close to your best!', done: 'What a ride!' }[line];
-    $('endTime').textContent = clockText(r.ms);
-    $('tally').textContent = `${r.right} of ${r.of} stars` + (news.old ? ` · best ${clockText(Math.min(news.old, r.ms))}` : '');
+    $('endTitle').textContent = { first: 'You made it!', best: 'New best score!', close: 'So close to your best!', done: 'What a ride!' }[line];
+    $('endScore').textContent = score; $('endMedal').textContent = MEDALS[medal];
+    const goal = medal === 'gold' ? 0 : L.BANDS[r.band][medal === 'silver' ? 'gold' : 'silver'];
+    $('tally').replaceChildren(...[`⭐ ${right} of ${r.of} stars`, `⏱️ ${clockText(r.ms)} · +${bonus}`, news.old ? `Best score ${Math.max(news.old, score)}` : '', goal ? `${MEDALS[medal === 'silver' ? 'gold' : 'silver']} at ${goal} points` : ''].filter(Boolean).map(t => el('span', '', null, t)));
     $('won').replaceChildren(...news.won.map(b => { const n = el('span'); el('b', '', n, b.em); n.append(b.name); return n; }));
     $('end').hidden = false; $('endAgain').focus({ preventScroll: true });
     endShow.ride(r.ride); endShow.act('cheer', 4);
     Snd.music(false);
     const here = () => ride === r && !$('end').hidden;
-    await Crab.say(W.LINES[line]); if (!here()) return;
+    if (line !== 'done') { await Crab.say(W.LINES[line]); if (!here()) return; }
+    await Crab.say(W.LINES[medal]); if (!here()) return;
     if (clean) { await Crab.say(W.LINES.perfect); if (!here()) return; }
     if (news.won.length) { await Crab.say(W.LINES.badge); if (!here()) return; }
     const fact = W.FACTS[r.ride].find(f => !told.has(f));
@@ -157,7 +172,7 @@
     const on = (box, key, want) => [...$(box).children].forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === want));
     on('ages', 'band', P.band); on('pets', 'id', P.state.pet); on('rides', 'id', P.state.ride); on('kinds', 'id', P.state.kind);
     const b = P.best(P.band, P.state.ride, P.state.kind);
-    $('homeBest').textContent = b ? 'Best time ' + clockText(b.ms) : '';
+    $('homeBest').textContent = b && b.score ? `${MEDALS[L.medal(P.band, b.score)]} Best score ${b.score} · ${clockText(b.ms)}` : '';
   }
   function choose(what, id, line) { P.state[what] = id; P.save(); Snd.unlock(); Snd.play('pop'); marks(); if (line) Crab.say(line); }
   const pick = (box, id, label, fn) => { const b = el('button', 'pick', $(box)); b.type = 'button'; b.dataset.id = id; b.addEventListener('click', fn); if (label) b.setAttribute('aria-label', label); return b; };

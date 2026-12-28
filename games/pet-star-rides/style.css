@@ -49,14 +49,15 @@ button{font-family:inherit;color:inherit}
 .ask.is-new{animation:new-ask .5s ease-out}
 @keyframes new-ask{40%{scale:1.16}}
 .meters{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:min(620px,100%);margin:10px auto 0}
-.clock{min-width:84px;padding:5px 12px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press);text-align:center;font:400 22px/1.2 var(--clay-display);font-variant-numeric:tabular-nums}
+.clock{min-width:62px;padding:5px 9px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press);text-align:center;font:400 18px/1.2 var(--clay-display);font-variant-numeric:tabular-nums}
 .way{position:relative;flex:1;height:16px;border-radius:99px;background:rgba(255,253,248,.92);box-shadow:inset 0 2px 4px rgba(64,38,79,.3)}
 .way i{position:absolute;top:50%;left:var(--at,0%);translate:-50% -50%;border-radius:50%}
 .me{width:30px;height:30px;background:var(--clay-coral);box-shadow:var(--clay-press)}
 .ghost{width:22px;height:22px;background:#b9a5cf;opacity:.9}
-.speed{position:relative;width:92px;height:32px;border-radius:99px;overflow:hidden;background:var(--clay-paper);box-shadow:var(--clay-press)}
+.speed{position:relative;width:66px;height:32px;border-radius:99px;overflow:hidden;background:var(--clay-paper);box-shadow:var(--clay-press)}
 .speed i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--clay-yellow);transition:transform .3s ease-out}
-.speed b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--clay-body)}
+.speed b{position:absolute;inset:0;display:grid;place-items:center;font:400 20px/1 var(--clay-display)}
+.score{min-width:78px;padding:5px 12px;border-radius:99px;background:var(--clay-yellow);box-shadow:var(--clay-press);text-align:center;font:400 26px/1.15 var(--clay-display);font-variant-numeric:tabular-nums}
 .speed.is-full i{background:var(--clay-coral)}
 .count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:400 min(24vw,130px)/1 var(--clay-display);color:var(--clay-yellow);text-shadow:0 5px 0 #c98400,3px 0 0 #c98400,-3px 0 0 #c98400,0 -3px 0 #c98400,0 16px 24px rgba(20,40,70,.35)}
 .count span{animation:count-in .5s ease-out}
@@ -71,7 +72,7 @@ button{font-family:inherit;color:inherit}
 #endShow{width:min(50vw,260px);height:clamp(110px,34vw,190px)}
 .end h2{margin:8px 0 2px;font:400 clamp(24px,6.4vw,36px)/1.1 var(--clay-display);text-wrap:balance}
 .time{font:400 clamp(44px,13vw,66px)/1.05 var(--clay-display);font-variant-numeric:tabular-nums}
-.tally{margin:4px 0 12px;font-weight:600;font-size:18px}
+.tally{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:4px 0 12px;font-weight:600;font-size:18px}
 .won{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}.won:empty{display:none}
 .won span{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:var(--clay-yellow);box-shadow:var(--clay-press);font-weight:700}
 .won b{font-size:22px;line-height:1}
@@ -111,7 +112,7 @@ button{font-family:inherit;color:inherit}
   /* time and speed go beside the question, on one line */
   .play .bar{justify-content:flex-start}.play .bar .ask{margin:0 auto 0 0;order:1}.play .bar [data-toggle]{order:3}
   .meters{position:absolute;left:auto;right:calc(70px + max(12px,env(safe-area-inset-right)));top:max(18px,calc(env(safe-area-inset-top) + 8px));width:min(50vw,440px);margin:0;gap:8px}
-  .clock{min-width:70px;font-size:18px}.speed{width:76px;height:28px}
+  .clock{min-width:58px;font-size:16px}.score{min-width:66px;font-size:20px}.speed{width:60px;height:28px}
   .end-card{display:flex;align-items:center;gap:14px;width:min(700px,100%);padding:12px 18px}
   .party{flex:0 0 40%;flex-direction:column;align-items:center}.end-crab{width:130px;margin:-40px 0 -14px}#endShow{width:100%;height:124px}
   .end-words{flex:1}.end h2{font-size:27px;margin-top:0}.time{font-size:46px}.tally{margin:2px 0 8px;font-size:16px}.end-go .cc-btn{min-height:52px;padding:6px 18px;font-size:18px}.won span{font-size:15px;padding:3px 12px 3px 6px}

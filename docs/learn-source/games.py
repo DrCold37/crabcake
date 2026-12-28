@@ -175,10 +175,10 @@ GAMES = [
 
  dict(slug='pet-star-rides', name='Pet Star Rides', subject='Math', ages='4–9', topic='colour, number and letter game',
   title='Pet Star Rides – Free Colour, Number and Letter Game, Ages 4–9',
-  desc='Ride a roller coaster, plane, train or car with your pet! Tap the right colour, number or letter star to speed up, and beat your best time.',
-  lead='Your child rides with their pet while stars float by. The captain says which ones to tap. Right ones make the ride faster, wrong ones slow it down, and missed ones cost nothing.',
+  desc='Ride a roller coaster, plane, train or car with your pet! Tap the right colour, number or letter star to speed up, and beat your best score.',
+  lead='Your child rides with their pet while stars float by. The captain says which ones to tap. Right ones make the ride faster, and stars are worth more at speed. Wrong ones and missed ones slow it down.',
   does=['Pick a ride: roller coaster, plane, train or car.','Listen, then find the colour, number or letter among the others.','Ages 4 to 6 use numbers to 10 and capital letters. Ages 6 to 9 use numbers from 11 to 50, where 12 and 21 are easy to mix up, colour words, and small letters to match with capitals.',
-        'Try to beat their own best time. Times are saved on your device only.'],
+        'Win a bronze, silver or gold medal, and try to beat their own best score. Scores are saved on your device only.'],
   codes={K:[('Language','A2.1','Knowing capital and small letters by name'),('Math','A6.3','Reading numbers up to 20')],
          G1:[('Math','B1.1','Reading numbers up to 50')]},
   home=['On a real car ride, pick a letter and spot it on five signs.','Call out a colour and race to touch three things that have it.']),

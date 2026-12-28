@@ -11,7 +11,7 @@ const RideProgress = (() => {
     ride_colour: { em: '🌈', name: 'Colour Catcher', desc: 'Tap 20 right stars in one colour ride' },
     ride_number: { em: '🔢', name: 'Number Racer', desc: 'Tap 20 right stars in one number ride' },
     ride_letter: { em: '🔤', name: 'Letter Pilot', desc: 'Tap 20 right stars in one letter ride' },
-    ride_record: { em: '⏱️', name: 'Record Breaker', desc: 'Beat your own best time' },
+    ride_record: { em: '⏱️', name: 'Record Breaker', desc: 'Beat your own best score' },
     ride_top: { em: '🚀', name: 'Full Speed', desc: 'Reach full speed on a ride' },
     ride_perfect: { em: '💎', name: 'Star Eyes', desc: 'Tap every right star and no wrong ones' },
     ride_all: { em: '🎟️', name: 'Ticket to Ride', desc: 'Go on all four rides' },
@@ -27,7 +27,7 @@ const RideProgress = (() => {
   if (!KINDS.includes(state.kind)) state.kind = 'colour';
   const save = () => write(KEY, state);
   const id = (band, ride, kind) => `${band}.${ride}.${kind}`;
-  /* { ms, at: [when each part of the way was done] } or undefined */
+  /* The best-scoring ride: { score, ms, at: [when each part of the way was done], fast: the quickest time ever } or undefined */
   const best = (band, ride, kind) => state.best[id(band, ride, kind)];
 
   function award(badge, won) {
@@ -37,10 +37,10 @@ const RideProgress = (() => {
     write('crabcake_badges_v1', d);
     won.push({ ...(BADGES[badge] || SHARED[badge]), id: badge });
   }
-  /* A finished ride: { band, ride, kind, ms, at, right, wrong, of, top }. Tells what is new. */
+  /* A finished ride: { band, ride, kind, score, ms, at, right, wrong, of, top }. Tells what is new. */
   function finish(r) {
-    const won = [], old = best(r.band, r.ride, r.kind), record = !!old && r.ms < old.ms;
-    if (!old || record) state.best[id(r.band, r.ride, r.kind)] = { ms: r.ms, at: r.at };
+    const won = [], old = best(r.band, r.ride, r.kind), before = old ? old.score || 0 : 0, record = !!old && r.score > before, fast = Math.min(r.ms, old ? old.fast || old.ms : r.ms);
+    if (!old || record) state.best[id(r.band, r.ride, r.kind)] = { score: r.score, ms: r.ms, at: r.at, fast }; else old.fast = fast;
     save();
     const plays = read('crabcake_plays_v1', {});
     plays.petrides = (plays.petrides || 0) + 1; plays._total = (plays._total || 0) + 1;
@@ -61,7 +61,7 @@ const RideProgress = (() => {
     if (!days.includes(today)) { days.push(today); write('crabcake_days_v1', days); }
     if (days.length >= 3) award('cg_returning', won);
     if (Object.keys(read('crabcake_badges_v1', {})).length >= 10) award('cg_collector', won);
-    return { won, record, first: !old, old: old && old.ms };
+    return { won, record, first: !old, old: before };
   }
   let band;
   try { band = localStorage.getItem('ck_band'); } catch (e) { /* private mode */ }
