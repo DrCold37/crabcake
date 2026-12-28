@@ -3,7 +3,7 @@
 Run from anywhere: python3 docs/learn-source/build.py
 Change the words in games.py, never in learn/*.html. Needs nothing but Python.
 """
-import datetime, html, json, pathlib, re, subprocess
+import datetime, hashlib, html, json, pathlib, re, subprocess
 from games import GAMES, K, G1, G2, G3, G4
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -27,6 +27,18 @@ for g in GAMES:
     g['play'] = f"/games/{g['file']}.html"
     g['cover'] = f"/assets/clay/game-{g['slug']}.webp"
     g['guide'] = f"/learn/{g['slug']}"
+
+
+# The printable activity pages. Their words are in docs/printables-source/sheets.json, and build.js there makes the files.
+SHEETS = json.loads((ROOT / 'docs/printables-source/sheets.json').read_text())
+SHEET_GROUPS = [('colouring', 'Colouring pages', 'The Captain, Finley and the pets. Good for crayons, pencils or markers.'),
+                ('tracing', 'Letters, numbers and lines', 'Each letter and number shows where to start and which way to go.'),
+                ('math', 'Math pages', 'Two for each grade, from Kindergarten to Grade 4. The answers are on their own page.')]
+
+
+def file_at(path):
+    """The address of a file that may change later. The part after ? makes browsers fetch the new one."""
+    return f"{path}?v={hashlib.sha1((ROOT / path.strip('/')).read_bytes()).hexdigest()[:8]}"
 
 
 def official(subject, grade):
@@ -63,7 +75,7 @@ def page(path, title, desc, body, image='/images/og-image.png?v=2', data=None, h
 <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/clay.css?v=8">
 <script src="/js/turn.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/learn.css?v=1">
+<link rel="stylesheet" href="/css/learn.css?v=2">
 <script type="application/ld+json">
 {graph}
 </script>
@@ -190,6 +202,52 @@ def game_page(g):
     page(g['guide'], title, desc, body, g['cover'], [crumbs(('Crabcake', '/'), ('For grown-ups', '/learn/'), (g['name'], g['guide'])), res])
 
 
+def sheet_card(s):
+    rows = [(k, *r) for k, v in s.get('codes', {}).items() for r in v]
+    pdf, small = file_at(f"/printables/{s['id']}.pdf"), file_at(f"/printables/small/{s['id']}.webp")
+    fits = f"{GRADES[rows[0][0]][0]} {rows[0][1]}, {' and '.join(c for _, _, c, _ in rows)}" if rows else f"Ages {s.get('ages', '4 to 10').replace(' to ', '–')}"
+    mark = '<img class="ca" src="/images/ca-logo.webp" width="64" height="64" alt="Matches the Ontario curriculum" title="Matches the Ontario curriculum" loading="lazy">' if rows else ''
+    return (f'<article class="cc-card sheet" id="{s["id"]}"><a class="paper" href="{pdf}" target="_blank" rel="noopener" aria-label="Open {e(s["title"])} to print">'
+            f'<img src="{small}" width="510" height="660" alt="" loading="lazy">{mark}</a>'
+            f'<h3>{e(s["title"])}</h3><p>{e(s["about"])}</p><p class="fits">{e(fits)}</p>'
+            f'<a class="cc-btn is-second cc-pop" href="{pdf}" target="_blank" rel="noopener" aria-label="Print {e(s["title"])}">Print</a></article>')
+
+
+def printables_page():
+    title = f'{len(SHEETS)} Free Printable Activities for Kids: Colouring, Tracing and Math'
+    desc = 'Free printable colouring pages, letter and number tracing, and math pages matched to Ontario Kindergarten to Grade 4. No sign-up. Just open and print.'
+    blocks = ''
+    for i, (g, name, about) in enumerate(SHEET_GROUPS):
+        sheets = [s for s in SHEETS if s['group'] == g]
+        whole, answers = file_at(f"/printables/all-{g}.pdf"), file_at("/printables/math-answers.pdf")
+        extra = f'<a class="cc-btn is-plain cc-pop" href="{answers}" target="_blank" rel="noopener">Answers</a>' if g == 'math' else ''
+        blocks += (f'<section class="cc-band cc-edge" style="--ground:var(--clay-{["mint", "pink", "butter"][i]})" id="{g}"><div class="cc-wrap"><h2 class="cc-title">{name}</h2><p class="cc-lead">{about}</p>'
+                   f'<p class="picks"><a class="cc-btn cc-pop" href="{whole}" target="_blank" rel="noopener">Print all {len(sheets)}</a>{extra}</p>'
+                   f'<div class="cc-grid list" style="--min:230px">{"".join(sheet_card(s) for s in sheets)}</div></div></section>\n')
+    jump = ''.join(f'<a class="cc-btn is-second cc-pop" href="#{g}">{name}</a>' for g, name, _ in SHEET_GROUPS)
+    body = f'''<section class="cc-hero">
+  <div class="cc-wrap">
+    <h1 class="cc-sign">Printable activities</h1>
+    <p>Free pages to colour, trace and solve, at home or in class</p>
+  </div>
+</section>
+<section class="cc-band cc-edge" style="--ground:var(--clay-sand)">
+  <div class="cc-read">
+    <div class="cc-card">
+      <p class="lead">Choose a page and press Print. It opens as a PDF that you can print or save.</p>
+      <div class="picks">{jump}</div>
+      <p class="gap">The pages are black and white to save ink, and fit Letter paper. On other paper, choose "Fit to page".</p>
+      <p>Pages with the CA mark practise something from the Ontario curriculum, and the code is under the title. We matched them ourselves, in our own words. The Ministry of Education has not reviewed them.</p>
+    </div>
+  </div>
+</section>
+{blocks}'''
+    items = {'@type': 'ItemList', 'name': 'Printable activities', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {
+        '@type': 'LearningResource', 'name': s['title'], 'description': s['about'], 'url': f"{SITE}/learn/printables#{s['id']}", 'learningResourceType': 'Worksheet' if s['group'] != 'colouring' else 'Colouring page',
+        'isAccessibleForFree': True, 'inLanguage': 'en-CA', **({'educationalLevel': [GRADES[k][0] for k in s['codes']]} if 'codes' in s else {})}} for i, s in enumerate(SHEETS)]}
+    page('/learn/printables', title, desc, body, data=[crumbs(('Crabcake', '/'), ('For grown-ups', '/learn/'), ('Printable activities', '/learn/printables')), items], here='printables')
+
+
 def grade_page(k):
     name, short, ages = GRADES[k]
     rows = {}
@@ -205,6 +263,7 @@ def grade_page(k):
                              for c, t, g in sorted(rows[s], key=lambda r: [int(x) if x.isdigit() else x for x in re.findall(r'[A-Z]|\d+', r[0])])) + '</tbody></table></div>')
     subjects = ', '.join(order[:-1]) + ' and ' + order[-1]
     extra = '<p>These are the codes of the new Kindergarten curriculum, which started in September 2026. It has one set of expectations for JK and SK together.</p>' if k == K else ''
+    prints = ''.join(f'<li><a href="/learn/printables#{s["id"]}">{e(s["title"])}</a> ({" and ".join(r[1] for r in s["codes"][k])}): {e(s["about"])}</li>' for s in SHEETS if k in s.get('codes', {}))
     others = ''.join(f'<a class="cc-btn is-plain cc-pop" href="/learn/{x}">{GRADES[x][0]}</a>' for x in GRADES if x != k)
     title = f'Free {name} Learning Games, Matched to the Ontario Curriculum'
     desc = f'{len(playing)} free games for Ontario {short}: {subjects}. See which expectation codes each game practises. No ads and no accounts.'
@@ -221,6 +280,7 @@ def grade_page(k):
       {extra}{NOTE}
     </div>
     {tables}
+    <div class="cc-card"><h2>{name} pages to print</h2><ul>{prints}</ul><p><a class="cc-btn is-second cc-pop" href="/learn/printables">See all the printable activities</a></p></div>
     <div class="cc-card"><h2>Other grades</h2><div class="picks">{others}</div></div>
   </div>
 </section>'''
@@ -248,6 +308,9 @@ def index_page():
       <h2>Choose a grade</h2>
       <p>Each grade has a list of expectation codes, such as {G2.replace('-', ' ').capitalize()} Math F1.1, with the game that practises each one.</p>
       <div class="picks">{picks}</div>
+      <h2 class="gap">Print something to do</h2>
+      <p>There are {len(SHEETS)} free activities to print: colouring pages, letters and numbers to trace, and math for each grade.</p>
+      <p><a class="cc-btn cc-pop" href="/learn/printables">See the printable activities</a></p>
       <h2 class="gap">How the matching works</h2>
       {NOTE}
       <p>Crabcake is made by a parent in Ontario. All the games are free, with no ads and no accounts, and they work in the browser at home or in class.</p>
@@ -282,7 +345,7 @@ def heads():
 # "while" is something that is on the page only when the start screen shows. Neither: the game has no start screen.
 NOTE_PLACE = {
     **{f: 'data-inside="#startScreen"' for f in ['maths-dive', 'jungle-words', 'kitchen-lab', 'community-helpers']},
-    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'shape-train', 'snow-day', 'story-shell']},
+    **{f: 'data-inside="#home"' for f in ['bandstand-bop', 'pet-star-rides', 'shape-train', 'snow-day', 'story-shell', 'trace-sand']},
     'town-rescue': 'data-inside="#start"', 'town-mysteries': 'data-inside="#board"',
     **{f: f'data-while="#app>.{c}-home"' for f, c in {'build-it-bay': 'bb', 'treasure-code': 'tc', 'habitat-heroes': 'hh', 'pizza-pier': 'pp',
                                                      'sand-dollar-shop': 'sd', 'sprout-garden': 'sg'}.items()},
@@ -337,7 +400,7 @@ def sitemap():
         def git(*a):
             return subprocess.run(['git', '-C', str(ROOT), *a, '--', path], capture_output=True, text=True).stdout.strip()
         return today if git('status', '--porcelain') else git('log', '-1', '--format=%cs') or today
-    pages = [('/', 'index.html'), ('/learn/', 'learn/index.html')]
+    pages = [('/', 'index.html'), ('/learn/', 'learn/index.html'), ('/learn/printables', 'learn/printables.html')]
     pages += [(f'/learn/{k}', f'learn/{k}.html') for k in GRADES]
     for g in GAMES:
         pages += [(f"/games/{g['file']}", f"games/{g['file']}.html"), (g['guide'], g['guide'][1:] + '.html')]
@@ -352,7 +415,8 @@ for g in GAMES:
 for k in GRADES:
     grade_page(k)
 index_page()
+printables_page()
 heads()
 notes()
 sitemap()
-print('Built', len(GAMES) + len(GRADES) + 1, 'pages, the game titles and sitemap.xml')
+print('Built', len(GAMES) + len(GRADES) + 2, 'pages, the game titles and sitemap.xml')

@@ -1,0 +1,71 @@
+/* The printed sheets: Letter paper, black on white, big enough for small hands */
+@font-face{font-family:'Titan One';src:url('/fonts/TitanOne-Regular.woff2')}
+@font-face{font-family:'Fredoka';src:url('/fonts/Fredoka-Variable.woff2');font-weight:400 700}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#111;font:500 15pt/1.3 Fredoka,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:8.5in;height:11in;padding:.45in .5in .4in;display:flex;flex-direction:column;break-after:page;overflow:hidden;background:#fff}
+.page:last-child{break-after:auto}
+header{display:flex;align-items:center;gap:.14in;margin-bottom:.1in}
+header svg{width:.85in;height:.68in;flex:none}
+h1{margin:0;font:400 24pt/1.05 'Titan One';flex:1}
+.name{font-size:13pt;white-space:nowrap}.name i{display:inline-block;width:1.9in;border-bottom:1.5px solid #111;margin-left:.06in}
+.how{margin:0 0 .12in;font-size:15pt}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+footer{display:flex;justify-content:space-between;gap:.2in;padding-top:.08in;font-size:9.5pt;color:#444}
+.art{fill:#111}
+h2{margin:.1in 0 .08in;font:400 15pt 'Titan One'}
+.box{display:inline-block;border:2px solid #111;border-radius:.1in;text-align:center}
+.a{color:#c22;font-weight:700}
+/* colouring */
+.colour main{align-self:center;border:3px solid #111;border-radius:.18in;overflow:hidden}
+.colour main svg{height:100%;width:auto}
+/* tracing */
+.row{display:grid;grid-template-columns:1.28in 1fr;align-items:center;flex:1;border-top:1px solid #bbb}
+.row:first-child{border-top:0}
+.pic{text-align:center;font-size:13pt;line-height:1.1}.pic svg{display:block;width:.95in;height:.66in;margin:0 auto .03in}
+.pic .few{display:flex;flex-wrap:wrap;justify-content:center;gap:.02in;margin-bottom:.03in}.pic .few svg{width:.2in;height:.2in;margin:0}
+.lines{width:100%;overflow:visible}
+.guide{stroke:#777;stroke-width:1.2}.guide.mid{stroke-dasharray:6 5;stroke:#999}
+.model{fill:none;stroke:#cfcfcf;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.trace{fill:none;stroke:#8a8a8a;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 8.4}
+.dot{fill:#111}.num{fill:#fff;font:700 11.5px Fredoka;text-anchor:middle}
+.arrow{fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.path{display:grid;grid-template-columns:1in 1fr 1in;align-items:center;flex:1}.path>svg{width:.95in;height:.85in}.path>svg.way{width:100%;height:1.05in}
+.way path{fill:none;stroke:#666;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 9}
+/* math */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.16in;flex:1}
+.count{border:2px solid #111;border-radius:.16in;padding:.1in;display:flex;align-items:center;gap:.1in}
+.count .things{flex:1;align-items:center;display:grid;grid-template-columns:repeat(5,1fr);gap:.05in}.count .things svg{width:100%;height:.62in}
+.count .box{width:.8in;height:.95in;font:400 40pt/.92in 'Titan One'}
+.pattern{display:grid;grid-template-columns:repeat(8,1fr);gap:.08in;align-items:center;flex:1;border-bottom:1px solid #bbb}
+.pattern:last-child{border:0}.pattern svg{width:100%;height:.82in}.pattern .gap{height:.92in;border:2.5px dashed #111;border-radius:.12in;display:grid;place-items:center}
+.pattern .gap svg{height:.7in}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:.18in .3in}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid #111}.frame i{aspect-ratio:1;border:1px solid #111;display:grid;place-items:center}.frame i::before{content:'';width:64%;aspect-ratio:1;border-radius:50%}.frame i.on::before{background:#111}.frame i.new::before{border:3px solid #c22}
+.sum{font-size:19pt;font-weight:600;white-space:nowrap;text-align:center}.sum b{display:inline-block;min-width:.62in;height:.36in;border-bottom:2px solid #111;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.26in .2in;flex:1;align-content:space-evenly}
+.facts .sum{text-align:left}
+.dots{flex:1;min-height:0;width:100%}
+.jump{display:flex;gap:.09in;margin:.05in 0 .12in}.jump>span{flex:1;height:.52in;border:2px solid #111;border-radius:.1in;display:grid;place-items:center;font-size:18pt;font-weight:600}
+.mosaic{display:grid;border:2px solid #111;margin:0 auto}.mosaic span{border:1px solid #111;display:grid;place-items:center;font-size:14.5pt;font-weight:600;white-space:nowrap}
+.key{display:flex;gap:.12in;justify-content:center;margin:.02in 0 .14in}.key span{border:2px solid #111;border-radius:.4in;padding:.04in .16in;font-size:14pt}
+.coin{display:inline-grid;place-items:center;border:2.5px solid #111;border-radius:50%;font:400 12pt 'Titan One';text-align:center;line-height:1;flex:none}
+.coin.two{box-shadow:inset 0 0 0 .1in #fff,inset 0 0 0 .12in #111}
+.coinkey{display:flex;justify-content:space-between;align-items:end;font-size:12pt;text-align:center;border:2px solid #111;border-radius:.16in;padding:.08in .25in}.coinkey div>*{margin:0 auto .03in}.coinkey div{display:grid}
+.purse{display:flex;align-items:center;gap:.1in;border-bottom:1px solid #bbb;flex:1}.purse .sum{margin-left:auto}
+.buy{display:grid;grid-template-columns:1.25in 1fr 1fr;gap:.12in;flex:1;margin-bottom:.1in}.buy .item{text-align:center;font:400 17pt 'Titan One'}.buy .item svg{display:block;width:.9in;height:.66in;margin:0 auto}
+.buy .box{padding:.04in .1in;text-align:left;font-size:11.5pt}.buy .a{display:block;font-size:15pt;margin-top:.15in}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:.12in .35in}.letters .sum{display:flex;align-items:center;gap:.14in;font-size:21pt}.letters .sum em{width:.52in;height:.52in;border-radius:50%;background:#111;color:#fff;font:400 18pt/.52in 'Titan One';text-align:center}.letters b{min-width:.8in}
+.joke{border:3px solid #111;border-radius:.18in;padding:.14in;text-align:center;margin:.16in 0}.joke p{margin:0 0 .12in;font:400 17pt 'Titan One'}
+.code{display:flex;justify-content:center;gap:.05in}.code span{width:.44in;font-size:13pt}.code span::before{content:attr(data-l);display:block;height:.42in;border-bottom:2.5px solid #111;font:400 20pt/.42in 'Titan One';color:#c22}.code i{width:.14in}
+.clocks{display:grid;grid-template-columns:repeat(3,1fr);gap:.1in .3in;flex:1;text-align:center}.clocks svg{width:100%;height:1.95in}.clocks b{font-size:21pt}
+.clocks .blank{display:inline-block;min-width:1.4in;height:.42in;border:2px solid #111;border-radius:.1in;line-height:.38in}
+table{border-collapse:collapse;margin:0 auto;font-size:16pt;font-weight:600}td,th{width:.62in;height:.52in;border:1.5px solid #111;text-align:center;padding:0}th{background:#e4e4e4;font:400 15pt 'Titan One'}
+.pies{display:grid;grid-template-columns:repeat(4,1fr);gap:.15in;text-align:center}.pies svg{width:1.25in;height:1.25in}
+.fr{display:inline-grid;font-size:20pt;font-weight:600;line-height:1.05;text-align:center;vertical-align:middle}.fr span{min-width:.5in;min-height:.36in}.fr span:first-child{border-bottom:2.5px solid #111}
+.bar{display:grid;grid-template-columns:.7in 1fr;gap:.15in;align-items:center;margin-bottom:.1in}.bar svg{width:100%;height:.45in}
+.tenths{display:grid;grid-template-columns:1fr 1fr;gap:.12in .5in;font-size:20pt;font-weight:600}.tenths div{display:flex;align-items:center;gap:.15in}
+.answers>main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.08in;justify-items:center}
+.mini{width:3.4in;height:4.4in;overflow:hidden;border:1px solid #999}.mini .page{transform:scale(.4);transform-origin:0 0}
+.selfie{flex:1;border:3px solid #111;border-radius:.2in;margin-bottom:.15in;text-align:center;padding:.1in}

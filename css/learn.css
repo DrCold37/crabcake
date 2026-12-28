@@ -18,4 +18,17 @@
 /* one or two cards keep the size they have in a full row */
 .list{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .all{margin:34px 0 0;text-align:center}
+.cc-read .gap:not(h2){margin-top:22px}
+/* printable activities: each card shows its sheet of paper */
+.sheet{display:flex;flex-direction:column;gap:6px;padding:16px 16px 20px;text-align:center;scroll-margin-top:110px}
+.sheet .paper{position:relative;display:block;margin-bottom:8px}
+.sheet .paper>img:first-child{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 2px #efe4f6,0 6px 12px rgba(64,38,79,.16)}
+.sheet .ca{position:absolute;right:-6px;top:-6px;width:52px;height:52px}
+.sheet h3{margin:0;font:400 21px/1.15 var(--clay-display)}
+.sheet p{margin:0;font-size:16px;line-height:1.35;color:var(--clay-ink-soft)}
+.sheet .fits{font-weight:700;color:var(--clay-ink)}
+.sheet .cc-btn{margin-top:auto}
+.sheet .fits+.cc-btn{align-self:center;margin-top:auto;min-width:130px}
+.cc-band .cc-lead{margin-bottom:18px}.cc-band .cc-wrap>.picks{margin:0 0 26px}
+@media (max-width:560px){.cc-grid:has(.sheet){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sheet{padding:10px 10px 16px;border-radius:26px}.sheet h3{font-size:18px}.sheet p{font-size:14.5px}.sheet .ca{width:42px;height:42px}.sheet .fits+.cc-btn{min-width:0;padding-inline:22px}}
 @media (max-width:560px){.cc-grid:has(.mini){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{padding:8px 8px 14px;border-radius:30px}.mini .mini-name{font-size:19px}.mini span{padding:0 4px;font-size:14.5px}}
