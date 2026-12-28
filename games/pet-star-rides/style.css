@@ -82,6 +82,10 @@ button{font-family:inherit;color:inherit}
 @media (max-width:480px){.kinds{gap:6px}.kinds .pick{padding:4px 9px 4px 3px}.kinds canvas{width:32px}}
 @media (max-width:350px){.kinds .pick{padding:4px 7px 4px 2px;font-size:12.5px;gap:2px}.kinds canvas{width:28px}#home .ck-me{font-size:14px;max-width:100%}}
 
+/* the question keeps clear of the round buttons, also with a long colour word */
+@media (max-width:480px){.want{font-size:clamp(20px,7.4vw,30px)}.ask{padding-right:16px}}
+@media (max-width:374px){.play .bar{gap:6px}.ask{padding:4px 10px 4px 4px;gap:2px}.ask img{width:92px;height:92px;margin:-24px -14px -10px -12px}.want canvas{width:80px;height:80px}}
+
 /* wide screens: the ride on the left, the choices on the right */
 @media (min-aspect-ratio:11/10){
   .home-main{display:grid;grid-template:"show picks" auto "go picks" auto/minmax(0,1fr) minmax(0,1.25fr);align-content:center;justify-items:center;align-items:center;gap:clamp(8px,2vh,22px) clamp(14px,3vw,44px);width:min(1180px,100%);margin:0 auto}
@@ -117,4 +121,6 @@ button{font-family:inherit;color:inherit}
   .party{flex:0 0 40%;flex-direction:column;align-items:center}.end-crab{width:130px;margin:-40px 0 -14px}#endShow{width:100%;height:124px}
   .end-words{flex:1}.end h2{font-size:27px;margin-top:0}.time{font-size:46px}.tally{margin:2px 0 8px;font-size:16px}.end-go .cc-btn{min-height:52px;padding:6px 18px;font-size:18px}.won span{font-size:15px;padding:3px 12px 3px 6px}
 }
+@media (max-height:480px) and (orientation:landscape) and (max-width:720px){.want{font-size:22px}.ask{padding-right:12px}.meters{width:46vw;gap:6px}}
+@media (max-height:480px) and (orientation:landscape) and (max-width:600px){.want{font-size:19px}.ask{padding-right:8px}.meters{width:44vw;gap:4px}.score{min-width:0;padding:5px 8px;font-size:18px}.clock{min-width:50px;padding:5px 6px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.ask.is-new,.count span,.end-card{animation:none}.pick,.speed i{transition:none}}
