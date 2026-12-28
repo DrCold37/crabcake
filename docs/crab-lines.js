@@ -131,7 +131,8 @@ const GAMES = {
     out.push({ fact: D.cafe.fact });
     return out;
   }],
-  story: ['story-shell.html', () => { const { crab, finley } = ShellWords.all(); return [...crab, ...finley.map(fact => ({ fact }))]; }]
+  story: ['story-shell.html', () => { const { crab, finley } = ShellWords.all(); return [...crab, ...finley.map(fact => ({ fact }))]; }],
+  rides: ['pet-star-rides.html', () => [...Object.values(RideWords.LINES), ...Object.values(RideWords.PETS), ...Object.values(RideWords.FACTS).flat().map(fact => ({ fact }))]]
 };
 
 /* Some games keep everything inside one function, so open a way in while collecting */

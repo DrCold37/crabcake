@@ -1,0 +1,119 @@
+/* Pet Star Rides. Colours, type and buttons come from /css/clay.css */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body.cc{background:#8fd0f2 url(/assets/pet-star-rides/bg-coaster.webp?v=1) 50% 100%/cover;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+button{font-family:inherit;color:inherit}
+.ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;position:relative;z-index:3}
+.bar .cc-btn{flex:none}
+
+/* ---------- start ---------- */
+#home{overflow:hidden auto}
+.logo{font:400 clamp(27px,7.4vw,72px)/1 var(--clay-display);margin:0;text-align:center;text-wrap:balance}
+.home-main{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,18px)}
+.show{position:relative}.show canvas{display:block;width:100%;height:100%}
+#show{width:min(100%,460px);height:clamp(120px,25vh,270px);cursor:pointer}
+.picks{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.5vh,16px);width:100%}
+.ages{display:flex;gap:10px}
+.ages .cc-btn{min-height:50px;padding:6px 20px;font-size:18px}
+.row{display:flex;justify-content:center;gap:clamp(8px,1.4vw,16px);max-width:100%}
+.pick{border:0;padding:0;cursor:pointer;background:var(--clay-paper);box-shadow:var(--clay-press);font:400 17px/1.1 var(--clay-display);position:relative;-webkit-tap-highlight-color:transparent;transition:translate .16s ease-out,scale .16s ease-out}
+.pick:active{scale:.95}
+.pick[aria-pressed=true]{background:var(--clay-yellow);outline:4px solid var(--clay-ink);outline-offset:-1px}
+.pick:focus-visible{outline:4px solid #6a2bd9;outline-offset:3px}
+.pets{flex-wrap:wrap;position:relative}
+.pets .pick{width:66px;height:66px;border-radius:50%;overflow:hidden}
+.pets.is-many .pick{width:58px;height:58px;flex:none}
+/* many pets on a tall phone: one row to swipe along */
+@media (max-aspect-ratio:11/10) and (max-width:700px){.pets.is-many{flex-wrap:nowrap;justify-content:flex-start;align-self:stretch;margin:-8px -12px;padding:8px 12px 12px;max-width:none;overflow:auto hidden;scrollbar-width:none;touch-action:pan-x pan-y}.pets.is-many::-webkit-scrollbar{display:none}}
+.pets img{display:block;width:88%;margin:10% auto 0;pointer-events:none}
+.rides .pick{width:clamp(78px,21.5vw,150px);padding:8px 4px 10px;border-radius:24px}
+.rides img{display:block;width:88%;height:clamp(38px,6.4vh,70px);object-fit:contain;margin:0 auto 6px;pointer-events:none}
+.kinds .pick{display:flex;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:4px 12px 4px 5px;border-radius:99px;font-size:clamp(13.5px,3.9vw,19px)}
+.kinds canvas{width:clamp(34px,10.4vw,48px);height:auto;aspect-ratio:1;pointer-events:none;flex:none}
+.go-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.go{min-height:70px;padding:10px 56px;font-size:32px}
+.best{margin:0;padding:6px 14px;border-radius:99px;background:rgba(255,253,248,.92);font-weight:700;font-size:17px}
+.best:empty{display:none}
+#home .ck-me{margin:0;font-size:16px;flex:none}
+
+/* ---------- riding ---------- */
+#world{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.play .bar,.play .meters{pointer-events:none}
+.play .bar>*{pointer-events:auto}
+.ask{display:flex;align-items:center;gap:6px;min-height:84px;padding:4px 22px 4px 8px;border:0;border-radius:42px;background:var(--clay-paper);box-shadow:var(--clay-lift);cursor:pointer}
+.ask img{width:112px;height:112px;object-fit:contain;flex:none;margin:-34px -14px -12px -12px}
+.want{display:flex;align-items:center;justify-content:center;min-width:72px;height:74px;font:400 34px/1 var(--clay-display)}
+.want canvas{display:block;width:88px;height:88px;margin:-7px}
+.ask.is-new{animation:new-ask .5s ease-out}
+@keyframes new-ask{40%{scale:1.16}}
+.meters{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:min(620px,100%);margin:10px auto 0}
+.clock{min-width:84px;padding:5px 12px;border-radius:99px;background:var(--clay-paper);box-shadow:var(--clay-press);text-align:center;font:400 22px/1.2 var(--clay-display);font-variant-numeric:tabular-nums}
+.way{position:relative;flex:1;height:16px;border-radius:99px;background:rgba(255,253,248,.92);box-shadow:inset 0 2px 4px rgba(64,38,79,.3)}
+.way i{position:absolute;top:50%;left:var(--at,0%);translate:-50% -50%;border-radius:50%}
+.me{width:30px;height:30px;background:var(--clay-coral);box-shadow:var(--clay-press)}
+.ghost{width:22px;height:22px;background:#b9a5cf;opacity:.9}
+.speed{position:relative;width:92px;height:32px;border-radius:99px;overflow:hidden;background:var(--clay-paper);box-shadow:var(--clay-press)}
+.speed i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--clay-yellow);transition:transform .3s ease-out}
+.speed b{position:absolute;inset:0;display:grid;place-items:center;font:700 15px/1 var(--clay-body)}
+.speed.is-full i{background:var(--clay-coral)}
+.count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:400 min(24vw,130px)/1 var(--clay-display);color:var(--clay-yellow);text-shadow:0 5px 0 #c98400,3px 0 0 #c98400,-3px 0 0 #c98400,0 -3px 0 #c98400,0 16px 24px rgba(20,40,70,.35)}
+.count span{animation:count-in .5s ease-out}
+@keyframes count-in{0%{scale:1.6;opacity:0}60%{scale:.94;opacity:1}}
+
+/* ---------- the end ---------- */
+.end{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:rgba(64,38,79,.4);overflow:auto}
+.end-card{width:min(560px,100%);padding:18px 20px 22px;border-radius:44px;background:var(--clay-paper);box-shadow:var(--clay-lift);text-align:center;animation:end-in .35s ease-out}
+@keyframes end-in{0%{scale:.9;opacity:0}}
+.party{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.end-crab{width:clamp(130px,34vw,180px);aspect-ratio:1;object-fit:contain;margin:-30px -14px -10px -20px}
+#endShow{width:min(50vw,260px);height:clamp(110px,34vw,190px)}
+.end h2{margin:8px 0 2px;font:400 clamp(24px,6.4vw,36px)/1.1 var(--clay-display);text-wrap:balance}
+.time{font:400 clamp(44px,13vw,66px)/1.05 var(--clay-display);font-variant-numeric:tabular-nums}
+.tally{margin:4px 0 12px;font-weight:600;font-size:18px}
+.won{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}.won:empty{display:none}
+.won span{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:var(--clay-yellow);box-shadow:var(--clay-press);font-weight:700}
+.won b{font-size:22px;line-height:1}
+.end-go{display:flex;justify-content:center;gap:10px}
+.end-go .cc-btn{min-height:62px;padding:8px clamp(12px,4.4vw,28px);font-size:clamp(17px,4.9vw,22px);white-space:nowrap}
+
+@media (max-width:480px){.kinds{gap:6px}.kinds .pick{padding:4px 9px 4px 3px}.kinds canvas{width:32px}}
+@media (max-width:350px){.kinds .pick{padding:4px 7px 4px 2px;font-size:12.5px;gap:2px}.kinds canvas{width:28px}#home .ck-me{font-size:14px;max-width:100%}}
+
+/* wide screens: the ride on the left, the choices on the right */
+@media (min-aspect-ratio:11/10){
+  .home-main{display:grid;grid-template:"show picks" auto "go picks" auto/minmax(0,1fr) minmax(0,1.25fr);align-content:center;justify-items:center;align-items:center;gap:clamp(8px,2vh,22px) clamp(14px,3vw,44px);width:min(1180px,100%);margin:0 auto}
+  #show{grid-area:show;width:100%;height:min(46vh,400px);align-self:end}
+  .picks{grid-area:picks;gap:clamp(10px,2.6vh,26px)}
+  .go-row{grid-area:go;align-self:start}
+  .rides .pick{width:min(11vw,148px)}
+}
+@media (min-width:900px) and (min-height:600px){
+  .pets .pick{width:84px;height:84px}.pets.is-many .pick{width:74px;height:74px}
+  .rides img{height:84px}.kinds .pick{min-height:76px;padding-right:22px}.kinds canvas{width:60px}
+}
+/* short phones held up */
+@media (max-height:640px) and (orientation:portrait){#show{height:96px}.ages .cc-btn{min-height:46px}.kinds .pick{min-height:52px}.go{min-height:60px;font-size:27px}.home-main,.picks{gap:6px}.rides .pick{font-size:14.5px;padding:4px 2px 7px}}
+/* phones on their side */
+@media (max-height:480px) and (orientation:landscape){
+  .bar .is-round{width:48px;min-height:48px}
+  .logo{font-size:28px}
+  #show{height:min(44vh,170px)}
+  .picks{gap:7px}
+  .ages .cc-btn{min-height:44px;font-size:16px}
+  .pets .pick{width:54px;height:54px}.pets.is-many .pick{width:44px;height:44px}.pets.is-many{gap:6px}
+  .rides .pick{padding:5px 4px 7px;font-size:14px;border-radius:18px}.rides img{height:32px;margin-bottom:3px}
+  .kinds .pick{min-height:48px;padding:2px 10px 2px 3px;font-size:13.5px}.kinds canvas{width:32px;height:32px}.row{gap:7px}
+  .go-row{gap:8px}.go{min-height:56px;font-size:26px;padding:8px 40px}.best{font-size:15px}
+  #home .ck-me{font-size:14px;padding:3px 14px 3px 4px}#home .ck-me i{width:40px;height:40px}
+  .ask{min-height:54px;padding:2px 16px 2px 6px}.ask img{width:78px;height:78px;margin:-24px -10px -8px -10px}.want{height:52px;min-width:56px;font-size:26px}.want canvas{width:64px;height:64px;margin:-6px}
+  /* time and speed go beside the question, on one line */
+  .play .bar{justify-content:flex-start}.play .bar .ask{margin:0 auto 0 0;order:1}.play .bar [data-toggle]{order:3}
+  .meters{position:absolute;left:auto;right:calc(70px + max(12px,env(safe-area-inset-right)));top:max(18px,calc(env(safe-area-inset-top) + 8px));width:min(50vw,440px);margin:0;gap:8px}
+  .clock{min-width:70px;font-size:18px}.speed{width:76px;height:28px}
+  .end-card{display:flex;align-items:center;gap:14px;width:min(700px,100%);padding:12px 18px}
+  .party{flex:0 0 40%;flex-direction:column;align-items:center}.end-crab{width:130px;margin:-40px 0 -14px}#endShow{width:100%;height:124px}
+  .end-words{flex:1}.end h2{font-size:27px;margin-top:0}.time{font-size:46px}.tally{margin:2px 0 8px;font-size:16px}.end-go .cc-btn{min-height:52px;padding:6px 18px;font-size:18px}.won span{font-size:15px;padding:3px 12px 3px 6px}
+}
+@media (prefers-reduced-motion:reduce){.ask.is-new,.count span,.end-card{animation:none}.pick,.speed i{transition:none}}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Pet Star Rides – Free Colour, Number and Letter Game, Ages 4–9</title>
+<meta name="description" content="Ride a roller coaster, plane, train or car with your pet! Tap the right colour, number or letter star to speed up, and beat your best time.">
+<link rel="canonical" href="https://crabcake.kids/games/pet-star-rides">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/pet-star-rides">
+<meta property="og:title" content="Pet Star Rides – Free Colour, Number and Letter Game, Ages 4–9">
+<meta property="og:description" content="Ride a roller coaster, plane, train or car with your pet! Tap the right colour, number or letter star to speed up, and beat your best time.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-pet-star-rides.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#5cb8dc">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/games/pet-star-rides/style.css?v=1">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 10v9.5h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 18 19.5 6.5"/></symbol>
+</svg>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <h1 class="logo cc-sign">Pet Star Rides</h1>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <div class="show" id="show" data-crab-clear></div>
+    <div class="picks">
+      <div class="ages" id="ages" role="group" aria-label="Age">
+        <button class="cc-btn is-plain" type="button" data-band="band_1">Ages 4–6</button>
+        <button class="cc-btn is-plain" type="button" data-band="band_2">Ages 6–9</button>
+      </div>
+      <div class="row pets" id="pets" role="group" aria-label="Your pet"></div>
+      <div class="row rides" id="rides" role="group" aria-label="Your ride"></div>
+      <div class="row kinds" id="kinds" role="group" aria-label="Your stars"></div>
+    </div>
+    <div class="go-row"><button class="cc-btn go" id="go" type="button">Go!</button><p class="best" id="homeBest"></p></div>
+  </div>
+</main>
+
+<main class="screen play" id="play" hidden>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" type="button" aria-label="Back to the start"><svg class="ico"><use href="#i-back"/></svg></button>
+    <button class="ask" id="ask" type="button" title="Hear it again"><img id="crab" alt=""><span class="want" id="want"></span></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="meters">
+    <div class="clock" id="clock" role="timer" aria-live="off">0.0</div>
+    <div class="way" id="way" aria-hidden="true"><i class="ghost" id="ghost"></i><i class="me" id="me"></i></div>
+    <div class="speed" aria-hidden="true"><i id="speed"></i><b>Speed</b></div>
+  </div>
+  <div class="count" id="count" aria-hidden="true"></div>
+  <div class="sr" id="tell" aria-live="polite"></div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party" aria-hidden="true"><img class="end-crab" id="endCrab" alt=""><div class="show" id="endShow"></div></div>
+    <div class="end-words">
+      <h2 id="endTitle"></h2>
+      <div class="time" id="endTime"></div>
+      <p class="tally" id="tally"></p>
+      <div class="won" id="won"></div>
+      <div class="end-go">
+        <button class="cc-btn is-second" id="endHome" type="button">Pick a ride</button>
+        <button class="cc-btn" id="endAgain" type="button"><svg class="ico" aria-hidden="true"><use href="#i-again"/></svg>Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/crabcake-avatar.js?v=15"></script>
+<script src="/js/avatar-packs.js?v=2"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/shape-train/clay-shapes.js?v=1"></script>
+<script src="/games/pet-star-rides/words.js?v=1"></script>
+<script src="/games/pet-star-rides/levels.js?v=1"></script>
+<script src="/games/pet-star-rides/progress.js?v=1"></script>
+<script src="/games/pet-star-rides/sound.js?v=1"></script>
+<script src="/games/pet-star-rides/scene.js?v=1"></script>
+<script src="/games/pet-star-rides/game.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-inside="#home">
+  <h2 id="grownUpsTitle">For grown-ups: what Pet Star Rides teaches</h2>
+  <p>Your child rides with their pet while stars float by. The captain says which ones to tap. Right ones make the ride faster, wrong ones slow it down, and missed ones cost nothing.</p>
+  <p><b>Good for</b> Kindergarten to Grade 1 Math, ages 4–9. Free, with no ads and no accounts.</p>
+  <ul><li><b>Kindergarten, A2.1</b> Knowing capital and small letters by name</li><li><b>Kindergarten, A6.3</b> Reading numbers up to 20</li><li><b>Grade 1, B1.1</b> Reading numbers up to 50</li></ul>
+  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>
+  <a href="/learn/pet-star-rides">All the codes, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
+</body>
+</html>
