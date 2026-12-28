@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Captain's Lookout – Free Find the Items Game for Kids</title>
+<meta name="description" content="Hear a list, look around the scene and find everything on it. A free, spoken seek and find game with first letters, rhymes and riddles, for ages 4 to 8.">
+<link rel="canonical" href="https://crabcake.kids/games/captains-lookout">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crabcake.kids/games/captains-lookout">
+<meta property="og:title" content="Captain&#x27;s Lookout – Free Find the Items Game for Kids">
+<meta property="og:description" content="Hear a list, look around the scene and find everything on it. A free, spoken seek and find game with first letters, rhymes and riddles, for ages 4 to 8.">
+<meta property="og:image" content="https://crabcake.kids/assets/clay/game-captains-lookout.webp">
+<meta property="og:site_name" content="Crabcake Kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="theme-color" content="#3fa7cf">
+<link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/clay.css?v=8">
+<script src="/js/turn.js?v=1" defer></script>
+<link rel="stylesheet" href="/games/captains-lookout/style.css?v=2">
+</head>
+<body class="cc">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.500 7M6 10v9.500h12V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.500 7.500 0 1 1-2.300-5.400M20 3v4.500h-4.500"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500zm0 0v13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500 10 18 19.500 6.500"/></symbol>
+</svg>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="screen" id="home">
+  <div class="bar">
+    <a class="cc-btn is-plain is-round" href="/" aria-label="Back to all games"><svg class="ico"><use href="#i-home"/></svg></a>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain" id="openBook"><svg class="ico"><use href="#i-book"/></svg><span>Word book</span> <b id="known"></b></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="home-main">
+    <h1 class="logo cc-sign">Captain’s Lookout</h1>
+    <div class="ages" id="ages" role="group" aria-label="How old are you?">
+      <button class="cc-btn is-plain" data-band="band_1"><b>Ages 4–6</b><small>Pictures</small></button>
+      <button class="cc-btn is-plain" data-band="band_2"><b>Ages 6–8</b><small>Words and riddles</small></button>
+    </div>
+    <div class="places" id="places"></div>
+  </div>
+  <div class="kid-spot" id="homeKid"></div>
+</main>
+
+<main class="screen" id="play" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="leave" aria-label="Back to all places"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span class="gap"></span>
+    <button class="cc-btn is-second" id="hint"><img class="glass" src="/assets/story-shell/things/telescope.webp?v=1" alt=""><span>Hint</span></button>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="talk">
+    <div class="crab" id="crab" aria-hidden="true"></div>
+    <button class="say" id="say" aria-live="polite" title="Hear it again"></button>
+    <div class="kid-spot" id="kid"></div>
+  </div>
+  <div class="cell" id="cell">
+    <div class="view" id="view" data-crab-clear>
+      <div class="world" id="world"></div>
+      <button class="look is-left" id="lookLeft" aria-label="Look left"><svg class="ico"><use href="#i-back"/></svg></button>
+      <button class="look is-right" id="lookRight" aria-label="Look right"><svg class="ico"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+  <div class="list" id="list" role="group" aria-label="Things to find"></div>
+</main>
+
+<div class="end" id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="end-card">
+    <div class="party"><div class="crab" id="endCrab" aria-hidden="true"></div><div class="kid-spot" id="endKid"></div></div>
+    <div class="end-words">
+      <h2 id="endTitle"></h2>
+      <div class="haul" id="haul" role="img"></div>
+      <div class="won" id="won"></div>
+      <div class="end-go">
+        <button class="cc-btn is-plain" id="endHome" aria-label="All places"><svg class="ico"><use href="#i-home"/></svg></button>
+        <button class="cc-btn is-second" id="endAgain"><svg class="ico"><use href="#i-again"/></svg><span>Again</span></button>
+        <button class="cc-btn is-main" id="endNext"><span>Next place</span><svg class="ico"><use href="#i-next"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="screen" id="book" hidden>
+  <div class="bar">
+    <button class="cc-btn is-plain is-round" id="closeBook" aria-label="Back"><svg class="ico"><use href="#i-back"/></svg></button>
+    <h2 class="cc-sign book-title">My word book</h2>
+    <span class="gap"></span>
+    <button class="cc-btn is-plain is-round" data-toggle="sound" aria-label="Sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </div>
+  <div class="pages" id="pages" data-crab-clear></div>
+</main>
+
+<script src="/crabcake-avatar.js?v=15"></script>
+<script src="/js/crab.js?v=6"></script>
+<script src="/js/buddy.js?v=2"></script>
+<script src="/games/captains-lookout/things.js?v=2"></script>
+<script src="/games/captains-lookout/words.js?v=2"></script>
+<script src="/games/captains-lookout/hunt.js?v=2"></script>
+<script src="/games/captains-lookout/progress.js?v=2"></script>
+<script src="/games/captains-lookout/sound.js?v=2"></script>
+<script src="/games/captains-lookout/game.js?v=2"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>
+<!-- grown-ups: made by docs/learn-source/build.py -->
+<link rel="stylesheet" href="/css/grown-ups.css?v=1">
+<aside class="grown-ups" id="grownUps" aria-labelledby="grownUpsTitle" data-inside="#home">
+  <h2 id="grownUpsTitle">For grown-ups: what Captain&#x27;s Lookout teaches</h2>
+  <p>In Captain&#x27;s Lookout your child hears a list and looks for each thing in a busy scene. Everything is spoken, there is no clock, and a hint button is always there.</p>
+  <p><b>Good for</b> Kindergarten to Grade 1 Language, ages 4–8. Free, with no ads and no accounts.</p>
+  <ul><li><b>Kindergarten, A2.3</b> Hearing the sounds in words, such as the first sound and rhymes</li><li><b>Kindergarten, A2.4</b> Matching letters and sounds</li><li><b>Grade 1, B2.4</b> Using phonics to read the words on the list</li></ul>
+  <small>These are expectation codes from the Ontario curriculum. We matched them ourselves, in our own words, and the Ministry has not reviewed them.</small>
+  <a href="/learn/captains-lookout">All the codes, and ideas to try at home</a>
+</aside>
+<script src="/js/grown-ups.js?v=1"></script>
+<!-- /grown-ups -->
+</body>
+</html>

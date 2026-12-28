@@ -228,6 +228,15 @@
       "bands": ["band_1", "band_2", "band_3"],
       "data_file": null,
       "extra_files": ["scrapbook/game.js", "scrapbook/pages.js", "scrapbook/paper.js", "scrapbook/progress.js", "scrapbook/sound.js", "scrapbook/stickers.js", "scrapbook/store.js", "scrapbook/words.js"]
+    },
+    {
+      "game_id": "captains-lookout",
+      "display_name": { "en": "Captain's Lookout", "fr": "La vigie du Capitaine" },
+      "file": "captains-lookout.html",
+      "subjects": ["literacy"],
+      "bands": ["band_1", "band_2"],
+      "data_file": null,
+      "extra_files": ["captains-lookout/game.js", "captains-lookout/hunt.js", "captains-lookout/progress.js", "captains-lookout/sound.js", "captains-lookout/things.js", "captains-lookout/words.js"]
     }
   ]
 }
