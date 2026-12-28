@@ -9,6 +9,7 @@ button{font-family:inherit;color:inherit}
 .clay-piece{display:block;pointer-events:none;flex:none}
 .ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .bar{display:flex;align-items:center;gap:10px;flex:none;position:relative;z-index:3}
+.bar{pointer-events:none}.bar a,.bar button{pointer-events:auto} /* on sideways phones other buttons stand in the same strip */
 .bar .cc-btn{flex:none}
 .gap{flex:1}
 

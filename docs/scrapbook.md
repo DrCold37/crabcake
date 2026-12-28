@@ -6,7 +6,7 @@
 
 ## Files (`games/scrapbook/`)
 
-- `paper.js`: the drawing page. Four layers: paint, printed lines, stickers and words, and `flat`, a hidden half-size copy with one plain number per colour. The paint bucket reads `flat`, so the grain of a crayon never stops the paint. Paint goes a little way under the printed lines, so no white edge shows.
+- `paper.js`: the drawing page. Four layers: paint, printed lines (also those of a story page), stickers and words, and `flat`, a hidden half-size copy with one plain number per colour. The paint bucket reads `flat`, so the grain of a crayon never stops the paint. Paint goes a little way under the printed lines, so no white edge shows.
 - `game.js`: the shelf, the tools and the windows. `style.css` has three layouts: wide, upright, and phones on their side.
 - `store.js`: keeps the pages in the browser (IndexedDB `crabcake_scrapbook`).
 - `progress.js`: badges and settings. `sound.js`: sounds and quiet music. `stickers.js`: which pictures are stickers; all of them come from other games. The child's own avatar and pet are added in `game.js`.

@@ -1,5 +1,5 @@
 /* The sheet of paper in the scrapbook: drawing, filling, stickers, undo and zoom. It knows nothing about the rest of the page.
-   Layers, from the back: paper, paint, the lines of a colouring page, and top. Stickers and words are stuck onto top; from then on
+   Layers, from the back: paper, paint, the printed lines (of a colouring page or a story page), and top. Stickers and words are stuck onto top; from then on
    crayons draw over them too. `flat` is a small hidden copy of the paint in plain marker colours, so that filling
    sees a crayon stroke as a wall and not as a thousand grains. */
 const ScrapPaper = (() => {
@@ -46,10 +46,10 @@ const ScrapPaper = (() => {
     const scaleOf = l => l === 'flat' ? HALF : 1;
 
     /* ---------- a page ---------- */
-    /* o: { w, h, base: 'blank', 'lines' or 'art', art: picture of the lines, saved: { paint, top, flat } as pictures } */
+    /* o: { w, h, base: 'blank', 'lines' or 'art', art: picture of the lines for 'art', saved: { paint, top, flat } as pictures } */
     function open(o) {
       close();
-      Object.assign(P, { w: o.w, h: o.h, base: o.base }); art = o.art || null;
+      Object.assign(P, { w: o.w, h: o.h, base: o.base }); art = o.art || (o.base === 'lines' ? ruled() : null);
       L = { paper: canvas(o.w, o.h), paint: canvas(o.w, o.h), top: canvas(o.w, o.h), flat: canvas(o.w * HALF, o.h * HALF) };
       ['paint', 'top', 'flat'].forEach(l => { before[l] = canvas(L[l].width, L[l].height); });
       drawPaper(L.paper.getContext('2d'));
@@ -70,14 +70,15 @@ const ScrapPaper = (() => {
     }
     function drawPaper(x) {
       x.fillStyle = '#ffffff'; x.fillRect(0, 0, P.w, P.h);
-      if (P.base !== 'lines') return;
-      // room for a picture, then lines to write on
-      const m = 70, top = P.h * .5;
+    }
+    /* A story page: room for a picture, then lines to write on. They stay on top of the paint, like the lines of a colouring page. */
+    function ruled() {
+      const c = canvas(P.w, P.h), x = c.getContext('2d'), m = 70, top = P.h * .5;
       x.lineWidth = 5; x.strokeStyle = '#b9a6d9'; x.strokeRect(m, m, P.w - 2 * m, top - m - 20);
       for (let i = 0, y = top + 60; i < 4; i++, y += 178) [[0, '#6fb4dd', []], [55, '#9ccbe6', [18, 16]], [110, '#6fb4dd', []]].forEach(([d, c, dash]) => {
         x.strokeStyle = c; x.lineWidth = 4; x.setLineDash(dash); x.beginPath(); x.moveTo(m, y + d); x.lineTo(P.w - m, y + d); x.stroke();
       });
-      x.setLineDash([]);
+      return c;
     }
     function close() {
       if (P.item) take();

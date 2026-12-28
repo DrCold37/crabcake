@@ -241,7 +241,7 @@
     let pages = []; try { pages = await ScrapStore.list(); } catch (e) { console.warn('No scrapbook here', e); }
     if (me !== drawing) return;
     $('howMany').textContent = pages.length || ''; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
-    const box = $('shelf'); box.innerHTML = ''; box.scrollTop = 0; const mineTab = tab === 'mine';
+    const box = $('shelf'); box.innerHTML = ''; $('home').scrollTop = 0; const mineTab = tab === 'mine';
     const card = (label, cls, go) => { const c = el('div', 'leaf ' + cls, box), b = el('button', 'leaf-go', c); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', () => { Snd.unlock(); go(); }); return [c, b]; };
     if (!mineTab) {
       [['blank', 'Blank page'], ['lines', 'Story page']].forEach(([id, label]) => { const [, b] = card(label, 'is-' + id, () => open(id)); el('i', 'plus', b).textContent = '+'; el('span', '', b).textContent = label; });
