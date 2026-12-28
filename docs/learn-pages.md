@@ -7,5 +7,6 @@
 - Each game page has one `<h1>`, the name of the game. Later screens use `<h2>`.
 - **A new game** needs an entry in `games.py`, a place for its note in `NOTE_PLACE` in `build.py`, a cover at `assets/clay/game-<slug>.webp`, and a link in the "What each game teaches" list in `index.html`.
 - **Codes:** each one was read on the Ministry's site (dcp.edu.gov.on.ca) on 2026-12-24. Add one only after reading it there, and only if the game really has children do it. The site needs a real browser; simple page readers get an empty page. The wording is ours, not the official text.
+- The printable activities (`/learn/printables`) are explained in `docs/printables.md`.
 - Kindergarten codes are from the 2026 curriculum. `data/ontario-*.json` still holds the 2016 ones and a few Grade 1 to 4 codes that don't match their text (science C2.3 in Grade 1, C2.2 in Grade 3, and C2.1 and C2.2 in Grade 4). Children never see those.
 - The host sends `/page.html` to `/page`, so canonical addresses and the sitemap use the short form.

@@ -1,0 +1,27 @@
+[
+ {"id":"captain-at-the-beach","group":"colouring","title":"Captain Crabcake at the Beach","art":"beach","about":"The Captain, a sandcastle and a sailboat."},
+ {"id":"finley-reads","group":"colouring","title":"Finley Reads a Book","art":"reef","about":"Finley the fish with a favourite book, a treasure chest and an octopus."},
+ {"id":"three-puppies","group":"colouring","title":"Puppies at the Park","art":"puppies","about":"A golden puppy, a beagle and a husky."},
+ {"id":"three-kittens","group":"colouring","title":"Kittens at Home","art":"kittens","about":"Three kittens, a cosy rug and two balls of yarn."},
+ {"id":"bunny-and-turtle","group":"colouring","title":"Bunny and Turtle's Garden","art":"garden","about":"Two friends and nine big carrots."},
+ {"id":"dragon-and-unicorn","group":"colouring","title":"Dragon and Unicorn","art":"fairytale","about":"A castle, a rainbow and two magical friends."},
+ {"id":"captain-in-space","group":"colouring","title":"Captain Crabcake on the Moon","art":"space","about":"A rocket, the Earth and a planet with a ring."},
+ {"id":"penguin-and-snowman","group":"colouring","title":"Penguin and the Snowman","art":"snow","about":"A snowy day with a log cabin and big snowflakes."},
+
+ {"id":"trace-lines","group":"tracing","title":"Lines and Curves","about":"Straight, wavy, zigzag and loopy paths. A good first step before letters.","ages":"3 to 5"},
+ {"id":"trace-capital-letters","group":"tracing","title":"Capital Letters A to Z","about":"A picture, a letter with numbered strokes, and six to trace.","ages":"4 to 6","codes":{"kindergarten":[["Language","A2.2","Writing letters with the right strokes, in the right order"]]}},
+ {"id":"trace-small-letters","group":"tracing","title":"Small Letters a to z","about":"The same pictures with small letters.","ages":"4 to 6","codes":{"kindergarten":[["Language","A2.2","Writing letters with the right strokes, in the right order"]]}},
+ {"id":"trace-numbers","group":"tracing","title":"Numbers 0 to 10","about":"Count the pictures, then trace the number.","ages":"4 to 6","codes":{"kindergarten":[["Math","A6.3","Knowing and writing numbers"]]}},
+ {"id":"write-my-name","group":"tracing","title":"My Name","about":"Lines for writing a name, with room for a self-portrait.","ages":"4 to 7"},
+
+ {"id":"count-and-write","group":"math","title":"Count and Write","about":"Count the pictures and write the number, up to 10.","answers":true,"codes":{"kindergarten":[["Math","A6.3","Knowing and writing numbers"]]}},
+ {"id":"finish-the-pattern","group":"math","title":"Finish the Pattern","about":"Find what is missing and draw it.","answers":true,"codes":{"kindergarten":[["Math","A7.4","Carrying a pattern on, and finding the missing piece"]]}},
+ {"id":"make-ten","group":"math","title":"Make Ten","about":"Fill the ten frames, then add and subtract up to 10.","answers":true,"codes":{"grade-1":[["Math","B2.2","Addition facts up to 10, and the subtraction facts that go with them"]]}},
+ {"id":"skip-count-fish","group":"math","title":"Dot-to-Dot by 2s","about":"Join the dots by 2s to find a sea friend, then count by 5s and 10s.","answers":true,"codes":{"grade-1":[["Math","B1.5","Counting by 2s, 5s and 10s"]]}},
+ {"id":"colour-by-sum","group":"math","title":"Colour by Answer","about":"Add or subtract, then colour each square to find the picture.","answers":true,"codes":{"grade-2":[["Math","B2.2","Addition facts up to 20, and the subtraction facts that go with them"]]}},
+ {"id":"beach-shop-money","group":"math","title":"Beach Shop Money","about":"Count Canadian coins, then pay the same price in two different ways.","answers":true,"codes":{"grade-2":[["Math","F1.1","Making the same amount in different ways, up to 200¢ in coins"]]}},
+ {"id":"times-table-riddle","group":"math","title":"Times Table Riddle","about":"Multiply and divide by 2, 5 and 10 to solve a crab joke.","answers":true,"codes":{"grade-3":[["Math","B2.2","Times tables for 2, 5 and 10, and the division facts that go with them"]]}},
+ {"id":"what-time-is-it","group":"math","title":"What Time Is It?","about":"Read six clocks, then draw the hands on three more.","answers":true,"codes":{"grade-3":[["Math","E2.6","Telling time on analog and digital clocks"]]}},
+ {"id":"treasure-times-tables","group":"math","title":"Times Table Treasure Map","about":"Fill in the missing numbers, up to 10 × 10, then divide.","answers":true,"codes":{"grade-4":[["Math","B2.2","Times tables up to 10 × 10, and the division facts that go with them"]]}},
+ {"id":"fractions-and-tenths","group":"math","title":"Fractions and Tenths","about":"Name fractions, colour fractions and match them to decimals.","answers":true,"codes":{"grade-4":[["Math","B1.4","Showing fractions from halves to tenths, and what the two numbers mean"],["Math","B1.9","Fractions and decimal tenths that are the same amount"]]}}
+]
