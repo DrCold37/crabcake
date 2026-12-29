@@ -33,7 +33,9 @@ for g in GAMES:
 SHEETS = json.loads((ROOT / 'docs/printables-source/sheets.json').read_text())
 SHEET_GROUPS = [('colouring', 'Colouring pages', 'The Captain, Finley and the pets. Good for crayons, pencils or markers, or colour them on screen in My Scrapbook.'),
                 ('tracing', 'Letters, numbers and lines', 'Each letter and number shows where to start and which way to go.'),
-                ('math', 'Math pages', 'Two for each grade, from Kindergarten to Grade 4. The answers are on their own page.')]
+                ('math', 'Math pages', 'Three for each grade, from Kindergarten to Grade 4. The answers are on their own pages.'),
+                ('words', 'Reading, writing and French', 'Sounds, sentences and stories, and first French words for Grade 4.'),
+                ('science', 'Science and Canada', 'Living things, seasons, solids and liquids, plants, food chains and a map of Canada.')]
 
 
 def file_at(path):
@@ -215,21 +217,22 @@ def sheet_card(s):
 
 
 def printables_page():
-    title = f'{len(SHEETS)} Free Printable Activities for Kids: Colouring, Tracing and Math'
-    desc = 'Free printable colouring pages, letter and number tracing, and math pages matched to Ontario Kindergarten to Grade 4. No sign-up. Just open and print.'
+    title = f'{len(SHEETS)} Free Printable Activities for Kids: Colouring, Math and More'
+    desc = 'Free printable colouring pages, tracing, math, reading, French and science, matched to Ontario Kindergarten to Grade 4. No sign-up. Just open and print.'
     blocks = ''
     for i, (g, name, about) in enumerate(SHEET_GROUPS):
         sheets = [s for s in SHEETS if s['group'] == g]
-        whole, answers = file_at(f"/printables/all-{g}.pdf"), file_at("/printables/math-answers.pdf")
-        extra = f'<a class="cc-btn is-plain cc-pop" href="{answers}" target="_blank" rel="noopener">Answers</a>' if g == 'math' else ''
-        blocks += (f'<section class="cc-band cc-edge" style="--ground:var(--clay-{["mint", "pink", "butter"][i]})" id="{g}"><div class="cc-wrap"><h2 class="cc-title">{name}</h2><p class="cc-lead">{about}</p>'
+        whole, extra = file_at(f"/printables/all-{g}.pdf"), ''
+        if any(s.get('answers') for s in sheets):
+            extra = f'<a class="cc-btn is-plain cc-pop" href="{file_at(f"/printables/{g}-answers.pdf")}" target="_blank" rel="noopener" aria-label="Answers to the {name}">Answers</a>'
+        blocks += (f'<section class="cc-band cc-edge" style="--ground:var(--clay-{["mint", "pink", "butter", "sky", "mint"][i]})" id="{g}"><div class="cc-wrap"><h2 class="cc-title">{name}</h2><p class="cc-lead">{about}</p>'
                    f'<p class="picks"><a class="cc-btn cc-pop" href="{whole}" target="_blank" rel="noopener">Print all {len(sheets)}</a>{extra}</p>'
                    f'<div class="cc-grid list" style="--min:230px">{"".join(sheet_card(s) for s in sheets)}</div></div></section>\n')
     jump = ''.join(f'<a class="cc-btn is-second cc-pop" href="#{g}">{name}</a>' for g, name, _ in SHEET_GROUPS)
     body = f'''<section class="cc-hero">
   <div class="cc-wrap">
     <h1 class="cc-sign">Printable activities</h1>
-    <p>Free pages to colour, trace and solve, at home or in class</p>
+    <p>Free pages to colour, trace, read and solve, at home or in class</p>
   </div>
 </section>
 <section class="cc-band cc-edge" style="--ground:var(--clay-sand)">
@@ -310,7 +313,7 @@ def index_page():
       <p>Each grade has a list of expectation codes, such as {G2.replace('-', ' ').capitalize()} Math F1.1, with the game that practises each one.</p>
       <div class="picks">{picks}</div>
       <h2 class="gap">Print something to do</h2>
-      <p>There are {len(SHEETS)} free activities to print: colouring pages, letters and numbers to trace, and math for each grade.</p>
+      <p>There are {len(SHEETS)} free activities to print: colouring pages, letters and numbers to trace, and math, reading, French and science pages for Kindergarten to Grade 4.</p>
       <p><a class="cc-btn cc-pop" href="/learn/printables">See the printable activities</a></p>
       <h2 class="gap">How the matching works</h2>
       {NOTE}

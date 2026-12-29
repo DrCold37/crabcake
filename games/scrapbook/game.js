@@ -10,7 +10,7 @@
   /* ---------- the captain ---------- */
   let quiet = false; // a tool's name is said without him popping up every time
   Crab.setup({
-    game: 'scrap', voice: 'scrap', v: 1, lines: W.CAPTAIN, muted: () => !P.state.sound,
+    game: 'scrap', voice: 'scrap', v: 2, lines: W.CAPTAIN, muted: () => !P.state.sound,
     seat: () => quiet || (!$('end').hidden ? $('endCrab') : null),
     playing: () => !paper.drawing && !paper.item && $('stickers').hidden && $('words').hidden && $('toss').hidden && $('end').hidden
   });

@@ -154,11 +154,99 @@ const DRAW = {
   'fractions-and-tenths': s => page(s, `<h2>What fraction is shaded?</h2><div class="pies">${[[1, 4], [2, 3], [3, 5], [5, 8]].map(([n, d]) => `<div>${pie(n, d)}<br>${frac(ans(n), ans(d))}</div>`).join('')}</div>
 <h2>Colour the fraction</h2>${[[3, 4], [5, 6], [2, 5], [7, 10]].map(([n, d]) => `<div class="bar">${frac(n, d)}${bar(n, d)}</div>`).join('')}
 <h2>Write the matching decimal</h2><div class="tenths">${[[3, 10], [9, 10], [1, 2], [4, 5]].map(([n, d]) => `<div>${frac(n, d)} ${sum('', (n / d).toFixed(1))}</div>`).join('')}</div>`, { how: 'The bottom number tells how many equal parts there are.' }),
+  'shape-hunt': s => {
+    // c circle, s square, t triangle, r rectangle; each with its size and turn
+    const S = 'c1 t2 s2 r1 c2 t1 r2 s1 t2 c1 r2 t1 s1 c2 t2 r1 c1 s2 t1 c2'.split(' '), turn = [0, 8, -6, 90, 0, 180, 4, 12, -14, 0, -10, 20, -8, 0, 175, 6, 0, 10, -20, 0];
+    const D = { c: '<circle r="44"/>', s: '<rect x="-39" y="-39" width="78" height="78"/>', t: '<path d="M0 -46L50 40H-50Z"/>', r: '<rect x="-58" y="-29" width="116" height="58"/>' };
+    const TINT = { c: '#f6b0aa', s: '#a9d8f5', t: '#b9e3b0', r: '#fff2a8' }, KEY = [['c', 'circles', 'red'], ['s', 'squares', 'blue'], ['t', 'triangles', 'green'], ['r', 'rectangles', 'yellow']];
+    return page(s, `<div class="key">${KEY.map(([, n, c]) => `<span>${n} ${c}</span>`).join('')}</div>
+<svg class="dots" viewBox="0 0 750 690"><g stroke="#111" stroke-width="4" stroke-linejoin="round">${S.map((k, i) => `<g fill="${answers ? TINT[k[0]] : '#fff'}" transform="translate(${75 + i % 5 * 150} ${88 + (i / 5 | 0) * 172}) rotate(${turn[i]}) scale(${k[1] === '1' ? .85 : 1.12})">${D[k[0]]}</g>`).join('')}</g></svg>
+<h2>How many did you find?</h2><div class="tally">${KEY.map(([k]) => `<div><svg viewBox="-62 -50 124 100"><g fill="none" stroke="#111" stroke-width="5">${D[k]}</g></svg><span class="box">${ans(S.filter(x => x[0] === k).length)}</span></div>`).join('')}</div>`, { how: 'Colour the shapes to match the words. Some are turned around!' });
+  },
+  'numbers-to-50': s => {
+    const gap = [3, 6, 9, 12, 15, 18, 20, 21, 24, 27, 30, 33, 35, 39, 40, 42, 46, 48, 50];
+    const group = n => `<div class="tens">${range(n / 10 | 0, () => `<div class="frame">${range(10, () => '<i class="on"></i>')}</div>`)}<div class="ones">${range(n % 10, () => '<i></i>')}</div><span class="box">${ans(n)}</span></div>`;
+    return page(s, `<div class="chart">${range(50, i => `<span>${gap.includes(i + 1) ? ans(i + 1) : i + 1}</span>`)}</div><h2>How many dots? Each full frame is 10.</h2>${[14, 23, 31, 45].map(group).join('')}`, { how: 'Some numbers are missing. Write them in.' });
+  },
+  'odd-or-even': s => {
+    const N = [4, 7, 12, 15, 18, 21, 9, 30, 16, 33, 28, 45];
+    return page(s, `<h2 style="margin-top:0">Circle the shells in pairs. Is one left over?</h2><div class="pairs">${[6, 9, 11, 14].map(n => `<div><div class="things">${art('shell').repeat(n)}</div><p>${n} is <b>${ans(n % 2 ? 'odd' : 'even')}</b></p></div>`).join('')}</div>
+<h2>Colour the even fish blue and the odd fish orange</h2><div class="school">${N.map(n => `<svg viewBox="-112 -62 224 124"><path d="M-104 0C-62 -72 42 -72 74 0C42 72 -62 72 -104 0ZM74 0L108 -44C100 -16 100 16 108 44Z" fill="${answers ? (n % 2 ? '#fbbc7a' : '#a9d8f5') : '#fff'}" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="-68" cy="-12" r="6"/><text x="6" y="14" text-anchor="middle" font-size="42" font-weight="600">${n}</text></svg>`).join('')}</div>`, { how: 'Even numbers make pairs. Odd numbers have one left over.' });
+  },
+  'rounding-hops': s => {
+    const near = (n, to) => Math.round(n / to) * to;
+    const line = (n, to) => { const a = Math.floor(n / to) * to, x = v => 40 + (v - a) / to * 620, up = near(n, to);
+      return `<div class="hop"><b>${n}</b><svg viewBox="0 0 700 82"><path d="M30 46H670" stroke="#111" stroke-width="3"/>${range(11, i => `<path d="M${40 + i * 62} ${i % 10 ? 38 : 30}V${i % 10 ? 54 : 62}" stroke="#111" stroke-width="${i % 10 ? 2 : 4}"/>`)}
+<circle cx="${x(n)}" cy="46" r="9"/><text x="40" y="80" text-anchor="middle" font-size="20" font-weight="600">${a}</text><text x="660" y="80" text-anchor="middle" font-size="20" font-weight="600">${a + to}</text>${answers ? `<path d="M${x(n)} 34Q${(x(n) + x(up)) / 2} 0 ${x(up)} 26" fill="none" stroke="#c22" stroke-width="4"/>` : ''}</svg><span class="box">${ans(up)}</span></div>`; };
+    return page(s, `<h2 style="margin-top:0">Which ten is closest? Draw the hop.</h2>${[23, 48, 65, 131].map(n => line(n, 10)).join('')}<h2>Which hundred is closest?</h2>${[270, 420, 650].map(n => line(n, 100)).join('')}
+<h2>Now without a line</h2><div class="facts" style="flex:.5;grid-template-columns:1fr 1fr">${[[87, 10], [360, 100], [594, 10], [815, 100]].map(([n, to]) => `<div class="sum" style="font-size:16pt">${n} to the nearest ${to}: <b>${ans(near(n, to))}</b></div>`).join('')}</div>`, { how: 'A number right in the middle hops up.' });
+  },
+  'times-table-picture': s => {
+    // a sailboat: . sky, s sail, h hull, w waves
+    const MAP = ['....s...', '...ss...', '..sss...', '.ssss...', 'sssss...', 'hhhhhhhh', '.hhhhhh.', 'wwwwwwww'];
+    const FACTS = { '.': ['3*8', '4*6', '6*4', '8*3'], s: ['4*9', '6*6', '9*4'], h: ['6*7', '7*6'], w: ['7*8', '8*7'] }, V = { '.': 24, s: 36, h: 42, w: 56 }, TINT = { '.': '#d5edfb', s: '#fff2a8', h: '#f28b82', w: '#7fbbe6' }, n = {};
+    return page(s, `<div class="key"><span>24 light blue</span><span>36 yellow</span><span>42 red</span><span>56 dark blue</span></div>
+<div class="mosaic" style="grid-template-columns:repeat(8,.92in);grid-auto-rows:.79in">${MAP.join('').split('').map(c => { n[c] = (n[c] ?? -1) + 1; const f = FACTS[c][n[c] % FACTS[c].length];
+      if (work(f) !== V[c]) throw new Error('Wrong sum ' + f);
+      return `<span style="${answers ? 'background:' + TINT[c] : ''}">${say(f)}</span>`; }).join('')}</div><h2>Now divide</h2><div class="facts" style="flex:1">${['24/6', '36/9', '42/7', '56/8', '36/6', '24/3'].map(f => sum(say(f), work(f))).join('')}</div>`, { how: 'Multiply, then colour each square to match the key. What is it?' });
+  },
+
+  'first-sounds': s => page(s, `<div class="sounds">${[['sun', 's m t'], ['ball', 'd b f'], ['dog', 'd g p'], ['fish', 'v s f'], ['goat', 'g t c'], ['hat', 'n h r'], ['kite', 't k l'], ['moon', 'm n w'], ['pig', 'b g p'], ['nest', 'm n s'], ['turtle', 'k t d'], ['van', 'f w v']].map(([w, l]) => {
+    if (!l.split(' ').includes(w[0])) throw new Error('No right letter for ' + w);
+    return `<div>${art(w)}<p>${l.split(' ').map(c => `<span class="${answers && c === w[0] ? 'ring' : ''}">${c}</span>`).join('')}</p></div>`; }).join('')}</div>`, { how: 'Say the word out loud. Circle the letter that makes the first sound.' }),
+  'fix-the-sentence': s => page(s, `<p class="note"><b>Start</b> with a capital letter. Names need one too. <b>End</b> with . or ? or !</p>${[['the crab has a hat', 'The crab has a hat.'], ['can you see the moon', 'Can you see the moon?'], ['my cat likes to nap', 'My cat likes to nap.'], ['where is finley', 'Where is Finley?'], ['we went to the beach with sam', 'We went to the beach with Sam.'], ['look out for that wave', 'Look out for that wave!']].map(([a, b]) => {
+    if (a !== b.toLowerCase().replace(/[.?!]$/, '')) throw new Error('The sentences differ: ' + a);
+    return `<div class="fix"><p>${a}</p><i>${ans(b)}</i></div>`; }).join('')}`, { how: 'Something is missing! Write each sentence the right way.' }),
+  'story-in-three-parts': s => page(s, `<div class="heroes3"><span>Need an idea? Put one of these in your story.</span>${['castle', 'boat', 'dog', 'octopus', 'umbrella'].map(art).join('')}</div>
+${['Beginning: Who is in the story? Where are they?', 'Middle: What goes wrong?', 'End: How does it work out?'].map(t => `<div class="part"><div></div><div><b>${t}</b>${'<i></i>'.repeat(4)}</div></div>`).join('')}`, { how: 'Draw a picture for each part. Then write what happens.' }),
+  'word-builder': s => page(s, `<h2 style="margin-top:0">un- means not, or do the opposite</h2><div class="build">${['happy', 'lock', 'kind', 'pack', 'fair', 'tie'].map(w => `<div>un + ${w} = <b>${ans('un' + w)}</b></div>`).join('')}</div>
+<h2>-ing means it is happening now</h2><div class="build">${['jump', 'read', 'splash', 'play', 'dig', 'swim'].map(w => `<div>${w} + ing = <b>${ans({ dig: 'digging', swim: 'swimming' }[w] || w + 'ing')}</b></div>`).join('')}</div><p class="note">Short words like dig and swim double their last letter first.</p>
+<h2>Finish each sentence with one of your new words</h2>${[['The door is locked. Please ', ' it.', 'unlock'], ['The fish are ', ' in the sea.', 'swimming'], ['She got more than me. That is ', '!', 'unfair'], ['Finley is ', ' a book.', 'reading'], ['The crab is ', ' a hole in the sand.', 'digging']].map(([a, b, w]) => `<p class="gapped">${a}<b>${ans(w)}</b>${b}</p>`).join('')}`, { how: 'Small parts can change a word. Write each new word.' }),
+  'because-when-although': s => {
+    const A = ['We stayed inside', 'The little fish hide', 'The Captain kept smiling', 'Our snowman melted', 'I brush my teeth'], B = ['although he had lost his hat.', 'when it is time for bed.', 'because it was pouring rain.', 'because the sun was warm.', 'when a shark swims by.'], TO = [2, 4, 0, 3, 1];
+    return page(s, `<div class="joinup"><div>${A.map(t => `<p>${t}</p>`).join('')}</div><svg viewBox="0 0 100 500" preserveAspectRatio="none">${range(5, i => `<circle cx="6" cy="${50 + i * 100}" r="0"/>${answers ? `<path d="M4 ${50 + i * 100}L96 ${50 + TO[i] * 100}" stroke="#c22" stroke-width="3" vector-effect="non-scaling-stroke"/>` : ''}`)}</svg><div>${B.map(t => `<p>${t.replace(/^\w+/, '<b>$&</b>')}</p>`).join('')}</div></div>
+<h2>Write because, when or although</h2>${[['The puppy barks ', ' the doorbell rings.', 'when'], ['I wore my boots ', ' the snow was deep.', 'because'], ['', ' it was cold, we still played outside.', 'Although']].map(([a, b, w]) => `<p class="gapped">${a}<b>${ans(w)}</b>${b}</p>`).join('')}
+<h2>Your turn: finish these</h2><div class="fix"><p>I was proud because</p><i></i></div><div class="fix"><p>Although it was late,</p><i></i></div>`, { how: 'Draw a line to join the two parts that belong together.' });
+  },
+  'mots-en-francais': s => {
+    const P = [['cat', 'le chat'], ['dog', 'le chien'], ['hare', 'le lapin'], ['chickadee', 'l’oiseau'], ['coat', 'le manteau'], ['boots', 'les bottes']], order = [3, 5, 0, 2, 4, 1];
+    return page(s, `<div class="joinup fr6"><div>${P.map(([a]) => `<p>${art(a)}</p>`).join('')}</div><svg viewBox="0 0 100 600" preserveAspectRatio="none">${answers ? range(6, i => `<path d="M4 ${50 + i * 100}L96 ${50 + order.indexOf(i) * 100}" stroke="#c22" stroke-width="3" vector-effect="non-scaling-stroke"/>`) : ''}</svg><div>${order.map(i => `<p>${P[i][1]}</p>`).join('')}</div></div>
+<h2>Colorie les images (colour the pictures)</h2><div class="paint">${[['apple', 'La pomme est rouge.', 'red'], ['fish', 'Le poisson est bleu.', 'blue'], ['turtle', 'La tortue est verte.', 'green'], ['sun', 'Le soleil est jaune.', 'yellow']].map(([a, t, c]) => `<div>${art(a)}<p>${t}</p>${answers ? ans(c) : ''}</div>`).join('')}</div>`, { how: 'Draw a line from each picture to its French word.' });
+  },
+
+  'living-or-not': s => page(s, `<div class="sounds">${[['dog', 1], ['boat', 0], ['caterpillar', 1], ['hat', 0], ['clover', 1, 'plant'], ['van', 0], ['minnow', 1, 'fish'], ['kite', 0], ['rock', 0], ['owl', 1], ['ball', 0], ['turtle', 1]].map(([a, live, name]) => { if (a === 'owl') a = 'hawk'; return `<div class="${answers ? (live ? 'live' : 'not') : ''}">${art(a)}<p class="word">${name || (a === 'hawk' ? 'bird' : a)}</p></div>`; }).join('')}</div>`,
+    { how: 'Living things grow, and need food and water. Circle them. Put an X on things that are not living.' }),
+  'dress-for-the-weather': s => page(s, `<div class="key"><span>W = winter</span><span>S = summer</span><span>R = rainy spring day</span></div><div class="sounds wear">${[['coat', 'warm coat', 'W'], ['sandals', 'sandals', 'S'], ['raincoat', 'raincoat', 'R'], ['shorts', 'shorts', 'S'], ['boots', 'snow boots', 'W'], ['umbrella', 'umbrella', 'R'], ['rainboots', 'rain boots', 'R'], ['skates', 'skates', 'W'], ['tshirt', 'T-shirt', 'S']].map(([a, n, v]) => `<div>${art(a)}<p class="word">${n} <span class="box">${ans(v)}</span></p></div>`).join('')}</div>
+<div class="selfie" style="flex:.62;margin:.1in 0 0">Draw yourself dressed for a cool, windy fall day.</div>`, { how: 'When would you use it? Write the letter in the box.' }),
+  'solid-or-liquid': s => page(s, `<p class="note">A <b>solid</b> keeps its own shape. A <b>liquid</b> pours, and takes the shape of its container.</p><div class="sounds wear">${[['juice', 'juice', 'L'], ['rock', 'rock', 'S'], ['spoon', 'spoon', 'S'], ['cube', 'ice cube', 'S'], ['water', 'water', 'L'], ['button', 'button', 'S'], ['milk', 'milk', 'L'], ['toboggan', 'toboggan', 'S'], ['popsicle', 'frozen popsicle', 'S']].map(([a, n, v]) => `<div>${art(a)}<p class="word">${n} <span class="box">${ans(v)}</span></p></div>`).join('')}</div>
+<h2>Think about ice</h2>${[['An ice cube sits in the sun. What happens, and why?', 'It melts into water, because it warms up.'], ['How can you turn the water back into ice?', 'Make it very cold, for example in the freezer.']].map(([q, a]) => `<div class="fix"><p>${q}</p><i>${ans(a)}</i></div>`).join('')}`, { how: 'Write S for solid or L for liquid. For a glass, think about what is inside.' }),
+  'parts-of-a-plant': s => {
+    const at = [['flower', 255, 130], ['leaf', 262, 470], ['stem', 213, 620], ['roots', 262, 935]];
+    return page(s, `<p class="words4">roots &nbsp; &nbsp; flower &nbsp; &nbsp; stem &nbsp; &nbsp; leaf</p><div class="plant"><svg viewBox="0 0 750 700"><g transform="translate(-20 -40) scale(.66)">${art('plant').replace('<svg ', '<svg x="0" y="0" width="860" height="1147" ')}</g>
+${[[330, 125, 105], [355, 330, 300], [262, 420, 425], [330, 590, 590]].map(([x, y, y2], i) => `<path d="M${x} ${y}L500 ${y2}" stroke="#111" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6"/><rect x="500" y="${y2 - 30}" width="230" height="60" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>${answers ? `<text x="615" y="${y2 + 11}" text-anchor="middle" font-size="32" font-weight="700" fill="#c22">${at[i][0]}</text>` : ''}`).join('')}</svg></div>
+<h2>Which part does this job?</h2>${[['takes in water from the soil, and holds the plant in place', 'roots'], ['uses sunlight to make food for the plant', 'leaf'], ['holds the plant up, and carries water to the leaves', 'stem'], ['makes the seeds', 'flower']].map(([j, a]) => `<div class="job"><span>${j}</span><b>${ans(a)}</b></div>`).join('')}`, { how: 'Write the name of each part in its box.' });
+  },
+  'food-chains': s => {
+    const C = [[['clover', 'clover', 'P'], ['hare', 'hare', 'C'], ['wolf', 'wolf', 'C']], [['kelp', 'kelp', 'P'], ['urchin', 'sea urchin', 'C'], ['otter', 'sea otter', 'C']], [['leaf', 'maple leaf', 'P'], ['caterpillar', 'caterpillar', 'C'], ['chickadee', 'chickadee', 'C'], ['hawk', 'hawk', 'C']]];
+    return page(s, `<div class="key"><span>P = producer, makes its own food</span><span>C = consumer, eats other living things</span></div>
+${C.map(c => `<div class="chain">${c.map(([a, n, v], i) => `${i ? `<span class="to">${answers ? '<svg viewBox="0 0 60 30"><path d="M4 15H50M38 4L52 15L38 26" fill="none" stroke="#c22" stroke-width="4"/></svg>' : ''}</span>` : ''}<div>${art(a)}<p class="word">${n}</p><span class="box">${ans(v)}</span></div>`).join('')}</div>`).join('')}
+<div class="chain rot"><div>${art('mushroom')}</div><p>Mushrooms break down dead plants and animals. The nutrients go back into the soil. What do we call living things like this?<b>${ans('decomposers')}</b></p></div>
+<div class="fix"><p>What might happen to the hares if there were no wolves?</p><i>${ans('There could be many more hares, and less clover.')}</i></div>`, { how: 'Draw arrows from the food to the animal that eats it. Then write P or C in each box.' });
+  },
+  'map-of-canada': s => {
+    const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'canada-map.json'), 'utf8')).places, NAME = { BC: 'British Columbia', AB: 'Alberta', SK: 'Saskatchewan', MB: 'Manitoba', ON: 'Ontario', QC: 'Quebec', NB: 'New Brunswick', NS: 'Nova Scotia', PE: 'Prince Edward Island', NL: 'Newfoundland and Labrador', YT: 'Yukon', NT: 'Northwest Territories', NU: 'Nunavut' };
+    const ids = Object.keys(NAME), spot = { NB: [735, 800], NS: [905, 765], PE: [850, 598], NU: [420, 395], QC: [700, 580], NL: [880, 430], ON: [545, 672] };
+    const list = [...ids].sort((a, b) => NAME[a].localeCompare(NAME[b])), cap = ids.map(i => M[i].cities[0][0]).sort((a, b) => a.localeCompare(b));
+    return page(s, `<svg class="map" viewBox="30 25 950 815"><g fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round">${ids.map(i => `<path d="${M[i].path}"/>`).join('')}</g>
+${ids.map((i, k) => { const [mx, my] = M[i].mid, [x, y] = spot[i] || [mx, my], far = ['NB', 'NS', 'PE', 'NL'].includes(i); return `${far ? `<path d="M${mx} ${my}L${x} ${y}" stroke="#111" stroke-width="2"/>` : ''}<circle cx="${x}" cy="${y}" r="17" fill="#111"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${k + 1}</text>`; }).join('')}</svg>
+<div class="bank"><p><b>Provinces and territories:</b> ${list.map(i => NAME[i]).join(', ')}</p><p><b>Capital cities:</b> ${cap.join(', ').replace('St. ', 'St.\u00a0')}</p></div>
+<div class="names">${ids.map((i, k) => `<div>${k + 1}<i>${ans(`${NAME[i]}, ${M[i].cities[0][0]}`)}</i></div>`).join('')}</div>`, { how: 'Find each number. Write the place, then its capital city.' });
+  },
 };
 const draw = s => s.group === 'colouring' ? page(s, art(s.art), { cls: 'colour' }) : DRAW[s.id](s);
-function answerPages() {
+function answerPages(group) {
   answers = true;
-  const minis = SHEETS.filter(s => s.answers).map(s => `<div class="mini">${draw(s)}</div>`);
+  const minis = SHEETS.filter(s => s.answers && s.group === group).map(s => `<div class="mini">${draw(s)}</div>`);
   answers = false;
   return range(Math.ceil(minis.length / 4), i => page({ title: 'Answers' }, minis.slice(i * 4, i * 4 + 4).join(''), { cls: 'answers' }).replace('<span class="name">Name<i></i></span>', ''));
 }
@@ -194,8 +282,10 @@ function answerPages() {
       const c = document.createElement('canvas'); c.width = 510; c.height = 660; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, 510, 660); return c.toDataURL('image/webp', .8).split(',')[1]; }, shot);
     fs.writeFileSync(path.join(OUT, 'small', s.id + '.webp'), Buffer.from(small, 'base64'));
   }
-  if (!only || only === 'answers') await pdf('math-answers', 'Answers to the math pages | Crabcake', answerPages());
-  if (!only) for (const [g, t] of [['colouring', 'All the colouring pages'], ['tracing', 'All the tracing pages'], ['math', 'All the math pages, with answers']])
-    await pdf('all-' + g, `${t} | Crabcake`, SHEETS.filter(s => s.group === g).map(draw).join('') + (g === 'math' ? answerPages() : ''));
+  for (const [g, t] of [['math', 'math'], ['words', 'reading, writing and French'], ['science', 'science and Canada']])
+    if (!only || only === 'answers') await pdf(g + '-answers', `Answers to the ${t} pages | Crabcake`, answerPages(g));
+  if (!only) for (const [g, t] of [['colouring', 'All the colouring pages'], ['tracing', 'All the tracing pages'], ['math', 'All the math pages, with answers'],
+    ['words', 'All the reading, writing and French pages, with answers'], ['science', 'All the science and Canada pages, with answers']])
+    await pdf('all-' + g, `${t} | Crabcake`, SHEETS.filter(s => s.group === g).map(draw).join('') + answerPages(g));
   await browser.close(); server.close();
 })();

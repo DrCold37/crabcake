@@ -1,6 +1,6 @@
 # My Scrapbook (drawing and colouring, ages 4 to 10)
 
-`/games/scrapbook.html`. A blank page, a story page with lines, or one of the 8 colouring pages from the printables. No score, and nothing counts as wrong. It isn't matched to the curriculum, so it has no CA mark.
+`/games/scrapbook.html`. A blank page, a story page with lines, or one of the 21 colouring pages from the printables. No score, and nothing counts as wrong. It isn't matched to the curriculum, so it has no CA mark.
 
 `/games/scrapbook?page=three-kittens` opens that colouring page. The printables page links here with "Colour on screen".
 
