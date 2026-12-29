@@ -94,6 +94,16 @@
     .flash-overlay{position:fixed;inset:0;z-index:100;pointer-events:none;animation:flashFade .35s ease-out forwards}
     @keyframes flashFade{0%{opacity:.2}100%{opacity:0}}
     @media (max-width:600px){.stage{gap:4px}.stage:has(.spell-image-wrap:not([style*="none"])) .character{height:min(17vh,140px)}.buddy-spot{height:min(18vh,150px)}.spell-image{width:min(17vh,132px);height:min(17vh,132px)}}
+    /* long sentences on a phone: smaller word tiles, so every tile is on the screen without scrolling */
+    @media (max-width:600px){.word-pool:not(:has(.letter-tile)){gap:8px}.word-tile:not(.letter-tile),.built-word:not(.letter-built){min-height:48px;padding:5px 14px;border-radius:19px;font-size:21px}.build-zone:not(.letter-mode){min-height:66px;gap:7px;padding:9px}}
+    /* a long sentence on a short screen: fitTiles() steps this up until every tile is on the screen */
+    #gameArea[data-fit="1"] .stage .character,#gameArea[data-fit="1"] .stage .buddy-spot,#gameArea[data-fit="2"] .stage .character,#gameArea[data-fit="2"] .stage .buddy-spot{height:62px}
+    #gameArea[data-fit="2"],#gameArea[data-fit="3"]{gap:5px;padding-top:74px;padding-bottom:8px}
+    #gameArea[data-fit="2"] .build-zone-label,#gameArea[data-fit="3"] .build-zone-label{display:none}
+    #gameArea[data-fit="3"] .stage{display:none}
+    #gameArea[data-fit="3"] .word-pool{gap:6px}#gameArea[data-fit="3"] .build-zone{min-height:54px;gap:5px;padding:6px;border-radius:22px}
+    #gameArea[data-fit="3"] .word-tile,#gameArea[data-fit="3"] .built-word{min-height:42px;padding:4px 11px;border-radius:16px;font-size:19px}
+    #gameArea[data-fit="3"] .hint-area{font-size:15px;padding:3px 12px}
     @media (prefers-reduced-motion:reduce){.character.dance,.built-word,.built-word.correct-flash{animation:none}}
     /* phone on its side: the lion on the left, the words on the right */
     @media (max-height:480px) and (orientation:landscape){
@@ -276,7 +286,7 @@
   </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=6"></script>
+<script src="/js/crab.js?v=7"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ── SENTENCE DATA ──
@@ -995,8 +1005,18 @@ function loadSentence() {
 
   updateProgressDots();
   setSpeech('');
+  fitTiles(true);
   readTask();
 }
+
+// Long sentences on a phone: make the scene and tiles smaller, step by step, until nothing is below the screen
+function fitTiles(fresh) {
+  const g = document.getElementById('gameArea');
+  if (fresh || _isLetterMode) g.dataset.fit = 0;
+  if (_isLetterMode) return;
+  for (let i = +g.dataset.fit + 1; i <= 3 && g.scrollHeight > g.clientHeight + 1; i++) g.dataset.fit = i;
+}
+window.addEventListener('resize', () => { if (gameRunning) fitTiles(true); });
 
 // The crab reads the task. In spelling mode he also says the word in the picture.
 function readTask() {
@@ -1054,6 +1074,7 @@ function addBuiltWord(word, correct) {
   el.className = 'built-word' + (_isLetterMode ? ' letter-built' : '');
   el.textContent = word;
   bz.appendChild(el);
+  fitTiles();
 }
 
 // ── SENTENCE COMPLETE ──
