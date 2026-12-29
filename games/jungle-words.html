@@ -286,7 +286,7 @@
   </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=7"></script>
+<script src="/js/crab.js?v=8"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ── SENTENCE DATA ──
@@ -735,7 +735,7 @@ const GRADE_META = {
 
     // ── FETCH AND BUILD GRADE-TIERED POOLS ─────────────────────────────────
     try {
-      const resp = await fetch('/data/jungle-words-questions.json?v=4');
+      const resp = await fetch('/data/jungle-words-questions.json?v=5');
       if (!resp.ok) throw new Error('fetch failed');
       const text = await resp.text();
       const clean = text.replace(/\/\/[^\n]*/g, '');

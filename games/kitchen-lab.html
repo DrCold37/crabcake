@@ -9,7 +9,7 @@
   <!-- Preload critical assets -->
   <link rel="preload" href="/fonts/Fredoka-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/data/kitchen-lab-questions.json?v=2" as="fetch" crossorigin>
+  <link rel="preload" href="/data/kitchen-lab-questions.json?v=3" as="fetch" crossorigin>
   <link rel="canonical" href="https://crabcake.kids/games/kitchen-lab">
   <!-- Open Graph -->
   <meta property="og:type" content="website"/>
@@ -139,6 +139,27 @@ body{background:#a9e2dc}
 .shelf-title{grid-area:title;align-self:end;font-size:15px}
 .ingredient-shelf{grid-area:shelf;align-self:start;gap:8px}
 .ing-btn{width:84px;min-height:82px;border-radius:22px}.ing-em img{width:46px;height:42px}.ing-name{font-size:14px}
+}
+/* Short phones (an iPhone in Safari shows about 660px): the quiz and the ingredients must fit without scrolling */
+@media (orientation:portrait) and (max-width:600px) and (max-height:740px){
+#resultOverlay{gap:6px;padding:8px 14px}#resultOverlay .ck-buddy-end{height:64px}
+.result-emoji{font-size:46px}.result-emoji img{width:clamp(56px,10vh,76px);height:clamp(56px,10vh,76px)}.result-title{font-size:28px}.result-subtitle{padding:3px 14px;font-size:16px}
+.fact-box,.hint-box,#quizCard{padding:8px 14px;border-radius:24px}.fact-label,.qz-badge{font-size:16px;margin-bottom:2px}.fact-text{font-size:15px;line-height:1.3}
+.qz-sign{font-size:40px}.qz-prompt{font-size:17px;margin-bottom:6px}.qz-options{gap:7px}.qz-opt{min-height:42px;padding:5px 14px;font-size:16px}
+.btn-next{min-height:48px;font-size:20px}
+.target-card{padding:5px 16px;gap:10px;border-radius:24px}.target-label{font-size:13px;line-height:1.2}.target-name{font-size:22px}.target-emoji{font-size:34px}.target-emoji img{width:46px;height:42px}
+.buddy-spot{height:min(16vh,120px)}
+.mix-btn{min-height:50px;font-size:21px;padding:6px 24px}.hint-btn{min-height:50px;font-size:17px;padding:6px 16px}
+.ing-btn{width:84px;min-height:78px;border-radius:22px}.ing-em img{width:44px;height:40px}.ing-name{font-size:14px}
+}
+@media (orientation:portrait) and (max-width:600px) and (max-height:600px){
+#gameScreen{padding-top:72px;gap:5px}
+.round-bar{flex-wrap:nowrap;gap:6px}.progress-pips{flex-wrap:nowrap;gap:5px;padding:7px 10px}.pip{width:11px;height:11px}
+.buddy-spot{height:min(15vh,90px)}.beaker-svg-wrap{width:min(14vh,84px)}
+.ing-slot{height:44px}.slot-row:has(:nth-child(3)) .ing-slot{height:34px}
+.mix-btn,.hint-btn{min-height:44px}
+.shelf-title{display:none}
+.ingredient-shelf{gap:6px}.ing-btn{min-height:62px}.ing-em img{width:36px;height:32px}
 }
 </style>
 </head>
@@ -342,7 +363,7 @@ body{background:#a9e2dc}
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=7"></script>
+<script src="/js/crab.js?v=8"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ══════════════════════════════════════════════
@@ -359,7 +380,7 @@ const PICS = {
   'Purple':'paint-purple', 'Slime':'slime', 'Rust':'rust', 'Crystal':'crystal', 'Fizzy Reaction':'fizz',
   'Steam':'steam', 'Blue Flame':'flame', 'Fermentation':'ferment', 'Salty Water':'wave', 'Lemon Battery':'battery',
   'Pink Indicator':'pink', 'Hot Water':'hotwater', 'Sunlight':'sun', 'Hydrogen':'hydrogen', 'Glucose':'glucose',
-  'Neutralisation':'neutral'
+  'Neutralization':'neutral'
 };
 
 const EXPERIMENTS = {
@@ -563,7 +584,7 @@ const EXPERIMENTS = {
       fact:'Glue is made of long, stringy molecules. Borax links them together like a net, and that makes stretchy slime!',
       wrongFact:'Try PVA Glue + Borax! Borax creates cross-links between the glue\'s polymer chains to make slime!' },
 
-    { target:{e:'💧',n:'Neutralisation',color:'#6ECBF5'},
+    { target:{e:'💧',n:'Neutralization',color:'#6ECBF5'},
       correct:['acid','base'],
       ingredients:[
         {id:'acid',e:'🍋',n:'Acid (HCl)',color:'#FFE066'},
@@ -1221,7 +1242,7 @@ const GRADE_META = {
 
     // ── FETCH AND BUILD GRADE-TIERED QUIZ POOLS ────────────────────────────
     try {
-      const resp = await fetch('/data/kitchen-lab-questions.json?v=2');
+      const resp = await fetch('/data/kitchen-lab-questions.json?v=3');
       if (!resp.ok) throw new Error('fetch failed');
       const data = JSON.parse(await resp.text());
 
@@ -1948,7 +1969,7 @@ const CHECKS = {
   'Rust': ['Which metal turns to rust?', 'Iron', 'Gold', 'Silver'],
   'Glucose': ['What gas do plants give off when they make sugar?', 'Oxygen', 'Helium', 'Methane'],
   'Slime': ['What links the glue together to make slime?', 'Borax', 'Salt', 'Sugar'],
-  'Neutralisation': ['What do an acid and a base turn into together?', 'Salt and water', 'Oil and sugar', 'Sand and ice'],
+  'Neutralization': ['What do an acid and a base turn into together?', 'Salt and water', 'Oil and sugar', 'Sand and ice'],
   'Fermentation': ['What does yeast eat to make gas bubbles?', 'Sugar', 'Salt', 'Sand'],
   'Blue Flame': ['What gas does a flame need to burn?', 'Oxygen', 'Helium', 'Carbon dioxide']
 };

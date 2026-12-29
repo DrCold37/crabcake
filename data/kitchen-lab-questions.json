@@ -392,7 +392,7 @@
       "questions": [
         {
           "id": "kl050",
-          "prompt": "Orange juice",
+          "prompt": "Is orange juice a solid or a liquid?",
           "answer": "liquid",
           "distractors": [
             "solid"
@@ -400,7 +400,7 @@
         },
         {
           "id": "kl051",
-          "prompt": "A wooden block",
+          "prompt": "Is a wooden block a solid or a liquid?",
           "answer": "solid",
           "distractors": [
             "liquid"
@@ -408,7 +408,7 @@
         },
         {
           "id": "kl052",
-          "prompt": "Honey",
+          "prompt": "Is honey a solid or a liquid?",
           "answer": "liquid",
           "distractors": [
             "solid"
@@ -416,7 +416,7 @@
         },
         {
           "id": "kl053",
-          "prompt": "An ice cube",
+          "prompt": "Is an ice cube a solid or a liquid?",
           "answer": "solid",
           "distractors": [
             "liquid"
@@ -424,7 +424,7 @@
         },
         {
           "id": "kl054",
-          "prompt": "Shampoo",
+          "prompt": "Is shampoo a solid or a liquid?",
           "answer": "liquid",
           "distractors": [
             "solid"
@@ -432,7 +432,7 @@
         },
         {
           "id": "kl055",
-          "prompt": "A chocolate bar",
+          "prompt": "Is a chocolate bar a solid or a liquid?",
           "answer": "solid",
           "distractors": [
             "liquid"
@@ -1638,7 +1638,7 @@
         },
         {
           "id": "sk_q16",
-          "prompt": "Which sense do you use to taste food?",
+          "prompt": "Which body part do you use to taste food?",
           "answer": "Tongue",
           "distractors": [
             "Eyes",

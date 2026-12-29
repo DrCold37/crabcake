@@ -232,3 +232,17 @@
   .pp-visitor img,.pp-visitor img.enter,.pp-visitor img.happy,.pz-tops image,.pp-star.on,.pp-counter svg,.pp-plate.land>div,.glow,.is-baking svg{animation:none!important}
   .pz-slice,.pp-toast{transition:none}
 }
+/* Short phones (an iPhone in Safari shows about 660px): the stand gets smaller so the job and its answers fit without scrolling */
+@media (orientation:portrait) and (max-width:600px) and (max-height:740px){
+  /* the counter sinks, so the people behind it stay big enough to see */
+  .pp-back,.pp-front{bottom:calc(var(--h)*-.15)}
+  .pp-stage .pp-kid{bottom:calc(var(--h)*.02);height:calc(var(--h)*.42)}
+  .pp-visitor{bottom:calc(var(--h)*-.03);height:calc(var(--h)*.42)}
+  .pp-play,.pp-play.is-maker{grid-template-rows:minmax(100px,16dvh) minmax(0,1fr)}
+  .pp-board{width:min(100%,36dvh)}
+  .is-maker .pp-board{width:30dvh}
+  .pp-task{padding-top:6px;gap:6px}
+  .pp-body{gap:8px}
+  .pp-say h2{font-size:19px;line-height:1.15}
+  .pp-note{font-size:15px}
+}

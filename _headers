@@ -22,11 +22,3 @@
 /docs/*
   X-Robots-Tag: noindex
 
-/sprite-preview
-  X-Robots-Tag: noindex
-
-/building-tuner
-  X-Robots-Tag: noindex
-
-/games/cb-diag
-  X-Robots-Tag: noindex

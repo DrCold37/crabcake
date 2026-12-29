@@ -191,7 +191,7 @@
   </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=7"></script>
+<script src="/js/crab.js?v=8"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ── STATE ──
@@ -301,7 +301,7 @@ function generateQuestion() {
 
     currentAnswer   = ans;
     currentQuestion = q;
-    document.getElementById('questionText').textContent = q;
+    document.getElementById('questionText').textContent = item.show || q;
   Crab.say(q);
 
     const qBar = document.getElementById('questionBar');
@@ -511,11 +511,13 @@ function _saveHistories() {
 function _normSet(s) {
   const out = [];
   (s.questions || []).forEach(q => {
-    const prompt = q.prompt || (q.prompt_type === 'dot_pattern' ? `Find the number: ${q.value}` : null);
+    // The youngest ones count dots or look for a number. The dots are shown, not read out.
+    const dots = q.prompt_type === 'dot_pattern' ? ('●'.repeat(q.value).match(/.{1,5}/g) || []).join(' ') : '';
+    const prompt = q.prompt || (dots ? 'How many dots?' : q.prompt_type === 'numeral' ? `Find the number: ${q.value}` : null);
     if (!prompt) return;
     const distractors = [...new Set(q.distractors)].filter(d => d !== q.answer);
     if (distractors.length < 2) return;
-    out.push({ prompt, answer: q.answer, distractors, setId: s.set_id });
+    out.push({ prompt, show: dots ? prompt + '  ' + dots : prompt, answer: q.answer, distractors, setId: s.set_id });
   });
   return out;
 }
@@ -585,7 +587,7 @@ function buildActivePool() {
 
     // ── FETCH AND BUILD GRADE-TIERED POOLS ─────────────────────────────────
     try {
-      const resp = await fetch('/data/math-dive-questions.json?v=2');
+      const resp = await fetch('/data/math-dive-questions.json?v=3');
       if (!resp.ok) throw new Error('fetch failed');
       const data = await resp.json();
 
