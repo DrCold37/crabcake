@@ -255,9 +255,9 @@ GAMES = [
 
  dict(slug='scrapbook', name='My Scrapbook', subject='Art', ages='4–10', topic='drawing and colouring scrapbook',
   title='My Scrapbook – Free Online Drawing and Colouring for Kids',
-  desc='A blank page with crayons, paint, stickers and letters, plus 8 colouring pages to fill in on screen. Free, for ages 4 to 10, with nothing to download.',
+  desc='A blank page with crayons, paint, stickers and letters, plus 21 colouring pages to fill in on screen. Free, for ages 4 to 10, with nothing to download.',
   lead='My Scrapbook is a blank page with a box of tools. Your child draws, colours, writes and adds stickers, and keeps the pages in a scrapbook.',
-  does=['Start with a blank page, a story page with lines to write on, or one of 8 colouring pages.','Draw with a crayon or a paint brush, fill a space with the paint bucket, and rub out or undo.',
+  does=['Start with a blank page, a story page with lines to write on, or one of 21 colouring pages.','Draw with a crayon or a paint brush, fill a space with the paint bucket, and rub out or undo.',
         'Type words, and add stickers of animals, plants and vehicles, or of their own avatar and pet.','Tap the light bulb for a drawing idea.','Come back later to finish a page, print it, or save it as a picture.'],
   codes={},
   plain='The scrapbook is for making things up. There is no right answer and no score, so we don\'t match it to the curriculum, and it does not carry our curriculum mark.',
