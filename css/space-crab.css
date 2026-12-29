@@ -218,3 +218,10 @@
   .sx-stop img,.sx-stop.is-next::after,.sx-ship,.sx-sticker.is-new,.sx-stars.big .on,.sx-clues li{animation:none!important;transition:none}
   .sx-toast{transition:none}
 }
+/* Short phones (an iPhone in Safari shows about 660px): the answers must fit under the picture without scrolling */
+@media (orientation:portrait) and (max-width:600px) and (max-height:740px){
+  .is-order .sx-view,.is-mystery .sx-view{height:27dvh}
+  .is-order .sx-body>.sx-kid:not([data-when]),.is-mystery .sx-body>.sx-kid:not([data-when]){display:none}
+  .sx-panel{padding-top:8px;gap:8px}
+  .sx-say h2{font-size:19px;line-height:1.15}
+}

@@ -28,7 +28,8 @@
           "answer": 1,
           "distractors": [
             2,
-            3
+            3,
+            4
           ]
         },
         {
@@ -38,7 +39,8 @@
           "answer": 2,
           "distractors": [
             1,
-            3
+            3,
+            4
           ]
         },
         {
@@ -47,8 +49,86 @@
           "value": 3,
           "answer": 3,
           "distractors": [
-            1,
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "q004",
+          "prompt_type": "dot_pattern",
+          "value": 4,
+          "answer": 4,
+          "distractors": [
+            3,
+            5,
             2
+          ]
+        },
+        {
+          "id": "q005",
+          "prompt_type": "dot_pattern",
+          "value": 5,
+          "answer": 5,
+          "distractors": [
+            4,
+            6,
+            3
+          ]
+        },
+        {
+          "id": "q006",
+          "prompt_type": "numeral",
+          "value": 1,
+          "answer": 1,
+          "distractors": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "q007",
+          "prompt_type": "numeral",
+          "value": 2,
+          "answer": 2,
+          "distractors": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "q008",
+          "prompt_type": "numeral",
+          "value": 3,
+          "answer": 3,
+          "distractors": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "q009",
+          "prompt_type": "numeral",
+          "value": 4,
+          "answer": 4,
+          "distractors": [
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "id": "q010",
+          "prompt_type": "numeral",
+          "value": 5,
+          "answer": 5,
+          "distractors": [
+            4,
+            6,
+            3
           ]
         }
       ]
@@ -63,33 +143,201 @@
       "mechanic": "flash_recognition",
       "questions": [
         {
-          "id": "q010",
-          "prompt_type": "dot_pattern",
-          "value": 4,
-          "answer": 4,
-          "distractors": [
-            3,
-            5
-          ]
-        },
-        {
-          "id": "q011",
-          "prompt_type": "dot_pattern",
-          "value": 5,
-          "answer": 5,
-          "distractors": [
-            4,
-            6
-          ]
-        },
-        {
-          "id": "q012",
+          "id": "q020",
           "prompt_type": "dot_pattern",
           "value": 3,
           "answer": 3,
           "distractors": [
             2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "q021",
+          "prompt_type": "dot_pattern",
+          "value": 4,
+          "answer": 4,
+          "distractors": [
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "id": "q022",
+          "prompt_type": "dot_pattern",
+          "value": 5,
+          "answer": 5,
+          "distractors": [
+            4,
+            6,
+            3
+          ]
+        },
+        {
+          "id": "q023",
+          "prompt_type": "dot_pattern",
+          "value": 6,
+          "answer": 6,
+          "distractors": [
+            5,
+            7,
             4
+          ]
+        },
+        {
+          "id": "q024",
+          "prompt_type": "dot_pattern",
+          "value": 7,
+          "answer": 7,
+          "distractors": [
+            6,
+            8,
+            5
+          ]
+        },
+        {
+          "id": "q025",
+          "prompt_type": "dot_pattern",
+          "value": 8,
+          "answer": 8,
+          "distractors": [
+            7,
+            9,
+            6
+          ]
+        },
+        {
+          "id": "q026",
+          "prompt_type": "dot_pattern",
+          "value": 9,
+          "answer": 9,
+          "distractors": [
+            8,
+            10,
+            7
+          ]
+        },
+        {
+          "id": "q027",
+          "prompt_type": "dot_pattern",
+          "value": 10,
+          "answer": 10,
+          "distractors": [
+            9,
+            8,
+            7
+          ]
+        },
+        {
+          "id": "q030",
+          "prompt_type": "numeral",
+          "value": 1,
+          "answer": 1,
+          "distractors": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "q031",
+          "prompt_type": "numeral",
+          "value": 2,
+          "answer": 2,
+          "distractors": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "q032",
+          "prompt_type": "numeral",
+          "value": 3,
+          "answer": 3,
+          "distractors": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "q033",
+          "prompt_type": "numeral",
+          "value": 4,
+          "answer": 4,
+          "distractors": [
+            3,
+            5,
+            2
+          ]
+        },
+        {
+          "id": "q034",
+          "prompt_type": "numeral",
+          "value": 5,
+          "answer": 5,
+          "distractors": [
+            4,
+            6,
+            3
+          ]
+        },
+        {
+          "id": "q035",
+          "prompt_type": "numeral",
+          "value": 6,
+          "answer": 6,
+          "distractors": [
+            5,
+            7,
+            4
+          ]
+        },
+        {
+          "id": "q036",
+          "prompt_type": "numeral",
+          "value": 7,
+          "answer": 7,
+          "distractors": [
+            6,
+            8,
+            5
+          ]
+        },
+        {
+          "id": "q037",
+          "prompt_type": "numeral",
+          "value": 8,
+          "answer": 8,
+          "distractors": [
+            7,
+            9,
+            6
+          ]
+        },
+        {
+          "id": "q038",
+          "prompt_type": "numeral",
+          "value": 9,
+          "answer": 9,
+          "distractors": [
+            8,
+            10,
+            7
+          ]
+        },
+        {
+          "id": "q039",
+          "prompt_type": "numeral",
+          "value": 10,
+          "answer": 10,
+          "distractors": [
+            9,
+            8,
+            7
           ]
         }
       ]

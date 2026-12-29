@@ -267,7 +267,8 @@
     document.querySelectorAll('[data-toggle]').forEach(b => { b.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute'); b.setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); });
   }
   document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => { P.state.sound = !P.state.sound; P.save(); Snd.unlock(); toggles(); if (!P.state.sound) Crab.hush(); }));
-  ['pointerup', 'keydown'].forEach(t => document.addEventListener(t, () => Snd.unlock(), true));
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, () => Snd.unlock(), true));
+  Snd.unlock(); // the tune starts by itself where the browser lets it (after a tap on the page before); everywhere else at the first tap
   Buddy.setup({ at: '#homeKid', gear: { held: 'paintbrush' } });
   toggles(); showColour(); Buddy.card('#tabs');
   // /games/scrapbook?page=three-kittens opens that colouring page (the printable pages link here)

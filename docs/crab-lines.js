@@ -57,10 +57,7 @@ const GAMES = {
     Object.values(GRADE_META).forEach(g => out.push(g.label + ' unlocked!'));
     return out;
   }],
-  train: ['shape-train.html', async () => {
-    const src = await (await fetch(document.querySelector('script[src*="shape-train/audio.js"]').src)).text();
-    return Object.values(Function('return ' + src.match(/LINES = (\{[\s\S]*?\n  \})/)[1])());
-  }],
+  train: ['shape-train.html', () => Object.values(ShapeTrainAudio.LINES)], // the list as the game builds it, with the shape and colour words
   band: ['bandstand-bop.html', () => [...Object.values(BopWords.LINES), ...[...Object.values(BopWords.FACTS), ...Object.values(BopWords.ENDS).flat()].map(fact => ({ fact }))]],
   habitat: ['habitat-heroes.html', () => {
     const out = ['Yes!', 'Not quite.', 'Try another one.', 'Look for the one that comes first.', 'Look! Energy moves along the chain.', 'Who uses sunlight to make food?',

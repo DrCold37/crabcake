@@ -308,3 +308,11 @@
 }
 @media (max-width:389px){.sg-dot{width:8px;height:8px}.sg-dots{gap:3px}}
 @media (max-width:352px){.sg-dots{display:none}.sg-say>img{--w:104px}}
+/* Short phones (an iPhone in Safari shows about 660px): the garden gets smaller so the job and its answers fit without scrolling */
+@media (orientation:portrait) and (max-width:600px) and (max-height:740px){
+  .sg-play,.sg-play:has(.sg-parts,.sg-board,.sg-depth,.sg-measure){grid-template-rows:max(100px,16dvh) auto}
+  .sg-task{padding-top:6px;gap:6px}
+  .sg-body{gap:8px}
+  .sg-say h2{font-size:19px;line-height:1.15}
+  .sg-note{font-size:15px;min-height:44px;padding:6px 12px}
+}

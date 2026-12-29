@@ -196,7 +196,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=6"></script>
+<script src="/js/crab.js?v=8"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
@@ -469,7 +469,7 @@ function render(landedIn) {
   const rows = Math.ceil(n / cols);
   const gap  = wide && !side ? 22 : 12;
   const rowGap = side ? 14 : 22;
-  const availW = side ? window.innerWidth - 290 : Math.min(window.innerWidth - 40, 1000);
+  const availW = side ? window.innerWidth - 312 : Math.min(window.innerWidth - 40, 1000);
   const availH = window.innerHeight - (side ? 94 : 330);
   const byWidth  = (availW - (cols - 1) * gap) / cols;
   const byHeight = (availH - (rows - 1) * rowGap) / rows / 3.8;
