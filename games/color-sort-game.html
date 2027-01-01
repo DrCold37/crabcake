@@ -196,7 +196,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=8"></script>
+<script src="/js/crab.js?v=9"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ─── Distinct colour palette (10 clearly different ones) ─────────────────────────
@@ -629,7 +629,7 @@ function handleClick(idx) {
         spawnTubeParticles(el, COLOR_HEX[tubes[i][0]]);
         playSound('complete');
         Buddy.right();
-        Crab.quick(`${COLOR_NAME[tubes[i][0]]}! All sorted!`);
+        Crab.quick([COLOR_NAME[tubes[i][0]] + '!', Crab.line('sorted', 'All sorted!')]);
       }
     });
 
@@ -637,7 +637,7 @@ function handleClick(idx) {
   } else {
     playSound('invalid');
     Buddy.play('think', 1.6);
-    if (Math.random() < .3) Crab.wrong('Hmm, that tube is full.');
+    if (Math.random() < .3) Crab.wrong(Crab.line('full', 'Hmm, that tube is full.'));
     selectedTube = idx;
     render();
     document.querySelector(`.tube-wrapper[data-idx="${idx}"]`).classList.add('shake');

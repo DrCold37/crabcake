@@ -119,7 +119,7 @@
       if (done) return done();
       if (!fresh) return shelf();
       const book = { ...s, at: Date.now() };
-      end(P.finish(s.band, { book }), 0, W.LINES.bravo, { again: make, next: shelf, book, extra: W.LINES.kept });
+      end(P.finish(s.band, { book }), 0, Crab.line('bravo', W.LINES.bravo), { again: make, next: shelf, book, extra: W.LINES.kept });
     }
     async function show(n) {
       if (n < 0 || me !== trip) return;
@@ -235,7 +235,7 @@
       if (won) {
         S.play('sparkle'); Buddy.right(); await say(W.LINES.fixed); if (me !== trip) return;
         const stars = tries === 1 ? 3 : tries === 2 ? 2 : 1;
-        return read({ tale: t.id }, true, () => end(P.finish(P.band, { tale: t.id, stars }), stars, W.LINES.show, { again: () => order(t), next: () => { const l = W.TALES.filter(x => x.band === P.band); order(l[(l.indexOf(t) + 1) % l.length]); } }));
+        return read({ tale: t.id }, true, () => end(P.finish(P.band, { tale: t.id, stars }), stars, Crab.line('show', W.LINES.show), { again: () => order(t), next: () => { const l = W.TALES.filter(x => x.band === P.band); order(l[(l.indexOf(t) + 1) % l.length]); } }));
       }
       S.play('no'); Buddy.wrong(); await wait(450); if (me !== trip) return;
       slots.forEach((s, i) => { if (!good[i]) { const c = inSlot(s); c.home.append(c); } });
@@ -271,7 +271,7 @@
         if (b.k) {
           misses++; wrongs++; b.disabled = true; pop(b, 'cc-shake'); S.play('no'); Buddy.wrong();
           if (wrongs > 1) cards.find(c => !c.k).classList.add('hint');
-          await say([wrongs > 1 || n % 2 ? W.LINES.nope : W.LINES.silly, q.clue]);
+          await say([Crab.line('no', [W.LINES.nope, W.LINES.silly]), q.clue]);
           return;
         }
         busy = true; cards.forEach(c => { c.style.pointerEvents = 'none'; }); b.classList.add('got'); pop(b, 'cc-squish'); S.play('sparkle'); Buddy.right();
@@ -282,7 +282,7 @@
       await done; if (me !== trip) return;
     }
     const stars = misses < 1 ? 3 : misses < 4 ? 2 : 1;
-    end(P.finish(P.band, { next: true, stars }), stars, W.LINES.show, { again: next, next: make });
+    end(P.finish(P.band, { next: true, stars }), stars, Crab.line('show', W.LINES.show), { again: next, next: make });
   }
 
   /* ---------- My Bookshelf ---------- */

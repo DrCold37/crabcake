@@ -35,7 +35,7 @@ const CAPTAIN = {
 };
 /* The Captain is in js/crab.js. The game still works without him. */
 const silent = () => Promise.resolve(true);
-const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, right: silent, visit: silent, hush() {}, hello: silent };
+const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, line: (n, own) => own || '', right: silent, visit: silent, hush() {}, hello: silent };
 
 const app = document.getElementById('app'), backBtn = document.getElementById('backBtn'), soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('stepDots'), live = document.getElementById('live');
@@ -425,7 +425,7 @@ function ask(say, hint) {
     here: () => me === screen && run && run.step === step,
     ask(s) { now = [].concat(s); h.textContent = now.join(' '); note.className = 'sg-note'; note.textContent = ''; Crab.say(now); },
     good(text) { sfx('right'); act('cheer', 1.8); tell('good', SAY.yes, [].concat(text)); },
-    oops(text) { misses++; run.slips++; sfx('wrong'); act('oops', 1.6, 'think'); tell('oops', SAY.nope, [text || hint]); },
+    oops(text) { misses++; run.slips++; sfx('wrong'); act('oops', 1.6, 'think'); tell('oops', Crab.line('no') || SAY.nope, [text || hint]); },
     /* the job is finished */
     done(text) {
       this.good(text);

@@ -304,7 +304,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=8"></script>
+<script src="/js/crab.js?v=9"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script defer src="/js/vendor/phaser-3.80.1.min.js"></script>
 <script>
@@ -1249,8 +1249,7 @@ function handleFCTap(tapped){
     disableFCTaps();
 
     /* Crab celebrates in place — swap text and expression */
-    var praise=['Great job!','You got it!','Awesome!','That\x27s right!','Way to go!','Super!'];
-    var p=praise[Math.floor(Math.random()*praise.length)];
+    var p=Crab.line('right');
     setCrabExpr('happy');
     showCrab(p);
     setTimeout(function(){crabSpeak(p)},500);
@@ -1294,15 +1293,15 @@ function handleFCTap(tapped){
     setTimeout(function(){if(!G.fcAnswered)setCrabExpr('idle')},4700);
 
     /* Determine what to say — one speech only, delayed 500ms */
-    var wrongMsg='Hmm, not that one!';
+    var notThat=Crab.line('no','Hmm, not that one!'),wrongMsg=notThat;
 
     if(G.fcIsJK){
       /* JK: show hint after 1st wrong, show answer after 3rd */
       if(G.fcTries===1){
         $('cbHint').classList.add('show');
-        wrongMsg='Hmm, not that one! '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
+        wrongMsg=notThat+' '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
       }else if(G.fcTries===2){
-        wrongMsg='Hmm, not that one! Try again!';
+        wrongMsg=notThat+' Try again!';
       }
       /* Update tries dots */
       var dots='';
@@ -1320,7 +1319,7 @@ function handleFCTap(tapped){
       /* SK: show hint after 1st wrong, lose life + show answer after 2nd consecutive */
       if(G.fcConsecWrong===1){
         $('cbHint').classList.add('show');
-        wrongMsg='Hmm, not that one! '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
+        wrongMsg=notThat+' '+(q.hint?'Here\'s a hint! '+q.hint:'Try again!');
       }else if(G.fcConsecWrong>=2){
         loseLife();
         G.fcAnswered=true;

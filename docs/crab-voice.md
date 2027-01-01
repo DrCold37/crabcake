@@ -7,7 +7,19 @@ One voice reads every game: Captain Crabcake the crab. `js/crab.js` does all of 
 - **Every line:** `node docs/crab-lines.js` (see its header) collects them from the games. When a game gets a new kind of line, add it there too.
 - After changing `lines.json`, raise the `?v=` in `LINES_URL` in `js/crab.js`, and the `?v=` of `crab.js` in every game.
 - **Pictures** are in `assets/clay/crab/<game>-{still,talk,cheer,silly}.webp`, made from `docs/crab-source/<game>-crab.png`. Children who ask for less motion get the still picture.
-- He speaks up by himself after about 22 quiet seconds, and drops by with something silly about once a minute, only when nothing else is being said.
+- He speaks up by himself after about 22 quiet seconds, and drops by with something silly or a joke about once a minute, only when nothing else is being said.
+
+## Not saying the same thing twice
+
+`Crab.line(name)` gives one of his lines and goes through the whole list before it repeats one. What he said is
+remembered on the device (`crabcake_said_v1`, short numbers only), so a child who comes back tomorrow hears new ones first.
+
+- `TALK` in `js/crab.js` has the lines for every game: `right`, `wrong`, `no` (short, right before a hint), `win`, `idle`, `joke` and more.
+- `MORE` has the variations of each game. `hello`, `silly` and `right` work by themselves. Other names belong to that game:
+  `Crab.line('show', W.LINES.show)` picks from the game's own text plus `MORE.band.show`. Show and say the same picked line.
+- About one right answer in five goes by without a cheer, never two in a row, so that he does not get tiring.
+- Instructions, questions and Finley's facts stay the same every time, because hearing them the same way helps children learn.
+- To add a line: put it in `TALK` or `MORE`, record it into `assets/crab-voice/` and `lines.json`, raise `LINES_URL`, and run the offline build.
 
 ## Finley, the sidekick
 

@@ -286,7 +286,7 @@
   </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=8"></script>
+<script src="/js/crab.js?v=9"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ── SENTENCE DATA ──
@@ -1119,11 +1119,11 @@ function completeSentence() {
 // ── PHRASES ──
 function getCelebPhrase() {
   const p = ['Amazing! 🎉', 'You got it! ⭐', 'Brilliant! 🏆', 'Nailed it! 🌟', 'Superb! 🦁', 'Roarsome! 🐯'];
-  return p[Math.floor(Math.random()*p.length)];
+  return Crab.line('yay', p);
 }
 function getOuchPhrase() {
   const p = ['Oops! Try again!', 'Not quite! 🙈', 'Almost! 🐒', 'Keep going! 💪', 'Whoops! 🌿'];
-  return p[Math.floor(Math.random()*p.length)];
+  return Crab.line('ouch', p);
 }
 
 function setSpeech(text, duration) {

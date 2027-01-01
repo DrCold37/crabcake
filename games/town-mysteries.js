@@ -563,7 +563,7 @@ async function guess(a, b) {
     sound.play('wrong'); Buddy.wrong();
     b.classList.add('cc-shake');
     const last = S.crossed.length === S.c.wrong.length;
-    $('solveSay').textContent = `Hmm, that doesn’t fit. ${a.why}${last ? ' Only one answer is left!' : ' Try again!'}`;
+    $('solveSay').textContent = `${Crab.line('no', 'Hmm, that doesn’t fit.')} ${a.why}${last ? ' Only one answer is left!' : ' Try again!'}`;
     sound.say($('solveSay').textContent);
     await wait(420);
     drawAnswers();
@@ -573,8 +573,8 @@ async function guess(a, b) {
   S.solved = true; saveCase();
   sound.hush(); sound.play('right'); Buddy.right();
   b.classList.add('right', 'cc-squish');
-  $('solveSay').textContent = 'Yes! That fits every clue.';
-  await Promise.all([Crab.visit('cheer', 'Yes! That fits every clue.'), wait(1300)]);
+  const fits = Crab.line('fit', 'Yes! That fits every clue.'); $('solveSay').textContent = fits;
+  await Promise.all([Crab.visit('cheer', fits), wait(1300)]);
   if (screen === 'solve') openProve();
 }
 

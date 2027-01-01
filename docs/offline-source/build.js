@@ -112,6 +112,7 @@ function filesOf(page) {
       for (const [book, dir] of [[crabBook, 'crab-voice'], [palBook, 'sidekick-voice']]) for (const t in book) if (/[.!?…]$/.test(t) && text.includes(t)) files.add(`assets/${dir}/${book[t]}.mp3`);
     }
     if (SHARED_VOICE[id]) { const g = SHARED_VOICE[id], v = voice(lines[g], lines['facts-' + g] || []); v.forEach(f => { files.add(f); used.add(f); }); }
+    voice(lines['more-' + crab], []).forEach(f => { files.add(f); used.add(f); });
     const named = f => new RegExp('(^|[^\\w-])' + path.basename(f).replace(/\.\w+$/, '') + '($|[^\\w-])').test(words), skipped = [];
     for (const dir of folders) if (!/clay\/(crab|sidekick)$|assets\/avatar$/.test(dir)) for (const f of walk(dir)) {
       const shared = Object.keys(WHOLE).find(d => f.startsWith(d + '/')), whole = shared ? WHOLE[shared].includes(id) : true;

@@ -48,14 +48,15 @@ const ShapeTrainAudio = (() => {
   function sfx(name, volume = 1) { if (buffer && !muted) clip('sfx_' + name, volume); }
   const stop = () => Crab.hush();
   // Resolves true when the line ended by itself, false when something else cut in
-  function say(name) {
+  const say = name => read(LINES[name]);
+  function read(text) {
     if (muted) return new Promise(done => setTimeout(() => done(true), 700)); // time to look instead of listen
-    return Crab.say(LINES[name]);
+    return Crab.say(text);
   }
   document.addEventListener('crabtalk', e => { music.volume = e.detail ? .45 : 1; });
   document.addEventListener('visibilitychange', () => { if (ctx) { document.hidden ? ctx.suspend() : ctx.resume(); syncMusic(); } });
   return {
-    unlock, say, sfx, stop, LINES,
+    unlock, say, read, sfx, stop, LINES,
     set muted(v) { muted = v; if (v) stop(); syncMusic(); }, get muted() { return muted; },
     set music(v) { musicOn = v; syncMusic(); }, get music() { return musicOn; }
   };

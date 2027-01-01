@@ -125,7 +125,7 @@
     if (s.ok) {
       Snd.chime(sum.row); if (sum.row % 3 === 2) Snd.play('boost', 1 + sum.row * .02);
       world.points(s, '+' + sum.catchStar(), true); world.catchStar(s); ride.slips = 0;
-      if (sum.steps >= L.TOP && !ride.top) { ride.top = true; if (!Crab.talking) Crab.say(W.LINES.top); }
+      if (sum.steps >= L.TOP && !ride.top) { ride.top = true; if (!Crab.talking) Crab.say(Crab.line('top', W.LINES.top)); }
     } else {
       const lost = sum.wrongStar(); if (lost) world.points(s, '−' + lost, false);
       world.missTap(s); Snd.play('slow');

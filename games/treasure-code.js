@@ -878,7 +878,7 @@ function win(given) {
   const last = i === isle.levels.length - 1, whole = last && done(isle.id);
   const box = el('div', 'tc-done', '<div class="tc-big-stars" role="img" aria-label="' + stars + ' of 3 stars">' + starRow(stars) + '</div>');
   const cheer = whole ? SAY.isle : stars < 3 && !G.guess ? SAY.fewer : '';
-  const lines = [cheer || Crab.TALK.right[(i * 5 + stars) % Crab.TALK.right.length]];
+  const lines = [cheer || Crab.line('right')];
   box.append(el('h2', '', lines[0]));
   if (l.fact) {
     box.append(el('p', 'tc-fact', '<img src="' + ART + 'finley.webp" alt=""><span></span>'));
