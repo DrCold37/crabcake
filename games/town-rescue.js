@@ -34,7 +34,6 @@ const SVG={
   star:'<svg viewBox="0 0 24 24"><path d="m12 2 3 6.600 7 .8-5.200 4.800L18.300 21 12 17.500 5.700 21l1.500-6.800L2 9.400l7-.8z"/></svg>',
   tick:'<svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 7.500"/></svg>'
 };
-const PRAISE=['Great job!','You got it!','Awesome!','That\u2019s right!','Way to go!','Super!'];
 
 /* ── Saved progress and badges: same keys and ids as every Crabcake game ── */
 const PROGRESS_KEY='ck_rescue_progress',BADGE_KEY='crabcake_badges_v1',PLAYS_KEY='crabcake_plays_v1',BAND='band_2';
@@ -293,7 +292,7 @@ async function tap(k){
   sfx('rescued',.6);confetti();kidDo('right');$('step').hidden=true;say('<p>'+c.done+'</p>');
   $('nextBtn').hidden=$('hearBtn').hidden=false;
   $('nextBtn').textContent=S.i+1<S.list.length&&S.hearts>0?'Next':'Finish';$('nextBtn').focus({preventScroll:true});
-  speak([pick(PRAISE),{fact:line.done()}]);
+  speak([Crab.line('right'),{fact:line.done()}]);
 }
 function next(){
   if(S.open||$('nextBtn').hidden)return;

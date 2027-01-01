@@ -159,14 +159,14 @@
   function touch(i) {
     G.reading = false; nudgeLater();
     if (i.finley) return foundFinley(i);
-    if (G.stage !== 'list') { wobble(i); say(W.thats(T.THINGS[i.id]), W.LINES.keep); return; }
+    if (G.stage !== 'list') { wobble(i); say(W.thats(T.THINGS[i.id]), Crab.line('keep', W.LINES.keep)); return; }
     const c = clueFor(i), t = T.THINGS[i.id];
-    if (!c) { Snd.play('pop', .8); wobble(i); label(i, t.word); Buddy.play('think', 1.2); say(W.thats(t), Math.random() < .4 && W.LINES.keep); return; }
+    if (!c) { Snd.play('pop', .8); wobble(i); label(i, t.word); Buddy.play('think', 1.2); say(W.thats(t), Math.random() < .4 && Crab.line('keep', W.LINES.keep)); return; }
     c.got.push(i.id); i.gone = true; light(null); P.found(i.id); Snd.play('right'); petHop(); label(i, t.word); Buddy.play('cheer', 1.4);
     if (G.chosen === c || c.got.length >= c.need) { G.chosen = null; listMark(null); }
     fly(i, c);
     const left = c.need - c.got.length, over = G.hunt.clues.every(k => k.got.length >= k.need);
-    const words = [Math.random() < .45 && pick(W.GOOD), W.thats(t), left && W.LINES['more_' + left]];
+    const words = [Math.random() < .45 && Crab.line('good', W.GOOD), W.thats(t), left && W.LINES['more_' + left]];
     if (over) { G.stage = 'finley'; const trip = G.trip; clearTimeout(G.nudge); say(...words).then(() => trip === G.trip && hideFinley()); } else say(...words);
   }
   function wobble(i) { if (!calm) i.el.firstChild.animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '7deg' }, { rotate: '-4deg' }, { rotate: '0deg' }], { duration: 420 }); }
@@ -230,12 +230,12 @@
 
   function finish() {
     const won = P.finished(G.scene, P.state.band, G.hints), got = G.hunt.clues.flatMap(c => c.got); halt(); const trip = G.trip;
-    $('play').hidden = true; $('end').hidden = false; endHost.src = Crab.art('still'); $('endTitle').textContent = W.LINES.end;
+    $('play').hidden = true; $('end').hidden = false; endHost.src = Crab.art('still'); const end = Crab.line('end', W.LINES.end); $('endTitle').textContent = end;
     const row = $('haul'); row.innerHTML = ''; row.setAttribute('aria-label', 'You found: ' + got.map(id => T.THINGS[id].word).join(', '));
     got.forEach((id, i) => { const p = image(T.THINGS[id].src, row); if (!calm) p.animate([{ scale: 0 }, { scale: 1.25, offset: .7 }, { scale: 1 }], { duration: 380, delay: 150 + i * 90, fill: 'backwards' }); });
     $('won').innerHTML = ''; won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
     stand('#endKid'); Buddy.play('dance', 5); Snd.play('win'); $('endNext').focus({ preventScroll: true });
-    setTimeout(() => { if (trip === G.trip) Crab.say([W.LINES.end, won.length && W.LINES.badge]); }, 600);
+    setTimeout(() => { if (trip === G.trip) Crab.say([end, won.length && W.LINES.badge]); }, 600);
   }
   const nextPlace = () => { const s = P.SCENES, i = s.indexOf(G.scene), round = s.slice(i + 1).concat(s.slice(0, i + 1)); return round.find(k => !P.state.done[k + '.' + P.state.band]) || round[0]; };
 

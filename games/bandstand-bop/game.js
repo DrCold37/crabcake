@@ -90,7 +90,7 @@
     await Crab.say(text);
   }
   async function praise(key) {
-    const text = key ? W.LINES[key] : L.pick(Crab.TALK.right.slice(0, 6));
+    const text = key ? W.LINES[key] : Crab.line('right');
     kid.act('cheer', 1.8); await say(key, text);
   }
   async function fact(text) { // Finley reads it; a tap skips the rest
@@ -535,7 +535,7 @@
         P.state.tunes = [{ cells: cells.map(c => c.slice()), voice, quick }, ...P.state.tunes.filter(t => JSON.stringify(t.cells) !== JSON.stringify(cells))].slice(0, 6); P.save();
         await say('stage'); if (me !== turn || !alive()) return;
         await loop(steps === 4 ? 4 : 3); if (me !== turn || !alive()) return;
-        stop(); Sound.play('cheer'); confetti(kid.box); kid.act('cheer', 3); await say('bravo'); if (me !== turn || !alive()) return;
+        stop(); Sound.play('cheer'); confetti(kid.box); kid.act('cheer', 3); await say('bravo', Crab.line('bravo', W.LINES.bravo)); if (me !== turn || !alive()) return;
         solved();
       }
       stock(); face();
@@ -555,7 +555,7 @@
     [...$('pips').children].forEach(d => { d.className = 'on'; });
     const made = G.id === 'tune' || G.id === 'song'; // these cannot go wrong, only better
     const stars = G.id === 'tune' ? 3 : G.misses <= (G.id === 'song' ? 3 : 1) ? 3 : made || G.misses <= 5 ? 2 : 1, won = P.finish(P.band, G.id, stars, G.misses);
-    $('endTitle').textContent = W.LINES.show;
+    const show = Crab.line('show', W.LINES.show); $('endTitle').textContent = show.split('!')[0] + '!';
     $('stars').innerHTML = ''; $('stars').setAttribute('aria-label', stars + ' of 3 stars');
     for (let i = 0; i < 3; i++) {
       const s = ClayShapes.piece({ shape: 'star', w: innerHeight < 480 ? 54 : 82, color: i < stars ? 'yellow' : 'sand', dent: i >= stars }), d = el('div', '', $('stars')); d.append(s);
@@ -570,7 +570,7 @@
     const alive = () => G.trip === trip;
     await wait(1200); if (!alive()) return;
     const quiet = !P.state.sound;
-    await Crab.say([W.LINES.show, won.length ? W.LINES.badge : stars === 3 && W.LINES.threestars, { fact: L.pick(W.ENDS[G.id]) }]);
+    await Crab.say([show, won.length ? W.LINES.badge : stars === 3 && W.LINES.threestars, { fact: L.pick(W.ENDS[G.id]) }]);
     if (quiet) return;
   }
 

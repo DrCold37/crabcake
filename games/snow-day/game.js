@@ -97,7 +97,7 @@
         if (!G.open) return;
         const me = ++turn; G.misses++; G.here++;
         Snd.play('wrong'); pop(b, 'cc-shake'); kid.play('oops', 1.4);
-        await say(why, W.LINES[why] || L.pick(Crab.TALK.wrong));
+        await say(why, W.LINES[why] || Crab.line('wrong'));
         if (me !== turn || !alive()) return;
         if (G.here > 1) { lightUp(right()); await say('glowing'); }
       },
@@ -107,7 +107,7 @@
         const me = ++turn, ok = () => me === turn && alive(); G.open = false; lightUp([]);
         Snd.play('right'); pop(b, 'cc-squish'); confetti(b); kid.play('cheer', 2);
         if (show) await show(); if (!ok()) return;
-        await say(line, W.LINES[line] || L.pick(Crab.TALK.right.slice(0, 6))); if (!ok()) return;
+        await say(line, W.LINES[line] || Crab.line('right')); if (!ok()) return;
         if (after) { await after(); if (!ok()) return; }
         await wait(450); if (ok()) solved();
       }
@@ -191,12 +191,12 @@
           if (got.ok) {
             Snd.play('right'); confetti(sled); kid.play('cheer', 1.4); at++; G.here = 0; pips(at, r.waves.length);
             got.n.classList.add('caught'); items = items.filter(x => x !== got); setTimeout(() => got.n.remove(), 400);
-            await say('d_got');
-          } else { Snd.play('wrong'); G.misses++; G.here++; kid.play('oops', 1.3); pop(got.n, 'cc-shake'); await say('d_oops'); }
+            await say('d_got', Crab.line('got', W.LINES.d_got));
+          } else { Snd.play('wrong'); G.misses++; G.here++; kid.play('oops', 1.3); pop(got.n, 'cc-shake'); await say('d_oops', Crab.line('oops', W.LINES.d_oops)); }
           if (dead) return;
           set.forEach(it => { if (items.includes(it)) { it.n.classList.add('gone'); it.speed = .9; } });
         }
-        kid.play('cheer', 3); await say('d_end'); if (!dead) solved();
+        kid.play('cheer', 3); await say('d_end', Crab.line('ride', W.LINES.d_end)); if (!dead) solved();
       })();
       return { again() {}, stop() { if (dead) return; dead = true; steering = false; cancelAnimationFrame(frame); removeEventListener('keydown', keys); }, steer, get wave() { return r.waves[at]; }, get items() { return items; }, get lane() { return lane; } };
     },
@@ -351,7 +351,7 @@
     G.view = null; $('play').hidden = true;
     const stars = G.misses <= 1 ? 3 : G.misses <= 5 ? 2 : 1, won = P.finish(P.band, G.id, stars, G.misses), st = P.state, alive = () => G.trip === trip;
     const isNew = !st.stage; if (isNew) { st.stage = 1; P.save(); }
-    $('endTitle').textContent = W.LINES.done;
+    const done = Crab.line('done', W.LINES.done); $('endTitle').textContent = done;
     $('stars').innerHTML = ''; $('stars').setAttribute('aria-label', stars + ' of 3 stars');
     for (let i = 0; i < 3; i++) {
       const d = el('div', '', $('stars')); d.append(ClayShapes.piece({ shape: 'star', w: innerHeight < 480 ? 44 : 72, color: i < stars ? 'yellow' : 'sand', dent: i >= stars }));
@@ -377,7 +377,7 @@
     $('endNext').focus({ preventScroll: true });
     Snd.play('win');
     await wait(1000); if (!alive() || picked) return;
-    await Crab.say([W.LINES.done, won.length ? W.LINES.badge : stars === 3 && W.LINES.threestars, isNew && W.LINES.n_start, cat && W.LINES.n_pick]);
+    await Crab.say([done, won.length ? W.LINES.badge : stars === 3 && W.LINES.threestars, isNew && W.LINES.n_start, cat && W.LINES.n_pick]);
     if (!alive() || picked || !P.state.sound) return;
     Snd.duck(true); await Crab.say({ fact: L.pick(W.ENDS[G.id]) }); Snd.duck(false);
   }

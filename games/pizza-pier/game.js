@@ -40,7 +40,7 @@ const CAPTAIN = {
 };
 /* The Captain is in js/crab.js. The game still works without him. */
 const silent = () => Promise.resolve(true);
-const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, right: silent, visit: silent, hush() {}, hello: silent };
+const Crab = window.Crab || { art: () => '/assets/clay/crab.webp', setup() {}, say: silent, line: (n, own) => own || '', right: silent, visit: silent, hush() {}, hello: silent };
 
 const app = document.getElementById('app'), backBtn = document.getElementById('backBtn'), soundBtn = document.getElementById('soundBtn');
 const dots = document.getElementById('stepDots'), live = document.getElementById('live');
@@ -281,7 +281,7 @@ function ask(say, hint) {
     get misses() { return misses; },
     ask(s) { now = s; h.innerHTML = s.join(' '); note.className = 'pp-note'; note.textContent = ''; Crab.say(s); },
     good(parts, extra) { sfx('right'); tell('good', SAY.yes, parts, extra); },
-    oops(...text) { misses++; run.slips++; sfx('wrong'); act('oops', 1.6, 'think'); tell('oops', SAY.nope, text.length ? text : [hint]); },
+    oops(...text) { misses++; run.slips++; sfx('wrong'); act('oops', 1.6, 'think'); tell('oops', Crab.line('no') || SAY.nope, text.length ? text : [hint]); },
     /* a tip that does not count as a slip */
     tip(text) { note.className = 'pp-note tip'; note.innerHTML = '<span>' + text + '</span>'; live.textContent = text; Crab.say(text); },
     quiet() { if (note.className !== 'pp-note') { note.className = 'pp-note'; note.textContent = ''; } },

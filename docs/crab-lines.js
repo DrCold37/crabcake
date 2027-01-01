@@ -1,6 +1,6 @@
 /* Every line Crabcake can say, collected from the games themselves.
    Run from the repository root:  python3 -m http.server 8124 &  node docs/crab-lines.js > lines.txt   (ONLY=canada for one game)
-   Prints one JSON object: { game: [texts], 'facts-<game>': [fun facts and explanations] }. Texts are written exactly as the games pass them to
+   Prints one JSON object: { game: [texts], 'facts-<game>': [fun facts and explanations], 'more-<game>': [the captain's variations from js/crab.js] }. Texts are written exactly as the games pass them to
    Crab.say(), because that is how the recordings are looked up. See docs/crab-voice.md. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8124/games/';
@@ -149,7 +149,10 @@ const CLOSED = { mystery: /games\/town-mysteries\.js/, town: /community-helpers\
     await p.goto(BASE + url, { waitUntil: 'domcontentloaded' });
     await p.waitForTimeout(1500);
     const [lines, crab] = [await p.evaluate(CLOSED[game] ? `__inside(${JSON.stringify(`(${read})()`)})` : read), await p.evaluate(g => [Crab.GAMES[g].hello, ...Crab.GAMES[g].silly], game)];
-    if (game === 'math') all.crab = await p.evaluate(() => Object.values(Crab.TALK).flat());
+    if (game === 'math') { // what js/crab.js itself knows: his lines everywhere, and the variations of every game
+      all.crab = await p.evaluate(() => Object.values(Crab.TALK).flat());
+      Object.assign(all, await p.evaluate(() => Object.fromEntries(Object.entries(Crab.MORE).map(([g, m]) => ['more-' + g, Object.values(m).flat()]))));
+    }
     if (game === 'town') lines.push(...MASTERED.map(a => a + ' Mastered!'));
     all[game] = [...new Set([...crab, ...lines].filter(t => t && !t.fact && typeof t === 'string'))];
     const facts = [...new Set(lines.filter(t => t && t.fact).map(t => t.fact))];

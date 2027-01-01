@@ -355,7 +355,7 @@
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=8"></script>
+<script src="/js/crab.js?v=9"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 let _soundOn=true;
@@ -833,8 +833,8 @@ function brew(){
     document.getElementById('witch').classList.add('stirring');
     Buddy.play('stir',4);
     const line = matched
-      ? WITCH_LINES[Math.floor(Math.random()*WITCH_LINES.length)]
-      : FAIL_LINES[Math.floor(Math.random()*FAIL_LINES.length)];
+      ? Crab.line('stir', WITCH_LINES)
+      : Crab.line('flop', FAIL_LINES);
     const wr=ww.getBoundingClientRect();
     showWitchBubble(line, wr.left+65, wr.top+10);
     Crab.quick(line);

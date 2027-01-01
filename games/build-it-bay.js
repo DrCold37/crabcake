@@ -744,7 +744,7 @@ function win(own) {
   document.dispatchEvent(new CustomEvent('crabreact', { detail: 'win' }));
 
   const last = i === area.levels.length - 1, whole = last && done(area.id), nextArea = AREAS[AREAS.indexOf(area) + 1];
-  const line = whole ? SAY.area : stars < 3 && !top.steps ? SAY.fewer : Crab.TALK.right[(i * 5 + stars) % Crab.TALK.right.length];
+  const line = whole ? SAY.area : stars < 3 && !top.steps ? SAY.fewer : Crab.line('right');
   const box = el('div', 'bb-done', '<div class="bb-big-stars" data-crab-clear role="img" aria-label="' + stars + ' of 3 stars">' + starRow(stars) + '</div>');
   box.append(el('h2', '', line), el('p', 'bb-fact', '<img src="/assets/clay/sidekick/still.webp" alt=""><span></span>'));
   box.querySelector('.bb-fact span').textContent = top.fact;

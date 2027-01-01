@@ -199,12 +199,12 @@
     paper.stick(); if (page.empty) return leave();
     paper.zoomTo(1); clearTimeout(timer); hint();
     const first = !page.done; page.done = page.done || Date.now(); dirty = true; keep();
-    const won = first ? P.finished(page.base) : P.tried(), pic = paper.picture(760), line = pick(['done1', 'done2', 'done3']);
+    const won = first ? P.finished(page.base) : P.tried(), pic = paper.picture(760), line = Crab.line('done', [W.LINES.done1, W.LINES.done2, W.LINES.done3]);
     $('frame').innerHTML = ''; $('frame').append(pic); $('frame').classList.toggle('is-wide', pic.width > pic.height); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', 'Your finished page');
-    $('endTitle').textContent = W.LINES[line]; $('won').innerHTML = '';
+    $('endTitle').textContent = line; $('won').innerHTML = '';
     won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
     $('endCrab').src = Crab.art('still'); $('end').hidden = false; $('shelfGo').focus({ preventScroll: true }); Buddy.at('#endKid'); Buddy.play('dance', 4); Snd.play('win'); confetti($('frame'));
-    quiet = false; Crab.say([W.LINES[line], won.length && W.LINES.badge, first && P.state.finished % 2 === 1 && { fact: nextFact() }]);
+    quiet = false; Crab.say([line, won.length && W.LINES.badge, first && P.state.finished % 2 === 1 && { fact: nextFact() }]);
   });
   const nextFact = () => W.FACTS[Math.floor(P.state.finished / 2) % W.FACTS.length];
   function hideEnd() { Crab.hush(); $('end').hidden = true; Buddy.at('#kid'); $('done').focus({ preventScroll: true }); }

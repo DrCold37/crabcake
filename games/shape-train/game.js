@@ -9,7 +9,6 @@
     wagon: 'Put each one on the matching wagon.', colour: 'Look at the colour!', shape: 'Look at the shape!', size: 'Look at the size!', sides: 'How many sides does it have?', like: 'What shape is it like?',
     build: 'Drag the pieces to build the picture.', fill: 'Fill the whole shape!', mirror: 'Make both sides match!'
   };
-  const PRAISE = { gotit: 'You got it!', great: 'Great job!', wonderful: 'Wonderful!', matches: 'Yes! It matches!' };
   const PICTURE = { icecream: 'An ice cream cone!' };
 
   const el = (tag, cls, parent, css) => {
@@ -187,8 +186,7 @@
     G.misses++; G.here++; Buddy.wrong(); drive('oops', 1.4);
     A.sfx('wrong', .8); if (node) pop(node, 'cc-shake');
     if (G.here >= 2) { G.view.hint(); tell('Look closely at the glowing one.'); A.say('glowing'); }
-    else if (G.misses % 2) { tell('Hmm, try another one.'); A.say('tryanother'); }
-    else { tell('Not quite. Look again!'); A.say('notquite'); }
+    else { const t = Crab.line('no', [A.LINES.tryanother, A.LINES.notquite]); tell(t); A.read(t); }
   }
   const lightUp = nodes => { stage.querySelectorAll('.glow').forEach(n => n.classList.remove('glow')); tray.querySelectorAll('.glow').forEach(n => n.classList.remove('glow')); nodes.forEach(n => n && n.classList.add('glow')); };
 
@@ -215,7 +213,7 @@
     }
     finish(trip);
   }
-  async function praise() { const k = L.pick(Object.keys(PRAISE)); tell(PRAISE[k]); await A.say(k); }
+  async function praise() { const t = Crab.line('right'); tell(t); await A.read(t); }
 
   const VIEWS = {
     /* Pattern Train */
@@ -447,7 +445,7 @@
   async function finish(trip) {
     [...$('pips').children].forEach(d => d.className = 'on');
     const stars = G.misses <= 1 ? 3 : G.misses <= 5 ? 2 : 1, won = P.finish(P.band, G.id, stars, G.misses);
-    $('endTitle').textContent = 'You finished the station!';
+    const done = Crab.line('done', A.LINES.finished); $('endTitle').textContent = done.split('!')[0] + '!';
     $('stars').innerHTML = ''; $('stars').setAttribute('aria-label', stars + ' of 3 stars');
     for (let i = 0; i < 3; i++) {
       const s = ClayShapes.piece({ shape: 'star', w: innerHeight < 480 ? 54 : 82, color: i < stars ? 'yellow' : 'sand', dent: i >= stars }), d = el('div', '', $('stars')); d.append(s);
@@ -458,7 +456,7 @@
     $('end').hidden = false; endHost.set('cheer');
     { endKid = endKid || CrabcakeAvatar.mount($('endKid'), { pet: false, gear: CAP }); endKid.play('dance'); } $('endNext').focus({ preventScroll: true });
     A.sfx('fanfare'); await wait(1500); if (!alive(trip)) return;
-    if (!await A.say('finished')) return;
+    if (!await A.read(done)) return;
     if (won.length) await A.say('badge'); else if (stars === 3) await A.say('threestars');
   }
 
@@ -496,7 +494,7 @@
       pic.style.setProperty('--ground', PICS[id][0]); b.append(NAMES[id]);
       const d = el('div', 'dots', b); d.setAttribute('role', 'img'); d.setAttribute('aria-label', `${n} of 4 levels finished`); d.innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
       picture(id, pic);
-      b.addEventListener('click', async () => { A.unlock(); A.sfx('whistle', .8); start(id); Crab.quick([Crab.GAMES.train.hello, A.LINES['s_' + id]]); });
+      b.addEventListener('click', async () => { A.unlock(); A.sfx('whistle', .8); start(id); Crab.quick([Crab.line('hello'), A.LINES['s_' + id]]); });
     });
     const t = $('homeTrain'); t.innerHTML = ''; track(t);
     if (t.clientHeight) {

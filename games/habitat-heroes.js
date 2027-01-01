@@ -302,7 +302,7 @@ function ask(text) {
   return {
     body,
     good(msg, fact) { tell(note, 'good', 'Yes!', msg, fact); sfx('right'); Buddy.right(); },
-    oops(msg, fact) { run.mistakes++; tell(note, 'oops', 'Not quite.', msg, fact); sfx('wrong'); Buddy.wrong(); },
+    oops(msg, fact) { run.mistakes++; tell(note, 'oops', Crab.line('no'), msg, fact); sfx('wrong'); Buddy.wrong(); },
     ask(t) { h.textContent = t; speak(t); },
     clear() { note.className = 'hh-note'; note.textContent = ''; },
     next(label, fn) {
@@ -320,7 +320,7 @@ function tell(note, kind, word, msg, fact) {
   note.innerHTML = '<b>' + word + '</b>';
   note.append(el('span', '', msg));
   document.getElementById('live').textContent = word + ' ' + msg;
-  Crab.say([word, fact ? { fact: msg } : msg]);
+  if (kind === 'good') { Crab.right(); Crab.say(fact ? { fact: msg } : msg); } else Crab.say([word, fact ? { fact: msg } : msg]);
 }
 function shake(n) {
   n.classList.remove('cc-shake');

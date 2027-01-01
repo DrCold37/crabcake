@@ -20,7 +20,7 @@
   host.src = endHost.src = Crab.art('still');
   let showing = false, told = 0;
   const tell = text => { $('say').textContent = text; };
-  const say = key => { tell(W.LINES[key]); told = Date.now(); return P.state.sound ? Crab.say(W.LINES[key]) : wait(900); };
+  const say = (key, text = W.LINES[key]) => { tell(text); told = Date.now(); return P.state.sound ? Crab.say(text) : wait(900); };
 
   /* ---------- the tray ---------- */
   const tray = SandTray($('tray'), { on(what, n) {
@@ -56,7 +56,7 @@
   /* The captain walks along the letter, then it is the child's turn */
   async function show(trip) {
     const ok = () => trip === G.trip; showing = true; G.round = 0;
-    say('watch'); walking(true);
+    say('watch', Crab.line('watch', W.LINES.watch)); walking(true);
     if (!await tray.demo() || !ok() || !showing) return;
     showing = false; walking(false); tray.trace(false); say('turn');
   }
@@ -106,12 +106,12 @@
     const row = $('five'); row.innerHTML = '';
     G.wrote.forEach(([s, c], i) => { const g = SandTray.glyph(s, c, colour(s, c)); row.append(g); if (!calm) g.animate([{ scale: 0 }, { scale: 1.2, offset: .7 }, { scale: 1 }], { duration: 400, delay: 200 + i * 160, fill: 'backwards' }); });
     row.setAttribute('aria-label', 'You wrote ' + G.wrote.map(x => x[1]).join(', '));
-    $('endTitle').textContent = W.LINES.five.split('!')[0] + '!';
+    const five = Crab.line('five', W.LINES.five); $('endTitle').textContent = five.split('!')[0] + '!';
     $('won').innerHTML = ''; won.forEach(b => { const s = el('span', '', $('won')); el('i', 'cc-coin', s).textContent = b.em; s.append(b.name); });
     const numbers = G.wrote.at(-1)[0] === 'number'; G.wrote = []; G.won = [];
     Buddy.at('#endKid'); Buddy.play('dance', 5); Snd.play('win'); $('endNext').focus({ preventScroll: true });
     await wait(700); if (!ok()) return;
-    await Crab.say([W.LINES.five, won.length && W.LINES.badge, { fact: pick(numbers ? W.FACTS.numbers : W.FACTS.letters) }]);
+    await Crab.say([five, won.length && W.LINES.badge, { fact: pick(numbers ? W.FACTS.numbers : W.FACTS.letters) }]);
   }
 
   /* ---------- start screen ---------- */

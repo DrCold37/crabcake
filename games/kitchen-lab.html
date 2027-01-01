@@ -363,7 +363,7 @@ body{background:#a9e2dc}
 </div>
 
 <script src="/crabcake-avatar.js?v=15"></script>
-<script src="/js/crab.js?v=8"></script>
+<script src="/js/crab.js?v=9"></script>
 <script src="/js/buddy.js?v=2"></script>
 <script>
 // ══════════════════════════════════════════════
@@ -1907,8 +1907,8 @@ function showResult(correct,outOfLives){
   }
 
   // Read the whole card: the result, then the fact or the hint. A quiz question follows below.
-  const lines=correct?['Correct!',currentExp.target.n+'!',{fact:currentExp.fact}]
-    :[outOfLives?'Game over!':'Oops!','Next time, try this one!',hintName+'!'];
+  const lines=correct?[Crab.line('right'),currentExp.target.n+'!',{fact:currentExp.fact}]
+    :[outOfLives?'Game over!':Crab.line('no'),'Next time, try this one!',hintName+'!'];
 
   const nextBtn=document.querySelector('#resultOverlay .btn-next');
   if(outOfLives){
